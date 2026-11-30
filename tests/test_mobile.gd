@@ -137,14 +137,14 @@ func test_scaled_stage_forwards_touch_without_scrolling_page() -> void:
 		assert_float(game.board.fruits[0].position.x).is_equal_approx(260.0, 0.1)
 	assert_int(game.get_node("PageScroll").scroll_vertical).is_equal(0)
 
-func test_uno_hand_swipe_scrolls_without_playing_a_card() -> void:
+func test_uno_hand_drag_does_not_accidentally_play_a_card() -> void:
 	var app := await _make_app(Vector2i(390, 844))
 	app.open_game("uno")
 	await _settle()
 	var game: UnoGame = app.screen
 	var before: Array = game.rules.hands[0].duplicate(true)
 	var viewport := app.get_viewport()
-	var start := game.hand_scroll.global_position + Vector2(250, 45)
+	var start := game.hand_row.global_position + Vector2(250, 45)
 	viewport.push_input(_touch(0, start, true), true)
 	for offset in [30, 70, 120]:
 		var drag := InputEventScreenDrag.new()
@@ -154,7 +154,7 @@ func test_uno_hand_swipe_scrolls_without_playing_a_card() -> void:
 		viewport.push_input(drag, true)
 		await get_tree().process_frame
 	viewport.push_input(_touch(0, start - Vector2(120, 0), false), true)
-	assert_int(game.hand_scroll.scroll_horizontal).is_greater(0)
+	assert_int(game.hand_row.page_index).is_equal(0)
 	assert_array(game.rules.hands[0]).is_equal(before)
 	assert_int(game.rules.turn).is_equal(0)
 
@@ -174,6 +174,8 @@ func test_uno_touch_tap_plays_card_and_wild_can_be_canceled() -> void:
 	game._pass()
 	assert_int(game.selected_wild).is_equal(-1)
 	assert_int(game.rules.hands[0].size()).is_equal(2)
+	await _settle()
+	point = game.hand_row.get_child(0).get_global_rect().get_center()
 	app.get_viewport().push_input(_touch(0, point, true), true)
 	app.get_viewport().push_input(_touch(0, point, false), true)
 	game._choose_color(2)
@@ -262,6 +264,6 @@ func test_primary_play_areas_take_priority_over_controls() -> void:
 		app.open_game("uno")
 		await _settle()
 		var uno: UnoGame = app.screen
-		var play_height: float = uno.table_content.get_parent().size.y + uno.hand_scroll.size.y
+		var play_height: float = uno.table_content.get_parent().size.y + uno.hand_row.size.y
 		assert_float(play_height).is_greater(float(dimensions.y) * 0.65)
 		assert_float(uno.draw_button.get_global_rect().end.y).is_less_equal(float(dimensions.y))

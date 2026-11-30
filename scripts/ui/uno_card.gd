@@ -8,6 +8,7 @@ const COLORS := [Color("dc503a"), Color("efb72e"), Color("249b67"), Color("327cc
 var card: Dictionary = {"color": 0, "value": "0"}
 var face_down := false
 var playable := false
+var show_corner := false
 
 func _ready() -> void:
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -39,6 +40,9 @@ func _draw() -> void:
 	if face_down:
 		return
 	var value: String = card.value
+	if show_corner:
+		var corner := "转" if value == "reverse" else ("停" if value == "skip" else ("色" if value == "wild" else value))
+		_text(corner, Vector2(17, 21), 17 if value.length() < 2 else 14, Color("fff8dc"))
 	var center := rect.get_center()
 	var ink := Color("fff8dc")
 	if value == "skip":

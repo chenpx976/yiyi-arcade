@@ -6,7 +6,12 @@ const CARD_COLORS := [Color("dc503a"), Color("e5ac22"), Color("249b67"), Color("
 var rules := UnoRules.new()
 var page: VBoxContainer
 var table_content: VBoxContainer
-var hand_row: HBoxContainer
+var hand_row: UnoHand
+var table: UnoRoundTable
+var hand_pages: HBoxContainer
+var hand_page_label: Label
+var hand_previous: Button
+var hand_next: Button
 var turn_label: Label
 var status_label: Label
 var color_picker: HBoxContainer
@@ -16,14 +21,6 @@ var selected_wild := -1
 var ai_wait := 0.0
 var compact := true
 var narrow := false
-var hand_scroll: ScrollContainer
-var action_hint: Label
-var hand_touch := -1
-var hand_touch_start := Vector2.ZERO
-var hand_scroll_start := 0
-var hand_dragged := false
-var hand_touch_card := -1
-var suppress_mouse_until := 0
 var uno_button: Button
 var result_shown := false
 var profile := ArcadeProgress.new()
@@ -40,26 +37,27 @@ func _ready() -> void:
 	page = ArcadeUI.play_page(self)
 	ArcadeUI.play_heading(page, "UNO", pause_game)
 	page.add_theme_constant_override("separation", 8)
-	var table := ArcadeUI.panel(Color("173f35"), 26)
-	var felt := ArcadeUI.style(Color("173f35"), 26, Color("bda46b"))
-	felt.set_border_width_all(2)
-	felt.content_margin_left = 12
-	felt.content_margin_right = 12
-	table.add_theme_stylebox_override("panel", felt)
+	table = UnoRoundTable.new()
 	table.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(table)
 	table_content = ArcadeUI.column(8)
 	table.add_child(table_content)
 	turn_label = ArcadeUI.wrapped("", 17, ArcadeUI.INK)
 	page.add_child(turn_label)
-	hand_scroll = ScrollContainer.new()
-	hand_scroll.name = "HandScroll"
-	hand_scroll.custom_minimum_size.y = 128
-	hand_scroll.scroll_deadzone = 12
-	hand_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	page.add_child(hand_scroll)
-	hand_row = ArcadeUI.row(10)
-	hand_scroll.add_child(hand_row)
+	hand_row = UnoHand.new()
+	hand_row.name = "FanHand"
+	hand_row.card_chosen.connect(_play)
+	page.add_child(hand_row)
+	hand_pages = ArcadeUI.row(8)
+	hand_previous = ArcadeUI.button("上一组", _hand_page.bind(-1))
+	hand_next = ArcadeUI.button("下一组", _hand_page.bind(1))
+	hand_page_label = ArcadeUI.label("", 14)
+	hand_page_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hand_page_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hand_pages.add_child(hand_previous)
+	hand_pages.add_child(hand_page_label)
+	hand_pages.add_child(hand_next)
+	page.add_child(hand_pages)
 	color_picker = ArcadeUI.row(6)
 	page.add_child(color_picker)
 	var actions := ArcadeUI.row(8)
@@ -77,16 +75,10 @@ func _ready() -> void:
 	page.add_child(actions)
 	for button in actions.get_children():
 		button.custom_minimum_size.y = 44
-	action_hint = ArcadeUI.wrapped("左右滑动查看手牌，轻点亮起的牌出牌。", 13)
-	action_hint.hide()
-	page.add_child(action_hint)
-
 	resized.connect(_layout)
 	restart()
 
 func _layout() -> void:
-	hand_touch = -1
-	hand_touch_card = -1
 	var next_compact := size.x < 760
 	var next_narrow := size.x < 380
 	if is_instance_valid(table_content):
@@ -95,9 +87,9 @@ func _layout() -> void:
 		refresh()
 
 func _table_card_size() -> Vector2:
-	var available_height := size.y - (620 if selected_wild >= 0 else 550)
-	var width := minf((size.x - 76) / 2.0, available_height / 1.5)
-	width = clampf(width, 60, 210)
+	var layers := mini(3, maxi(1, ceili(rules.hands[0].size() / 7.0)))
+	var width := 100.0 if size.y >= 850 and layers == 1 else (76.0 if size.y >= 700 else 46.0)
+	if selected_wild >= 0: width = minf(width, 64)
 	return Vector2(width, width * 1.5)
 
 func restart() -> void:
@@ -105,6 +97,7 @@ func restart() -> void:
 	rules.start()
 	result_shown = false
 	selected_wild = -1
+	hand_row.page_index = 0
 	ai_wait = 0.9
 	refresh()
 
@@ -117,13 +110,15 @@ func _process(delta: float) -> void:
 			refresh()
 
 func refresh() -> void:
-	hand_scroll.custom_minimum_size.y = 152 if compact and size.y >= 700 else (128 if compact else 176)
-	hand_touch = -1
-	hand_touch_card = -1
+	hand_row.card_height = 132 if size.y >= 850 else (100 if size.y >= 700 else 74)
+	hand_row.page_capacity = 21 if size.y >= 700 else 14
+	page.add_theme_constant_override("separation", 8 if size.y >= 850 else 4)
+	table_content.add_theme_constant_override("separation", 8 if size.y >= 850 else 4)
+	for button in [hand_previous, hand_next]: button.custom_minimum_size.y = 44
 	uno_button.visible = rules.uno_pending == 0 or (rules.turn == 0 and rules.hands[0].size() == 2 and rules.winner == -1)
 	uno_button.disabled = rules.uno_declared
 	ArcadeUI.clear(table_content)
-	var opponents := ArcadeUI.row(8)
+	var opponents := ArcadeUI.row(36)
 	for player in [1, 2]:
 		var active: bool = rules.turn == player
 		var p := ArcadeUI.panel(Color("356b52") if active else Color("234c40"), 14)
@@ -139,12 +134,12 @@ func refresh() -> void:
 		var back := UnoCard.new()
 		back.face_down = true
 		back.disabled = true
-		back.visible = size.y >= 650
+		back.visible = size.y >= 850
 		back.custom_minimum_size = Vector2(26, 39)
 		row.add_child(back)
 		var names := ArcadeUI.column(0)
-		names.add_child(ArcadeUI.label(UnoRules.PLAYER_NAMES[player] + (" · 出牌中" if active else "") if size.y >= 650 else "%s · %d 张" % [UnoRules.PLAYER_NAMES[player], rules.hands[player].size()], 14, Color("f9efd3")))
-		if size.y >= 650:
+		names.add_child(ArcadeUI.label(UnoRules.PLAYER_NAMES[player] + (" · 出牌中" if active else "") if size.y >= 850 else "%s · %d 张" % [UnoRules.PLAYER_NAMES[player], rules.hands[player].size()], 14, Color("f9efd3")))
+		if size.y >= 850:
 			names.add_child(ArcadeUI.label("UNO!" if rules.hands[player].size() == 1 else "%d 张手牌" % rules.hands[player].size(), 14, Color("d2ddc7")))
 		row.add_child(names)
 		opponents.add_child(p)
@@ -164,7 +159,7 @@ func refresh() -> void:
 	deck_card.custom_minimum_size = _table_card_size()
 	deck_card.disabled = rules.turn != 0 or rules.winner != -1 or rules.drawn_index >= 0 or selected_wild >= 0
 	stack.add_child(deck_card)
-	var deck_label := ArcadeUI.label("抽牌 · %d" % rules.deck.size(), 14, Color("e7dbb8"))
+	var deck_label := _pile_label("抽牌 · %d" % rules.deck.size())
 	deck_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	stack.add_child(deck_label)
 	display.add_child(stack)
@@ -182,7 +177,7 @@ func refresh() -> void:
 		previous_status = rules.status
 		_animate_card.call_deferred(top_panel)
 		audio.play()
-	var discard_label := ArcadeUI.label("当前牌", 14, Color("e7dbb8"))
+	var discard_label := _pile_label("当前牌")
 	discard_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	discard_col.add_child(discard_label)
 	display.add_child(discard_col)
@@ -195,11 +190,17 @@ func refresh() -> void:
 	color_chip.add_theme_stylebox_override("panel", chip_style)
 	color_chip.add_child(ArcadeUI.label("当前 · " + UnoRules.COLOR_NAMES[rules.current_color], 15, Color.WHITE))
 	info.add_child(color_chip)
-	info.add_child(ArcadeUI.label("顺时针 →" if rules.direction == 1 else "← 逆时针", 14, Color("e7dbb8")))
+	var direction_label := ArcadeUI.label("顺时针 →" if rules.direction == 1 else "← 逆时针", 14, ArcadeUI.GREEN)
+	var direction_style := ArcadeUI.style(ArcadeUI.BG, 8)
+	direction_style.content_margin_top = 4
+	direction_style.content_margin_bottom = 4
+	direction_label.add_theme_stylebox_override("normal", direction_style)
+	info.add_child(direction_label)
 	table_content.add_child(info)
-	status_label = ArcadeUI.label(rules.status, 14, Color("d2ddc7"))
+	status_label = ArcadeUI.label(rules.status, 14, ArcadeUI.GREEN)
 	status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if size.y >= 700 else TextServer.AUTOWRAP_OFF
+	status_label.clip_text = true
 	table_content.add_child(status_label)
 	if rules.winner != -1:
 		turn_label.text = "本局结束"
@@ -214,8 +215,7 @@ func refresh() -> void:
 		var playable_count := 0
 		for index in range(rules.hands[0].size()):
 			if rules.can_play(index): playable_count += 1
-		turn_label.text = "你的回合 · 可出 %d 张 · 左右滑动手牌" % playable_count if playable_count > 0 else "暂无可出牌 · 点下方抽一张"
-	var previous_scroll := hand_scroll.scroll_horizontal
+		turn_label.text = "你的手牌 · %d 张可出 · 点牌出牌" % playable_count if playable_count > 0 else "暂无可出牌 · 点下方抽一张"
 	ArcadeUI.clear(hand_row)
 	for i in range(rules.hands[0].size()):
 		var card: Dictionary = rules.hands[0][i]
@@ -223,14 +223,21 @@ func refresh() -> void:
 		b.card = card
 		b.text = _card_caption(card)
 		b.pressed.connect(_play.bind(i))
-		var card_height := 138.0 if compact and size.y >= 700 else (112.0 if compact else 160.0)
-		b.custom_minimum_size = Vector2(card_height / 1.5, card_height)
+		b.show_corner = true
+		b.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var playable := rules.turn == 0 and rules.can_play(i) and selected_wild < 0
 		b.playable = playable
 		b.disabled = not playable
 		b.tooltip_text = UnoRules.card_name(card) + (" · 点击出牌" if playable else " · 当前不可出")
 		hand_row.add_child(b)
-	hand_scroll.set_deferred("scroll_horizontal", previous_scroll)
+	hand_row.arrange()
+	hand_row.arrange.call_deferred()
+	hand_pages.visible = rules.hands[0].size() > hand_row.page_capacity
+	var pages := maxi(1, ceili(rules.hands[0].size() / float(hand_row.page_capacity)))
+	hand_row.page_index = mini(hand_row.page_index, pages - 1)
+	hand_page_label.text = "%d/%d 组 · 共 %d 张" % [hand_row.page_index + 1, pages, rules.hands[0].size()]
+	hand_previous.disabled = hand_row.page_index == 0
+	hand_next.disabled = hand_row.page_index >= pages - 1
 	draw_button.disabled = rules.turn != 0 or rules.winner != -1 or rules.drawn_index >= 0 or selected_wild >= 0
 	draw_button.visible = selected_wild < 0
 	pass_button.visible = selected_wild >= 0 or (rules.turn == 0 and rules.drawn_index >= 0)
@@ -286,53 +293,12 @@ func _pass() -> void:
 func card_color(card: Dictionary) -> Color:
 	return CARD_COLORS[card.color] if card.color >= 0 else Color("545768")
 
-func _input(event: InputEvent) -> void:
-	if not is_instance_valid(hand_scroll) or not is_visible_in_tree():
-		return
-	if not (event is InputEventScreenTouch or event is InputEventScreenDrag or event is InputEventMouse):
-		return
-	var local: Vector2 = hand_scroll.get_global_transform_with_canvas().affine_inverse() * event.position
-	var inside := Rect2(Vector2.ZERO, hand_scroll.size).has_point(local)
-	if event is InputEventMouse:
-		if event.device == -1 and (hand_touch >= 0 or (inside and Time.get_ticks_msec() < suppress_mouse_until)):
-			get_viewport().set_input_as_handled()
-		return
-	if event is InputEventScreenTouch:
-		if event.pressed and inside and hand_touch == -1:
-			hand_touch = event.index
-			hand_touch_start = local
-			hand_scroll_start = hand_scroll.scroll_horizontal
-			hand_dragged = false
-			hand_touch_card = _card_at(event.position)
-			get_viewport().set_input_as_handled()
-		elif not event.pressed and event.index == hand_touch:
-			hand_touch = -1
-			suppress_mouse_until = Time.get_ticks_msec() + 500
-			var tapped := hand_touch_card
-			hand_touch_card = -1
-			get_viewport().set_input_as_handled()
-			if not hand_dragged and not event.canceled and inside and tapped >= 0 and tapped == _card_at(event.position):
-				_play(tapped)
-	elif event is InputEventScreenDrag and event.index == hand_touch:
-		var delta := local - hand_touch_start
-		if delta.length() >= 12:
-			hand_dragged = true
-		if hand_dragged:
-			hand_scroll.scroll_horizontal = hand_scroll_start - int(delta.x)
-		get_viewport().set_input_as_handled()
-
-func _card_at(point: Vector2) -> int:
-	for card in hand_row.get_children():
-		if card.get_global_rect().has_point(point):
-			return card.get_index()
-	return -1
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
-		hand_touch = -1
-		hand_touch_card = -1
+func _hand_page(change: int) -> void:
+	hand_row.page_index += change
+	refresh()
 
 func pause_game() -> void:
+	hand_row.cancel_gesture()
 	GameMenu.open(self, "UNO", "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。", restart, back_requested.emit)
 
 func _finish_round() -> void:
@@ -354,3 +320,13 @@ func _animate_card(card: Control) -> void:
 
 func _card_caption(card: Dictionary) -> String:
 	return UnoRules.symbol(card).replace("↺", "反转").replace("⊘", "跳过")
+
+func _pile_label(caption: String) -> Label:
+	var result := ArcadeUI.label(caption, 14, ArcadeUI.GREEN)
+	var background := ArcadeUI.style(ArcadeUI.BG, 6)
+	background.content_margin_left = 3
+	background.content_margin_right = 3
+	background.content_margin_top = 0
+	background.content_margin_bottom = 0
+	result.add_theme_stylebox_override("normal", background)
+	return result
