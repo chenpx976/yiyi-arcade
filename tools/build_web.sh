@@ -9,8 +9,12 @@ if [[ -z "${GODOT_BIN:-}" ]]; then
   fi
 fi
 mkdir -p builds/web
+touch builds/.gdignore
+# This directory contains only generated release artifacts.
+rm -f builds/web/*
 "$GODOT_BIN" --headless --path . --editor --import --quit
 "$GODOT_BIN" --headless --path . --export-release Web builds/web/index.html
+node tools/prepare_pwa.cjs
 touch builds/web/.nojekyll
 for file in index.html index.js index.wasm index.pck; do
   test -s "builds/web/$file"

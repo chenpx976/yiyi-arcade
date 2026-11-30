@@ -142,3 +142,13 @@ Web 加载页模板位于 `web/loading.html`：内联矢量插画、真实下载
 首页采用大标题与分段筛选；手机展示方形封面列表，平板与桌面展示封面网格。游戏内导航固定于顶部：左侧返回，居中标题或章节入口，右侧暂停。触控区域至少 44 × 44 逻辑像素，留出系统安全区。返回会暂停并确认；继续玩保持当前对局，返回列表保留滚动位置和键盘焦点。记忆闯关使用现有自动存档恢复稳定进度。
 
 设计参考 [Apple 游戏设计指南](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) 和 [工具栏导航指南](https://developer.apple.com/design/human-interface-guidelines/toolbars)。这是 Godot 自定义 UI，并非 UIKit 原生导航栏。Web 与移动端均按屏幕缩放系数换算逻辑尺寸，避免 Retina 网页上的按钮与文字过小。`tests/test_navigation.gd` 覆盖固定导航、返回确认、暂停区别和列表位置恢复；`tools/capture_navigation.gd` 输出手机及平板截图到 `/tmp/yiyi-navigation-*.png`。
+
+### PWA 安装与离线
+
+Web 导出启用 PWA，使用「一一游廊」名称和项目骰子图标（含 192/512px 安装图标、180px Apple touch icon），以独立窗口打开。iPhone/iPad 在 Safari 分享菜单选择「添加到主屏幕」；Android 和桌面浏览器可使用其安装入口。
+
+首次联网打开会完整缓存约 75 MB 游戏资源。看到「已可离线游玩」后，即可断网重新进入。浏览器清理站点数据或回收存储空间后，需要联网重新缓存；离线提示页会说明如何恢复。游戏存档仍使用 Godot 的 user://，应用缓存更新不删除存档。
+
+`tools/prepare_pwa.cjs` 在导出后生成相对路径 manifest 和带内容版本、文件完整性校验的 Service Worker。`web/service-worker.js` 一次性缓存完整发布文件；新版下载失败保留旧版，下载完成后等待所有游廊窗口关闭再激活，不中断游戏。缓存仅清理当前站点路径的旧版本。`web/pwa.js` 显示离线就绪与更新提示，`web/offline.html` 提供缓存缺失时的说明。无需额外服务器，兼容 GitHub Pages 子路径。
+
+验证：`bash tools/build_web.sh`、`node tools/test_web_loading.cjs`、`node tools/test_pwa.cjs`；PWA 检查覆盖离线启动资源、根路径/查询参数、缓存完整性、作用域隔离和更新行为，CI 自动执行。

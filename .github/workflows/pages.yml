@@ -50,7 +50,9 @@ jobs:
       - name: Build Web release
         run: bash tools/build_web.sh
       - name: Verify Web loading flow
-        run: node tools/test_web_loading.cjs
+        run: |
+          node tools/test_web_loading.cjs
+          node tools/test_pwa.cjs
       - name: Save downloadable Web build
         uses: actions/upload-artifact@v4
         with:

@@ -4,12 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="一一游廊">
 <title>$GODOT_PROJECT_NAME</title>
 $GODOT_HEAD_INCLUDE
 <style>
 :root{color-scheme:light;--paper:#f7f7f1;--ink:#203d35;--green:#26765b;--muted:#77867d}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--paper)}body{font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow:hidden}#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}#loading{position:fixed;inset:0;z-index:10;background:var(--paper);overflow:auto;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:2px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--green);color:var(--paper);font-size:17px}.scene{width:min(100%,360px);margin:auto;text-align:center;padding:24px 0}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--green);margin:18px 0 12px}.art{display:block;width:230px;max-width:72%;height:auto;margin:0 auto}h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;font-size:34px;letter-spacing:5px;margin:0 0 16px}.subtitle{font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 35px}.loading-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:12px;gap:12px}#amount{font-variant-numeric:tabular-nums;color:var(--green)}progress{display:block;width:100%;height:6px;border:0;border-radius:9px;overflow:hidden;appearance:none;background:#e4e9df;accent-color:var(--green)}progress::-webkit-progress-bar{background:#e4e9df;border-radius:9px}progress::-webkit-progress-value{background:var(--green);border-radius:9px;transition:width .2s}progress::-moz-progress-bar{background:var(--green);border-radius:9px}progress:not([value]){background:linear-gradient(90deg,#e4e9df 20%,#7fa58b 50%,#e4e9df 80%);background-size:200% 100%;animation:loading 2s linear infinite}progress:not([value])::-webkit-progress-bar{background:transparent}.hint{color:var(--muted);font-size:11px;line-height:1.7;margin:14px 0 0}footer{text-align:center;font-size:11px;letter-spacing:2px;color:var(--muted);padding-top:18px}.leaf{transform-origin:115px 140px;animation:sway 4s ease-in-out infinite}.spark{animation:twinkle 3s ease-in-out infinite}#error{margin-top:20px;text-align:left;background:#fff;border:1px solid #e4e9df;border-radius:14px;padding:16px;font-size:13px;line-height:1.7}#error[hidden]{display:none}#error p{margin:0 0 12px}button{font:inherit;border:0;background:var(--green);color:white;border-radius:10px;min-height:44px;padding:10px 18px;cursor:pointer}button:focus-visible{outline:3px solid #d8a75e;outline-offset:3px}details{margin-top:12px;color:var(--muted);font-size:11px}pre{white-space:pre-wrap;overflow-wrap:anywhere}noscript{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;place-items:center;padding:30px;text-align:center}
 @keyframes sway{50%{transform:rotate(3deg)}}@keyframes twinkle{50%{opacity:.35}}@keyframes loading{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-height:570px){.scene{padding:12px 0}.art{width:130px}.eyebrow{margin:10px 0}h1{font-size:27px;margin-bottom:8px}.subtitle{margin-bottom:18px}footer{padding-top:10px}}@media(min-width:800px){#loading{padding:36px 44px}.art{width:260px}.scene{width:360px}h1{font-size:38px}}
+#pwa-notice{position:fixed;z-index:30;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:16px;background:#203d35;color:#fff;font-size:13px;line-height:1.6;box-shadow:0 4px 24px #203d3522;pointer-events:none}
 </style>
 </head>
 <body>
@@ -39,6 +42,8 @@ $GODOT_HEAD_INCLUDE
 </main>
 <footer>无需登录 · 随心玩一局</footer>
 </div>
+<div id="pwa-notice" role="status" aria-live="polite" hidden></div>
+<script src="pwa.js" defer></script>
 <noscript>开启浏览器 JavaScript 后，就能进入一一游廊。</noscript>
 <script>
 (() => {
@@ -74,7 +79,8 @@ $GODOT_HEAD_INCLUDE
     fail(missing.join('\n'), '当前浏览器暂不支持运行游戏，请尝试更新浏览器，或使用支持 WebGL 2 的浏览器打开。');
     return;
    }
-   const engine = new Engine(config);
+   // pwa.js owns registration and handles offline update failures.
+   const engine = new Engine({...config, serviceWorker: ''});
    engine.startGame({onProgress(current, total) {
     if (failed) return;
     if (total > 0 && current >= 0) {
