@@ -37,7 +37,7 @@ func _ready() -> void:
 	settings.background_color = Color.TRANSPARENT
 	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	settings.ambient_light_color = Color("f4f5ff")
-	settings.ambient_light_energy = 0.48
+	settings.ambient_light_energy = 0.38
 	var sky := Sky.new()
 	var sky_material := PanoramaSkyMaterial.new()
 	sky_material.panorama = _studio_reflections()
@@ -48,7 +48,7 @@ func _ready() -> void:
 	physics.add_child(environment)
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-55, -25, 0)
-	key.light_energy = 0.85
+	key.light_energy = 0.70
 	key.light_color = Color("fff6e9")
 	key.directional_shadow_max_distance = 30.0
 	key.shadow_enabled = true
@@ -60,7 +60,7 @@ func _ready() -> void:
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-35, 135, 0)
 	fill.light_color = Color("dbe8ff")
-	fill.light_energy = 0.40
+	fill.light_energy = 0.30
 	physics.add_child(fill)
 	var texture := TextureRect.new()
 	texture.texture = scene_view.get_texture()
@@ -98,7 +98,7 @@ func _resize_scene() -> void:
 		_sync_resolution()
 		# Keep the tabletop angle fixed. Resize changes camera distance, not perspective.
 		var target := Vector3(0, 0.2, 0)
-		var direction := Vector3(1.4, 11, 9).normalized()
+		var direction := Vector3(0, 14, 8).normalized()
 		var near_distance := 7.0
 		var far_distance := 60.0
 		for iteration in range(20):

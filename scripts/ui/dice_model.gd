@@ -14,13 +14,13 @@ func _ready() -> void:
 	var shell := MeshInstance3D.new()
 	shell.name = "DiceShell"
 	shell.mesh = body_mesh
-	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var porcelain := StandardMaterial3D.new()
 	porcelain.vertex_color_use_as_albedo = true
-	porcelain.roughness = 0.27
-	porcelain.metallic_specular = 0.45
+	porcelain.roughness = 0.38
+	porcelain.metallic_specular = 0.30
 	porcelain.clearcoat_enabled = true
-	porcelain.clearcoat = 0.35
+	porcelain.clearcoat = 0.18
 	porcelain.clearcoat_roughness = 0.22
 	shell.material_override = porcelain
 	add_child(shell)
