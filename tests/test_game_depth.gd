@@ -72,12 +72,17 @@ func test_2048_buffers_swipes_and_undo_restores_ended_board() -> void:
 	game.set_process(false)
 	game.rules.cells = [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 	game._move(Vector2i.LEFT)
+	var expected := Merge2048Rules.new()
+	expected.cells.assign(game.rules.cells)
+	expected.score = game.rules.score
+	expected.rng.state = game.rules.rng.state
+	expected.move(Vector2i.DOWN)
 	game._move(Vector2i.DOWN)
 	assert_int(game.pending_moves.size()).is_equal(1)
 	game.board.progress = 1
 	game._process(0)
 	assert_int(game.pending_moves.size()).is_equal(0)
-	assert_int(game.rules.cells[12]).is_equal(4)
+	assert_array(game.rules.cells).is_equal(expected.cells)
 	var score := game.rules.score
 	game.rules.ended = true
 	game.board.progress = 1
@@ -161,3 +166,27 @@ func test_snake_first_swipe_starts_and_direction_buttons_form_cross() -> void:
 	assert_array(game.rules.queued).is_equal([Vector2i.UP])
 	assert_int(game.controls.columns).is_equal(3)
 	assert_str(game.start_button.text).is_equal("暂停")
+
+func test_play_board_and_controls_stay_together_in_both_orientations() -> void:
+	var game := await game_screen("gomoku")
+	var app := game.get_parent().get_parent()
+	# The main scene owns the safe-area wrapper and current game screen.
+	while not app.has_method("open_game"):
+		app = app.get_parent()
+	for dimensions in [Vector2i(390, 844), Vector2i(844, 390), Vector2i(834, 1194), Vector2i(1194, 834)]:
+		app.get_viewport().size = dimensions
+		for id in ["gomoku", "reversi", "ludo", "2048", "tap_match", "snake", "jigsaw"]:
+			app.open_game(id)
+			for _frame in range(8):
+				await get_tree().process_frame
+			game = app.screen
+			var board_rect := game.board.get_global_rect()
+			var dock_rect := game.controls.get_global_rect()
+			assert_float(dock_rect.end.y).is_less_equal(float(dimensions.y) + 1)
+			assert_bool(game.get_node("PageScroll").get_v_scroll_bar().visible).is_false()
+			if dimensions.y >= dimensions.x:
+				assert_float(dock_rect.position.y - board_rect.end.y).is_between(0.0, 10.0)
+				assert_float(board_rect.position.y).is_less_equal(155.0)
+			else:
+				assert_bool(game.body.vertical).is_false()
+				assert_float(board_rect.size.y).is_greater(float(dimensions.y) * 0.75)

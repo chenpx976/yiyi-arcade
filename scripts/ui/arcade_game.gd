@@ -23,14 +23,15 @@ var round_serial := 0
 
 func _ready() -> void:
 	page = ArcadeUI.play_page(self)
+	page.add_theme_constant_override("separation", 8)
 	ArcadeUI.play_heading(page, game_title, pause_game)
 	body = BoxContainer.new()
 	body.add_theme_constant_override("separation", 22)
-	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	page.add_child(body)
 	center = CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 	body.add_child(center)
 	board = make_board()
 	center.add_child(board)
@@ -88,20 +89,39 @@ func new_round() -> void:
 func _layout() -> void:
 	if not is_instance_valid(board):
 		return
-	var compact := size.x < 900
+	board.cancel_gesture()
+	# Orientation matters even on a phone: short landscape windows need a side dock.
+	var compact := size.x < 600 or size.y >= size.x
 	body.vertical = compact
 	body.move_child(side, 1)
-	best_label.visible = not compact
-	body.add_theme_constant_override("separation", 8 if compact else 22)
-	side.custom_minimum_size.x = 0 if compact else 260
+	center.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	side.size_flags_vertical = Control.SIZE_SHRINK_END if not compact else Control.SIZE_SHRINK_BEGIN
+	var stats_parent: Node = page if compact else side
+	for label in [score_label, status_label]:
+		if label.get_parent() != stats_parent:
+			label.reparent(stats_parent)
+	if compact:
+		page.move_child(score_label, 1)
+		page.move_child(status_label, 2)
+	else:
+		side.move_child(score_label, 0)
+		side.move_child(status_label, 1)
+	best_label.visible = not compact and size.y > 500
+	status_label.custom_minimum_size.y = 0
+	score_label.add_theme_font_size_override("font_size", 18)
+	body.add_theme_constant_override("separation", 8 if compact else 12)
+	var dock_width := 220.0
+	side.custom_minimum_size.x = 0 if compact else dock_width
 	var count := 0
 	for child in controls.get_children():
 		if child.visible:
 			count += 1
 	var rows := ceili(float(count) / controls.columns)
-	var available := minf(size.x - (16 if compact else 310), size.y - (180 + rows * 52 if compact else 180))
-	var edge := clampf(available, minf(260, size.x - 16), 860)
-	board.custom_minimum_size = Vector2.ONE * edge
+	var aspect := 1.22 if game_id == "jigsaw" else 1.0
+	var board_width := size.x - 16 - (0.0 if compact else dock_width + 12)
+	var board_height := size.y - (152 + rows * 54 if compact else 80)
+	var edge := minf(board_width, maxf(220, board_height / aspect))
+	board.custom_minimum_size = Vector2(edge, edge * aspect)
 
 func sound(kind: String = "flip", pitch: float = 1.0) -> void:
 	if muted:

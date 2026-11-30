@@ -12,7 +12,7 @@ var hint := -1
 var flash := 0.0
 
 func target_rect() -> Rect2:
-	return Rect2(size * Vector2(0.13, 0.025), Vector2.ONE * size.x * 0.74)
+	return Rect2(Vector2(size.x * 0.04, size.x * 0.025), Vector2.ONE * size.x * 0.92)
 
 func target_at(point: Vector2) -> int:
 	var rect := target_rect()
@@ -32,7 +32,7 @@ func visible_pieces() -> Array[int]:
 	return result
 
 func tray_rect(index: int) -> Rect2:
-	return Rect2(size * Vector2(0.06 + index * 0.23, 0.79), Vector2.ONE * size.x * 0.19)
+	return Rect2(Vector2(size.x * (0.06 + index * 0.23), size.y - size.x * 0.22), Vector2.ONE * size.x * 0.19)
 
 func piece_at(point: Vector2) -> int:
 	var visible := visible_pieces()
@@ -83,7 +83,7 @@ func _draw() -> void:
 		var edge := size.x * 0.24
 		draw_piece(selected, Rect2(drag_point * size - Vector2.ONE * edge * 0.5, Vector2.ONE * edge))
 	if flash > 0:
-		text_at("拼合成功！", Vector2(size.x * 0.5, size.y * 0.75), int(size.x * 0.045), Color(0.2, 0.5, 0.3, flash))
+		text_at("拼合成功！", Vector2(size.x * 0.5, size.y - size.x * 0.255), int(size.x * 0.045), Color(0.2, 0.5, 0.3, flash))
 
 func cancel_gesture() -> void:
 	super.cancel_gesture()

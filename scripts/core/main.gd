@@ -10,13 +10,15 @@ const GAMES := {
 	"reversi": {"title": "翻转棋", "en": "TURN THE TIDE", "tag": "策略翻转", "time": "约 8 分钟", "desc": "黑白之间，下一步就能翻转局面。", "color": Color("d8e6d8")},
 	"tap_match": {"title": "Tap Match", "en": "THREE LITTLE FRIENDS", "tag": "叠层三消", "time": "约 3 分钟", "desc": "三个相同伙伴，刚刚好一起消除。", "color": Color("e5eacb")},
 	"snake": {"title": "贪吃蛇", "en": "ONE MORE BITE", "tag": "反应挑战", "time": "约 2 分钟", "desc": "吃一口果子，再长大一点点。", "color": Color("e1ead1")},
-	"jigsaw": {"title": "森林拼图", "en": "PIECE BY PIECE", "tag": "图片拼合", "time": "约 4 分钟", "desc": "一片一片，把森林风景拼回来。", "color": Color("e8dfcf")}
+	"jigsaw": {"title": "森林拼图", "en": "PIECE BY PIECE", "tag": "图片拼合", "time": "约 4 分钟", "desc": "一片一片，把森林风景拼回来。", "color": Color("e8dfcf")},
+	"dice": {"title": "摇骰子", "en": "SHAKE & ROLL", "tag": "轻松互动", "time": "随手一摇", "desc": "点一下，或晃一晃，让骰子决定这一刻。", "color": Color("deeadc")}
 
 }
 
 var store := LibraryStore.new()
 var screen: Control
 var home_grid: GridContainer
+var favorites_only := false
 var safe_frame: MarginContainer
 
 func _ready() -> void:
@@ -76,35 +78,42 @@ func show_home() -> void:
 	var margins := ArcadeUI.margin(32)
 	margins.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(margins)
-	var page := ArcadeUI.column(22)
+	var page := ArcadeUI.column(20)
 	margins.add_child(page)
 	var nav := ArcadeUI.row(12)
 	var logo := ArcadeUI.panel(ArcadeUI.GREEN, 13)
-	logo.add_child(ArcadeUI.label("✣", 24, Color.WHITE))
+	logo.add_child(ArcadeUI.label("游", 22, Color.WHITE))
 	nav.add_child(logo)
 	nav.add_child(ArcadeUI.label("一一游廊", 22))
 	nav.add_child(ArcadeUI.spacer())
 	var nav_note := ArcadeUI.label("●  随时打开，随心玩一局", 13, ArcadeUI.MUTED)
 	nav.add_child(nav_note)
 	page.add_child(nav)
-	var hero := ArcadeUI.row()
-	var intro := ArcadeUI.column(10)
-	intro.add_child(ArcadeUI.label("A LITTLE PLAY, EVERY DAY", 12, ArcadeUI.GREEN))
-	var hero_title := ArcadeUI.wrapped("给日常，留一点好玩。", 36, ArcadeUI.INK)
-	intro.add_child(hero_title)
-	intro.add_child(ArcadeUI.wrapped("不赶时间，不刷任务。选一个喜欢的，快乐就从这里开始。", 15))
-	hero.add_child(ArcadeUI.expand(intro))
-	var note := ArcadeUI.column(5)
-	note.alignment = BoxContainer.ALIGNMENT_CENTER
-	note.add_child(ArcadeUI.label("JUST FOR FUN", 12, ArcadeUI.MUTED))
-	note.add_child(ArcadeUI.label("小小游戏  /  大大开心", 15))
-	hero.add_child(note)
-	page.add_child(hero)
-	var section := ArcadeUI.row(12)
-	section.add_child(ArcadeUI.label("所有游戏", 21))
-	section.add_child(ArcadeUI.pill("%02d" % GAMES.size()))
-	section.add_child(ArcadeUI.spacer())
-	section.add_child(ArcadeUI.label("♡ 收藏优先", 13, ArcadeUI.MUTED))
+	var hero_panel := ArcadeUI.panel(Color("e7eddf"), 22)
+	var hero := ArcadeUI.column(8)
+	hero_panel.add_child(hero)
+	hero.add_child(ArcadeUI.label("给自己，一小段快乐。", 12, ArcadeUI.GREEN))
+	var hero_title := ArcadeUI.wrapped("今天，想玩点什么？", 32, ArcadeUI.INK)
+	hero.add_child(hero_title)
+	hero.add_child(ArcadeUI.wrapped("不用准备，选一个就能开始。", 14))
+	var surprise := ArcadeUI.button("随便玩一局  →", func(): open_game(LibraryStore.IDS.pick_random()), true)
+	surprise.custom_minimum_size.y = 46
+	surprise.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	hero.add_child(surprise)
+	page.add_child(hero_panel)
+	var section := ArcadeUI.row(8)
+	var all_games := ArcadeUI.button("全部游戏 · %d" % GAMES.size(), func():
+		favorites_only = false
+		show_home()
+	, not favorites_only)
+	all_games.custom_minimum_size.y = 44
+	section.add_child(all_games)
+	var saved := ArcadeUI.button("我的收藏 · %d" % store.favorites.size(), func():
+		favorites_only = true
+		show_home()
+	, favorites_only)
+	saved.custom_minimum_size.y = 44
+	section.add_child(saved)
 	page.add_child(section)
 	home_grid = GridContainer.new()
 	home_grid.columns = 3
@@ -112,7 +121,10 @@ func show_home() -> void:
 	home_grid.add_theme_constant_override("v_separation", 22)
 	page.add_child(home_grid)
 	for id in store.ordered_ids():
-		home_grid.add_child(_game_card(id))
+		if not favorites_only or id in store.favorites:
+			home_grid.add_child(_game_card(id))
+	if favorites_only and store.favorites.is_empty():
+		page.add_child(ArcadeUI.wrapped("还没有收藏。点击「全部游戏」，用卡片上的爱心留下喜欢的游戏。", 15))
 	var footer := ArcadeUI.row()
 	var footer_note := ArcadeUI.label("慢慢玩，开心就好。", 13, ArcadeUI.MUTED)
 	footer.add_child(footer_note)
@@ -126,11 +138,12 @@ func show_home() -> void:
 		var compact := scroll.size.x < 700
 		grid.columns = 1 if compact else (2 if scroll.size.x < 1040 else 3)
 		nav_note.visible = not compact
-		note.visible = not compact
 		footer_note.visible = not compact
-		hero_title.add_theme_font_size_override("font_size", 29 if compact else 36)
+		hero_title.add_theme_font_size_override("font_size", 25 if compact else 32)
+		for game_card in grid.get_children():
+			_adapt_home_card(game_card, compact)
 		for side in ["left", "right", "top", "bottom"]:
-			margins.add_theme_constant_override("margin_" + side, 18 if compact else 32)
+			margins.add_theme_constant_override("margin_" + side, 16 if compact else 32)
 	scroll.resized.connect(layout)
 	layout.call()
 
@@ -139,19 +152,26 @@ func _game_card(id: String) -> Control:
 	var card := ArcadeUI.panel(Color.WHITE, 24)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	card.add_theme_stylebox_override("panel", ArcadeUI.style(Color.WHITE, 24, ArcadeUI.LINE))
-	var col := ArcadeUI.column(12)
-	card.add_child(col)
+	var body := BoxContainer.new()
+	body.vertical = true
+	body.add_theme_constant_override("separation", 12)
+	card.add_child(body)
+	var col := ArcadeUI.column(8)
+	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var art_panel := ArcadeUI.panel(data.color, 17)
-	art_panel.custom_minimum_size.y = 180
+	art_panel.custom_minimum_size.y = 124
 	var art := CoverArt.new()
 	art.kind = id
-	art.custom_minimum_size.y = 154
+	art.custom_minimum_size.y = 100
 	art_panel.add_child(art)
-	col.add_child(art_panel)
+	body.add_child(art_panel)
+	body.add_child(col)
 	var top := ArcadeUI.row(8)
 	var title := ArcadeUI.column(3)
-	title.add_child(ArcadeUI.label(data.en, 10, ArcadeUI.MUTED))
-	title.add_child(ArcadeUI.label(data.title, 26))
+	var english := ArcadeUI.label(data.en, 10, ArcadeUI.MUTED)
+	title.add_child(english)
+	var game_title := ArcadeUI.label(data.title, 23)
+	title.add_child(game_title)
 	top.add_child(ArcadeUI.expand(title))
 	var favorite := id in store.favorites
 	var heart := ArcadeUI.button("♥" if favorite else "♡", func():
@@ -160,10 +180,19 @@ func _game_card(id: String) -> Control:
 	)
 	heart.name = "Favorite_" + id
 	heart.tooltip_text = "取消收藏" if favorite else "收藏游戏"
-	heart.add_theme_font_size_override("font_size", 26)
-	heart.custom_minimum_size = Vector2(48, 48)
+	heart.add_theme_font_size_override("font_size", 22)
+	heart.custom_minimum_size = Vector2(44, 44)
 	if favorite:
 		ArcadeUI.paint_button(heart, Color("fceae4"), Color("c87864"))
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var heart_style := ArcadeUI.style(Color("fceae4") if favorite else Color.WHITE, 12, ArcadeUI.GREEN if state == "focus" else ArcadeUI.LINE)
+		if state in ["hover", "pressed"]:
+			heart_style.bg_color = Color("edf4e9")
+		heart_style.content_margin_left = 6
+		heart_style.content_margin_right = 6
+		heart_style.content_margin_top = 2
+		heart_style.content_margin_bottom = 2
+		heart.add_theme_stylebox_override(state, heart_style)
 	top.add_child(heart)
 	col.add_child(top)
 	var desc := ArcadeUI.label(data.desc, 13, ArcadeUI.MUTED)
@@ -172,13 +201,29 @@ func _game_card(id: String) -> Control:
 	col.add_child(desc)
 	var tags := ArcadeUI.row(8)
 	tags.add_child(ArcadeUI.pill(data.tag))
-	tags.add_child(ArcadeUI.label(data.time, 12, ArcadeUI.MUTED))
+	var duration := ArcadeUI.label(data.time, 12, ArcadeUI.MUTED)
+	tags.add_child(duration)
 	col.add_child(tags)
-	var play := ArcadeUI.button("开始游戏     ↗", open_game.bind(id), true)
+	var play := ArcadeUI.button("开始玩  →", open_game.bind(id), true)
 	play.name = "Play_" + id
-	play.custom_minimum_size.y = 56
+	play.custom_minimum_size.y = 44
 	col.add_child(play)
+	card.set_meta("layout", [body, art_panel, art, english, game_title, desc, duration])
 	return card
+
+func _adapt_home_card(card: Control, compact: bool) -> void:
+	var parts: Array = card.get_meta("layout")
+	parts[0].vertical = not compact
+	var art_style := parts[1].get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+	art_style.content_margin_left = 2 if compact else 18
+	art_style.content_margin_right = 2 if compact else 18
+	parts[1].add_theme_stylebox_override("panel", art_style)
+	parts[1].custom_minimum_size = Vector2(82, 0) if compact else Vector2(0, 124)
+	parts[2].custom_minimum_size = Vector2(0, 0) if compact else Vector2(0, 100)
+	parts[3].visible = not compact
+	parts[4].add_theme_font_size_override("font_size", 20 if compact else 23)
+	parts[5].visible = not compact
+	parts[6].visible = not compact
 
 func open_game(id: String) -> void:
 	var game: Control
@@ -196,6 +241,7 @@ func open_game(id: String) -> void:
 		"tap_match": game = TapMatchGame.new()
 		"snake": game = SnakeGame.new()
 		"jigsaw": game = JigsawGame.new()
+		"dice": game = DiceGame.new()
 		_: return
 	game.back_requested.connect(show_home)
 	_replace_screen(game)

@@ -57,13 +57,22 @@ func _draw() -> void:
 			draw_circle(Vector2(-65, -7), 4, Color.WHITE)
 			FruitArt.paint(self, Vector2(87, -62), 23, 0)
 		"ludo":
-			for i in range(20):
-				draw_circle(Vector2.from_angle(i * TAU / 20) * 76, 8, LudoBoard.COLORS[i % 4])
-			for i in range(4):
-				draw_circle(Vector2.from_angle(i * TAU / 4) * 35, 18, LudoBoard.COLORS[i])
+			draw_texture_rect(LudoBoard.BACKGROUND, Rect2(-100, -100, 200, 200), false)
+			var cell := Vector2(LudoBoard.PLANE_ATLAS.get_size()) / 2
+			for player in range(4):
+				var pos := Vector2(-44 if player % 2 == 0 else 44, -44 if player < 2 else 44)
+				var source := Rect2(Vector2(player % 2, player / 2) * cell, cell)
+				draw_texture_rect_region(LudoBoard.PLANE_ATLAS, Rect2(pos - Vector2.ONE * 38, Vector2.ONE * 76), source)
 		"tap_match":
 			for i in range(3):
 				_card(Vector2(-111 + i * 75, -56 + (i % 2) * 14), (i - 1) * 0.08, Color("fff2d2"), "", Color("dc8b54"), Vector2(74, 104), 0)
+		"dice":
+			draw_circle(Vector2.ZERO, 95, Color("bcd4b8"))
+			for i in range(2):
+				var rect := Rect2(Vector2(-95 + i * 95, -65 + i * 30), Vector2(90, 90))
+				draw_style_box(ArcadeUI.style(Color("fff9e9"), 16), rect)
+				for pip in DiceBoard.pips(3 if i == 0 else 5):
+					draw_circle(rect.get_center() + pip * 23, 6, ArcadeUI.INK)
 		"jigsaw":
 			var texture := preload("res://assets/jigsaw/woodland-village.png")
 			draw_texture_rect(texture, Rect2(-82, -92, 164, 184), false)

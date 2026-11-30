@@ -52,7 +52,7 @@ func test_resize_keeps_current_memory_round_and_fruit_physics_world() -> void:
 	await _settle()
 	assert_array(memory.deck).is_equal(previous_deck)
 	assert_array(memory.opened).is_equal([0])
-	assert_bool(memory.content.vertical).is_false()
+	assert_bool(memory.content.vertical).is_true()
 	app.open_game("watermelon")
 	await _settle()
 	var game: WatermelonGame = app.screen

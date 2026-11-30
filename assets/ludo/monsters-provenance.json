@@ -1,0 +1,6 @@
+{
+  "generator": "Built-in image_gen",
+  "file": "forest-monsters-atlas.png",
+  "layout": "2x2: orange mushroom, yellow ribbon pig, green slime, blue horned mushroom",
+  "prompt": "Production transparent 2x2 sprite atlas for MapleStory themed board game. FOUR adorable MapleStory little monsters, front view upright, full body, crisp dark brown illustrated outlines, hand painted 2D game sprite shading, expressive recognizable faces, readable at 32 pixels. TOP LEFT orange-red mushroom monster with wide orange spotted cap, cream short stem body, tiny feet, cute determined eyes (red team). TOP RIGHT golden yellow ribbon pig monster, chubby round little pig with small ears and ribbon, honey yellow palette (yellow team). BOTTOM LEFT classic bright green slime monster, shiny jelly teardrop body with antenna curl, cute eyes and little mouth (green team). BOTTOM RIGHT round sky-blue horned mushroom monster with blue cap white spots and cream body, playful face (blue team). All facing viewer, same visual scale. Exact regular 2x2 grid, each monster centered inside its quadrant, each entire silhouette fits within central 70% of cell width and height. Generous empty transparent margins. No ground, no shadows, no badges, no letters, no numbers, no text, no UI, no extra objects. Genuine transparent alpha. Square 1536px or higher."
+}

@@ -39,7 +39,11 @@ var moves_label: Label
 var timer_label: Label
 var progress_label: Label
 var message: Label
+var target_portrait: TextureRect
 var score_label: Label
+var stats: HBoxContainer
+var play_column: VBoxContainer
+var rewards: HBoxContainer
 var combo_label: Label
 var content: BoxContainer
 var sidebar: PanelContainer
@@ -104,7 +108,7 @@ func restart() -> void:
 	for i in range(cards.size()):
 		cards[i].deal(i * 0.025)
 	intro_tween = create_tween()
-	intro_tween.tween_interval(0.78)
+	intro_tween.tween_interval(maxf(0.78, (cards.size() - 1) * 0.025 + 0.4))
 	intro_tween.tween_callback(func():
 		_begin_round(generation)
 	)
@@ -141,6 +145,7 @@ func _build_ui() -> void:
 	audio.volume_db = -13
 	add_child(audio)
 	var page := ArcadeUI.play_page(self)
+	play_column = page
 	page.add_theme_constant_override("separation", 8)
 	var nav := ArcadeUI.row(8)
 	var back := ArcadeUI.button("‹", pause_game)
@@ -162,12 +167,13 @@ func _build_ui() -> void:
 	for button in nav.get_children():
 		button.custom_minimum_size = Vector2(44, 44)
 	page.add_child(nav)
-	var stats := ArcadeUI.row(8)
+	stats = ArcadeUI.row(8)
 	moves_label = ArcadeUI.label("尝试 00", 14, BROWN)
 	timer_label = ArcadeUI.label("用时 00:00", 14, BROWN)
 	progress_label = ArcadeUI.label("伙伴 0 / %d" % pair_count, 14, BROWN)
 	for label in [moves_label, timer_label, progress_label]:
-		var tile := _paper(Color("fff5de"), 14)
+		var tile := _paper(Color("234a40"), 14)
+		label.add_theme_color_override("font_color", Color("fff3d7"))
 		var tile_style := tile.get_theme_stylebox("panel") as StyleBoxFlat
 		tile_style.content_margin_top = 5
 		tile_style.content_margin_bottom = 5
@@ -185,11 +191,12 @@ func _build_ui() -> void:
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	content.add_child(center)
-	var board := _paper(Color("f3deaf"), 20)
+	var board_color: Color = spec.color.darkened(0.63) if campaign_enabled else Color("183f39")
+	var board := _paper(board_color, 20)
 	var board_style := board.get_theme_stylebox("panel") as StyleBoxFlat
-	board_style.border_color = Color("98764b")
-	board_style.set_border_width_all(4)
-	board_style.shadow_color = Color("816440")
+	board_style.border_color = Color("9b956c")
+	board_style.set_border_width_all(2)
+	board_style.shadow_color = Color(0.03, 0.12, 0.1, 0.45)
 	board_style.shadow_offset = Vector2(0, 5)
 	center.add_child(board)
 	grid = GridContainer.new()
@@ -207,14 +214,8 @@ func _build_ui() -> void:
 		cards.append(card)
 		if campaign_enabled:
 			card.back_color = spec.color
-		if campaign_enabled and spec.stagger:
-			var slot := MarginContainer.new()
-			slot.add_theme_constant_override("margin_top", 8 if i % 2 == 0 else 0)
-			slot.add_theme_constant_override("margin_bottom", 0 if i % 2 == 0 else 8)
-			grid.add_child(slot)
-			slot.add_child(card)
-		else:
-			grid.add_child(card)
+			card.chapter = spec.chapter
+		grid.add_child(card)
 		if i in matched:
 			card.face_up = true
 			card.found = true
@@ -228,7 +229,7 @@ func _build_ui() -> void:
 	quest_subtitle = ArcadeUI.wrapped("找到 %d 对伙伴，点亮记忆之星。连续配对可以获得额外积分！" % pair_count, 15, BROWN)
 	notes.add_child(quest_title)
 	notes.add_child(quest_subtitle)
-	var rewards := ArcadeUI.row(8)
+	rewards = ArcadeUI.row(8)
 	score_label = ArcadeUI.label("积分  0", 17, BROWN)
 	rewards.add_child(ArcadeUI.expand(score_label))
 	combo_label = ArcadeUI.label("等待连击", 14, GOLD)
@@ -250,7 +251,16 @@ func _build_ui() -> void:
 	notes.add_child(progress)
 	message = ArcadeUI.wrapped("正在发牌…小伙伴们准备出发！", 13, BROWN)
 	message.custom_minimum_size.y = 20
-	notes.add_child(message)
+	var objective_row := ArcadeUI.row(6)
+	target_portrait = TextureRect.new()
+	target_portrait.custom_minimum_size = Vector2(26, 26)
+	target_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	target_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	target_portrait.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	target_portrait.visible = campaign_enabled and spec.ordered
+	objective_row.add_child(target_portrait)
+	objective_row.add_child(ArcadeUI.expand(message))
+	notes.add_child(objective_row)
 	effects = MemoryEffects.new()
 	effects.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(effects)
@@ -261,18 +271,61 @@ func _build_ui() -> void:
 func _layout() -> void:
 	if not is_instance_valid(content):
 		return
-	var compact := size.x < 900 and not (size.x > size.y and size.y < 500)
-	content.vertical = compact
-	quest_title.visible = not compact
-	quest_subtitle.visible = not compact
-	sidebar.custom_minimum_size.x = 0 if compact else 240
-	var rows := ceilf(deck.size() / float(grid.columns))
-	var width_budget := size.x - 61 if compact else size.x - 350
-	var height_budget := size.y - (255 if compact else 175)
-	var cell := minf(320, width_budget / float(grid.columns))
-	var card_height := clampf(height_budget / rows, 58, cell * 1.8)
+	var tablet := size.x >= 600 and size.y >= 600
+	var landscape := size.x > size.y
+	var short_screen := size.y < 700
+	var dense := not tablet and deck.size() >= 28
+	var grid_gap := 4 if dense and short_screen else 7
+	play_column.add_theme_constant_override("separation", 4 if dense else 8)
+	for tile in stats.get_children():
+		var tile_style := tile.get_theme_stylebox("panel") as StyleBoxFlat
+		tile_style.content_margin_top = 0 if dense else 5
+		tile_style.content_margin_bottom = 0 if dense else 5
+		(tile.get_child(0) as Label).add_theme_font_size_override("font_size", 12 if dense else 14)
+	var board_style := grid.get_parent().get_theme_stylebox("panel") as StyleBoxFlat
+	board_style.content_margin_top = 6 if dense else 10
+	board_style.content_margin_bottom = 6 if dense else 10
+	grid.add_theme_constant_override("h_separation", grid_gap)
+	grid.add_theme_constant_override("v_separation", grid_gap)
+	rewards.visible = not dense
+	progress.visible = not dense
+	message.add_theme_font_size_override("font_size", 12 if dense else 13)
+	var footer_style := sidebar.get_theme_stylebox("panel") as StyleBoxFlat
+	footer_style.content_margin_top = 6 if dense else 10
+	footer_style.content_margin_bottom = 6 if dense else 10
+	content.vertical = true
+	content.add_theme_constant_override("separation", 6 if dense else (8 if short_screen else 14))
+	quest_title.hide()
+	quest_subtitle.hide()
+	sidebar.custom_minimum_size.x = 0
+	var margins := get_node("PageScroll/PageMargins") as MarginContainer
+	margins.add_theme_constant_override("margin_top", 4 if dense else (6 if short_screen else 12))
+	margins.add_theme_constant_override("margin_bottom", 4 if dense else (6 if short_screen else 12))
+	# Only complete rectangular grids. Wider cards on narrow portrait screens
+	# keep dense boards usable without sacrificing rows or minimum touch size.
+	var maximum_ratio := 1.0 if tablet and landscape else 2.2
+	var grid_height := maxf(100, size.y - (126 if dense else (214 if short_screen else (228 if tablet else 234))))
+	var cell := 58.0
+	var card_height := 58.0
+	grid.columns = 4
+	var best_area := -1.0
+	for columns in range(2, deck.size() + 1):
+		if deck.size() % columns != 0: continue
+		if tablet and landscape and deck.size() == 16 and columns != 8: continue
+		var rows := deck.size() / columns
+		var available_width := (size.x - 40 - (columns - 1) * grid_gap) / columns
+		var available_height := (grid_height - (rows - 1) * grid_gap) / rows
+		var width := minf(available_width, available_height * maximum_ratio)
+		var height := minf(available_height, width / 0.55)
+		if width < 44 or height < 44: continue
+		var area := width * height * (1.0 - 0.35 * absf(width / height - 0.85))
+		if area > best_area:
+			best_area = area
+			grid.columns = columns
+			cell = width
+			card_height = height
 	for card in cards:
-		card.custom_minimum_size = Vector2(cell, card_height - (8 if campaign_enabled and spec.stagger else 0))
+		card.custom_minimum_size = Vector2(cell, card_height)
 	if is_instance_valid(modal) and modal.has_node("Center/Result"):
 		var panel: PanelContainer = modal.get_node("Center/Result")
 		panel.custom_minimum_size.x = minf(340, size.x - 40)
@@ -452,7 +505,7 @@ func _animate_result(panel: Control, result_score: Label, stars_label: Label) ->
 	tween.parallel().tween_property(stars_label, "modulate:a", 1.0, 0.5)
 
 func mode_name() -> String:
-	if campaign_enabled: return "第 %03d 关 · 第 %d 章" % [level_id, spec.chapter + 1]
+	if campaign_enabled: return "%03d · %s" % [level_id, MemoryLevels.CHAPTER_NAMES[spec.chapter]]
 	return "限时挑战" if time_limit > 0 else ("轻松入门" if pair_count == 6 else "经典森林")
 
 func pause_game() -> void:
@@ -499,8 +552,13 @@ func _begin_round(round_id: int) -> void:
 	if campaign_enabled and spec.preview > 0 and not preview_done:
 		message.text = "观察伙伴的位置 · %.1f 秒" % spec.preview
 		for card in cards: card.turn_over(true)
-		await get_tree().create_timer(spec.preview, false).timeout
-		if not _current(round_id): return
+		var remaining: float = spec.preview
+		while remaining > 0:
+			message.text = "观察伙伴的位置 · %.1f 秒" % remaining
+			var tick := minf(0.1, remaining)
+			await get_tree().create_timer(tick, false).timeout
+			if not _current(round_id): return
+			remaining -= tick
 		for i in range(cards.size()):
 			if i not in matched: cards[i].turn_over(false)
 		await get_tree().create_timer(0.35, false).timeout
@@ -515,7 +573,12 @@ func _sealed(index: int) -> bool:
 func _objective() -> String:
 	var target := "三星 ≤ %d 次" % spec.three_moves
 	if spec.ordered and matched.size() < deck.size():
-		target = "下一对：" + MemoryCard.NAMES[MemoryLevels.order_for(spec)[matched.size() / 2]]
+		var kind: int = MemoryLevels.order_for(spec)[matched.size() / 2]
+		target = "下一对：" + MemoryCard.NAMES[kind]
+		var portrait := AtlasTexture.new()
+		portrait.atlas = MemoryCard.ATLASES[kind / 8]
+		portrait.region = MemoryCard.portrait_regions[kind]
+		target_portrait.texture = portrait
 	elif spec.seal_after > matched.size() / 2:
 		target = "再找 %d 对解封" % (spec.seal_after - matched.size() / 2)
 	elif spec.three_combo > 0:

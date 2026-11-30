@@ -17,19 +17,22 @@ func _cleanup() -> void:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATH.get_basename() + "_memory_campaign.cfg" + suffix))
 
 func test_all_hundred_levels_are_solvable_and_stars_attainable() -> void:
-	var special := 0
 	for id in range(1, 101):
 		var spec := MemoryLevels.level(id)
 		var deck := MemoryLevels.make_deck(spec)
 		assert_int(deck.size()).is_equal(spec.pairs * 2)
+		assert_int(deck.size()).is_between(16, 32)
+		assert_int(spec.pairs).is_less_equal(MemoryCard.NAMES.size())
+		for kind in range(spec.pairs): assert_int(deck.count(kind)).is_equal(2)
+		if id > 1: assert_int(spec.pairs).is_greater_equal(MemoryLevels.level(id - 1).pairs)
 		assert_array(deck).is_equal(MemoryLevels.make_deck(spec))
 		for kind in MemoryLevels.order_for(spec): assert_int(deck.count(kind)).is_equal(2)
 		assert_int(MemoryLevels.stars(spec, spec.pairs, 1, spec.pairs, true)).is_equal(3)
 		assert_int(MemoryLevels.stars(spec, 999, 999, 0, true)).is_equal(1)
 		assert_int(MemoryLevels.stars(spec, 0, 0, 0, false)).is_equal(0)
 		assert_int(spec.seal_after).is_less(spec.pairs)
-		if spec.stagger: special += 1
-	assert_int(special).is_equal(5)
+		assert_int(spec.two_moves).is_greater(spec.three_moves)
+		assert_int(MemoryLevels.stars(spec, spec.three_moves + 1, 1, spec.pairs, true)).is_equal(2)
 
 func test_unlock_all_chapters_and_keep_highest_stars_after_reload() -> void:
 	var store := MemoryCampaignStore.new()
@@ -52,13 +55,17 @@ func _game(id: int = 1) -> MemoryGame:
 	game.muted = true
 	game.size = Vector2(390, 844)
 	add_child(game)
-	await get_tree().create_timer(0.85).timeout
+	await get_tree().create_timer(maxf(0.85, (game.deck.size() - 1) * 0.025 + 0.48)).timeout
 	return game
 
 func _pair(game: MemoryGame, kind: int) -> void:
 	game.flip(game.deck.find(kind))
 	game.flip(game.deck.rfind(kind))
 	await get_tree().create_timer(0.6).timeout
+	# Wait for the decision, including completion effects, on slower render hosts.
+	for frame in range(15):
+		if not game.locked or game.round_over: break
+		await get_tree().create_timer(0.1).timeout
 
 func test_resume_preserves_pairs_moves_and_deck() -> void:
 	var game := await _game()
@@ -81,7 +88,7 @@ func test_sealed_cards_unlock_and_order_rejects_wrong_pair() -> void:
 	assert_bool(game._sealed(game.deck.find(order.back()))).is_false()
 	game.free()
 	_cleanup()
-	game = await _game(41)
+	game = await _game(43)
 	order = MemoryLevels.order_for(game.spec)
 	await _pair(game, order[1])
 	await get_tree().create_timer(0.8).timeout
@@ -134,15 +141,32 @@ func test_representative_levels_fit_iphone_ipad_and_map_pause() -> void:
 	game.muted = true
 	game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport.add_child(game)
-	for dimensions in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(834, 1194), Vector2i(1194, 834), Vector2i(507, 834), Vector2i(844, 390)]:
+	for dimensions in [Vector2i(320, 548), Vector2i(320, 568), Vector2i(390, 844), Vector2i(768, 1024), Vector2i(834, 1194), Vector2i(1024, 1366), Vector2i(1194, 834), Vector2i(1366, 1024), Vector2i(507, 834), Vector2i(844, 390)]:
 		viewport.size = dimensions
-		for id in [1, 18, 31, 41, 51, 61, 71, 98, 100]:
+		for id in [1, 21, 31, 41, 43, 51, 61, 71, 81, 98, 100]:
 			game.level_id = id
 			game.restart()
 			for frame in range(8): await get_tree().process_frame
+			if dimensions.x >= 600 and dimensions.y >= 600:
+				assert_float(game.grid.size.x * game.grid.size.y).is_greater(float(dimensions.x * dimensions.y) * 0.45)
+				assert_float(game.grid.size.y).is_greater(float(dimensions.y) * 0.55)
+				assert_bool(game.quest_title.visible).is_false()
+				if dimensions.x > dimensions.y:
+					assert_int(game.deck.size() % game.grid.columns).is_equal(0)
+					if game.deck.size() == 16: assert_int(game.grid.columns).is_equal(8)
+			assert_int(game.deck.size() % game.grid.columns).is_equal(0)
 			var page := game.get_node("PageScroll") as ScrollContainer
 			assert_float(page.get_child(0).get_combined_minimum_size().x).is_less_equal(float(dimensions.x))
-			for card in game.cards:
+			for index in range(game.cards.size()):
+				var card := game.cards[index]
+				assert_float(card.size.x).is_greater_equal(44.0)
+				assert_float(card.size.y).is_greater_equal(44.0)
+				assert_float(card.size.x / card.size.y).is_between(0.549, 2.201)
+				if dimensions.x > dimensions.y and dimensions.y >= 600:
+					assert_float(card.size.x / card.size.y).is_between(0.549, 1.001)
+				var row_start: int = (index / game.grid.columns) * game.grid.columns
+				assert_float(card.position.y).is_equal(game.cards[row_start].position.y)
+				assert_float(card.position.x).is_equal(game.cards[index % game.grid.columns].position.x)
 				assert_float(card.get_global_rect().end.x).is_less_equal(float(dimensions.x))
 				assert_float(card.get_global_rect().end.y).is_less_equal(float(dimensions.y))
 		game.choose_mode()
@@ -185,4 +209,35 @@ func test_closing_map_after_result_restores_summary() -> void:
 	assert_bool(game.round_over).is_true()
 	assert_bool(is_instance_valid(game.modal)).is_true()
 	assert_bool(get_tree().paused).is_true()
+	game.free()
+
+func test_old_small_round_is_discarded_without_losing_stars() -> void:
+	var store := MemoryCampaignStore.new()
+	store.record(1, 3, 3, 10, 450)
+	store.save_round({"level": 2, "deck": [0, 0, 1, 1, 2, 2], "matched": [], "moves": 0, "elapsed": 0.0, "score": 0, "combo": 0, "best_combo": 0})
+	var restored := MemoryCampaignStore.new()
+	assert_dict(restored.saved_round()).is_empty()
+	assert_int(restored.stars_for(1)).is_equal(3)
+	assert_int(restored.unlocked_level()).is_equal(2)
+
+func test_progression_introduces_unique_roles_before_extra_constraints() -> void:
+	for index in range(5):
+		var spec := MemoryLevels.level(index * 20 + 1)
+		assert_int(spec.pairs).is_equal(8 + index * 2)
+		if index > 0:
+			assert_float(spec.preview).is_greater(0.0)
+			assert_int(spec.move_limit).is_equal(0)
+			assert_float(spec.time_limit).is_equal(0.0)
+			assert_bool(spec.ordered).is_false()
+
+func test_final_stage_all_sixteen_roles_pair_and_unlock() -> void:
+	var game := await _game(98)
+	assert_int(game.deck.size()).is_equal(32)
+	assert_int(MemoryCard.portrait_regions.size()).is_equal(16)
+	for kind in MemoryLevels.order_for(game.spec):
+		await _pair(game, kind)
+	assert_int(game.matched.size()).is_equal(32)
+	assert_int(game.score).is_equal(7600)
+	assert_bool(game.round_over).is_true()
+	assert_int(game.journey.unlocked_level()).is_equal(99)
 	game.free()

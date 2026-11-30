@@ -12,7 +12,7 @@ func capture() -> void:
 	root.add_child(viewport)
 	var app: Control = load("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
-	for dimensions in [Vector2i(390, 844), Vector2i(834, 1194), Vector2i(1194, 834)]:
+	for dimensions in [Vector2i(390, 844), Vector2i(844, 390), Vector2i(834, 1194), Vector2i(1194, 834)]:
 		viewport.size = dimensions
 		await process_frame
 		for id in ["home", "gomoku", "reversi", "ludo", "2048", "tap_match", "snake", "jigsaw"]:

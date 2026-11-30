@@ -2,6 +2,8 @@ class_name LudoRules
 extends RefCounted
 
 var planes: Array = []
+var launch_min := 6
+var finish_goal := 4
 var turn := 0
 var die := 0
 var winner := -1
@@ -19,7 +21,7 @@ func start() -> void:
 	winner = -1
 	last_piece = -1
 	last_path.clear()
-	status = "红方先行，掷出 6 点起飞。"
+	status = "红方先行，掷出 %s 点起飞。" % ("5 或 6" if launch_min == 5 else "6")
 
 func roll(value: int = 0) -> bool:
 	if die != 0 or winner != -1:
@@ -34,7 +36,7 @@ func legal_pieces() -> Array[int]:
 		return result
 	for i in range(4):
 		var progress: int = planes[turn][i]
-		if progress < 57 and (progress >= 0 or die == 6):
+		if progress < 57 and (progress >= 0 or die >= launch_min):
 			result.append(i)
 	return result
 
@@ -92,7 +94,7 @@ func play(piece: int) -> bool:
 					planes[opponent][i] = -1
 					captured += 1
 	status = "飞机抵达终点！" if target == 57 else ("撞回 %d 架飞机！" % captured if captured > 0 else ("同色跳跃 / 飞跃！" if before >= 0 and target > before + die else "飞机前进。"))
-	if planes[player].count(57) == 4:
+	if planes[player].count(57) >= finish_goal:
 		winner = player
 	var bonus := die == 6
 	die = 0

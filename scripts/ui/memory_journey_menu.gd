@@ -47,8 +47,14 @@ func build() -> void:
 		button.modulate.a = 1.0 if game.journey.chapter_unlocked(index) else 0.55
 		button.add_theme_font_size_override("font_size", 14)
 		tabs.add_child(button)
-	body.add_child(ArcadeUI.label("%02d · %s" % [chapter + 1, MemoryLevels.CHAPTER_NAMES[chapter]], 24))
-	body.add_child(ArcadeUI.wrapped(MemoryLevels.CHAPTER_DESCRIPTIONS[chapter] + "  ★ %d / 30" % game.journey.chapter_stars(chapter), 15))
+	var chapter_color: Color = MemoryLevels.COLORS[chapter]
+	var hero := ArcadeUI.panel(chapter_color.darkened(0.4), 20)
+	var hero_content := ArcadeUI.column(6)
+	hero.add_child(hero_content)
+	hero_content.add_child(ArcadeUI.label("CHAPTER %02d    /    ★ %d · 30" % [chapter + 1, game.journey.chapter_stars(chapter)], 12, Color("e6cc96")))
+	hero_content.add_child(ArcadeUI.label(MemoryLevels.CHAPTER_NAMES[chapter], 26, Color("fff5df")))
+	hero_content.add_child(ArcadeUI.wrapped(MemoryLevels.CHAPTER_DESCRIPTIONS[chapter] + "  ·  %d 种 / %d 张" % [MemoryLevels.level(chapter * 10 + 1).pairs, MemoryLevels.level(chapter * 10 + 1).pairs * 2], 14, Color("e6e5d2")))
+	body.add_child(hero)
 	if not game.journey.chapter_unlocked(chapter):
 		body.add_child(ArcadeUI.wrapped("完成第 %d 关即可解锁本章。" % (chapter * 10), 16))
 	level_grid = GridContainer.new()
@@ -60,11 +66,33 @@ func build() -> void:
 		var spec := MemoryLevels.level(id)
 		var stars := game.journey.stars_for(id)
 		var unlocked := id <= game.journey.unlocked_level()
-		var button := ArcadeUI.button("%03d\n%s\n%s" % [id, spec.name.replace(" · ", "\n"), "★".repeat(stars) + "☆".repeat(3 - stars) if unlocked else "尚未解锁"], show_level.bind(id), id == game.level_id)
-		button.custom_minimum_size = Vector2(0, 118)
+		var button := ArcadeUI.button("", show_level.bind(id), id == game.level_id)
+		button.custom_minimum_size = Vector2(0, 156)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		button.add_theme_font_size_override("font_size", 14)
 		button.disabled = not unlocked
+		var active := id == game.level_id
+		var fill := chapter_color.darkened(0.25) if active else Color("fffaf0")
+		var ink := Color("fff5df") if active else Color("294e42")
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			var style := ArcadeUI.style(fill.lightened(0.06) if state == "hover" else fill, 18, Color("d6bd86") if active else Color("d7decc"))
+			style.set_border_width_all(2 if active else 1)
+			button.add_theme_stylebox_override(state, style)
+		var inset := MarginContainer.new()
+		inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		for edge in ["left", "right", "top", "bottom"]: inset.add_theme_constant_override("margin_" + edge, 12)
+		inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		button.add_child(inset)
+		var details := ArcadeUI.column(4)
+		details.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inset.add_child(details)
+		details.add_child(ArcadeUI.label("%03d" % id, 28, ink))
+		details.add_child(ArcadeUI.wrapped(spec.name, 13, ink))
+		var spacer := Control.new()
+		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		details.add_child(spacer)
+		details.add_child(ArcadeUI.label("★".repeat(stars) + "☆".repeat(3 - stars) if unlocked else "尚未解锁", 17 if unlocked else 12, Color("e7bf73") if active else Color("9b773b")))
+		for child in details.get_children(): child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if not unlocked: button.modulate.a = 0.52
 		level_grid.add_child(button)
 	if not resized.is_connected(adapt): resized.connect(adapt)
 

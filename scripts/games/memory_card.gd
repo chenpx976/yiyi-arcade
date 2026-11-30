@@ -2,8 +2,11 @@ class_name MemoryCard
 extends Button
 
 const ATLAS = preload("res://assets/memory/creatures.png")
-const NAMES := ["蘑菇仔", "芽芽冻", "小夜翼", "花花猪", "慢慢螺", "咕咕博士", "雪球怪", "橡果精"]
+const ATLASES := [ATLAS, preload("res://assets/memory/creatures-expansion.png")]
+const NAMES := ["蘑菇仔", "芽芽冻", "小夜翼", "花花猪", "慢慢螺", "咕咕博士", "雪球怪", "橡果精", "枫叶狐", "莓莓兔", "苹果刺", "荷叶蛙", "蜜糖蜂", "枝角鹿", "青壳龟", "星袋狸"]
 var back_color := Color("327773")
+static var portrait_regions: Array[Rect2] = []
+var chapter := 0
 var sealed := false
 var creature := 0
 var face_up := false
@@ -33,6 +36,14 @@ var shine := -1.0:
 		queue_redraw()
 
 func _ready() -> void:
+	if portrait_regions.is_empty():
+		for texture in ATLASES:
+			var atlas_image: Image = texture.get_image()
+			var unit := atlas_image.get_size() / Vector2i(4, 2)
+			for index in range(8):
+				var origin := Vector2i(index % 4, index / 4) * unit
+				var used := atlas_image.get_region(Rect2i(origin, unit)).get_used_rect()
+				portrait_regions.append(Rect2(origin + used.position, used.size))
 	text = ""
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -109,43 +120,54 @@ func _pulse(target: float, duration: float) -> void:
 func _draw() -> void:
 	var center := size * 0.5
 	draw_set_transform(center + shift, 0, Vector2(flip_width, 1) * zoom)
-	var rect := Rect2(-center + Vector2(2, 1), size - Vector2(4, 8))
-	var shadow := ArcadeUI.style(Color("714b35"), 10)
-	draw_style_box(shadow, Rect2(rect.position + Vector2(0, 5), rect.size))
-	var border := Color("c89551") if not found else Color("86aa55")
-	var bg := Color("fff2cf") if face_up else back_color
+	var compact_face := size.x < 105 or size.y < 80
+	# Shallow relief on small cards leaves the height for the character itself.
+	var rect := Rect2(-center + Vector2(2, 1), size - Vector2(4, 3 if compact_face else 8))
+	var shadow := ArcadeUI.style(Color("142d2b"), 10)
+	draw_style_box(shadow, Rect2(rect.position + Vector2(0, 2 if compact_face else 5), rect.size))
+	var border := Color("cdb885") if not found else Color("acd5ac")
+	var bg := Color("fff6df") if face_up else back_color.darkened(0.12)
 	var box := ArcadeUI.style(bg, 10, border)
-	box.set_border_width_all(3)
+	box.set_border_width_all(2)
 	draw_style_box(box, rect)
-	var inner := rect.grow(-6)
+	var inner := rect.grow(-3 if compact_face else -6)
 	draw_style_box(ArcadeUI.style(Color.TRANSPARENT, 6, Color("e4c781") if not face_up else Color("ead5a7")), inner)
 	if face_up:
-		var texture := AtlasTexture.new()
-		texture.atlas = ATLAS
-		var unit := Vector2(ATLAS.get_size()) / Vector2(4, 2)
-		texture.region = Rect2(Vector2(creature % 4, creature / 4) * unit, unit)
-		var side := minf(inner.size.x - 4, inner.size.y - 14)
-		var area := Rect2(Vector2(-side / 2, -side / 2 - 6), Vector2.ONE * side)
-		draw_texture_rect(texture, area, false)
-		var font := get_theme_font("font")
-		var fs := 10 if size.x < 90 else 12
-		var text_width := font.get_string_size(NAMES[creature], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string(font, Vector2(-text_width / 2, rect.end.y - 8), NAMES[creature], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("72563c"))
+		var wide := not compact_face and inner.size.x > inner.size.y * 1.35
+		var image_width := inner.size.x * 0.57 if wide else rect.size.x - 6
+		var image_height := rect.size.y - 2 if compact_face else (inner.size.y - 2 if wide else inner.size.y - 30)
+		var region := portrait_regions[creature]
+		var image_scale := minf(image_width / region.size.x, image_height / region.size.y)
+		var image_size := region.size * image_scale
+		var portrait_center := Vector2(inner.position.x + image_size.x * 0.5, -3) if wide else Vector2(0, -0.5 if compact_face else -12)
+		var halo := minf(image_size.x, image_size.y) * 0.48
+		draw_circle(portrait_center, halo, Color("e9e8c9") if not found else Color("d8e9cb"))
+		if not compact_face:
+			draw_arc(portrait_center, halo + 3, 0, TAU, 48, Color("d7c699"), 1, true)
+		if not compact_face and not wide and inner.size.y > image_size.y + 65:
+			var accent_y := inner.position.y + 17
+			for dx in [-12, 0, 12]:
+				draw_circle(Vector2(dx, accent_y), 2 if dx == 0 else 1, Color("c0a76c"))
+			var footer_y := inner.end.y - 39
+			draw_line(Vector2(-inner.size.x * 0.26, footer_y), Vector2(inner.size.x * 0.26, footer_y), Color("d8c594"), 1, true)
+		draw_texture_rect_region(ATLASES[creature / 8], Rect2(portrait_center - image_size * 0.5, image_size), region)
+		if not compact_face:
+			var font := get_theme_font("font")
+			var text_space := inner.size.x - image_size.x if wide else inner.size.x
+			var fs := clampi(int(text_space / 4.5), 10, 18)
+			var text_width := font.get_string_size(NAMES[creature], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var text_center := inner.position.x + image_size.x + text_space * 0.5 if wide else 0.0
+			var baseline := 3.0 if wide else rect.end.y - 11
+			if not wide:
+				var ribbon := Rect2(Vector2(inner.position.x + 2, baseline - fs - 3), Vector2(inner.size.x - 4, fs + 10))
+				draw_style_box(ArcadeUI.style(Color("dce8cf") if found else Color("eee4c9"), 6), ribbon)
+			draw_string(font, Vector2(text_center - text_width * 0.5, baseline), NAMES[creature], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("3f6045"))
 		if found:
-			draw_circle(rect.position + Vector2(11, 11), 7, Color("719653"))
-			draw_line(rect.position + Vector2(8, 11), rect.position + Vector2(10, 13), Color.WHITE, 1.5, true)
-			draw_line(rect.position + Vector2(10, 13), rect.position + Vector2(14, 8), Color.WHITE, 1.5, true)
+			draw_circle(rect.position + Vector2(12, 12), 7, Color("719653"))
+			draw_line(rect.position + Vector2(9, 12), rect.position + Vector2(11, 14), Color.WHITE, 1.5, true)
+			draw_line(rect.position + Vector2(11, 14), rect.position + Vector2(15, 9), Color.WHITE, 1.5, true)
 	else:
-		var radius := minf(size.x * 0.25, 25)
-		draw_circle(Vector2(0, -4), radius, Color("285f60"))
-		draw_arc(Vector2(0, -4), radius, 0, TAU, 40, Color("d9b96f"), 1.4, true)
-		var leaf := PackedVector2Array([Vector2(0,-1), Vector2(-0.3,-0.4), Vector2(-0.7,-0.6), Vector2(-0.55,-0.1), Vector2(-0.95,0.12), Vector2(-0.4,0.3), Vector2(-0.45,0.65), Vector2(0,0.45), Vector2(0.45,0.65), Vector2(0.4,0.3), Vector2(0.95,0.12), Vector2(0.55,-0.1), Vector2(0.7,-0.6), Vector2(0.3,-0.4)])
-		for i in range(leaf.size()):
-			leaf[i] = leaf[i] * radius * 0.7 + Vector2(0, -4)
-		draw_colored_polygon(leaf, Color("edd495"))
-		draw_line(Vector2(0, -4), Vector2(0, radius * 0.55), Color("edd495"), 2, true)
-		for p in [inner.position + Vector2(5, 5), inner.end - Vector2(5, 5)]:
-			draw_circle(p, 1.5, Color("e9d59b"))
+		MemoryCardArt.draw_back(self, inner, back_color.darkened(0.12), chapter)
 	if flash > 0:
 		draw_style_box(ArcadeUI.style(Color(0.95, 0.45, 0.35, flash * 0.4), 10), rect)
 	if shine >= 0:

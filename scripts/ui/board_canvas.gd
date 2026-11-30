@@ -40,7 +40,8 @@ func _input(event: InputEvent) -> void:
 				cancel_gesture()
 	elif event.index == touch_id:
 		moving = moving or local.distance_to(pressed_at) > 14
-		dragged.emit(local / size)
+		if moving:
+			dragged.emit(local / size)
 		get_viewport().set_input_as_handled()
 
 func _gui_input(event: InputEvent) -> void:
@@ -57,7 +58,8 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 	elif event is InputEventMouseMotion and mouse_down:
 		moving = moving or event.position.distance_to(pressed_at) > 14
-		dragged.emit(event.position / size)
+		if moving:
+			dragged.emit(event.position / size)
 		accept_event()
 
 func finish_gesture(point: Vector2) -> void:

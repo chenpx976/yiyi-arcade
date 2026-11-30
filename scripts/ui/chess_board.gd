@@ -22,7 +22,7 @@ func _process(delta: float) -> void:
 
 func cell_at(point: Vector2) -> int:
 	var n := 8 if reversi else 15
-	var p := (point - Vector2.ONE * 0.055) / 0.89
+	var p := (point - Vector2.ONE * 0.025) / 0.95
 	var coord := Vector2i(floori(p.x * n), floori(p.y * n)) if reversi else Vector2i(roundi(p.x * (n - 1)), roundi(p.y * (n - 1)))
 	if coord.x < 0 or coord.y < 0 or coord.x >= n or coord.y >= n:
 		return -1
@@ -31,17 +31,17 @@ func cell_at(point: Vector2) -> int:
 func point_at(index: int) -> Vector2:
 	var n := 8 if reversi else 15
 	var coord := Vector2(index % n, index / n)
-	return (Vector2.ONE * 0.055 + ((coord + Vector2.ONE * 0.5) / n if reversi else coord / (n - 1)) * 0.89) * size
+	return (Vector2.ONE * 0.025 + ((coord + Vector2.ONE * 0.5) / n if reversi else coord / (n - 1)) * 0.95) * size
 
 func _draw() -> void:
 	var n := 8 if reversi else 15
 	var edge := size.x
-	var step := edge * 0.89 / (n if reversi else n - 1)
+	var step := edge * 0.95 / (n if reversi else n - 1)
 	draw_style_box(ArcadeUI.style(Color("41816b") if reversi else Color("e9c997"), 22, Color("caa974")), Rect2(Vector2.ZERO, size))
 	for i in range(n + 1 if reversi else n):
-		var p := edge * 0.055 + i * step
-		draw_line(Vector2(p, edge * 0.055), Vector2(p, edge * 0.945), Color(0.1, 0.25, 0.17, 0.3), 1, true)
-		draw_line(Vector2(edge * 0.055, p), Vector2(edge * 0.945, p), Color(0.1, 0.25, 0.17, 0.3), 1, true)
+		var p := edge * 0.025 + i * step
+		draw_line(Vector2(p, edge * 0.025), Vector2(p, edge * 0.975), Color(0.1, 0.25, 0.17, 0.3), 1, true)
+		draw_line(Vector2(edge * 0.025, p), Vector2(edge * 0.975, p), Color(0.1, 0.25, 0.17, 0.3), 1, true)
 	if not reversi:
 		for index in [48, 56, 112, 168, 176]:
 			draw_circle(point_at(index), 3, Color("826b4d"))
