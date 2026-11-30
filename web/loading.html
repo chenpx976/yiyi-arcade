@@ -15,6 +15,7 @@ $GODOT_HEAD_INCLUDE
 #pwa-notice{position:fixed;z-index:30;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:16px;background:#203d35;color:#fff;font-size:13px;line-height:1.6;box-shadow:0 4px 24px #203d3522;pointer-events:none}
 #safe-area{position:fixed;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #rotate-device{position:fixed;inset:0;z-index:50;background:var(--paper);display:grid;place-content:center;text-align:center;padding:24px;gap:16px}#rotate-device[hidden]{display:none}#rotate-device strong{font-size:24px}#rotate-device p{font-size:17px;color:var(--muted);margin:0}.phone-outline{width:48px;height:76px;border:3px solid var(--green);border-radius:12px;margin:0 auto}
+#game-share{border:1px solid #dce3d8;border-radius:24px;padding:24px;width:calc(100% - 32px);max-width:420px;background:var(--paper);color:var(--ink)}#game-share::backdrop{background:#17382dcc}#game-share h2{font-size:23px;margin:0 0 12px}#game-share p{font-size:14px;line-height:1.6}#share-url{width:100%;font:inherit;font-size:14px;padding:12px;border:1px solid #ccd7cd;border-radius:10px;background:white;color:var(--ink)}.share-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.share-actions button{flex:1;white-space:nowrap}#share-close{background:#e6ece4;color:var(--ink)}#share-status{min-height:23px;color:var(--green)}
 </style>
 </head>
 <body>
@@ -48,6 +49,13 @@ $GODOT_HEAD_INCLUDE
 <footer>无需登录 · 随心玩一局</footer>
 </div>
 <div id="pwa-notice" role="status" aria-live="polite" hidden></div>
+<dialog id="game-share" aria-labelledby="share-title">
+<h2 id="share-title">分享游戏</h2><p>好友打开链接就能进入这款游戏，开始自己的对局。</p>
+<label for="share-url">游戏链接</label><input id="share-url" readonly>
+<p id="share-status" role="status" aria-live="polite"></p>
+<div class="share-actions"><button id="share-native">系统分享</button><button id="share-copy">复制链接</button><button id="share-close">关闭</button></div>
+</dialog>
+<script src="share.js"></script>
 <script src="pwa.js" defer></script>
 <noscript>开启浏览器 JavaScript 后，就能进入一一游廊。</noscript>
 <script>
@@ -104,6 +112,7 @@ $GODOT_HEAD_INCLUDE
     if (!failed) {
      overlay.remove();
      document.getElementById('canvas').focus();
+     globalThis.YiyiShare?.refreshTitle();
     }
    }).catch(fail);
   } catch (error) { fail(error); }

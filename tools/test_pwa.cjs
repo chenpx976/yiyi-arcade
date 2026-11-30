@@ -52,6 +52,8 @@ function get(path, mode = 'same-origin') {
   online = false;
   assert.match(await (await get('./', 'navigate')).text(), /快乐，即将开场/);
   assert.equal(await (await get('index.html?from=homescreen', 'navigate')).text(), fs.readFileSync(root + 'index.html', 'utf8'));
+  assert.equal(await (await get('./#game=uno', 'navigate')).text(), fs.readFileSync(root + 'index.html', 'utf8'));
+  assert.equal(await (await get('share.js')).text(), fs.readFileSync(root + 'share.js', 'utf8'));
   for (const path of ['index.js', 'index.pck', 'index.wasm', 'pwa.js', 'icon-192.png']) {
     const actual = Buffer.from(await (await get(path)).arrayBuffer());
     assert.ok(actual.equals(fs.readFileSync(root + path)), `offline bytes: ${path}`);

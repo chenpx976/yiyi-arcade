@@ -24,6 +24,7 @@ var last_opened_id := ""
 var safe_frame: MarginContainer
 var rotation_owns_pause := false
 var web_layout_elapsed := 0.0
+var current_game_id := ""
 
 func _ready() -> void:
 	theme = ArcadeUI.make_theme()
@@ -38,7 +39,13 @@ func _ready() -> void:
 	resized.connect(_update_safe_area)
 	_update_safe_area()
 	store.load_data()
-	show_home()
+	if OS.has_feature("web"):
+		var titles := {}
+		for id in GAMES: titles[id] = GAMES[id].title
+		JavaScriptBridge.eval("window.YiyiShare.configure(" + JSON.stringify(titles) + ")")
+		apply_game_route(str(JavaScriptBridge.eval("window.YiyiShare.getGame()")))
+	else:
+		show_home()
 
 func _replace_screen(next: Control) -> void:
 	if is_instance_valid(screen):
@@ -71,6 +78,9 @@ func _process(delta: float) -> void:
 		return
 	web_layout_elapsed = 0
 	_adapt_canvas()
+	var route := str(JavaScriptBridge.eval("window.YiyiShare.getGame()"))
+	if route != current_game_id:
+		apply_game_route(route)
 	var rotated := bool(JavaScriptBridge.eval("!document.getElementById('rotate-device').hidden"))
 	set_rotation_blocked(rotated)
 
@@ -127,6 +137,8 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_request_back()
 
 func show_home() -> void:
+	current_game_id = ""
+	_sync_web_route()
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.scroll_deadzone = 12
@@ -270,6 +282,8 @@ func _adapt_home_card(card: Control, compact: bool) -> void:
 	parts[3].visible = not compact
 
 func open_game(id: String) -> void:
+	if not GAMES.has(id):
+		return
 	if screen is ScrollContainer:
 		home_scroll_position = screen.scroll_vertical
 		last_opened_id = id
@@ -292,3 +306,25 @@ func open_game(id: String) -> void:
 		_: return
 	game.back_requested.connect(show_home)
 	_replace_screen(game)
+	current_game_id = id
+	_sync_web_route()
+
+func _sync_web_route() -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.YiyiShare.setGame(" + JSON.stringify(current_game_id) + ")")
+
+func apply_game_route(id: String) -> void:
+	var destination := id if GAMES.has(id) else ""
+	if is_instance_valid(screen) and destination == current_game_id:
+		return
+	# Browser navigation can leave a paused game; deferred menu deletion must not
+	# change pause ownership in the new screen.
+	if is_instance_valid(screen):
+		if screen is MemoryGame and screen.campaign_enabled:
+			screen._save_round()
+		for child in screen.get_children():
+			if child is GameMenu: child.owns_pause = false
+	get_tree().paused = false
+	rotation_owns_pause = false
+	if destination.is_empty(): show_home()
+	else: open_game(destination)

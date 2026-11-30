@@ -41,6 +41,8 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 		menu.close()
 		leave.call()
 	))
+	if OS.has_feature("web"):
+		col.add_child(ArcadeUI.button("分享这个游戏", func(): JavaScriptBridge.eval("window.YiyiShare.open()")))
 	menu.owns_pause = true
 	menu.get_tree().paused = true
 	return menu

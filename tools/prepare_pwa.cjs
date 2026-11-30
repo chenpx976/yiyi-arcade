@@ -17,6 +17,7 @@ fs.copyFileSync('assets/pwa/icon-192.png', `${dir}/icon-192.png`);
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 fs.copyFileSync('web/pwa.js', `${dir}/pwa.js`);
 fs.copyFileSync('web/portrait.js', `${dir}/portrait.js`);
+fs.copyFileSync('web/share.js', `${dir}/share.js`);
 const assets = fs.readdirSync(dir).filter(name =>
   !name.startsWith('.') && name !== 'index.service.worker.js' && fs.statSync(`${dir}/${name}`).isFile()
 ).sort().map(path => ({path, integrity: 'sha256-' + crypto.createHash('sha256').update(fs.readFileSync(`${dir}/${path}`)).digest('base64')}));
