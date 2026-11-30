@@ -52,6 +52,10 @@ func _ready() -> void:
 	key.light_color = Color("fff6e9")
 	key.directional_shadow_max_distance = 30.0
 	key.shadow_enabled = true
+	key.light_angular_distance = 8.0
+	key.shadow_blur = 2.5
+	key.shadow_bias = 0.1
+	key.shadow_normal_bias = 1.5
 	physics.add_child(key)
 	var fill := DirectionalLight3D.new()
 	fill.rotation_degrees = Vector3(-35, 135, 0)
