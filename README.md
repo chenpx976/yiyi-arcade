@@ -26,7 +26,7 @@ Godot 4.7.2 / GDScript 实现的离线小游戏合集。打开 `project.godot`�
 - 记忆配对、西瓜、UNO 优先分配空间给游戏区：紧凑导航与统计，规则说明收进暂停菜单；平板放大棋盘及牌桌，避免辅助控件挤占主操作区。
 - 配对棋盘按屏宽调整；西瓜通过独立视口缩放显示，保持物理世界尺寸不变；UNO 手牌按 1–3 层扇形展开，点按出牌；大量手牌可分页。
 - 西瓜支持单指捕获、多指过滤、取消手势和区域外松手取消；UNO 区分点按与滑动，屏蔽触摸生成的重复鼠标事件。
-- 移动设备按系统安全区留出刘海、状态栏和底部手势区。Android 游戏内返回键先打开暂停菜单，首页返回键退出。
+- 移动设备按系统安全区留出刘海、状态栏和底部手势区。游戏内使用左上角返回入口回到列表。
 - 测试主视口为 440 × 956，另测工具栏场景 440 × 780，兼容 iPhone 320 × 568 至 430 × 932、844 × 390 横屏；iPad 744 × 1133、768 × 1024、820 × 1180、834 × 1194、1024 × 1366、1194 × 834、1366 × 1024；分屏 507 × 1024、694 × 1024。检查 2×/3× Retina 换算、安全区旋转更新、三款游戏局中旋转和分屏不丢状态。
 - `tools/capture_apple_layouts.gd` 在独立视口渲染 iPhone / iPad 及安全区预览，截图输出到 `/tmp/yiyi-apple-*.png`。这些是尺寸模拟，不是 iOS 模拟器或真机认证。
 - iOS 导出时必须选择 iPhone & iPad 设备族（Godot 配置值 2）；本仓库尚无签名后的 iOS 工程，分屏运行能力还需导出后验证 Xcode 的窗口与多任务配置。
@@ -139,9 +139,9 @@ Web 加载页模板位于 `web/loading.html`：内联矢量插画、真实下载
 
 11 款游戏使用独立原创封面，位于 `assets/covers/`；内置图像生成工具的提示词与来源记录在 `assets/covers/provenance.json`。发布素材为 768px JPEG，Godot 使用有损纹理导入控制网页包体。
 
-首页采用大标题与分段筛选；手机展示方形封面列表，平板与桌面展示封面网格。游戏内导航固定于顶部：左侧返回，居中标题或章节入口，右侧暂停。触控区域至少 44 × 44 逻辑像素，留出系统安全区。返回会暂停并确认；继续玩保持当前对局，返回列表保留滚动位置和键盘焦点。记忆闯关使用现有自动存档恢复稳定进度。
+首页采用大标题与分段筛选；手机展示方形封面列表，平板与桌面展示封面网格。游戏内导航固定于顶部：左侧返回，居中标题或章节入口，右侧更多操作。触控区域至少 44 × 44 逻辑像素，留出系统安全区。返回直接结束当前界面并恢复列表滚动位置和键盘焦点；更多操作打开暂停菜单，关闭后继续当前对局。记忆闯关使用现有自动存档恢复稳定进度。
 
-设计参考 [Apple 游戏设计指南](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) 和 [工具栏导航指南](https://developer.apple.com/design/human-interface-guidelines/toolbars)。这是 Godot 自定义 UI，并非 UIKit 原生导航栏。Web 与移动端均按屏幕缩放系数换算逻辑尺寸，避免 Retina 网页上的按钮与文字过小。`tests/test_navigation.gd` 覆盖固定导航、返回确认、暂停区别和列表位置恢复；`tools/capture_navigation.gd` 输出手机及平板截图到 `/tmp/yiyi-navigation-*.png`。
+设计参考 [Apple 游戏设计指南](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) 和 [工具栏导航指南](https://developer.apple.com/design/human-interface-guidelines/toolbars)。这是 Godot 自定义 UI，并非 UIKit 原生导航栏。Web 与移动端均按屏幕缩放系数换算逻辑尺寸，避免 Retina 网页上的按钮与文字过小。`tests/test_navigation.gd` 覆盖固定导航、直接返回、更多操作暂停和列表位置恢复；`tools/capture_navigation.gd` 输出手机及平板截图到 `/tmp/yiyi-navigation-*.png`。
 
 ### PWA 安装与离线
 
@@ -216,6 +216,8 @@ UNO 使用新生成的四色牌面、万能牌与深绿金饰牌背图集（见 
 - `node tools/check_web_hidpi.mjs <Chrome调试地址> <本地游戏地址>`：先用独立临时用户目录启动带调试端口的 Chrome，并通过 HTTP 提供 Web 导出目录。默认地址分别为 `http://127.0.0.1:9226`、`http://127.0.0.1:8766/`；检查画布倍率、动态切换和脚本错误，保存浏览器截图。
 - `godot --path . --script res://tools/capture_hidpi.gd`：使用真实渲染器生成手机 1×/3×、平板 2×、横屏 3× 的六类页面截图到 `/tmp/yiyi-hidpi-*.png`，不可使用 `--headless`。
 
-本轮 Godot 4.7.2 的全部 136 项 gdUnit 测试通过；Chromium WebGL 验证了 DPR 1/2/3 的画布尺寸及动态切换。`tools/verify.sh` 的逐文件解析步骤仍被 `test_game_depth.gd` 引用的 `ArcadeProgress` 退出时资源报告中止，已在移除本轮高清实现的临时副本中复现。尚未以 iOS/Android 真机验证帧率、发热和 Safari/PWA 生命周期；桌面模拟不能替代这些检查。
+高清改动完成时的 136 项 gdUnit 测试及 Chromium WebGL DPR 1/2/3 检查曾通过；该结果对应当时的工作区快照。尚未以 iOS/Android 真机验证帧率、发热和 Safari/PWA 生命周期；桌面模拟不能替代这些检查。
 
-上述 136 项结果对应高清改动完成时的工作区快照。随后并行加入角色图集修改，期间资源未齐曾阻塞启动；资源到位后，最新工作区已重新导入并通过主场景启动检查。最终高清截图另在保留先前玩法代码和最新高清实现的独立副本中完成。
+测试、截图和试玩入口统一使用 `preload("res://scenes/main.tscn")`。Godot 4.7.2 下，入口已引用游戏类型时再运行时 `load` 主场景，会在退出时保留公共 UI 脚本、字体及其纹理缓存；预加载同一依赖图后，UNO 截图的 headless 与 OpenGL 退出均正常。测试使用 `godot --headless --path . --script res://tools/GdUnitCmdTool.gd -a res://tests --continue`，单套测试将 `-a` 改为对应文件。这个项目入口在 gdUnit 发现测试前预加载主场景，避免发现阶段首次加载场景时保留 gdUnit 脚本；第三方库保持原样。`tools/verify.sh` 已移除解析阶段对资源泄漏错误的豁免，脚本解析、测试和启动检查均拒绝 `ERROR` 日志。
+
+UNO 难度选择页会隐藏后台牌桌并取消未完成的手牌手势，避免后台手牌吞掉设置控件的触摸；开始对局后恢复牌桌和手牌输入。`tests/test_uno_redesign.gd` 覆盖进入设置前、设置期间及重新开始后的原生触摸行为。

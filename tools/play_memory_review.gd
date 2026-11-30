@@ -16,7 +16,7 @@ func start() -> void:
 	var store := MemoryCampaignStore.new()
 	for id in range(1, 101): store.record(id, 1, 50, 180, 100)
 	store.clear_round()
-	app = load("res://scenes/main.tscn").instantiate()
+	app = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	var keys := ReviewKeys.new()
 	keys.receiver = handle_review_key

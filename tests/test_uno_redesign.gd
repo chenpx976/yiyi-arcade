@@ -73,6 +73,35 @@ func test_setup_defaults_to_medium_and_requires_start() -> void:
 	assert_bool(game.choosing_difficulty).is_true()
 	assert_int(game.rules.difficulty).is_equal(UnoRules.Difficulty.HARD)
 
+func test_setup_stops_background_hand_from_consuming_native_touches() -> void:
+	var game := await _game(Vector2i(320, 568))
+	var viewport := game.get_viewport()
+	var point := game.hand_row.get_global_rect().get_center()
+	var touch := InputEventScreenTouch.new()
+	touch.index = 7
+	touch.position = point
+	touch.pressed = true
+	viewport.push_input(touch, true)
+	assert_int(game.hand_row.touch_id).is_equal(7)
+	game.show_setup()
+	assert_int(game.hand_row.touch_id).is_equal(-1)
+	viewport.push_input(touch, true)
+	assert_int(game.hand_row.touch_id).is_equal(-1)
+	touch.pressed = false
+	touch.canceled = true
+	viewport.push_input(touch, true)
+	game.restart()
+	await _settle()
+	touch.position = game.hand_row.get_global_rect().get_center()
+	touch.pressed = true
+	touch.canceled = false
+	viewport.push_input(touch, true)
+	assert_int(game.hand_row.touch_id).is_equal(7)
+	touch.pressed = false
+	touch.canceled = true
+	viewport.push_input(touch, true)
+	assert_int(game.hand_row.touch_id).is_equal(-1)
+
 func test_four_player_wrap_penalty_scoring_and_stalemate() -> void:
 	var rules := UnoRules.new()
 	rules.start()

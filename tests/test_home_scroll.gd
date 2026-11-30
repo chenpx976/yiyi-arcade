@@ -15,7 +15,7 @@ func _app() -> Control:
 	viewport.handle_input_locally = true
 	add_child(viewport)
 	viewport.notify_mouse_entered()
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	for frame in range(12): await get_tree().process_frame
 	return app

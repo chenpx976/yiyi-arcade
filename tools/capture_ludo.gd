@@ -14,7 +14,7 @@ func capture() -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.world_2d = World2D.new()
 	root.add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	for dimensions in [Vector2i(390, 844), Vector2i(844, 390), Vector2i(834, 1194), Vector2i(1194, 834)]:
 		viewport.size = dimensions

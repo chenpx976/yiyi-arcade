@@ -3,7 +3,7 @@ func _init() -> void: call_deferred("capture")
 func capture() -> void:
 	ArcadeProgress.storage_path = "user://test_fan_capture.cfg"
 	root.size = Vector2i(440, 956)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	app.open_game("uno")
 	var game: UnoGame = app.screen

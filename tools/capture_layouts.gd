@@ -4,7 +4,7 @@ func _init() -> void:
 	call_deferred("capture")
 
 func capture() -> void:
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	for dimensions in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(430, 932), Vector2i(768, 1024), Vector2i(1200, 820)]:
 		root.size = dimensions

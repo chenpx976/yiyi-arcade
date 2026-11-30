@@ -13,7 +13,7 @@ func _make_app(dimensions: Vector2i) -> Control:
 	viewport.size = dimensions
 	viewport.world_2d = World2D.new()
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	await _settle()
 	return app
@@ -265,6 +265,7 @@ func test_primary_play_areas_take_priority_over_controls() -> void:
 		else:
 			assert_float(displayed.y).is_greater(float(dimensions.y) * 0.80)
 		app.open_game("uno")
+		(app.screen as UnoGame).restart()
 		await _settle()
 		var uno: UnoGame = app.screen
 		var play_height: float = uno.table_content.get_parent().size.y + uno.hand_row.size.y

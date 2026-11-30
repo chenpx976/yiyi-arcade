@@ -15,7 +15,7 @@ func _app(dimensions: Vector2i = Vector2i(440, 956)) -> Control:
 	viewport.size = dimensions
 	viewport.world_2d = World2D.new()
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	await _settle()
 	app.apply_safe_area(Rect2i(0, 62, dimensions.x, dimensions.y - 96), dimensions)

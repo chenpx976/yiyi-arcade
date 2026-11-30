@@ -10,7 +10,7 @@ func snap(label: String) -> void:
 
 func capture() -> void:
 	ArcadeProgress.storage_path = "user://capture_refinements.cfg"
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	app.open_game("memory")
 	await create_timer(0.9).timeout

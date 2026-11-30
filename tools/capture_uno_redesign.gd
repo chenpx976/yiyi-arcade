@@ -5,7 +5,7 @@ func _init() -> void:
 
 func capture() -> void:
 	ArcadeProgress.storage_path = "user://test_uno_capture.cfg"
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.size = Vector2i(440, 956)
 	root.add_child(app)
 	await process_frame

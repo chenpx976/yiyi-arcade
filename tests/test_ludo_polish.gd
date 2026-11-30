@@ -13,7 +13,7 @@ func game_screen() -> LudoGame:
 	var viewport := auto_free(SubViewport.new()) as SubViewport
 	viewport.size = Vector2i(390, 844)
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.open_game("ludo")
 	await get_tree().create_timer(0.1).timeout

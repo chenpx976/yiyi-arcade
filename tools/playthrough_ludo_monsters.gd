@@ -21,7 +21,7 @@ func run() -> void:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.world_2d = World2D.new()
 	root.add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.open_game("ludo")
 	var game: LudoGame = app.screen

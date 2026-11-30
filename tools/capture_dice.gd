@@ -9,7 +9,7 @@ func capture() -> void:
 	viewport.world_2d = World2D.new()
 	viewport.size = Vector2i(390, 844)
 	root.add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.open_game("dice")
 	var game: DiceGame = app.screen

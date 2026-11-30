@@ -4,7 +4,7 @@ func _init() -> void:
 	call_deferred("capture")
 
 func capture() -> void:
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	for id in ["home", "memory", "watermelon", "uno"]:
 		if id != "home":

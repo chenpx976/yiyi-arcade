@@ -48,7 +48,7 @@ func capture() -> void:
 	viewport.get_texture().get_image().save_png("res://docs/screenshots/monster-catalog.png")
 	page.free()
 	viewport.size = Vector2i(390, 844)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	await process_frame
 	await process_frame

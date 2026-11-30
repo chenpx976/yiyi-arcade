@@ -8,7 +8,7 @@ func snap(name: String) -> void:
 	root.get_texture().get_image().save_png("/tmp/yiyi-memory-" + name + ".png")
 
 func capture() -> void:
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	app.open_game("memory")
 	var game: MemoryGame = app.screen

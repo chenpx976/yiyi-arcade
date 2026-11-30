@@ -110,6 +110,7 @@ func restart() -> void:
 	selected_wild = -1
 	hand_row.page_index = 0
 	ai_wait = 0.9
+	page.show()
 	refresh()
 
 func _process(delta: float) -> void:
@@ -369,6 +370,7 @@ func _opponent_seat(player: int) -> PanelContainer:
 func show_setup() -> void:
 	choosing_difficulty = true
 	hand_row.cancel_gesture()
+	page.hide()
 	if is_instance_valid(setup_panel):
 		remove_child(setup_panel)
 		setup_panel.queue_free()

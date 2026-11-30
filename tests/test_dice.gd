@@ -42,7 +42,7 @@ func make_game() -> DiceGame:
 	var viewport := auto_free(SubViewport.new()) as SubViewport
 	viewport.size = Vector2i(390, 844)
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.open_game("dice")
 	await get_tree().process_frame

@@ -4,7 +4,7 @@ func _init() -> void:
 	call_deferred("demo")
 
 func demo() -> void:
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	app.open_game("memory")
 	var game: MemoryGame = app.screen

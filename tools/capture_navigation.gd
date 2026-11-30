@@ -5,7 +5,7 @@ func _init() -> void:
 
 func capture() -> void:
 	ArcadeProgress.storage_path = "user://test_navigation_capture.cfg"
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	root.add_child(app)
 	for dimensions in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(834, 1194), Vector2i(1194, 834)]:
 		root.size = dimensions

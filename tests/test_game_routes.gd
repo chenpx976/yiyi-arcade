@@ -14,7 +14,7 @@ func test_each_route_opens_game_and_invalid_route_returns_home() -> void:
 	var viewport := auto_free(SubViewport.new()) as SubViewport
 	viewport.size = Vector2i(440, 956)
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	for id in app.GAMES:
 		app.apply_game_route(id)
@@ -32,7 +32,7 @@ func test_browser_navigation_clears_old_menu_pause_ownership() -> void:
 	var viewport := auto_free(SubViewport.new()) as SubViewport
 	viewport.size = Vector2i(440, 956)
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.apply_game_route("uno")
 	app.screen.restart()

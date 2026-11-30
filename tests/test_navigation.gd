@@ -15,7 +15,7 @@ func _app() -> Control:
 	viewport.size = Vector2i(390, 844)
 	viewport.world_2d = World2D.new()
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	await _settle()
 	return app

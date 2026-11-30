@@ -15,7 +15,7 @@ func make_app(dimensions: Vector2i = Vector2i(390, 844)) -> Control:
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.world_2d = World2D.new()
 	add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	for _i in range(6):
 		await get_tree().process_frame

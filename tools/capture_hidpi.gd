@@ -12,7 +12,7 @@ func capture() -> void:
 	viewport.world_2d = World2D.new()
 	viewport.size_2d_override_stretch = true
 	root.add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	for spec in [Vector3i(390, 844, 1), Vector3i(390, 844, 3), Vector3i(834, 1194, 2), Vector3i(844, 390, 3)]:
 		viewport.size_2d_override = Vector2i(spec.x, spec.y)

@@ -170,7 +170,7 @@ func test_uno_fifty_complete_games_conserve_all_108_cards() -> void:
 			assert_int(rules.hands[rules.winner].size()).is_equal(0)
 
 func test_all_screens_open_and_return_home() -> void:
-	var app: Control = auto_free(load("res://scenes/main.tscn").instantiate())
+	var app: Control = auto_free(preload("res://scenes/main.tscn").instantiate())
 	add_child(app)
 	for id in LibraryStore.IDS:
 		app.open_game(id)

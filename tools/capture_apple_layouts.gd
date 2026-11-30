@@ -9,7 +9,7 @@ func capture() -> void:
 	viewport.world_2d = World2D.new()
 	viewport.size = Vector2i(834, 1194)
 	root.add_child(viewport)
-	var app: Control = load("res://scenes/main.tscn").instantiate()
+	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	for dimensions in [Vector2i(390, 844), Vector2i(744, 1133), Vector2i(834, 1194), Vector2i(1194, 834), Vector2i(1024, 1366), Vector2i(507, 834)]:
 		viewport.size = dimensions
