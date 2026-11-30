@@ -115,17 +115,17 @@ func test_ludo_board_selection_previews_then_confirms() -> void:
 	await get_tree().create_timer(0.45).timeout
 	assert_bool(game.busy).is_false()
 
-func test_jigsaw_preview_expires_and_hint_is_charged_once_per_piece() -> void:
+func test_jigsaw_reference_is_free_and_hint_places_a_piece() -> void:
 	var game := await game_screen("jigsaw") as JigsawGame
 	game._preview()
 	assert_bool(game.board.preview).is_true()
+	game._process(30)
+	assert_bool(game.board.preview).is_true()
+	assert_int(game.assists).is_equal(0)
+	game._preview()
+	game._hint()
+	assert_int(game.rules.placed.size()).is_greater_equal(1)
 	assert_int(game.assists).is_equal(1)
-	game._process(3.1)
-	assert_bool(game.board.preview).is_false()
-	game.selected = game.board.visible_pieces()[0]
-	game._hint()
-	game._hint()
-	assert_int(game.assists).is_equal(2)
 	game.dimension = 5
 	game.new_round()
 	assert_int(game.rules.remaining().size()).is_equal(25)

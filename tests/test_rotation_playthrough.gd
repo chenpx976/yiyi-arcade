@@ -180,30 +180,27 @@ func test_jigsaw_drag_after_every_rotation() -> void:
 	await settle()
 	var game: JigsawGame = app.screen
 	game.muted = true
+	# A single cycle requires eight swaps, keeping this round alive for all sizes.
+	game.rules.order.assign([1, 2, 3, 4, 5, 6, 7, 8, 0])
 	for dimensions in SIZES:
 		await rotate(app, dimensions)
 		var board := game.board as JigsawBoard
-		var piece := board.visible_pieces()[0]
-		var origin := board.tray_rect(0).get_center() / board.size
+		var piece := board.rules.remaining()[0]
+		var origin := board.cell_rect(board.rules.order.find(board.rules.remaining()[0])).get_center() / board.size
 		var target := board.target_rect()
 		var unit := target.size.x / game.dimension
 		var destination := (target.position + (Vector2(piece % game.dimension, piece / game.dimension) + Vector2.ONE * 0.5) * unit) / board.size
 		gesture(board, origin, destination)
 		assert_bool(piece in game.rules.placed).is_true()
 		await snapshot(app, "jigsaw", dimensions)
-		if not game.next_button.disabled:
-			click_button(game.next_button)
-			assert_int(game.board.page).is_equal(1)
-			click_button(game.prev_button)
-			assert_int(game.board.page).is_equal(0)
 
 func test_small_finger_jitter_is_a_tap_not_a_drag() -> void:
 	var app := await make_app()
 	app.open_game("jigsaw")
 	await settle()
 	var game: JigsawGame = app.screen
-	var point: Vector2 = game.board.tray_rect(0).get_center() / game.board.size
-	var piece: int = game.board.visible_pieces()[0]
+	var point: Vector2 = game.board.cell_rect(game.board.rules.order.find(game.board.rules.remaining()[0])).get_center() / game.board.size
+	var piece: int = game.board.rules.remaining()[0]
 	gesture(game.board, point, point + Vector2(2, 2) / game.board.size)
 	assert_int(game.selected).is_equal(piece)
 	assert_bool(game.status_label.text.contains("还不在这里")).is_false()
@@ -215,7 +212,7 @@ func test_resize_during_drag_cancels_even_when_board_size_is_unchanged() -> void
 	var game: JigsawGame = app.screen
 	var board := game.board as JigsawBoard
 	var viewport := app.get_viewport()
-	var start := board.global_position + board.tray_rect(0).get_center()
+	var start := board.global_position + board.cell_rect(board.rules.order.find(board.rules.remaining()[0])).get_center()
 	viewport.push_input(touch(start, true), true)
 	var drag := InputEventScreenDrag.new()
 	drag.index = 0

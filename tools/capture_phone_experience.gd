@@ -26,7 +26,7 @@ func capture() -> void:
 			"reversi": game._select(game.board.point_at(game.rules.legal_moves(1)[0]) / game.board.size)
 			"2048": game._move(Vector2i.LEFT)
 			"tap_match": game._hint()
-			"jigsaw": game._tap(game.board.tray_rect(0).get_center() / game.board.size)
+			"jigsaw": game._tap(game.board.cell_rect(game.board.rules.order.find(game.board.rules.remaining()[0])).get_center() / game.board.size)
 			"dice":
 				game._change_count()
 				game.roll()

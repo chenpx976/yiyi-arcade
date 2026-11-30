@@ -162,16 +162,21 @@ func test_tap_match_shuffle_preserves_counts_and_resolves_tray() -> void:
 		assert_bool(rules.select(index)).is_true()
 	assert_bool(rules.won).is_true()
 
-func test_jigsaw_only_correct_piece_snaps_and_completion_counts() -> void:
+func test_jigsaw_swap_preserves_tiles_locks_matches_and_completes() -> void:
 	var rules := JigsawRules.new()
-	rules.start(4)
-	assert_bool(rules.drop(0, 1)).is_false()
-	assert_int(rules.placed.size()).is_equal(0)
-	for i in range(16):
-		assert_bool(rules.drop(i, i)).is_true()
-	assert_bool(rules.drop(0, 0)).is_false()
-	assert_bool(rules.complete()).is_true()
-	assert_int(rules.moves).is_equal(17)
+	for n in [3, 4, 5]:
+		rules.start(n)
+		assert_int(rules.placed.size()).is_equal(0)
+		assert_bool(rules.drop(-1, 0)).is_false()
+		var first := rules.order[0]
+		assert_bool(rules.drop(first, 0)).is_false()
+		assert_bool(rules.drop(first, first)).is_true()
+		assert_bool(first in rules.placed).is_true()
+		assert_bool(rules.drop(first, 0)).is_false()
+		for piece in rules.remaining():
+			if piece not in rules.placed: rules.drop(piece, piece)
+		assert_bool(rules.complete()).is_true()
+		for i in range(n * n): assert_int(rules.order[i]).is_equal(i)
 
 func test_ludo_takeoff_bonus_capture_home_and_bounce() -> void:
 	var rules := LudoRules.new()

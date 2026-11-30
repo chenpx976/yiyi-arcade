@@ -125,10 +125,10 @@ func _layout() -> void:
 	body.add_theme_constant_override("separation", 8 if compact else 12)
 	var dock_width := 220.0
 	side.custom_minimum_size.x = 0 if compact else dock_width
-	var aspect := 1.22 if game_id == "jigsaw" else 1.0
+	var aspect := 1.44 if game_id == "jigsaw" else 1.0
 	var board_width := size.x - 16 - (0.0 if compact else dock_width + 12)
 	var board_height: float = size.y - (160 + side.get_combined_minimum_size().y if compact else 80)
-	var edge := minf(board_width, maxf(220, board_height / aspect))
+	var edge := minf(board_width, maxf(180 if game_id == "jigsaw" else 220, board_height / aspect))
 	board.custom_minimum_size = Vector2(edge, edge * aspect)
 
 func sound(kind: String = "flip", pitch: float = 1.0) -> void:

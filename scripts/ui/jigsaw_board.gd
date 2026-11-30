@@ -3,47 +3,49 @@ extends BoardCanvas
 
 var rules: JigsawRules
 var picture: Texture2D = preload("res://assets/jigsaw/woodland-village.png")
-var page := 0
 var selected := -1
 var drag_point := Vector2.ZERO
 var dragging := false
 var preview := false
-var hint := -1
 var flash := 0.0
+var animation := 0.0
+var origins: Dictionary = {}
 
 func target_rect() -> Rect2:
-	return Rect2(Vector2(size.x * 0.04, size.x * 0.025), Vector2.ONE * size.x * 0.92)
+	return Rect2(Vector2(size.x * 0.04, size.x * 0.26), Vector2.ONE * size.x * 0.92)
+
+func reference_rect() -> Rect2:
+	return Rect2(Vector2.ONE * size.x * 0.035, Vector2.ONE * size.x * 0.18)
+
+func cell_rect(slot: int) -> Rect2:
+	var target := target_rect()
+	var unit := target.size.x / rules.dimension
+	return Rect2(target.position + Vector2(slot % rules.dimension, slot / rules.dimension) * unit, Vector2.ONE * unit)
 
 func target_at(point: Vector2) -> int:
 	var rect := target_rect()
 	var local := point * size
-	if not rect.has_point(local):
-		return -1
+	if not rect.has_point(local): return -1
 	var cell := Vector2i((local - rect.position) / rect.size * rules.dimension)
 	return cell.y * rules.dimension + cell.x
 
-func visible_pieces() -> Array[int]:
-	var remaining := rules.remaining()
-	var last_page := maxi(0, (remaining.size() - 1) / 4)
-	page = mini(page, last_page)
-	var result: Array[int] = []
-	for i in range(page * 4, mini(page * 4 + 4, remaining.size())):
-		result.append(remaining[i])
-	return result
-
-func tray_rect(index: int) -> Rect2:
-	return Rect2(Vector2(size.x * (0.06 + index * 0.23), size.y - size.x * 0.22), Vector2.ONE * size.x * 0.19)
-
 func piece_at(point: Vector2) -> int:
-	var visible := visible_pieces()
-	for i in range(visible.size()):
-		if tray_rect(i).has_point(point * size):
-			return visible[i]
-	return -1
+	var slot := target_at(point)
+	if slot < 0 or preview or animation > 0: return -1
+	var piece := rules.order[slot]
+	return -1 if piece in rules.placed else piece
+
+func animate_swap(previous: Array[int]) -> void:
+	origins.clear()
+	for slot in range(previous.size()):
+		if previous[slot] != rules.order[slot]: origins[previous[slot]] = cell_rect(slot).position
+	animation = 1.0
+	queue_redraw()
 
 func _process(delta: float) -> void:
-	if flash > 0:
-		flash = maxf(0, flash - delta * 2)
+	if flash > 0 or animation > 0:
+		flash = maxf(0, flash - delta)
+		animation = maxf(0, animation - delta / 0.22)
 		queue_redraw()
 
 func draw_piece(piece: int, rect: Rect2, tint: Color = Color.WHITE) -> void:
@@ -53,43 +55,59 @@ func draw_piece(piece: int, rect: Rect2, tint: Color = Color.WHITE) -> void:
 	var unit := edge / rules.dimension
 	var source := Rect2(crop_origin + Vector2(piece % rules.dimension, piece / rules.dimension) * unit, Vector2.ONE * unit)
 	draw_texture_rect_region(picture, rect, source, tint)
-	draw_rect(rect, Color(1, 0.95, 0.8, 0.8), false, 1)
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("e9e3d2"), 22), Rect2(Vector2.ZERO, size))
-	if rules == null:
-		return
+	if rules == null or rules.order.is_empty(): return
 	var target := target_rect()
-	draw_style_box(ArcadeUI.style(Color("fff9e9"), 14), target.grow(8))
-	var unit := target.size.x / rules.dimension
-	for piece in range(rules.dimension * rules.dimension):
-		var rect := Rect2(target.position + Vector2(piece % rules.dimension, piece / rules.dimension) * unit, Vector2.ONE * unit)
-		if piece in rules.placed or preview:
-			draw_piece(piece, rect, Color.WHITE if piece in rules.placed else Color(1, 1, 1, 0.6))
-		else:
-			draw_rect(rect.grow(-1), Color("d0d6bf"))
-		if piece == hint:
-			draw_rect(rect.grow(-2), Color("d9a64b"), false, 3)
-	var visible := visible_pieces()
-	for i in range(visible.size()):
-		var rect := tray_rect(i)
-		if dragging and visible[i] == selected:
+	var reference := reference_rect()
+	draw_style_box(ArcadeUI.style(Color.WHITE, 8), reference.grow(4))
+	for piece in range(rules.order.size()):
+		var unit := reference.size.x / rules.dimension
+		draw_piece(piece, Rect2(reference.position + Vector2(piece % rules.dimension, piece / rules.dimension) * unit, Vector2.ONE * unit))
+	text_at("拼回这幅风景", Vector2(size.x * 0.60, size.x * 0.09), maxi(16, int(size.x * 0.047)), ArcadeUI.INK)
+	text_at("点左图放大参考", Vector2(size.x * 0.60, size.x * 0.17), maxi(12, int(size.x * 0.033)), ArcadeUI.MUTED)
+	draw_style_box(ArcadeUI.style(Color("d5c5a4"), 20), target.grow(9))
+	draw_style_box(ArcadeUI.style(Color("325447"), 12), target.grow(3))
+	for slot in range(rules.order.size()):
+		var piece: int = rules.order[slot]
+		var rect := cell_rect(slot)
+		if preview or rules.complete():
+			draw_piece(slot, rect)
 			continue
-		draw_style_box(ArcadeUI.style(Color("c3b99e"), 8), Rect2(rect.position + Vector2(0, 4), rect.size))
-		draw_piece(visible[i], rect)
-		if selected == visible[i]:
-			draw_rect(rect.grow(2), Color("d9a64b"), false, 3)
+		draw_rect(rect.grow(-2), Color("c9d5c6"))
+		if dragging and piece == selected: continue
+		if animation > 0 and origins.has(piece):
+			rect.position = (origins[piece] as Vector2).lerp(rect.position, 1 - pow(animation, 3))
+		draw_piece(piece, rect.grow(-2))
+		if piece in rules.placed:
+			draw_circle(rect.end - Vector2(11, 11), 7, ArcadeUI.GREEN)
+			draw_polyline(PackedVector2Array([rect.end - Vector2(14, 11), rect.end - Vector2(11, 8), rect.end - Vector2(7, 14)]), Color.WHITE, 1.6, true)
+		elif piece == selected:
+			draw_rect(rect.grow(-2), Color("efbd65"), false, 4)
 	if dragging and selected >= 0:
-		var edge := size.x * 0.24
-		var finger := drag_point * size
-		var lifted := Vector2(clampf(finger.x, edge * 0.5, size.x - edge * 0.5), maxf(edge * 0.5, finger.y - edge * 0.7))
-		draw_line(finger, lifted, Color("d9a64b"), 2, true)
-		draw_circle(finger, 6, Color("d9a64b"))
-		draw_piece(selected, Rect2(lifted - Vector2.ONE * edge * 0.5, Vector2.ONE * edge))
-	if flash > 0:
-		text_at("拼合成功！", Vector2(size.x * 0.5, size.y - size.x * 0.255), int(size.x * 0.045), Color(0.2, 0.5, 0.3, flash))
+		var slot := target_at(drag_point)
+		if slot >= 0 and rules.order[slot] not in rules.placed:
+			draw_rect(cell_rect(slot).grow(-2), Color("efbd65"), false, 4)
+		var edge := target.size.x / rules.dimension
+		# The floating tile and drop target share the same center: no hidden offset.
+		var rect := Rect2(drag_point * size - Vector2.ONE * edge / 2, Vector2.ONE * edge)
+		draw_style_box(ArcadeUI.style(Color(0, 0, 0, 0.2), 8), Rect2(rect.position + Vector2(0, 6), rect.size))
+		draw_piece(selected, rect.grow(-2), Color(1, 1, 1, 0.95))
+		draw_rect(rect.grow(-2), Color("efbd65"), false, 3)
+	var bottom := target.end.y + size.x * 0.075
+	var caption := "原图参考 · 再点按钮回到拼图" if preview else "拖动交换 · 也可以点选两片"
+	if rules.complete(): caption = "风景完整了，真漂亮！"
+	elif flash > 0: caption = "拼对了！这片已经锁定"
+	text_at(caption, Vector2(size.x / 2, bottom), maxi(12, int(size.x * 0.036)), ArcadeUI.GREEN)
+	var progress := Rect2(Vector2(target.position.x, bottom + size.x * 0.055), Vector2(target.size.x, 5))
+	draw_style_box(ArcadeUI.style(Color("dbe4d5"), 3), progress)
+	if not rules.placed.is_empty():
+		progress.size.x *= float(rules.placed.size()) / rules.order.size()
+		draw_style_box(ArcadeUI.style(ArcadeUI.GREEN, 3), progress)
 
 func cancel_gesture() -> void:
 	super.cancel_gesture()
 	dragging = false
+	animation = 0
+	origins.clear()
 	queue_redraw()

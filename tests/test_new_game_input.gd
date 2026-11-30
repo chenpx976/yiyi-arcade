@@ -61,13 +61,13 @@ func test_jigsaw_native_drag_snaps_correct_piece() -> void:
 	var game: JigsawGame = app.screen
 	game.muted = true
 	var board := game.board as JigsawBoard
-	var piece := board.visible_pieces()[0]
-	var origin := board.tray_rect(0).get_center() / board.size
+	var piece := board.rules.remaining()[0]
+	var origin := board.cell_rect(board.rules.order.find(board.rules.remaining()[0])).get_center() / board.size
 	var target := board.target_rect()
 	var cell := target.size.x / game.dimension
 	var destination := (target.position + (Vector2(piece % game.dimension, piece / game.dimension) + Vector2.ONE * 0.5) * cell) / board.size
 	gesture(board, origin, destination)
-	assert_array(game.rules.placed).is_equal([piece])
+	assert_bool(piece in game.rules.placed).is_true()
 	assert_int(game.rules.moves).is_equal(1)
 	assert_bool(board.dragging).is_false()
 
@@ -145,7 +145,7 @@ func test_canceled_jigsaw_drag_does_not_snap_or_leave_floating_piece() -> void:
 	await get_tree().create_timer(0.1).timeout
 	var game: JigsawGame = app.screen
 	var board := game.board as JigsawBoard
-	var start := board.global_position + board.tray_rect(0).get_center()
+	var start := board.global_position + board.cell_rect(board.rules.order.find(board.rules.remaining()[0])).get_center()
 	var viewport := app.get_viewport()
 	viewport.push_input(touch(start, true), true)
 	var drag := InputEventScreenDrag.new()
