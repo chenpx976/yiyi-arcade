@@ -6,6 +6,7 @@ signal swiped(direction: Vector2i)
 signal dragged(point: Vector2)
 signal released(point: Vector2)
 
+var gesture_surface: Control
 var touch_id := -1
 var pressed_at := Vector2.ZERO
 var moving := false
@@ -26,7 +27,10 @@ func _input(event: InputEvent) -> void:
 		return
 	var local: Vector2 = get_global_transform_with_canvas().affine_inverse() * event.position
 	if event is InputEventScreenTouch:
-		if event.pressed and touch_id == -1 and Rect2(Vector2.ZERO, size).has_point(local):
+		var inside := Rect2(Vector2.ZERO, size).has_point(local)
+		if is_instance_valid(gesture_surface):
+			inside = gesture_surface.get_global_rect().has_point(event.position)
+		if event.pressed and touch_id == -1 and inside:
 			touch_id = event.index
 			pressed_at = local
 			moving = false

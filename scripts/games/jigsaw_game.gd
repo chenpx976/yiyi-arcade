@@ -9,6 +9,7 @@ var selected := -1
 var preview_button: Button
 var prev_button: Button
 var next_button: Button
+var hint_button: Button
 var assists := 0
 var preview_left := 0.0
 var hinted: Array[int] = []
@@ -32,7 +33,7 @@ func configure_controls() -> void:
 	prev_button = add_action("← 上一组", _page.bind(-1))
 	next_button = add_action("下一组 →", _page.bind(1))
 	preview_button = add_action("查看原图", _preview)
-	add_action("提示位置", _hint)
+	hint_button = add_action("提示位置", _hint)
 	add_menu_action("选择难度", _difficulty)
 	add_menu_action("边缘碎片优先", _sort_edges)
 
@@ -60,6 +61,8 @@ func _tap(point: Vector2) -> void:
 		started = true
 		selected = piece
 		board.selected = piece
+		hint_button.disabled = false
+		status_label.text = "已选碎片 · 点目标格放入，也可以拖动"
 		board.queue_redraw()
 	elif selected >= 0:
 		_drop(point)
@@ -70,6 +73,7 @@ func _drag(point: Vector2) -> void:
 	if not board.dragging:
 		selected = board.piece_at(board.pressed_at / board.size)
 		board.selected = selected
+		hint_button.disabled = selected < 0
 	if selected >= 0:
 		started = true
 		board.dragging = true
@@ -107,16 +111,22 @@ func _process(delta: float) -> void:
 			_refresh()
 	if started and not round_over:
 		elapsed += delta
-		score_label.text = "已拼 %d / %d · %d 秒" % [rules.placed.size(), dimension * dimension, int(elapsed)]
+		score_label.text = _score_text()
 
 func _refresh() -> void:
-	score_label.text = "已拼 %d / %d" % [rules.placed.size(), dimension * dimension]
+	score_label.text = _score_text()
 	status_label.text = "拖动碎片到对应位置，正确后会吸附。"
 	board.visible_pieces()
+	score_label.text = _score_text()
+	hint_button.disabled = selected < 0
 	prev_button.disabled = board.page == 0
 	next_button.disabled = (board.page + 1) * 4 >= rules.remaining().size()
 	preview_button.text = "隐藏原图" if board.preview else "查看原图"
 	board.queue_redraw()
+
+func _score_text() -> String:
+	var pages := maxi(1, ceili(rules.remaining().size() / 4.0))
+	return "已拼 %d/%d · 碎片 %d/%d 组 · %d 秒" % [rules.placed.size(), dimension * dimension, board.page + 1, pages, int(elapsed)]
 
 func _page(change: int) -> void:
 	board.page = maxi(0, board.page + change)

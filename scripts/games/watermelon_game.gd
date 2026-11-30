@@ -5,6 +5,7 @@ signal back_requested
 var board: FruitBoard
 var score_label: Label
 var next_label: Label
+var next_preview: FruitPreview
 var message: Label
 var content: BoxContainer
 var side: VBoxContainer
@@ -39,6 +40,8 @@ func _ready() -> void:
 	panel.add_child(stats)
 	score_label = ArcadeUI.label("得分  0", 18, ArcadeUI.GREEN)
 	stats.add_child(ArcadeUI.expand(score_label))
+	next_preview = FruitPreview.new()
+	stats.add_child(next_preview)
 	next_label = ArcadeUI.label("", 15)
 	stats.add_child(next_label)
 	side.add_child(panel)
@@ -56,7 +59,12 @@ func _ready() -> void:
 	message = ArcadeUI.wrapped("按住瞄准，松手投放", 13)
 	page.add_child(message)
 	board.score_changed.connect(func(value: int): score_label.text = "得分  %d" % value)
-	board.preview_changed.connect(func(_current: int, next: int): next_label.text = "下一个 · " + FruitArt.NAMES[next])
+	board.preview_changed.connect(func(_current: int, next: int):
+		next_preview.level = next
+		next_label.text = "下一颗 · " + FruitArt.NAMES[next]
+	)
+	next_preview.level = board.next
+	next_label.text = "下一颗 · " + FruitArt.NAMES[board.next]
 	board.game_finished.connect(_finish_round)
 	board.danger_changed.connect(func(ratio: float):
 		danger_label.text = "危险！%.1f 秒后满溢" % ((1 - ratio) * 1.6) if ratio > 0 else "安全 · 松手投放"

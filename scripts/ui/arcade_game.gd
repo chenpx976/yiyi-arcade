@@ -39,6 +39,15 @@ func _ready() -> void:
 	center.resized.connect(center.queue_redraw)
 	board = make_board()
 	center.add_child(board)
+	if game_id in ["2048", "snake"]:
+		board.gesture_surface = center
+		center.mouse_filter = Control.MOUSE_FILTER_STOP
+		center.gui_input.connect(func(event: InputEvent):
+			if event is InputEventMouse:
+				var local_event := event.duplicate() as InputEventMouse
+				local_event.position = board.get_global_transform_with_canvas().affine_inverse() * (center.get_global_transform_with_canvas() * event.position)
+				board._gui_input(local_event)
+		)
 	side = ArcadeUI.column(6)
 	side.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	body.add_child(side)
@@ -116,14 +125,9 @@ func _layout() -> void:
 	body.add_theme_constant_override("separation", 8 if compact else 12)
 	var dock_width := 220.0
 	side.custom_minimum_size.x = 0 if compact else dock_width
-	var count := 0
-	for child in controls.get_children():
-		if child.visible:
-			count += 1
-	var rows := ceili(float(count) / controls.columns)
 	var aspect := 1.22 if game_id == "jigsaw" else 1.0
 	var board_width := size.x - 16 - (0.0 if compact else dock_width + 12)
-	var board_height := size.y - (152 + rows * 54 if compact else 80)
+	var board_height: float = size.y - (160 + side.get_combined_minimum_size().y if compact else 80)
 	var edge := minf(board_width, maxf(220, board_height / aspect))
 	board.custom_minimum_size = Vector2(edge, edge * aspect)
 

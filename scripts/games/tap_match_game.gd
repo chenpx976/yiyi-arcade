@@ -38,6 +38,8 @@ func _tap(point: Vector2) -> void:
 	if round_over or busy or board.fly_progress < 1:
 		return
 	var index: int = board.hit(point)
+	if index < 0:
+		return
 	var previous := rules.score
 	if not rules.select(index):
 		status_label.text = "先移走覆盖在上面的伙伴。"
@@ -60,7 +62,8 @@ func _tap(point: Vector2) -> void:
 				_settle()
 
 func _refresh() -> void:
-	score_label.text = "第 %d 关 · %d 分" % [level, rules.score]
+	var remaining := rules.tiles.filter(func(tile: Dictionary): return not tile.removed).size()
+	score_label.text = "第 %d 关 · 剩 %d 张 · %d 分" % [level, remaining, rules.score]
 	status_label.text = "槽位 %d / 7 · %s" % [rules.tray.size(), "只剩一个空位，仔细选择！" if rules.tray.size() >= 6 else "三个相同就消除。"]
 	undo_button.text = "撤销 ×%d" % rules.undos
 	undo_button.disabled = rules.undos <= 0 or rules.snapshots.is_empty()
@@ -106,7 +109,7 @@ func _hint() -> void:
 			best = value
 	board.hint = choice
 	board.queue_redraw()
-	status_label.text = "当前没有安全的一步，请先撤销或洗牌。" if choice < 0 else "金框优先补齐槽内伙伴，并考虑打开下层；不保证全局最优。"
+	status_label.text = "当前没有安全的一步，请先撤销或洗牌。" if choice < 0 else "优先选择金框伙伴，试着凑成三个。"
 
 func _level_menu() -> void:
 	var menu := GameMenu.open(self, "选择关卡", "切换会重新开局。第 1–2 关学习配对；第 3 关减少道具；第 4 关挑战 90 张叠层。", new_round, back_requested.emit)

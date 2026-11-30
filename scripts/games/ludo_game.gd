@@ -27,6 +27,8 @@ func make_board() -> BoardCanvas:
 
 func configure_controls() -> void:
 	roll_button = add_action("掷骰子", _roll, true)
+	roll_button.reparent(side)
+	side.move_child(roll_button, 1)
 	add_menu_action("切换对战", _mode)
 	add_menu_action("航程模式", _journey_menu)
 	for i in range(4):
@@ -142,6 +144,10 @@ func _refresh() -> void:
 	status_label.text = rules.status.replace("架飞机", "只小怪物").replace("起飞", "出发")
 	roll_button.text = "掷骰子" if rules.die == 0 else "骰子 · %d" % rules.die
 	var human := not ai_enabled or rules.turn == 0
+	if not human:
+		roll_button.text = "%s行动中" % NAMES[rules.turn]
+	elif rules.die > 0 and not rules.legal_pieces().is_empty():
+		roll_button.text = "%d 点 · 选择下方编号前进" % rules.die
 	board.interactive = human and not busy and not round_over and rules.die > 0
 	board.can_roll = human and not busy and not round_over and rules.die == 0
 	if rules.die > 0:

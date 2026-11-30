@@ -45,6 +45,7 @@ func _move(direction: Vector2i) -> void:
 		return
 	var old_score := rules.score
 	if not rules.move(direction):
+		status_label.text = "这个方向移不动，试试另一个方向。"
 		return
 	board.progress = 0
 	sound("match" if rules.score > old_score else "flip")
@@ -73,13 +74,15 @@ func _undo() -> void:
 		_refresh()
 
 func _refresh() -> void:
-	score_label.text = "得分 %d" % rules.score
+	score_label.text = "得分 %d · 最大 %d" % [rules.score, rules.cells.max()]
 	status_label.text = "滑动棋盘合并数字，试着把大数字留在角落。"
 	if rules.ended:
 		status_label.text = "无路可走：撤销一步补救，或结算本局。"
 	elif rules.cells.count(0) <= 2:
 		status_label.text = "空间紧张，先观察哪一行还能合并。"
 	end_button.disabled = not rules.ended
+	end_button.visible = rules.ended
+	_layout.call_deferred()
 	undo_button.disabled = rules.previous.is_empty() or round_over
 	board.queue_redraw()
 

@@ -151,7 +151,7 @@ func _build_ui() -> void:
 	var caption := nav.get_node("NavigationTitle")
 	nav.remove_child(caption)
 	caption.queue_free()
-	var mode := ArcadeUI.button(mode_name() + " ▾", choose_mode)
+	var mode := ArcadeUI.button(mode_name() + " · 关卡", choose_mode)
 	mode.name = "ChapterNavigation"
 	mode.add_theme_font_size_override("font_size", 15)
 	mode.custom_minimum_size.y = 44

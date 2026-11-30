@@ -46,6 +46,9 @@ func _draw() -> void:
 		draw_style_box(ArcadeUI.style(Color("a8b094"), 9), Rect2(rect.position + Vector2(0, 4), rect.size))
 		draw_style_box(ArcadeUI.style(Color("fff7dd") if rules.available(i) else Color("c5c9b2"), 9, Color("d99b36") if i == hint else Color("d5c89d")), rect)
 		draw_texture_rect(sprites[tile.type], rect.grow(-rect.size.x * 0.08), false, Color.WHITE if rules.available(i) else Color(0.65, 0.7, 0.6))
+	if hint >= 0 and hint < rules.tiles.size() and not rules.tiles[hint].removed:
+		var hinted: Dictionary = rules.tiles[hint]
+		draw_rect(Rect2(hinted.rect.position * size, hinted.rect.size * size).grow(2), Color("d99b36"), false, 4)
 	var slot := size.x * 0.116
 	for i in range(7):
 		var rect := Rect2(Vector2(size.x * 0.055 + i * slot * 1.09, size.y * 0.85), Vector2.ONE * slot)

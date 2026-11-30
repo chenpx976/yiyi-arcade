@@ -120,7 +120,7 @@ func _pulse(target: float, duration: float) -> void:
 func _draw() -> void:
 	var center := size * 0.5
 	draw_set_transform(center + shift, 0, Vector2(flip_width, 1) * zoom)
-	var compact_face := size.x < 105 or size.y < 80
+	var compact_face := size.x < 78 or size.y < 120
 	# Shallow relief on small cards leaves the height for the character itself.
 	var rect := Rect2(-center + Vector2(2, 1), size - Vector2(4, 3 if compact_face else 8))
 	var shadow := ArcadeUI.style(Color("142d2b"), 10)

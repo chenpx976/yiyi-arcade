@@ -120,6 +120,10 @@ func _refresh() -> void:
 	motion_button.text = "摇晃触发：" + ("开" if motion_enabled else "关")
 	score_label.text = "点骰子，试试手气" if not has_result else ("朝上点数：%d" if count == 1 else "朝上合计：%d") % total()
 	status_label.text = "轻晃设备或点击骰子" if motion_seen and motion_enabled else ("点击骰子即可投掷 · 摇晃触发已关闭" if not motion_enabled else "点击骰子即可投掷 · 支持的移动设备可摇晃")
+	if has_result and not history.is_empty():
+		status_label.text = history[0] + " · 再点一次继续投掷"
+	elif OS.has_feature("web"):
+		status_label.text = "点骰子或下方按钮投掷 · 右下切换数量"
 	best_label.text = "最近记录\n" + "  ·  ".join(history) if not history.is_empty() else "真实物理投掷 · 朝上一面计点"
 	best_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if rolling:

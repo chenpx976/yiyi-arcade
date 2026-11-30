@@ -27,6 +27,10 @@ func configure_controls() -> void:
 	start_button = add_action("开始", _start, true)
 	for entry in [["←", Vector2i.LEFT], ["↓", Vector2i.DOWN], ["→", Vector2i.RIGHT]]:
 		add_action(entry[0], _steer.bind(entry[1]))
+	for button in controls.get_children():
+		if button is Button:
+			button.custom_minimum_size.y = 56
+			if button != start_button: button.add_theme_font_size_override("font_size", 26)
 	add_menu_action("选择速度", _speed_menu)
 	add_menu_action("切换边界规则", _boundary_menu)
 
@@ -78,7 +82,7 @@ func _refresh() -> void:
 	if not running:
 		status_label.text = "滑动即可出发；提前连续转向可以排队。"
 	else:
-		status_label.text = "速度 %.1f 格 / 秒 · 已排队 %d 次转向" % [1.0 / maxf(0.065, speed - rules.score * 0.0003), rules.queued.size()]
+		status_label.text = "%.1f 格 / 秒 · 已排队 %d 次转向" % [1.0 / maxf(0.065, speed - rules.score * 0.0003), rules.queued.size()]
 	board.queue_redraw()
 
 func _speed_menu() -> void:

@@ -81,7 +81,11 @@ func _draw() -> void:
 			draw_rect(rect.grow(2), Color("d9a64b"), false, 3)
 	if dragging and selected >= 0:
 		var edge := size.x * 0.24
-		draw_piece(selected, Rect2(drag_point * size - Vector2.ONE * edge * 0.5, Vector2.ONE * edge))
+		var finger := drag_point * size
+		var lifted := Vector2(clampf(finger.x, edge * 0.5, size.x - edge * 0.5), maxf(edge * 0.5, finger.y - edge * 0.7))
+		draw_line(finger, lifted, Color("d9a64b"), 2, true)
+		draw_circle(finger, 6, Color("d9a64b"))
+		draw_piece(selected, Rect2(lifted - Vector2.ONE * edge * 0.5, Vector2.ONE * edge))
 	if flash > 0:
 		text_at("拼合成功！", Vector2(size.x * 0.5, size.y - size.x * 0.255), int(size.x * 0.045), Color(0.2, 0.5, 0.3, flash))
 

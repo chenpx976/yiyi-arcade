@@ -132,7 +132,7 @@ func refresh() -> void:
 	var display := ArcadeUI.row(8 if compact else 28)
 	center.add_child(display)
 	var stack := ArcadeUI.column(8)
-	var deck_card := ArcadeUI.button("✣\nUNO", _draw_card)
+	var deck_card := ArcadeUI.button("UNO", _draw_card)
 	ArcadeUI.paint_button(deck_card, ArcadeUI.INK)
 	deck_card.add_theme_font_size_override("font_size", 20 if compact else 24)
 	deck_card.custom_minimum_size = _table_card_size()
@@ -144,7 +144,7 @@ func refresh() -> void:
 	var top: Dictionary = rules.discard.back()
 	var top_panel := ArcadeUI.panel(card_color(top), 14)
 	top_panel.custom_minimum_size = _table_card_size()
-	var top_label := ArcadeUI.label(UnoRules.symbol(top), 35, Color.WHITE)
+	var top_label := ArcadeUI.label(_card_caption(top), 35, Color.WHITE)
 	top_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	top_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	top_panel.add_child(top_label)
@@ -174,18 +174,28 @@ func refresh() -> void:
 		turn_label.text = "选择你想要的颜色"
 	else:
 		turn_label.text = "你的回合  ·  %d 张手牌" % rules.hands[0].size() if rules.turn == 0 else "%s 正在思考…" % UnoRules.PLAYER_NAMES[rules.turn]
+	if rules.turn == 0 and selected_wild < 0 and rules.winner == -1:
+		var playable_count := 0
+		for index in range(rules.hands[0].size()):
+			if rules.can_play(index): playable_count += 1
+		turn_label.text = "你的回合 · 可出 %d 张 · 左右滑动手牌" % playable_count if playable_count > 0 else "暂无可出牌 · 点下方抽一张"
 	var previous_scroll := hand_scroll.scroll_horizontal
 	ArcadeUI.clear(hand_row)
 	for i in range(rules.hands[0].size()):
 		var card: Dictionary = rules.hands[0][i]
-		var b := ArcadeUI.button(UnoRules.symbol(card), _play.bind(i))
+		var b := ArcadeUI.button(_card_caption(card), _play.bind(i))
 		b.custom_minimum_size = Vector2(76, 108) if compact else Vector2(104, 148)
 		b.add_theme_font_size_override("font_size", 29)
 		ArcadeUI.paint_button(b, card_color(card))
 		var playable := rules.turn == 0 and rules.can_play(i) and selected_wild < 0
+		if playable:
+			var outline := b.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
+			outline.border_color = Color("fff0b8")
+			outline.set_border_width_all(3)
+			b.add_theme_stylebox_override("normal", outline)
 		b.disabled = not playable
 		b.add_theme_stylebox_override("disabled", ArcadeUI.style(card_color(card).lerp(ArcadeUI.BG, 0.53), 14))
-		b.add_theme_color_override("font_disabled_color", Color(1, 1, 1, 0.85))
+		b.add_theme_color_override("font_disabled_color", Color("53665c"))
 		b.tooltip_text = UnoRules.card_name(card) + (" · 点击出牌" if playable else " · 当前不可出")
 		hand_row.add_child(b)
 	hand_scroll.set_deferred("scroll_horizontal", previous_scroll)
@@ -309,3 +319,6 @@ func _animate_card(card: Control) -> void:
 	var tween := card.create_tween().set_parallel(true)
 	tween.tween_property(card, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(card, "rotation", 0.0, 0.3)
+
+func _card_caption(card: Dictionary) -> String:
+	return UnoRules.symbol(card).replace("↺", "反转").replace("⊘", "跳过")

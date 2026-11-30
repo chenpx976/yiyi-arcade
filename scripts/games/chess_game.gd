@@ -25,6 +25,7 @@ func make_board() -> BoardCanvas:
 	var result := ChessBoard.new()
 	result.reversi = reversi
 	result.tapped.connect(_select)
+	result.dragged.connect(_select)
 	return result
 
 func configure_controls() -> void:
@@ -107,6 +108,11 @@ func _refresh() -> void:
 		status_label.text = "已选第 %d 行、第 %d 列，确认后落子。" % [selected / n + 1, selected % n + 1]
 	if reversi and selected >= 0:
 		status_label.text = "此处将翻转 %d 枚棋子，确认后落子。" % board.preview_flips.size()
+	confirm_button.text = "先选落点"
+	if selected >= 0:
+		confirm_button.text = "翻转 %d 子" % board.preview_flips.size() if reversi else "落子 · %s%d" % [String.chr(65 + selected % 15), selected / 15 + 1]
+	elif not locked and not round_over and (not ai_enabled or rules.turn == 1):
+		status_label.text = "可落 %d 处 · 点亮点预览翻转" % board.legal.size() if reversi else "点选或拖动定位，再按下方确认落子"
 	confirm_button.disabled = selected < 0 or locked or round_over
 	undo_button.disabled = rules.history.is_empty() or round_over or locked
 	mode_button.text = "电脑对战" if ai_enabled else "双人同屏"

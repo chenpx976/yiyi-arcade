@@ -67,4 +67,7 @@ func _draw() -> void:
 		if index in winning:
 			draw_arc(pos, radius + 3, 0, TAU, 24, Color("eabb52"), 3, true)
 	if selected >= 0:
+		var target := point_at(selected)
+		draw_line(Vector2(target.x, 8), Vector2(target.x, edge - 8), Color(1, 0.85, 0.3, 0.4), 2, true)
+		draw_line(Vector2(8, target.y), Vector2(edge - 8, target.y), Color(1, 0.85, 0.3, 0.4), 2, true)
 		draw_arc(point_at(selected), step * 0.44, 0, TAU, 32, Color("f9be50"), 3, true)
