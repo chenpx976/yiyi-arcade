@@ -34,6 +34,7 @@ func test_phone_widths_have_no_horizontal_page_overflow() -> void:
 			var page: ScrollContainer = app.screen.get_node("PageScroll")
 			assert_float(page.get_child(0).get_combined_minimum_size().x).is_less_equal(float(dimensions.x))
 			if id == "uno":
+				app.screen.restart()
 				app.screen.rules.hands[0] = [{"color": -1, "value": "wild"}]
 				app.screen._play(0)
 				await _settle()
@@ -62,7 +63,7 @@ func test_resize_keeps_current_memory_round_and_fruit_physics_world() -> void:
 	await _settle()
 	assert_int(game.board.fruits.size()).is_equal(1)
 	assert_vector(fruit.position).is_equal(Vector2(100, 300))
-	assert_vector(game.board.get_viewport().size).is_equal(Vector2i(432, 510))
+	assert_vector(game.board.get_viewport().size_2d_override).is_equal(Vector2i(432, 510))
 	assert_float(game.stage.viewport_box.scale.x).is_less(1.0)
 
 func _touch(index: int, pos: Vector2, pressed: bool, canceled: bool = false) -> InputEventScreenTouch:
@@ -142,6 +143,7 @@ func test_uno_hand_drag_does_not_accidentally_play_a_card() -> void:
 	app.open_game("uno")
 	await _settle()
 	var game: UnoGame = app.screen
+	game.restart()
 	var before: Array = game.rules.hands[0].duplicate(true)
 	var viewport := app.get_viewport()
 	var start := game.hand_row.global_position + Vector2(250, 45)
@@ -163,6 +165,7 @@ func test_uno_touch_tap_plays_card_and_wild_can_be_canceled() -> void:
 	app.open_game("uno")
 	await _settle()
 	var game: UnoGame = app.screen
+	game.restart()
 	game.rules.hands[0] = [{"color": -1, "value": "wild"}, {"color": 0, "value": "3"}]
 	game.refresh()
 	await _settle()
@@ -233,7 +236,7 @@ func test_ipad_rotation_and_split_view_keep_all_game_state() -> void:
 		assert_int(fruit_game.board.fruits.size()).is_equal(1)
 		assert_int(fruit_game.board.active_touch).is_equal(-1)
 		assert_bool(fruit_game.board.pointer_down).is_false()
-		assert_vector(fruit_game.board.get_viewport().size).is_equal(Vector2i(432, 510))
+		assert_vector(fruit_game.board.get_viewport().size_2d_override).is_equal(Vector2i(432, 510))
 	assert_float(fruit_game.stage.viewport_box.scale.x).is_greater(1.0)
 	app.open_game("uno")
 	await _settle()
@@ -256,7 +259,7 @@ func test_primary_play_areas_take_priority_over_controls() -> void:
 		app.open_game("watermelon")
 		await _settle()
 		var melon: WatermelonGame = app.screen
-		var displayed := Vector2(melon.board.get_viewport().size) * melon.stage.viewport_box.scale
+		var displayed := Vector2(melon.board.get_viewport().size_2d_override) * melon.stage.viewport_box.scale
 		if dimensions.x < 900:
 			assert_float(displayed.x).is_greater(float(dimensions.x) * 0.86)
 		else:

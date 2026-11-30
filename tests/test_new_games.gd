@@ -223,9 +223,14 @@ func test_ludo_complete_ai_game_progress_and_legal_moves() -> void:
 	assert_int(rules.winner).is_greater_equal(0)
 
 func test_tap_match_full_tray_shuffle_completes_pair_first() -> void:
-	for tray in [[0, 1, 2, 3, 4, 5], [0, 0, 1, 2, 3, 4]]:
+	for slots in [[0, 1, 2, 3, 4, 5], [0, 0, 1, 2, 3, 4]]:
 		var rules := TapMatchRules.new()
 		rules.start(2)
+		var roster: Array[int] = []
+		for tile in rules.tiles:
+			if not tile.type in roster: roster.append(tile.type)
+		var tray: Array[int] = []
+		for slot in slots: tray.append(roster[slot])
 		rules.tray.assign(tray)
 		for kind in tray:
 			for tile in rules.tiles:
@@ -237,7 +242,7 @@ func test_tap_match_full_tray_shuffle_completes_pair_first() -> void:
 			assert_int(rules.shuffles).is_equal(2)
 		else:
 			assert_bool(rules.shuffle_remaining()).is_true()
-			assert_int(rules.tiles[rules.solution[0]].type).is_equal(0)
+			assert_int(rules.tiles[rules.solution[0]].type).is_equal(tray[0])
 			for index in rules.solution.duplicate():
 				assert_bool(rules.select(index)).is_true()
 			assert_bool(rules.won).is_true()

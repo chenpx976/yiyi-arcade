@@ -81,6 +81,7 @@ func test_both_chess_games_play_and_undo_after_every_rotation() -> void:
 		app.open_game(id)
 		await settle()
 		var game: ChessGame = app.screen
+		game.confirm_moves = true
 		game.ai_enabled = false
 		game.muted = true
 		for dimensions in SIZES:

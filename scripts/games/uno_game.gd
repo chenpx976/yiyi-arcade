@@ -26,6 +26,10 @@ var result_shown := false
 var profile := ArcadeProgress.new()
 var audio: AudioStreamPlayer
 var previous_status := ""
+var setup_panel: Control
+var difficulty_buttons: Array[Button] = []
+var difficulty_detail: Label
+var choosing_difficulty := true
 
 func _ready() -> void:
 	audio = AudioStreamPlayer.new()
@@ -76,7 +80,9 @@ func _ready() -> void:
 	for button in actions.get_children():
 		button.custom_minimum_size.y = 44
 	resized.connect(_layout)
-	restart()
+	rules.start()
+	refresh()
+	show_setup()
 
 func _layout() -> void:
 	var next_compact := size.x < 760
@@ -90,9 +96,14 @@ func _table_card_size() -> Vector2:
 	var layers := mini(3, maxi(1, ceili(rules.hands[0].size() / 7.0)))
 	var width := 100.0 if size.y >= 850 and layers == 1 else (76.0 if size.y >= 700 else 46.0)
 	if selected_wild >= 0: width = minf(width, 64)
+	width = minf(width, maxf(32, (size.x - 224) / 2.0))
 	return Vector2(width, width * 1.5)
 
 func restart() -> void:
+	choosing_difficulty = false
+	if is_instance_valid(setup_panel):
+		setup_panel.hide()
+		setup_panel.queue_free()
 	rules.manual_uno = true
 	rules.start()
 	result_shown = false
@@ -102,7 +113,7 @@ func restart() -> void:
 	refresh()
 
 func _process(delta: float) -> void:
-	if rules.winner == -1 and rules.turn != 0:
+	if not choosing_difficulty and rules.winner == -1 and rules.turn != 0:
 		ai_wait -= delta
 		if ai_wait <= 0:
 			rules.ai_step()
@@ -118,37 +129,23 @@ func refresh() -> void:
 	uno_button.visible = rules.uno_pending == 0 or (rules.turn == 0 and rules.hands[0].size() == 2 and rules.winner == -1)
 	uno_button.disabled = rules.uno_declared
 	ArcadeUI.clear(table_content)
-	var opponents := ArcadeUI.row(36)
-	for player in [1, 2]:
-		var active: bool = rules.turn == player
-		var p := ArcadeUI.panel(Color("356b52") if active else Color("234c40"), 14)
-		p.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		var padding := ArcadeUI.style(Color("356b52") if active else Color("234c40"), 14, Color("cfb776") if active else Color.TRANSPARENT)
-		padding.content_margin_left = 10
-		padding.content_margin_right = 10
-		padding.content_margin_top = 8
-		padding.content_margin_bottom = 8
-		p.add_theme_stylebox_override("panel", padding)
-		var row := ArcadeUI.row(7)
-		p.add_child(row)
-		var back := UnoCard.new()
-		back.face_down = true
-		back.disabled = true
-		back.visible = size.y >= 850
-		back.custom_minimum_size = Vector2(26, 39)
-		row.add_child(back)
-		var names := ArcadeUI.column(0)
-		names.add_child(ArcadeUI.label(UnoRules.PLAYER_NAMES[player] + (" · 出牌中" if active else "") if size.y >= 850 else "%s · %d 张" % [UnoRules.PLAYER_NAMES[player], rules.hands[player].size()], 14, Color("f9efd3")))
-		if size.y >= 850:
-			names.add_child(ArcadeUI.label("UNO!" if rules.hands[player].size() == 1 else "%d 张手牌" % rules.hands[player].size(), 14, Color("d2ddc7")))
-		row.add_child(names)
-		opponents.add_child(p)
-	table_content.add_child(opponents)
+	var opponent_top := CenterContainer.new()
+	opponent_top.add_child(_opponent_seat(2))
+	table_content.add_child(opponent_top)
+	var middle := ArcadeUI.row(6)
+	middle.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	table_content.add_child(middle)
+	var left := CenterContainer.new()
+	left.add_child(_opponent_seat(1))
+	middle.add_child(left)
 	var center := CenterContainer.new()
-	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.visible = not (selected_wild >= 0 and size.y < 650)
-	table_content.add_child(center)
-	var display := ArcadeUI.row(16 if compact else 32)
+	middle.add_child(center)
+	var right := CenterContainer.new()
+	right.add_child(_opponent_seat(3))
+	middle.add_child(right)
+	var display := ArcadeUI.row(8 if compact else 32)
 	center.add_child(display)
 	var stack := ArcadeUI.column(5)
 	var deck_card := UnoCard.new()
@@ -190,7 +187,7 @@ func refresh() -> void:
 	color_chip.add_theme_stylebox_override("panel", chip_style)
 	color_chip.add_child(ArcadeUI.label("当前 · " + UnoRules.COLOR_NAMES[rules.current_color], 15, Color.WHITE))
 	info.add_child(color_chip)
-	var direction_label := ArcadeUI.label("顺时针 →" if rules.direction == 1 else "← 逆时针", 14, ArcadeUI.GREEN)
+	var direction_label := ArcadeUI.label(("顺时针 →" if rules.direction == 1 else "← 逆时针") + " · " + UnoRules.DIFFICULTY_NAMES[rules.difficulty], 14, ArcadeUI.GREEN)
 	var direction_style := ArcadeUI.style(ArcadeUI.BG, 8)
 	direction_style.content_margin_top = 4
 	direction_style.content_margin_bottom = 4
@@ -258,6 +255,7 @@ func refresh() -> void:
 			color_picker.add_child(choose)
 
 func _play(index: int) -> void:
+	if choosing_difficulty: return
 	if rules.turn != 0 or not rules.can_play(index) or selected_wild >= 0:
 		return
 	if rules.hands[0][index].color == -1:
@@ -275,12 +273,14 @@ func _choose_color(color: int) -> void:
 		refresh()
 
 func _draw_card() -> void:
+	if choosing_difficulty: return
 	if rules.turn == 0 and selected_wild < 0:
 		rules.draw_turn()
 		ai_wait = 0.95
 		refresh()
 
 func _pass() -> void:
+	if choosing_difficulty: return
 	if selected_wild >= 0:
 		selected_wild = -1
 		refresh()
@@ -298,15 +298,16 @@ func _hand_page(change: int) -> void:
 	refresh()
 
 func pause_game() -> void:
+	if choosing_difficulty: return
 	hand_row.cancel_gesture()
-	GameMenu.open(self, "UNO", "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。", restart, back_requested.emit)
+	GameMenu.open(self, "UNO", "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。", show_setup, back_requested.emit)
 
 func _finish_round() -> void:
 	if not is_inside_tree() or rules.winner == -1:
 		return
 	var points := rules.round_points()
 	profile.record("uno", points if rules.winner == 0 else 0, rules.winner == 0)
-	GameMenu.result(self, "你赢啦！" if rules.winner == 0 else ("本局平局" if rules.winner == -2 else UnoRules.PLAYER_NAMES[rules.winner] + "获胜"), "本局赢家获得 %d 分\n来自其他玩家剩余手牌的点数。\n你的战绩：%d 胜 / %d 局 · 最高 %d 分" % [points, profile.value("uno", "wins"), profile.value("uno", "played"), profile.value("uno", "best_score")], restart, back_requested.emit)
+	GameMenu.result(self, "你赢啦！" if rules.winner == 0 else ("本局平局" if rules.winner == -2 else UnoRules.PLAYER_NAMES[rules.winner] + "获胜"), "本局赢家获得 %d 分\n来自其他玩家剩余手牌的点数。\n你的战绩：%d 胜 / %d 局 · 最高 %d 分" % [points, profile.value("uno", "wins"), profile.value("uno", "played"), profile.value("uno", "best_score")], show_setup, back_requested.emit)
 
 func _animate_card(card: Control) -> void:
 	if not is_instance_valid(card) or not card.is_inside_tree():
@@ -330,3 +331,91 @@ func _pile_label(caption: String) -> Label:
 	background.content_margin_bottom = 0
 	result.add_theme_stylebox_override("normal", background)
 	return result
+
+func _opponent_seat(player: int) -> PanelContainer:
+	var active := rules.turn == player
+	var panel := ArcadeUI.panel()
+	panel.name = "Seat%d" % player
+	var box := ArcadeUI.style(Color("356b52") if active else Color("234c40"), 12, Color("cfb776") if active else Color.TRANSPARENT)
+	box.content_margin_left = 6
+	box.content_margin_right = 6
+	box.content_margin_top = 6
+	box.content_margin_bottom = 6
+	panel.add_theme_stylebox_override("panel", box)
+	var col := ArcadeUI.column(2)
+	panel.add_child(col)
+	if player == 2 and (size.y < 700 or rules.hands[0].size() > 14):
+		col.add_child(ArcadeUI.label("%s · %d 张%s" % [UnoRules.PLAYER_NAMES[player], rules.hands[player].size(), " · 出牌中" if active else ""], 14, Color("f9efd3")))
+		return panel
+	var title := ArcadeUI.label(UnoRules.PLAYER_NAMES[player], 14, Color("f9efd3"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(title)
+	var count := ArcadeUI.label("UNO!" if rules.hands[player].size() == 1 else "%d 张" % rules.hands[player].size(), 14, Color("d2ddc7"))
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(count)
+	if size.y >= 700:
+		var back := UnoCard.new()
+		back.face_down = true
+		back.disabled = true
+		back.custom_minimum_size = Vector2(24, 36)
+		back.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		col.add_child(back)
+	var state := ArcadeUI.label("出牌中" if active else "等待", 12, Color("f9efd3") if active else Color("a6b8ab"))
+	state.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	state.visible = size.y >= 700
+	col.add_child(state)
+	return panel
+
+func show_setup() -> void:
+	choosing_difficulty = true
+	hand_row.cancel_gesture()
+	if is_instance_valid(setup_panel):
+		remove_child(setup_panel)
+		setup_panel.queue_free()
+	setup_panel = Control.new()
+	setup_panel.name = "DifficultySetup"
+	add_child(setup_panel)
+	setup_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var shade := ColorRect.new()
+	shade.color = Color("edf2e8")
+	setup_panel.add_child(shade)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var scroll := ScrollContainer.new()
+	setup_panel.add_child(scroll)
+	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
+	var panel := ArcadeUI.panel(Color("fbfcf8"), 24)
+	panel.custom_minimum_size.x = minf(420, size.x - 32)
+	center.add_child(panel)
+	setup_panel.resized.connect(func(): panel.custom_minimum_size.x = minf(420, size.x - 32))
+	var col := ArcadeUI.column(14)
+	panel.add_child(col)
+	var title := ArcadeUI.label("UNO · 四人牌局", 24, ArcadeUI.GREEN)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(title)
+	col.add_child(ArcadeUI.wrapped("你 + 3 位电脑玩家，每人 7 张牌。", 15))
+	col.add_child(ArcadeUI.wrapped("选择对手难度", 18))
+	difficulty_buttons.clear()
+	for level in range(3):
+		var button := ArcadeUI.button("", _select_difficulty.bind(level))
+		button.name = "Difficulty%d" % level
+		col.add_child(button)
+		difficulty_buttons.append(button)
+	difficulty_detail = ArcadeUI.wrapped("", 14)
+	col.add_child(difficulty_detail)
+	var start_button := ArcadeUI.button("开始四人对局", restart, true)
+	start_button.name = "StartUno"
+	col.add_child(start_button)
+	col.add_child(ArcadeUI.button("返回游戏列表", back_requested.emit))
+	_select_difficulty(rules.difficulty)
+
+func _select_difficulty(level: int) -> void:
+	rules.difficulty = level as UnoRules.Difficulty
+	for index in range(difficulty_buttons.size()):
+		difficulty_buttons[index].text = ("●  " if index == level else "○  ") + UnoRules.DIFFICULTY_NAMES[index] + (" · 默认" if index == UnoRules.Difficulty.MEDIUM else "")
+		ArcadeUI.paint_button(difficulty_buttons[index], ArcadeUI.GREEN if index == level else Color("687d70"))
+	difficulty_detail.text = ["轻松练习：电脑随机选择可出的牌。", "均衡挑战：电脑整理颜色，合理保留万能牌。", "策略挑战：电脑观察剩余牌数，用功能牌拦截对手。"][level]

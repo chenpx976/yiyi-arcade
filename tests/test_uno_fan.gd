@@ -9,6 +9,7 @@ func _game(dimensions: Vector2i, count: int) -> UnoGame:
 	game.theme = ArcadeUI.make_theme()
 	game.size = Vector2(dimensions)
 	viewport.add_child(game)
+	game.restart()
 	game.rules.hands[0] = []
 	for i in range(count): game.rules.hands[0].append({"color":0,"value":str(i%10)})
 	game.rules.turn = 0

@@ -2,9 +2,13 @@ class_name TestNewGameInput
 extends GdUnitTestSuite
 
 func before() -> void:
+	ChessGame.settings_path = "user://test_chess_input_%d.cfg" % OS.get_process_id()
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ChessGame.settings_path))
 	ArcadeProgress.storage_path = "user://test_new_input.cfg"
 
 func after() -> void:
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ChessGame.settings_path))
+	ChessGame.settings_path = "user://chess_settings.cfg"
 	get_tree().paused = false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))
 	ArcadeProgress.storage_path = "user://arcade_progress.cfg"
@@ -76,6 +80,7 @@ func test_chess_requires_confirm_and_resize_preserves_selected_position() -> voi
 	app.open_game("gomoku")
 	await get_tree().create_timer(0.1).timeout
 	var game: ChessGame = app.screen
+	game.confirm_moves = true
 	game.muted = true
 	game.ai_enabled = false
 	gesture(game.board, Vector2(0.5, 0.5), Vector2(0.5, 0.5))
@@ -160,3 +165,88 @@ func test_canceled_jigsaw_drag_does_not_snap_or_leave_floating_piece() -> void:
 	assert_bool(board.dragging).is_false()
 	assert_int(game.rules.placed.size()).is_equal(0)
 	assert_int(board.touch_id).is_equal(-1)
+
+func test_chess_confirmation_retargets_and_second_tap_commits_once() -> void:
+	var app := await make_app()
+	for id in ["gomoku", "reversi"]:
+		app.open_game(id)
+		await get_tree().create_timer(0.1).timeout
+		var game: ChessGame = app.screen
+		game.muted = true
+		game.ai_enabled = false
+		game.confirm_moves = true
+		var first := 19 if game.reversi else 112
+		var second := 26 if game.reversi else 113
+		var point: Vector2 = game.board.point_at(first) / game.board.size
+		gesture(game.board, point, point)
+		assert_int(game.rules.history.size()).is_equal(0)
+		point = game.board.point_at(second) / game.board.size
+		gesture(game.board, point, point)
+		assert_int(game.selected).is_equal(second)
+		assert_int(game.rules.history.size()).is_equal(0)
+		gesture(game.board, point, point)
+		assert_int(game.rules.history.size()).is_equal(1)
+		assert_int(game.rules.cells[second]).is_equal(1)
+		assert_int(game.selected).is_equal(-1)
+		game._undo()
+		assert_int(game.rules.history.size()).is_equal(0)
+
+func test_chess_direct_tap_drag_hint_and_turn_guard() -> void:
+	var app := await make_app()
+	app.open_game("gomoku")
+	await get_tree().create_timer(0.1).timeout
+	var game: ChessGame = app.screen
+	game.muted = true
+	game.confirm_moves = false
+	gesture(game.board, Vector2(0.3, 0.5), Vector2(0.5, 0.5))
+	assert_int(game.rules.history.size()).is_equal(0)
+	game._hint()
+	assert_int(game.rules.history.size()).is_equal(0)
+	assert_int(game.selected).is_greater_equal(0)
+	var point: Vector2 = game.board.point_at(game.selected) / game.board.size
+	gesture(game.board, point, point)
+	assert_int(game.rules.history.size()).is_equal(1)
+	gesture(game.board, Vector2(0.1, 0.1), Vector2(0.1, 0.1))
+	assert_int(game.rules.history.size()).is_equal(1)
+
+func test_chess_mode_persists_per_game_without_restarting_or_committing() -> void:
+	var app := await make_app()
+	app.open_game("gomoku")
+	await get_tree().create_timer(0.1).timeout
+	var game: ChessGame = app.screen
+	game.muted = true
+	game.ai_enabled = false
+	game._play(112)
+	game._select(game.board.point_at(113) / game.board.size)
+	var serial := game.round_serial
+	game._set_placement_mode(true)
+	assert_int(game.selected).is_equal(-1)
+	assert_int(game.rules.history.size()).is_equal(1)
+	assert_int(game.round_serial).is_equal(serial)
+	app.open_game("reversi")
+	await get_tree().create_timer(0.1).timeout
+	game = app.screen
+	game._set_placement_mode(false)
+	app.open_game("gomoku")
+	await get_tree().create_timer(0.1).timeout
+	game = app.screen
+	assert_bool(game.confirm_moves).is_true()
+	app.open_game("reversi")
+	await get_tree().create_timer(0.1).timeout
+	game = app.screen
+	assert_bool(game.confirm_moves).is_false()
+
+func test_chess_grid_hit_testing_matches_stones_and_keeps_edges_inside_board() -> void:
+	var board := auto_free(ChessBoard.new()) as ChessBoard
+	for is_reversi in [false, true]:
+		board.reversi = is_reversi
+		for edge in [220, 374, 720]:
+			board.size = Vector2.ONE * edge
+			var n := 8 if is_reversi else 15
+			var radius := board.grid_rect().size.x / (n if is_reversi else n - 1) * 0.43
+			for index in range(n * n):
+				var point := board.point_at(index)
+				assert_int(board.cell_at(point / board.size)).is_equal(index)
+				assert_bool(Rect2(Vector2.ONE * radius, board.size - Vector2.ONE * radius * 2).has_point(point)).is_true()
+			assert_int(board.cell_at(Vector2.ZERO)).is_equal(-1)
+			assert_int(board.cell_at(Vector2.ONE)).is_equal(-1)

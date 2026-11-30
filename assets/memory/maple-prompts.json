@@ -1,0 +1,442 @@
+[
+  {
+    "file": "assets/memory/maple-01.png",
+    "theme": "victoria_friends",
+    "characters": [
+      [
+        "绿水灵",
+        "Slime, bright green teardrop jelly blob with long antenna ending in round drop"
+      ],
+      [
+        "花蘑菇",
+        "Orange Mushroom, round orange spotted cap and cream face with tiny feet"
+      ],
+      [
+        "漂漂猪",
+        "Ribbon Pig, round pink piglet with a big red ribbon"
+      ],
+      [
+        "木妖",
+        "Stump, tiny walking wooden stump with leaf sprout"
+      ],
+      [
+        "章鱼怪",
+        "Octopus, round orange octopus with short curled tentacles"
+      ],
+      [
+        "蓝水灵",
+        "Bubbling, blue round jelly with a large bubble on head"
+      ],
+      [
+        "石头人",
+        "Stone Golem, squat rounded gray rock golem with moss"
+      ],
+      [
+        "火野猪",
+        "Fire Boar, round reddish baby boar with little tusks and orange fluffy flame mane"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Slime, bright green teardrop jelly blob with long antenna ending in round drop; Orange Mushroom, round orange spotted cap and cream face with tiny feet; Ribbon Pig, round pink piglet with a big red ribbon; Stump, tiny walking wooden stump with leaf sprout. Exact row 2 left to right: Octopus, round orange octopus with short curled tentacles; Bubbling, blue round jelly with a large bubble on head; Stone Golem, squat rounded gray rock golem with moss; Fire Boar, round reddish baby boar with little tusks and orange fluffy flame mane. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-02.png",
+    "theme": "snails_mushrooms",
+    "characters": [
+      [
+        "蜗牛",
+        "Snail, small green spiral shell beige snail"
+      ],
+      [
+        "蓝蜗牛",
+        "Blue Snail, large deep blue spiral shell"
+      ],
+      [
+        "红蜗牛",
+        "Red Snail, ruby red spiral shell"
+      ],
+      [
+        "绿蘑菇",
+        "Green Mushroom, emerald round cap pale stem face"
+      ],
+      [
+        "蓝蘑菇",
+        "Blue Mushroom, broad cobalt cap with pale spots"
+      ],
+      [
+        "刺蘑菇",
+        "Horny Mushroom, brown pointed spiky horned cap"
+      ],
+      [
+        "小蘑菇孢子",
+        "Shroom, tiny round baby mushroom with pale orange cap and tiny feet"
+      ],
+      [
+        "蝙蝠",
+        "Stirge, small purple bat with red eyes and angular spread wings"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Snail, small green spiral shell beige snail; Blue Snail, large deep blue spiral shell; Red Snail, ruby red spiral shell; Green Mushroom, emerald round cap pale stem face. Exact row 2 left to right: Blue Mushroom, broad cobalt cap with pale spots; Horny Mushroom, brown pointed spiky horned cap; Shroom, tiny round baby mushroom with pale orange cap and tiny feet; Stirge, small purple bat with red eyes and angular spread wings. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-03.png",
+    "theme": "perion_swamp",
+    "characters": [
+      [
+        "斧木妖",
+        "Axe Stump, walking brown stump with iron axe embedded in head"
+      ],
+      [
+        "树叶木妖",
+        "Dark Stump, small dark wooden stump with leafy sprout, sleepy cute eyes"
+      ],
+      [
+        "黑斧木妖",
+        "Dark Axe Stump, small rounded dark stump with a tiny blunt toy axe, shy smile"
+      ],
+      [
+        "野猪",
+        "Wild Boar, shaggy brown boar with ivory tusks"
+      ],
+      [
+        "钢甲猪",
+        "Iron Hog, gray boar in riveted iron armor"
+      ],
+      [
+        "青蛇",
+        "Jr. Necki, small upright curled green snake"
+      ],
+      [
+        "鳄鱼",
+        "Ligator, small green crocodile with wide toothy snout"
+      ],
+      [
+        "黑鳄鱼",
+        "Croco, dark blue crocodile with orange back spines"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Axe Stump, walking brown stump with iron axe embedded in head; Dark Stump, small dark wooden stump with leafy sprout, sleepy cute eyes; Dark Axe Stump, small rounded dark stump with a tiny blunt toy axe, shy smile; Wild Boar, shaggy brown boar with ivory tusks. Exact row 2 left to right: Iron Hog, gray boar in riveted iron armor; Jr. Necki, small upright curled green snake; Ligator, small green crocodile with wide toothy snout; Croco, dark blue crocodile with orange back spines. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-04.png",
+    "theme": "aqua_friends",
+    "characters": [
+      [
+        "泡泡鱼",
+        "Bubble Fish, round yellow tropical fish with big pink lips and tiny fins"
+      ],
+      [
+        "花花鱼",
+        "Flower Fish, pink tropical fish with flower-like head fin"
+      ],
+      [
+        "海马",
+        "Seacle, curled turquoise seahorse with yellow belly"
+      ],
+      [
+        "小虾",
+        "Krip, tiny smiling pink shrimp with curved tail"
+      ],
+      [
+        "小螃蟹",
+        "Cico, round orange crab with oversized little claws"
+      ],
+      [
+        "刺鲀",
+        "Pinboom, round yellow pufferfish with short soft spikes"
+      ],
+      [
+        "潜水企鹅",
+        "Scuba Pepe, little penguin with diving goggles and snorkel"
+      ],
+      [
+        "冰海豹",
+        "Freezer, chubby pale blue seal balancing on flippers"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Bubble Fish, round yellow tropical fish with big pink lips and tiny fins; Flower Fish, pink tropical fish with flower-like head fin; Seacle, curled turquoise seahorse with yellow belly; Krip, tiny smiling pink shrimp with curved tail. Exact row 2 left to right: Cico, round orange crab with oversized little claws; Pinboom, round yellow pufferfish with short soft spikes; Scuba Pepe, little penguin with diving goggles and snorkel; Freezer, chubby pale blue seal balancing on flippers. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-05.png",
+    "theme": "desert_friends",
+    "characters": [
+      [
+        "褐兔",
+        "Brown Hare, round brown rabbit with cream belly and long ears"
+      ],
+      [
+        "白兔",
+        "White Hare, round snow white rabbit with pink ears"
+      ],
+      [
+        "小仙人掌",
+        "Jr. Cactus, tiny round green cactus with pink flower"
+      ],
+      [
+        "仙人掌",
+        "Cactus, upright green cactus with two curved arms and smiling face"
+      ],
+      [
+        "仙人掌爸爸",
+        "Royal Cactus, large round cactus with thick curled mustache and crown-like flower"
+      ],
+      [
+        "沙漠狐獴",
+        "Meerkat, tan upright meerkat with striped tail"
+      ],
+      [
+        "沙鼠",
+        "Sand Rat, chubby golden desert mouse with huge ears"
+      ],
+      [
+        "小蝎子",
+        "Scorpion, tiny lilac cartoon scorpion with rounded claws and curled tail"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Brown Hare, round brown rabbit with cream belly and long ears; White Hare, round snow white rabbit with pink ears; Jr. Cactus, tiny round green cactus with pink flower; Cactus, upright green cactus with two curved arms and smiling face. Exact row 2 left to right: Royal Cactus, large round cactus with thick curled mustache and crown-like flower; Meerkat, tan upright meerkat with striped tail; Sand Rat, chubby golden desert mouse with huge ears; Scorpion, tiny lilac cartoon scorpion with rounded claws and curled tail. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-06.png",
+    "theme": "toy_workshop",
+    "characters": [
+      [
+        "玩具白鼠",
+        "Ratz, white plush toy mouse with blue ears and wind-up key"
+      ],
+      [
+        "玩具黑鼠",
+        "Black Ratz, dark gray plush mouse with pink ears"
+      ],
+      [
+        "玩具蜘蛛",
+        "Trixter, round purple toy spider with yellow joints"
+      ],
+      [
+        "绿玩具蜘蛛",
+        "Green Trixter, mint green toy spider with orange joints"
+      ],
+      [
+        "积木石人",
+        "Block Golem, red yellow blue toy block golem"
+      ],
+      [
+        "积木石人王",
+        "King Block Golem, broad toy block golem with golden crown block"
+      ],
+      [
+        "玩具机器人",
+        "Robo, small blue wind-up robot with friendly square face"
+      ],
+      [
+        "机器人队长",
+        "Master Robo, round red robot with yellow antenna and silver belly"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Ratz, white plush toy mouse with blue ears and wind-up key; Black Ratz, dark gray plush mouse with pink ears; Trixter, round purple toy spider with yellow joints; Green Trixter, mint green toy spider with orange joints. Exact row 2 left to right: Block Golem, red yellow blue toy block golem; King Block Golem, broad toy block golem with golden crown block; Robo, small blue wind-up robot with friendly square face; Master Robo, round red robot with yellow antenna and silver belly. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-07.png",
+    "theme": "orbis_garden",
+    "characters": [
+      [
+        "星光精灵",
+        "Star Pixie, small golden star fairy with tiny wings"
+      ],
+      [
+        "月光精灵",
+        "Lunar Pixie, blue crescent-moon fairy with wings"
+      ],
+      [
+        "日光精灵",
+        "Luster Pixie, orange sun fairy with bright pointed rays"
+      ],
+      [
+        "小石球",
+        "Jr. Sentinel, small round gray levitating stone face"
+      ],
+      [
+        "石球",
+        "Sentinel, large round mossy carved stone face with floating stone ears"
+      ],
+      [
+        "火石球",
+        "Fire Sentinel, red orange glowing levitating stone orb face"
+      ],
+      [
+        "冰石球",
+        "Ice Sentinel, blue icy levitating carved stone orb face"
+      ],
+      [
+        "食人花",
+        "Nependeath, green carnivorous plant with wide pink mouth and leaf feet"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Star Pixie, small golden star fairy with tiny wings; Lunar Pixie, blue crescent-moon fairy with wings; Luster Pixie, orange sun fairy with bright pointed rays; Jr. Sentinel, small round gray levitating stone face. Exact row 2 left to right: Sentinel, large round mossy carved stone face with floating stone ears; Fire Sentinel, red orange glowing levitating stone orb face; Ice Sentinel, blue icy levitating carved stone orb face; Nependeath, green carnivorous plant with wide pink mouth and leaf feet. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-08.png",
+    "theme": "orbis_cats",
+    "characters": [
+      [
+        "黑食人花",
+        "Dark Nependeath, purple carnivorous plant with dark leaves and toothy flower mouth"
+      ],
+      [
+        "小火狮",
+        "Jr. Cellion, small red-orange fluffy kitten with fire tuft"
+      ],
+      [
+        "小黄狮",
+        "Jr. Lioner, small golden kitten with lightning tuft"
+      ],
+      [
+        "小蓝狮",
+        "Jr. Grupin, small blue fluffy kitten with icy tuft"
+      ],
+      [
+        "火狮",
+        "Cellion, large red lion with flame mane"
+      ],
+      [
+        "黄狮",
+        "Lioner, large golden lion with lightning-shaped mane"
+      ],
+      [
+        "蓝狮",
+        "Grupin, large blue lion with icy mane"
+      ],
+      [
+        "黑暗独角兽",
+        "Lucida, small black feline unicorn with purple mane and one horn"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Dark Nependeath, purple carnivorous plant with dark leaves and toothy flower mouth; Jr. Cellion, small red-orange fluffy kitten with fire tuft; Jr. Lioner, small golden kitten with lightning tuft; Jr. Grupin, small blue fluffy kitten with icy tuft. Exact row 2 left to right: Cellion, large red lion with flame mane; Lioner, large golden lion with lightning-shaped mane; Grupin, large blue lion with icy mane; Lucida, small black feline unicorn with purple mane and one horn. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-09.png",
+    "theme": "elnath_snow",
+    "characters": [
+      [
+        "小雪人",
+        "Leatty, tiny white furry snow creature with large eyes"
+      ],
+      [
+        "黑小雪人",
+        "Dark Leatty, tiny dark purple furry creature with icy ears"
+      ],
+      [
+        "幼雪人",
+        "Jr. Yeti, round white baby yeti with small brown horns"
+      ],
+      [
+        "黑幼雪人",
+        "Dark Jr. Yeti, round charcoal baby yeti with pale horns"
+      ],
+      [
+        "雪人",
+        "Yeti, large white furry muscular yeti with horns"
+      ],
+      [
+        "黑雪人",
+        "Dark Yeti, large dark blue furry yeti with long white horns"
+      ],
+      [
+        "企鹅",
+        "Pepe, small black and white penguin with golden beak"
+      ],
+      [
+        "黑企鹅",
+        "Dark Pepe, small dark penguin with purple face and red scarf"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Leatty, tiny white furry snow creature with large eyes; Dark Leatty, tiny dark purple furry creature with icy ears; Jr. Yeti, round white baby yeti with small brown horns; Dark Jr. Yeti, round charcoal baby yeti with pale horns. Exact row 2 left to right: Yeti, large white furry muscular yeti with horns; Dark Yeti, large dark blue furry yeti with long white horns; Pepe, small black and white penguin with golden beak; Dark Pepe, small dark penguin with purple face and red scarf. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-10.png",
+    "theme": "elnath_depths",
+    "characters": [
+      [
+        "灰狼",
+        "Hector, gray shaggy wolf with white chest"
+      ],
+      [
+        "白狼",
+        "White Fang, white arctic wolf with sharp blue eyes"
+      ],
+      [
+        "雪人企鹅",
+        "Yeti and Pepe, white yeti carrying small penguin on its head as one combined creature"
+      ],
+      [
+        "黑雪人企鹅",
+        "Dark Yeti and Pepe, dark furry yeti carrying purple penguin on its head as one combined creature"
+      ],
+      [
+        "火狸",
+        "Fire Raccoon, round orange tanuki with striped tail and tiny leaf on head"
+      ],
+      [
+        "云狐",
+        "Cloud Fox, small white fluffy fox with cloud-shaped tail"
+      ],
+      [
+        "三尾狐",
+        "Samiho, cute cream fox with three distinct fluffy tails"
+      ],
+      [
+        "月兔",
+        "Moon Bunny, white bunny holding a wooden rice-cake mallet and wearing a tiny blue vest"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Hector, gray shaggy wolf with white chest; White Fang, white arctic wolf with sharp blue eyes; Yeti and Pepe, white yeti carrying small penguin on its head as one combined creature; Dark Yeti and Pepe, dark furry yeti carrying purple penguin on its head as one combined creature. Exact row 2 left to right: Fire Raccoon, round orange tanuki with striped tail and tiny leaf on head; Cloud Fox, small white fluffy fox with cloud-shaped tail; Samiho, cute cream fox with three distinct fluffy tails; Moon Bunny, white bunny holding a wooden rice-cake mallet and wearing a tiny blue vest. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  },
+  {
+    "file": "assets/memory/maple-11.png",
+    "theme": "ludibrium_toys",
+    "characters": [
+      [
+        "褐色玩具熊",
+        "Brown Teddy, brown wind-up teddy bear with toy key"
+      ],
+      [
+        "粉色玩具熊",
+        "Pink Teddy, pink plush bear with stitched belly and bow"
+      ],
+      [
+        "玩具熊猫",
+        "Panda Teddy, black and white plush panda toy with stitches"
+      ],
+      [
+        "玩具木马",
+        "Toy Trojan, colorful wooden toy horse with red mane and wheels"
+      ],
+      [
+        "时间幽灵",
+        "Chronos, small round floating white clock ghost holding brass pocket watch"
+      ],
+      [
+        "时间幽灵队长",
+        "Platoon Chronos, blue clock spirit in officer hat with pendulum"
+      ],
+      [
+        "时间幽灵王",
+        "Master Chronos, purple ornate clock ghost with large gold clock face"
+      ],
+      [
+        "积木机器人",
+        "Rombot, chunky red blue yellow toy block robot with square head"
+      ]
+    ],
+    "tool": "built-in image_gen",
+    "prompt": "Use case: stylized-concept. ONE production sprite atlas for a cozy mobile matching game. Exact 4 columns x 2 rows grid, landscape 2:1, transparent RGBA. EIGHT classic MapleStory monsters reimagined as EXTREMELY CUTE CHIBI FRIENDS. Big round heads, plump tiny bodies, soft rounded silhouettes, gentle happy eyes with highlights, tiny smiles, subtle blush cheeks, friendly innocent expressions, NO angry eyebrows, NO scary faces, NO exposed sharp teeth, NO aggressive pose. Keep each monster's signature shape, colors and accessory so it is recognizable and clearly distinguishable at 48px. Charming polished hand-painted 2D fantasy illustration, warm brown clean outlines, soft cel shading. Exact row 1 left to right: Brown Teddy, brown wind-up teddy bear with toy key; Pink Teddy, pink plush bear with stitched belly and bow; Panda Teddy, black and white plush panda toy with stitches; Toy Trojan, colorful wooden toy horse with red mane and wheels. Exact row 2 left to right: Chronos, small round floating white clock ghost holding brass pocket watch; Platoon Chronos, blue clock spirit in officer hat with pendulum; Master Chronos, purple ornate clock ghost with large gold clock face; Rombot, chunky red blue yellow toy block robot with square head. Every full-body sprite centered in equal cell, 15% clear transparent padding on all four sides, consistent character scale, nothing crosses grid cells. NO text, logos, UI, card frames, background scenery, grid lines or ground shadows. Keep actual transparent alpha. These must look lovable and huggable, not combat monsters."
+  }
+]

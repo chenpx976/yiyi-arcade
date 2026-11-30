@@ -12,13 +12,8 @@ var sprites: Array[AtlasTexture] = []
 
 func _ready() -> void:
 	super._ready()
-	var atlas := preload("res://assets/memory/creatures.png")
-	var unit := Vector2(atlas.get_size()) / Vector2(4, 2)
-	for i in range(8):
-		var sprite := AtlasTexture.new()
-		sprite.atlas = atlas
-		sprite.region = Rect2(Vector2(i % 4, i / 4) * unit, unit)
-		sprites.append(sprite)
+	for id in range(MonsterCatalog.NAMES.size()):
+		sprites.append(MonsterCatalog.portrait(id))
 
 func _process(delta: float) -> void:
 	if fly_progress < 1:
@@ -45,7 +40,7 @@ func _draw() -> void:
 		var rect := Rect2(tile.rect.position * size, tile.rect.size * size)
 		draw_style_box(ArcadeUI.style(Color("a8b094"), 9), Rect2(rect.position + Vector2(0, 4), rect.size))
 		draw_style_box(ArcadeUI.style(Color("fff7dd") if rules.available(i) else Color("c5c9b2"), 9, Color("d99b36") if i == hint else Color("d5c89d")), rect)
-		draw_texture_rect(sprites[tile.type], rect.grow(-rect.size.x * 0.08), false, Color.WHITE if rules.available(i) else Color(0.65, 0.7, 0.6))
+		_draw_monster(tile.type, rect.grow(-rect.size.x * 0.08), Color.WHITE if rules.available(i) else Color(0.65, 0.7, 0.6))
 	if hint >= 0 and hint < rules.tiles.size() and not rules.tiles[hint].removed:
 		var hinted: Dictionary = rules.tiles[hint]
 		draw_rect(Rect2(hinted.rect.position * size, hinted.rect.size * size).grow(2), Color("d99b36"), false, 4)
@@ -54,7 +49,7 @@ func _draw() -> void:
 		var rect := Rect2(Vector2(size.x * 0.055 + i * slot * 1.09, size.y * 0.85), Vector2.ONE * slot)
 		draw_style_box(ArcadeUI.style(Color("fff8e5") if rules.tray.size() < 6 else Color("f3d3ba"), 10), rect)
 		if i < rules.tray.size():
-			draw_texture_rect(sprites[rules.tray[i]], rect.grow(-3), false)
+			_draw_monster(rules.tray[i], rect.grow(-3))
 	if fly_progress < 1 and flying >= 0:
 		var t := 1 - pow(1 - fly_progress, 3)
 		var center := fly_from.lerp(fly_to, t) * size
@@ -62,7 +57,7 @@ func _draw() -> void:
 		var edge := size.x * 0.12
 		var rect := Rect2(center - Vector2.ONE * edge / 2, Vector2.ONE * edge)
 		draw_style_box(ArcadeUI.style(Color("fff7dd"), 9), rect)
-		draw_texture_rect(sprites[flying], rect.grow(-3), false)
+		_draw_monster(flying, rect.grow(-3))
 	if flash > 0:
 		text_at("+100  三消！", Vector2(size.x * 0.5, size.y * (0.79 - (1 - flash) * 0.05)), int(size.x * 0.055), Color(0.2, 0.5, 0.3, flash))
 
@@ -71,3 +66,9 @@ func fly(kind: int, origin: Vector2, slot: int) -> void:
 	fly_from = origin
 	fly_to = Vector2(0.055 + slot * 0.116 * 1.09 + 0.058, 0.908)
 	fly_progress = 0
+
+func _draw_monster(id: int, rect: Rect2, tint: Color = Color.WHITE) -> void:
+	var texture := sprites[id]
+	var natural := texture.get_size()
+	var fitted := natural * minf(rect.size.x / natural.x, rect.size.y / natural.y)
+	draw_texture_rect(texture, Rect2(rect.get_center() - fitted * 0.5, fitted), false, tint)

@@ -65,30 +65,6 @@ static func result(game: Control, title: String, detail: String, restart: Callab
 	col.get_child(3).text = "再来一局"
 	return menu
 
-static func request_return(game: Control) -> void:
-	if game.get_tree().paused:
-		return
-	if game is ArcadeGame:
-		game.board.cancel_gesture()
-	elif game is WatermelonGame:
-		game.board.active_touch = -1
-		game.board.pointer_down = false
-	var saved: bool = game is MemoryGame and game.campaign_enabled
-	if saved:
-		game._save_round()
-	var detail := "返回后，可从最近保存的闯关进度继续。" if saved else "返回后，本局将结束。已获得的历史成绩和收藏会保留。"
-	var menu := open(game, "返回游廊？", detail, func(): pass, func(): game.back_requested.emit())
-	menu.name = "ReturnConfirmation"
-	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.get_child(0).text = "返回游廊？"
-	col.get_child(2).text = "继续玩"
-	col.get_child(2).name = "KeepPlaying"
-	col.get_child(3).hide()
-	col.get_child(4).text = "返回游廊" if saved else "结束本局并返回"
-	col.get_child(4).name = "ConfirmReturn"
-	if not saved:
-		ArcadeUI.paint_button(col.get_child(4), Color("f8ece8"), Color("a75042"))
-
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()

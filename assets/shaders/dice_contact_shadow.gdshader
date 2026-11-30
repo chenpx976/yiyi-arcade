@@ -6,6 +6,6 @@ void fragment() {
 	float radius = length(p);
 	float core = 1.0 - smoothstep(0.25, 0.9, radius);
 	float halo = (1.0 - smoothstep(0.65, 1.0, radius));
-	ALBEDO = mix(vec3(0.28, 0.008, 0.015), vec3(0.015, 0.008, 0.01), core);
+	ALBEDO = mix(vec3(0.035, 0.045, 0.04), vec3(0.015, 0.02, 0.018), core);
 	ALPHA = halo * strength;
 }

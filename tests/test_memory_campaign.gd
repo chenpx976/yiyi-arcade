@@ -23,9 +23,7 @@ func test_all_hundred_levels_are_solvable_and_stars_attainable() -> void:
 		assert_int(deck.size()).is_equal(spec.pairs * 2)
 		assert_int(deck.size()).is_between(16, 32)
 		assert_int(spec.pairs).is_less_equal(MemoryCard.NAMES.size())
-		for kind in range(spec.pairs): assert_int(deck.count(kind)).is_equal(2)
 		if id > 1: assert_int(spec.pairs).is_greater_equal(MemoryLevels.level(id - 1).pairs)
-		assert_array(deck).is_equal(MemoryLevels.make_deck(spec))
 		for kind in MemoryLevels.order_for(spec): assert_int(deck.count(kind)).is_equal(2)
 		assert_int(MemoryLevels.stars(spec, spec.pairs, 1, spec.pairs, true)).is_equal(3)
 		assert_int(MemoryLevels.stars(spec, 999, 999, 0, true)).is_equal(1)
@@ -233,7 +231,7 @@ func test_progression_introduces_unique_roles_before_extra_constraints() -> void
 func test_final_stage_all_sixteen_roles_pair_and_unlock() -> void:
 	var game := await _game(98)
 	assert_int(game.deck.size()).is_equal(32)
-	assert_int(MemoryCard.portrait_regions.size()).is_equal(16)
+	assert_int(MemoryCard.portrait_regions.size()).is_equal(MonsterCatalog.NAMES.size())
 	for kind in MemoryLevels.order_for(game.spec):
 		await _pair(game, kind)
 	assert_int(game.matched.size()).is_equal(32)
@@ -241,3 +239,63 @@ func test_final_stage_all_sixteen_roles_pair_and_unlock() -> void:
 	assert_bool(game.round_over).is_true()
 	assert_int(game.journey.unlocked_level()).is_equal(99)
 	game.free()
+
+func test_restart_shuffles_and_immediate_exit_resumes_new_round() -> void:
+	var game := await _game()
+	await _pair(game, game.deck[0])
+	var layouts := [game.deck.duplicate()]
+	for attempt in range(4):
+		game.restart()
+		if not game.deck in layouts: layouts.append(game.deck.duplicate())
+	assert_int(layouts.size()).is_greater(1)
+	assert_array(game.matched).is_empty()
+	assert_int(game.moves).is_equal(0)
+	var latest := game.deck.duplicate()
+	game.free()
+	var resumed := await _game()
+	assert_array(resumed.deck).is_equal(latest)
+	assert_array(resumed.matched).is_empty()
+	assert_int(resumed.moves).is_equal(0)
+	resumed.free()
+
+func test_legacy_layout_resumes_and_invalid_card_contents_are_rejected() -> void:
+	var spec := MemoryLevels.level(1)
+	var legacy: Array[int] = []
+	for kind in MemoryLevels.order_for(spec):
+		legacy.append(kind)
+		legacy.append(kind)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 4702100 + spec.id * 7919
+	for i in range(legacy.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var value := legacy[i]
+		legacy[i] = legacy[j]
+		legacy[j] = value
+	var snapshot := {"level": 1, "deck": legacy, "matched": [], "moves": 0, "elapsed": 0.0, "score": 0, "combo": 0, "best_combo": 0}
+	var store := MemoryCampaignStore.new()
+	store.save_round(snapshot)
+	var game := await _game()
+	assert_array(game.deck).is_equal(legacy)
+	game.free()
+	for invalid_kind in [-1, spec.pairs, "0", 0.0, (legacy[0] + 1) % spec.pairs]:
+		var invalid: Array = []
+		invalid.assign(legacy)
+		invalid[0] = invalid_kind
+		snapshot.deck = invalid
+		store.save_round(snapshot)
+		assert_dict(store.saved_round()).is_empty()
+
+func test_ordered_round_resumes_the_same_monsters_and_target() -> void:
+	var game := await _game(43)
+	var order := MemoryLevels.order_for(game.spec)
+	await _pair(game, order[0])
+	var deck := game.deck.duplicate()
+	game.free()
+	var resumed := await _game()
+	assert_int(resumed.level_id).is_equal(43)
+	assert_array(resumed.deck).is_equal(deck)
+	assert_array(MemoryLevels.order_for(resumed.spec)).is_equal(order)
+	assert_int(resumed.matched.size()).is_equal(2)
+	await _pair(resumed, order[1])
+	assert_int(resumed.matched.size()).is_equal(4)
+	resumed.free()

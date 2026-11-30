@@ -1,11 +1,11 @@
 class_name MemoryCard
 extends Button
 
-const ATLAS = preload("res://assets/memory/creatures.png")
-const ATLASES := [ATLAS, preload("res://assets/memory/creatures-expansion.png")]
-const NAMES := ["蘑菇仔", "芽芽冻", "小夜翼", "花花猪", "慢慢螺", "咕咕博士", "雪球怪", "橡果精", "枫叶狐", "莓莓兔", "苹果刺", "荷叶蛙", "蜜糖蜂", "枝角鹿", "青壳龟", "星袋狸"]
+const ATLAS = MonsterCatalog.ATLASES[0]
+const ATLASES = MonsterCatalog.ATLASES
+const NAMES = MonsterCatalog.NAMES
 var back_color := Color("327773")
-static var portrait_regions: Array[Rect2] = []
+const portrait_regions = MonsterCatalog.REGIONS
 var chapter := 0
 var sealed := false
 var creature := 0
@@ -36,14 +36,6 @@ var shine := -1.0:
 		queue_redraw()
 
 func _ready() -> void:
-	if portrait_regions.is_empty():
-		for texture in ATLASES:
-			var atlas_image: Image = texture.get_image()
-			var unit := atlas_image.get_size() / Vector2i(4, 2)
-			for index in range(8):
-				var origin := Vector2i(index % 4, index / 4) * unit
-				var used := atlas_image.get_region(Rect2i(origin, unit)).get_used_rect()
-				portrait_regions.append(Rect2(origin + used.position, used.size))
 	text = ""
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:

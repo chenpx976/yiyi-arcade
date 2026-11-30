@@ -25,8 +25,8 @@ func _ready() -> void:
 	physics.invalid_roll.connect(func(reason: String): invalid_roll.emit(reason))
 	physics.impact.connect(func(strength: float): impact.emit(strength))
 	camera = Camera3D.new()
-	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
-	camera.size = 8.2
+	camera.projection = Camera3D.PROJECTION_PERSPECTIVE
+	camera.fov = 38.0
 	camera.position = Vector3(0, 14, 7)
 	camera.current = true
 	physics.add_child(camera)
@@ -83,25 +83,41 @@ static func _studio_reflections() -> ImageTexture:
 			image.set_pixel(x, y, base + Color(1.8, 1.65, 1.4) * panel + Color(1.0, 1.2, 1.5) * strip)
 	return ImageTexture.create_from_image(image)
 
+func _process(_delta: float) -> void:
+	if is_visible_in_tree():
+		_sync_resolution()
+
+func _sync_resolution() -> void:
+	if is_instance_valid(scene_view):
+		var desired := DeviceLayout.render_size(self, size)
+		if scene_view.size != desired:
+			scene_view.size = desired
+
 func _resize_scene() -> void:
 	if is_instance_valid(scene_view):
-		var resolution_scale := minf(1.5, 1536.0 / maxf(size.x, size.y))
-		scene_view.size = Vector2i(size * resolution_scale).max(Vector2i(1, 1))
-		var long_ratio := maxf(size.x, size.y) / maxf(1, minf(size.x, size.y))
-		var elevation := clampf(6.2 * long_ratio / 9.6, 0.58, 0.97)
-		camera.position = Vector3(0, 14, 14 * sqrt(1 - elevation * elevation) / elevation)
-		camera.look_at(Vector3(0, 0.2, 0))
-		if get_viewport_rect().size.x > get_viewport_rect().size.y:
-			camera.rotate_object_local(Vector3.FORWARD, PI * 0.5)
-		# Fit the actual tray corners, without stretching the 3D image.
-		camera.size = 10
-		var extent := Vector2.ZERO
-		for x in [-3.1, 3.1]:
-			for y in [0.0, 0.6]:
-				for z in [-4.8, 4.8]:
-					var point := camera.unproject_position(Vector3(x, y, z))
-					extent = extent.max((point / Vector2(scene_view.size) - Vector2.ONE * 0.5).abs() * 2)
-		camera.size *= maxf(extent.x, extent.y) / 0.95
+		_sync_resolution()
+		# Keep the tabletop angle fixed. Resize changes camera distance, not perspective.
+		var target := Vector3(0, 0.2, 0)
+		var direction := Vector3(1.4, 11, 9).normalized()
+		var near_distance := 7.0
+		var far_distance := 60.0
+		for iteration in range(20):
+			var distance := (near_distance + far_distance) * 0.5
+			camera.position = target + direction * distance
+			camera.look_at(target)
+			if get_viewport_rect().size.x > get_viewport_rect().size.y:
+				camera.rotate_object_local(Vector3.FORWARD, PI * 0.5)
+			var extent := Vector2.ZERO
+			for x in [-3.1, 3.1]:
+				for y in [0.0, 0.6]:
+					for z in [-4.8, 4.8]:
+						var point := camera.unproject_position(Vector3(x, y, z))
+						extent = extent.max((point / Vector2(scene_view.size) - Vector2.ONE * 0.5).abs() * 2)
+			if maxf(extent.x, extent.y) > 0.94:
+				near_distance = distance
+			else:
+				far_distance = distance
+		camera.position = target + direction * far_distance
 
 func reset_dice(count: int) -> void:
 	physics.reset(count)

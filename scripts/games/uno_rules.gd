@@ -1,11 +1,16 @@
 class_name UnoRules
 extends RefCounted
 
-const PLAYER_NAMES := ["你", "小橘", "小绿"]
+const PLAYER_NAMES := ["你", "小橘", "小绿", "小蓝"]
+const PLAYER_COUNT := 4
+enum Difficulty { EASY, MEDIUM, HARD }
+const DIFFICULTY_NAMES := ["简单", "中等", "困难"]
+var difficulty: Difficulty = Difficulty.MEDIUM
+
 const COLOR_NAMES := ["红色", "黄色", "绿色", "蓝色"]
 var deck: Array[Dictionary] = []
 var discard: Array[Dictionary] = []
-var hands: Array = [[], [], []]
+var hands: Array = [[], [], [], []]
 var turn := 0
 var direction := 1
 var current_color := 0
@@ -20,7 +25,7 @@ var uno_declared := false
 func start() -> void:
 	deck.clear()
 	discard.clear()
-	hands = [[], [], []]
+	hands = [[], [], [], []]
 	turn = 0
 	direction = 1
 	winner = -1
@@ -36,7 +41,7 @@ func start() -> void:
 		for value in ["wild", "+4"]:
 			deck.append({"color": -1, "value": value})
 	deck.shuffle()
-	for player in range(3):
+	for player in range(PLAYER_COUNT):
 		for _i in range(7):
 			_draw_one(player)
 	# Start on a number so the first turn never has a hidden action effect.
@@ -79,7 +84,7 @@ func play(index: int, chosen_color: int = -1) -> bool:
 		"reverse": direction *= -1
 		"skip": steps = 2
 		"+2", "+4":
-			var target := posmod(player + direction, 3)
+			var target := posmod(player + direction, PLAYER_COUNT)
 			var count := 2 if card.value == "+2" else 4
 			for _i in range(count):
 				_draw_one(target)
@@ -112,7 +117,7 @@ func draw_turn() -> void:
 	else:
 		empty_draws += 1
 		status = "牌堆暂时为空，本轮跳过。"
-		if empty_draws >= 3:
+		if empty_draws >= PLAYER_COUNT:
 			winner = -2
 			status = "没有可用的牌了，本局平局。"
 	_advance()
@@ -124,7 +129,7 @@ func pass_drawn() -> void:
 	_advance()
 
 func _advance(steps: int = 1) -> void:
-	turn = posmod(turn + direction * steps, 3)
+	turn = posmod(turn + direction * steps, PLAYER_COUNT)
 	drawn_index = -1
 
 func _draw_one(player: int) -> bool:
@@ -146,11 +151,13 @@ func ai_step() -> void:
 		return
 	var pick := -1
 	var best := -INF
-	var next_player := posmod(turn + direction, 3)
-	var previous_player := posmod(turn - direction, 3)
+	var legal: Array[int] = []
+	var next_player := posmod(turn + direction, PLAYER_COUNT)
+	var previous_player := posmod(turn - direction, PLAYER_COUNT)
 	for index in range(hands[turn].size()):
 		if not can_play(index):
 			continue
+		legal.append(index)
 		var card: Dictionary = hands[turn][index]
 		# Uses only own cards and public opponent counts, never hidden hands.
 		var rating := float(card_points(card)) * 0.25
@@ -160,15 +167,17 @@ func ai_step() -> void:
 			for other in hands[turn]:
 				if other.color == card.color:
 					rating += 3.0
-		if hands[next_player].size() <= 2 and card.value in ["skip", "+2", "+4"]:
+		if difficulty == Difficulty.HARD and hands[next_player].size() <= 2 and card.value in ["skip", "+2", "+4"]:
 			rating += 45.0
-		if card.value == "reverse":
+		if difficulty == Difficulty.HARD and card.value == "reverse":
 			rating += 30.0 if hands[next_player].size() < hands[previous_player].size() else -5.0
 		if rating > best:
 			best = rating
 			pick = index
+	if difficulty == Difficulty.EASY and not legal.is_empty():
+		pick = legal.pick_random()
 	if pick >= 0:
-		play(pick, preferred_color(turn))
+		play(pick, randi_range(0, 3) if difficulty == Difficulty.EASY else preferred_color(turn))
 	elif drawn_index >= 0:
 		pass_drawn()
 	else:
@@ -225,7 +234,7 @@ func round_points() -> int:
 	if winner < 0:
 		return 0
 	var total := 0
-	for player in range(3):
+	for player in range(PLAYER_COUNT):
 		if player != winner:
 			for card in hands[player]:
 				total += card_points(card)

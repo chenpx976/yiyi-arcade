@@ -9,6 +9,7 @@ func _game(dimensions: Vector2i) -> UnoGame:
 	game.theme = ArcadeUI.make_theme()
 	game.size = Vector2(dimensions)
 	viewport.add_child(game)
+	game.restart()
 	await _settle()
 	return game
 
@@ -44,3 +45,80 @@ func test_phone_actions_fit_normal_and_wild_color_selection() -> void:
 				game._pass()
 				assert_int(game.selected_wild).is_equal(-1)
 				assert_int(game.rules.hands[0].size()).is_equal(2)
+
+func test_setup_defaults_to_medium_and_requires_start() -> void:
+	var game := auto_free(UnoGame.new()) as UnoGame
+	game.size = Vector2(320, 568)
+	add_child(game)
+	await _settle()
+	assert_bool(game.choosing_difficulty).is_true()
+	assert_int(game.rules.difficulty).is_equal(UnoRules.Difficulty.MEDIUM)
+	var before: Array = game.rules.hands[0].duplicate(true)
+	game._draw_card()
+	game._play(0)
+	assert_array(game.rules.hands[0]).is_equal(before)
+	game.rules.turn = 1
+	game._process(10)
+	assert_int(game.rules.turn).is_equal(1)
+	game.difficulty_buttons[2].pressed.emit()
+	game.setup_panel.find_child("StartUno", true, false).pressed.emit()
+	await _settle()
+	assert_bool(game.choosing_difficulty).is_false()
+	assert_int(game.rules.difficulty).is_equal(UnoRules.Difficulty.HARD)
+	assert_int(game.rules.hands.size()).is_equal(4)
+	for hand in game.rules.hands: assert_int(hand.size()).is_equal(7)
+	for player in [1, 2, 3]:
+		assert_object(game.table_content.find_child("Seat%d" % player, true, false)).is_not_null()
+	game.show_setup()
+	assert_bool(game.choosing_difficulty).is_true()
+	assert_int(game.rules.difficulty).is_equal(UnoRules.Difficulty.HARD)
+
+func test_four_player_wrap_penalty_scoring_and_stalemate() -> void:
+	var rules := UnoRules.new()
+	rules.start()
+	assert_int(rules.deck.size()).is_equal(79)
+	rules.turn = 3
+	rules.current_color = 0
+	rules.hands[3] = [{"color":0,"value":"+2"}, {"color":1,"value":"9"}]
+	var before: int = rules.hands[0].size()
+	rules.play(0)
+	assert_int(rules.hands[0].size()).is_equal(before + 2)
+	assert_int(rules.turn).is_equal(1)
+	rules.hands = [[{"color":0,"value":"1"}], [{"color":0,"value":"2"}], [], [{"color":-1,"value":"wild"}]]
+	rules.winner = 2
+	assert_int(rules.round_points()).is_equal(53)
+	rules.winner = -1
+	rules.deck.clear()
+	rules.discard = [{"color":0,"value":"5"}]
+	for i in range(3): rules.draw_turn()
+	assert_int(rules.winner).is_equal(-1)
+	rules.draw_turn()
+	assert_int(rules.winner).is_equal(-2)
+
+func test_all_difficulties_finish_and_conserve_cards() -> void:
+	for level in range(3):
+		for game_seed in range(10):
+			seed(game_seed)
+			var rules := UnoRules.new()
+			rules.difficulty = level as UnoRules.Difficulty
+			rules.start()
+			var steps := 0
+			while rules.winner == -1 and steps < 2000:
+				rules.ai_step()
+				steps += 1
+				var count := rules.deck.size() + rules.discard.size()
+				for hand in rules.hands: count += hand.size()
+				assert_int(count).is_equal(108)
+			assert_int(rules.winner).is_not_equal(-1)
+
+func test_hard_interrupts_while_medium_manages_own_colors() -> void:
+	for level in [UnoRules.Difficulty.MEDIUM, UnoRules.Difficulty.HARD]:
+		var rules := UnoRules.new()
+		rules.start()
+		rules.difficulty = level
+		rules.current_color = 0
+		rules.discard = [{"color":0,"value":"skip"}]
+		rules.hands[0] = [{"color":0,"value":"9"},{"color":1,"value":"skip"},{"color":0,"value":"8"},{"color":0,"value":"7"}]
+		rules.hands[1] = [{"color":2,"value":"4"}]
+		rules.ai_step()
+		assert_str(rules.discard.back().value).is_equal("skip" if level == UnoRules.Difficulty.HARD else "9")

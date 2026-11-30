@@ -35,6 +35,7 @@ func test_browser_navigation_clears_old_menu_pause_ownership() -> void:
 	var app: Control = load("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.apply_game_route("uno")
+	app.screen.restart()
 	app.screen.pause_game()
 	assert_bool(get_tree().paused).is_true()
 	app.apply_game_route("dice")

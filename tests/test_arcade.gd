@@ -33,7 +33,9 @@ func test_memory_pairs_win_and_duplicate_click_is_ignored() -> void:
 	assert_int(game.moves).is_equal(0)
 	game.restart()
 	await get_tree().create_timer(0.82).timeout
-	for value in range(8):
+	var kinds := {}
+	for value in game.deck: kinds[value] = true
+	for value in kinds:
 		for i in range(16):
 			if game.deck[i] == value:
 				game.flip(i)
@@ -122,7 +124,7 @@ func test_uno_reverse_skip_and_penalty_turns() -> void:
 		var rules := _rules_with_hand([{"color": color, "value": value}, {"color": 1, "value": "9"}])
 		var before: int = rules.hands[1].size()
 		assert_bool(rules.play(0, 1)).is_true()
-		assert_int(rules.turn).is_equal(2)
+		assert_int(rules.turn).is_equal(3 if value == "reverse" else 2)
 		if value == "reverse":
 			assert_int(rules.direction).is_equal(-1)
 		if value in ["+2", "+4"]:

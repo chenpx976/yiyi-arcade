@@ -65,7 +65,15 @@ func saved_round() -> Dictionary:
 	var spec := MemoryLevels.level(id)
 	var deck: Variant = raw.get("deck", [])
 	if not deck is Array or deck.size() != spec.pairs * 2: return {}
-	if deck != MemoryLevels.make_deck(spec): return {}
+	# Validate card contents, not positions: both old fixed and new shuffled rounds
+	# contain exactly two of each selected role.
+	var counts := {}
+	for kind in deck:
+		if not kind is int or kind < 0 or kind >= MonsterCatalog.NAMES.size(): return {}
+		counts[kind] = counts.get(kind, 0) + 1
+	if counts.size() != spec.pairs: return {}
+	for amount in counts.values():
+		if amount != 2: return {}
 	var matched: Variant = raw.get("matched", [])
 	if not matched is Array or matched.size() % 2 != 0 or matched.size() >= deck.size(): return {}
 	var seen := {}

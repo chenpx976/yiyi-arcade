@@ -88,13 +88,17 @@ func restart() -> void:
 	combo = 0
 	best_combo = 0
 	modal = null
-	for value in range(pair_count):
-		deck.append(value)
-		deck.append(value)
-	deck.shuffle()
+	if not campaign_enabled:
+		for value in MonsterCatalog.sample(pair_count):
+			deck.append(value)
+			deck.append(value)
+		deck.shuffle()
 	if campaign_enabled:
-		deck = MemoryLevels.make_deck(spec)
-		if not resume_data.is_empty():
+		if resume_data.is_empty():
+			deck = MemoryLevels.make_deck(spec)
+		else:
+			deck.assign(resume_data.deck)
+			MemoryLevels.set_round_roles(spec, deck)
 			matched.assign(resume_data.matched)
 			moves = resume_data.moves
 			elapsed = resume_data.elapsed
@@ -104,6 +108,8 @@ func restart() -> void:
 			preview_done = resume_data.get("preview_done", false)
 			started = elapsed > 0 or moves > 0
 			resume_data = {}
+		# Persist the new layout before dealing/preview, including immediate exits.
+		journey.save_round(_round_snapshot())
 	_build_ui()
 	for i in range(cards.size()):
 		cards[i].deal(i * 0.025)
@@ -137,6 +143,7 @@ func _build_ui() -> void:
 	var background := TextureRect.new()
 	background.texture = preload("res://assets/memory/forest.png")
 	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -587,9 +594,12 @@ func _objective() -> String:
 	if spec.move_limit > 0: target += " · 剩余 %d 次" % maxi(0, spec.move_limit - moves)
 	return target
 
+func _round_snapshot() -> Dictionary:
+	return {"level": level_id, "deck": deck.duplicate(), "matched": matched.duplicate(), "moves": moves, "elapsed": elapsed, "score": score, "combo": combo, "best_combo": best_combo, "preview_done": preview_done}
+
 func _save_round() -> void:
 	if not campaign_enabled or journey == null or round_over or locked or matched.size() == deck.size(): return
-	journey.save_round({"level": level_id, "deck": deck.duplicate(), "matched": matched.duplicate(), "moves": moves, "elapsed": elapsed, "score": score, "combo": combo, "best_combo": best_combo, "preview_done": preview_done})
+	journey.save_round(_round_snapshot())
 	if journey.last_error != OK and is_instance_valid(message): message.text = "进度保存失败，请检查设备存储空间。"
 
 func _exit_tree() -> void:

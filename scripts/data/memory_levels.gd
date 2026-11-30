@@ -64,28 +64,36 @@ static func level(id: int) -> Dictionary:
 		"three_moves": three_moves, "two_moves": maxi(three_moves + 2, pairs * 2 + (pairs if ordered else 2)),
 		"three_seconds": pairs * 6 if sprint else 0, "two_seconds": pairs * 8 if sprint else 0,
 		"three_combo": combo, "two_combo": 2 if combo > 0 else 0,
-		"color": COLORS[chapter], "seed": 4702100 + id * 7919
+		"color": COLORS[chapter]
 	}
 
 static func make_deck(spec: Dictionary) -> Array[int]:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = spec.seed
 	var values: Array[int] = []
-	for i in range(spec.pairs):
-		var kind: int = (i + spec.id - 1) % int(spec.pairs)
+	for kind in MonsterCatalog.sample(spec.pairs):
 		values.append(kind)
 		values.append(kind)
-	for i in range(values.size() - 1, 0, -1):
-		var j := rng.randi_range(0, i)
-		var value := values[i]
-		values[i] = values[j]
-		values[j] = value
+	values.shuffle()
+	set_round_roles(spec, values)
 	return values
+
+static func set_round_roles(spec: Dictionary, deck: Array[int]) -> void:
+	var roles: Array[int] = []
+	for kind in deck:
+		if not kind in roles: roles.append(kind)
+	roles.sort()
+	var ordered: Array[int] = []
+	for i in range(roles.size()):
+		ordered.append(roles[(i + spec.id - 1) % roles.size()])
+	spec["roles"] = ordered
 
 static func order_for(spec: Dictionary) -> Array[int]:
 	var result: Array[int] = []
-	for i in range(spec.pairs):
-		result.append((i + spec.id - 1) % int(spec.pairs))
+	if spec.has("roles"):
+		result.assign(spec.roles)
+	else:
+		# Legacy round order, also used before a new round is dealt.
+		for i in range(spec.pairs):
+			result.append((i + spec.id - 1) % int(spec.pairs))
 	return result
 
 static func stars(spec: Dictionary, moves: int, seconds: float, combo: int, won: bool) -> int:
@@ -108,7 +116,7 @@ static func star_target(spec: Dictionary, rank: int) -> String:
 	return "★".repeat(rank) + " " + "、".join(parts)
 
 static func description(spec: Dictionary) -> String:
-	var parts: Array[String] = ["%d 种角色 · %d 张牌，每种角色恰好两张。" % [spec.pairs, spec.pairs * 2]]
+	var parts: Array[String] = ["从 %d 种伙伴中选出 %d 种 · %d 张牌，每种角色恰好两张。重开会更换伙伴和位置，续玩保留原局。" % [MonsterCatalog.NAMES.size(), spec.pairs, spec.pairs * 2]]
 	if spec.preview > 0: parts.append("开局可观察 %.1f 秒，预览不计时。" % spec.preview)
 	if spec.ordered: parts.append("按提示名单依次配对；顺序不符也计一次尝试。")
 	if spec.seal_after > 0: parts.append("先找到 %d 对伙伴，金叶封印卡才会解锁。" % spec.seal_after)

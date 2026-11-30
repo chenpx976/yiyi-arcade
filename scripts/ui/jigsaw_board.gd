@@ -11,6 +11,10 @@ var flash := 0.0
 var animation := 0.0
 var origins: Dictionary = {}
 
+func _ready() -> void:
+	super._ready()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
 func target_rect() -> Rect2:
 	return Rect2(Vector2(size.x * 0.04, size.x * 0.26), Vector2.ONE * size.x * 0.92)
 

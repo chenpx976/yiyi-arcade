@@ -164,7 +164,7 @@ static func navigation_button(symbol: String, hint: String, callback: Callable) 
 		control.add_theme_stylebox_override(state, box)
 	return control
 
-static func navigation_bar(title: String, back: Callable, action: Callable, action_symbol: String = "pause") -> HBoxContainer:
+static func navigation_bar(title: String, back: Callable, action: Callable, action_symbol: String = "more") -> HBoxContainer:
 	var bar := row(12)
 	bar.name = "NavigationBar"
 	bar.custom_minimum_size.y = 44
@@ -177,14 +177,14 @@ static func navigation_bar(title: String, back: Callable, action: Callable, acti
 	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	caption.clip_text = true
 	bar.add_child(expand(caption))
-	var trailing := navigation_button(action_symbol, "暂停与设置", action)
-	trailing.name = "PauseGame"
+	var trailing := navigation_button(action_symbol, "更多操作", action)
+	trailing.name = "MoreActions"
 	bar.add_child(trailing)
 	return bar
 
 static func play_heading(parent: Node, title: String, pause: Callable) -> HBoxContainer:
 	var game := parent.get_parent().get_parent().get_parent() as Control
-	var bar := navigation_bar(title, func(): GameMenu.request_return(game), pause)
+	var bar := navigation_bar(title, func(): game.back_requested.emit(), pause)
 	# Keep the content index used by responsive game layouts, while pinning navigation.
 	var placeholder := Control.new()
 	placeholder.name = "NavigationPlaceholder"

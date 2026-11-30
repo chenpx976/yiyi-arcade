@@ -35,7 +35,6 @@ func _ready() -> void:
 	if get_viewport() is Window:
 		get_window().size_changed.connect(_adapt_canvas)
 		_adapt_canvas()
-	get_tree().quit_on_go_back = false
 	resized.connect(_update_safe_area)
 	_update_safe_area()
 	store.load_data()
@@ -114,27 +113,6 @@ func apply_safe_area(safe: Rect2i, pixels: Vector2i) -> void:
 	var insets := DeviceLayout.safe_insets(safe, pixels, get_viewport_rect().size)
 	for i in range(4):
 		safe_frame.add_theme_constant_override("margin_" + ["left", "top", "right", "bottom"][i], insets[i])
-
-func _request_back() -> void:
-	if not is_instance_valid(screen) or screen is ScrollContainer:
-		return
-	for child in screen.get_children():
-		if child is GameMenu:
-			child.close()
-			return
-	GameMenu.request_return(screen)
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if screen is ScrollContainer:
-			get_tree().quit()
-		else:
-			_request_back()
-
-func _unhandled_key_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and not screen is ScrollContainer:
-		get_viewport().set_input_as_handled()
-		_request_back()
 
 func show_home() -> void:
 	current_game_id = ""

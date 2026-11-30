@@ -13,7 +13,7 @@ func run() -> void:
 	game._set_count(3)
 	if "--opaque" in OS.get_cmdline_user_args():
 		for body in game.board.physics.bodies:
-			body.get_child(1).get_node("RubyShell").material_override = StandardMaterial3D.new()
+			body.get_child(1).get_node("DiceShell").material_override = StandardMaterial3D.new()
 	await create_timer(2).timeout
 	game.roll()
 	for sample in range(6):

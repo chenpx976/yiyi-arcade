@@ -31,10 +31,11 @@ func start(next_level: int = 1) -> void:
 			for x in range(n):
 				var position := Vector2(0.1, 0.03) + (Vector2(x, y) + Vector2.ONE * layer * 0.5) * unit
 				tiles.append({"rect": Rect2(position, Vector2.ONE * unit * 0.94), "layer": layer, "type": 0, "removed": false})
+	var roster := MonsterCatalog.sample(5 if level == 1 else 8)
 	var types: Array[int] = []
 	for group in range(tiles.size() / 3):
 		for _i in range(3):
-			types.append(group % (5 if level == 1 else 8))
+			types.append(roster[group % roster.size()])
 	assign_solvable(types)
 
 func available(index: int) -> bool:

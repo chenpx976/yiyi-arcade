@@ -34,9 +34,9 @@ func _draw() -> void:
 		total += value
 		var edge := 28.0 if size.x < 300 else 38.0
 		var rect := Rect2(14 + i * (edge + 10), 64 - edge, edge, edge)
-		draw_style_box(ArcadeUI.style(Color("a61932"), 8), rect)
+		draw_style_box(ArcadeUI.style(Color("e8e7e2"), 8), rect)
 		for pip in DiceBoard.pips(value):
-			draw_circle(rect.get_center() + pip * rect.size.x * 0.23, 2.3 if size.x < 300 else 2.7, Color("fff9ed"))
+			draw_circle(rect.get_center() + pip * rect.size.x * 0.23, 2.3 if size.x < 300 else 2.7, Color("26322f"))
 	draw_string(font, Vector2(16, 19), "本次点数", HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("788579"))
 	var result := "合计  %d" % total
 	var font_size := 20 if size.x < 300 else 27

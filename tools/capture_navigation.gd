@@ -9,15 +9,15 @@ func capture() -> void:
 	root.add_child(app)
 	for dimensions in [Vector2i(320, 568), Vector2i(390, 844), Vector2i(834, 1194), Vector2i(1194, 834)]:
 		root.size = dimensions
-		for id in ["home", "uno", "memory", "ludo", "return"]:
+		for id in ["home", "uno", "memory", "ludo", "more"]:
 			if id == "home": app.show_home()
-			elif id == "return": GameMenu.request_return(app.screen)
+			elif id == "more": app.screen.get_node("NavigationSurface/NavigationBar/MoreActions").pressed.emit()
 			else: app.open_game(id)
 			await create_timer(0.25).timeout
 			await RenderingServer.frame_post_draw
 			root.get_texture().get_image().save_png("/tmp/yiyi-navigation-%dx%d-%s.png" % [dimensions.x, dimensions.y, id])
-			if id == "return":
-				app.screen.get_node("ReturnConfirmation").close()
+			if id == "more":
+				(app.screen.get_child(app.screen.get_child_count() - 1) as GameMenu).close()
 				await process_frame
 	app.queue_free()
 	await process_frame

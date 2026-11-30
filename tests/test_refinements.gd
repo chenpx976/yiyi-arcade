@@ -43,13 +43,14 @@ func test_uno_declare_and_catch_do_not_steal_turn() -> void:
 func test_uno_ai_blocks_nearly_finished_opponent() -> void:
 	var rules := UnoRules.new()
 	rules.start()
+	rules.difficulty = UnoRules.Difficulty.HARD
 	rules.turn = 1
 	rules.current_color = 0
 	rules.hands[1] = [{"color": 0, "value": "3"}, {"color": 0, "value": "skip"}]
 	rules.hands[2] = [{"color": 1, "value": "5"}]
 	rules.ai_step()
 	assert_str(rules.discard.back().value).is_equal("skip")
-	assert_int(rules.turn).is_equal(0)
+	assert_int(rules.turn).is_equal(3)
 
 func test_memory_modes_and_timeout_cancel_pending_resolution() -> void:
 	var game := auto_free(MemoryGame.new()) as MemoryGame

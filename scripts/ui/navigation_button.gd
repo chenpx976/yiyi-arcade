@@ -10,6 +10,9 @@ func _draw() -> void:
 	match symbol:
 		"back":
 			draw_polyline(PackedVector2Array([c + Vector2(4, -8), c + Vector2(-4, 0), c + Vector2(4, 8)]), ink, 2.4, true)
+		"more":
+			for x in [-7, 0, 7]:
+				draw_circle(c + Vector2(x, 0), 2, ink)
 		"pause":
 			for x in [-4, 4]:
 				draw_line(c + Vector2(x, -7), c + Vector2(x, 7), ink, 2.8, true)

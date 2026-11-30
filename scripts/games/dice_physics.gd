@@ -142,7 +142,7 @@ func reset(count: int) -> void:
 		model.scale = Vector3.ONE * EDGE
 		body.add_child(model)
 		body.position = Vector3((i - (count - 1) * 0.5) * 1.55, EDGE * 0.5 + 0.005, 0)
-		body.quaternion = Quaternion(Vector3.BACK, Vector3.UP)
+		body.quaternion = Quaternion(Vector3.UP, deg_to_rad(18 - i * 12)) * Quaternion(Vector3.BACK, Vector3.UP)
 		add_child(body)
 		body.body_entered.connect(_contact.bind(body))
 		bodies.append(body)

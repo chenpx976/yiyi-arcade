@@ -7,6 +7,7 @@ func capture() -> void:
 	root.add_child(app)
 	app.open_game("uno")
 	var game: UnoGame = app.screen
+	game.restart()
 	game.rules.discard = [{"color":0,"value":"5"}]
 	for dimensions in [Vector2i(440,956), Vector2i(440,780), Vector2i(320,568)]:
 		root.size = dimensions
