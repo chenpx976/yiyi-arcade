@@ -132,3 +132,5 @@ python3 -m http.server 8000 --directory builds/web
 已增加 iOS 导出预设和 `python3 tools/export_ios.py`。安装与真机检查步骤见 [iOS 试玩说明](docs/ios-playtest.md)。导出的未签名 Xcode 工程需要选择自己的 Apple Team 并连接设备后才能安装。
 
 32 张牌辨识度优化：手机密集牌阵统计栏采用紧凑单行、保留 44 点导航按钮与原有牌缝，减薄棋盘内衬和小卡阴影；320×548 可用安全区中卡片为 67×49.25，角色可用高度由约 35.25 提升至 44.25。小卡角色完整等比显示，大卡保留名称与装饰。五尺寸原生渲染见 `docs/screenshots/memory-readable-*.png`，可用 `tools/capture_memory_readability.gd` 复现，使用独立存档。
+
+Web 加载页模板位于 `web/loading.html`：内联矢量插画、真实下载进度、初始化状态和失败重试，支持减少动画偏好。导出后运行 `node tools/test_web_loading.cjs` 检查加载状态与错误处理；GitHub Actions 会自动执行该检查。

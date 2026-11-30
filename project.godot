@@ -11,6 +11,8 @@ config_version=5
 [application]
 
 config/name="一一游廊"
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.969, 0.969, 0.945, 1)
 config/icon="res://assets/app_icon.svg"
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")

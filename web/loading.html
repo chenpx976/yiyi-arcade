@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f7f1">
+<title>$GODOT_PROJECT_NAME</title>
+$GODOT_HEAD_INCLUDE
+<style>
+:root{color-scheme:light;--paper:#f7f7f1;--ink:#203d35;--green:#26765b;--muted:#77867d}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:var(--paper)}body{font-family:ui-rounded,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);overflow:hidden}#canvas{display:block;width:100%;height:100%;outline:none;touch-action:none}#loading{position:fixed;inset:0;z-index:10;background:var(--paper);overflow:auto;display:flex;flex-direction:column;padding:max(24px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(24px,env(safe-area-inset-left))}.brand{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;letter-spacing:2px}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--green);color:var(--paper);font-size:17px}.scene{width:min(100%,360px);margin:auto;text-align:center;padding:24px 0}.eyebrow{font-size:10px;letter-spacing:4px;color:var(--green);margin:18px 0 12px}.art{display:block;width:230px;max-width:72%;height:auto;margin:0 auto}h1{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:500;font-size:34px;letter-spacing:5px;margin:0 0 16px}.subtitle{font-size:14px;line-height:1.8;color:var(--muted);margin:0 0 35px}.loading-row{display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:12px;gap:12px}#amount{font-variant-numeric:tabular-nums;color:var(--green)}progress{display:block;width:100%;height:6px;border:0;border-radius:9px;overflow:hidden;appearance:none;background:#e4e9df;accent-color:var(--green)}progress::-webkit-progress-bar{background:#e4e9df;border-radius:9px}progress::-webkit-progress-value{background:var(--green);border-radius:9px;transition:width .2s}progress::-moz-progress-bar{background:var(--green);border-radius:9px}progress:not([value]){background:linear-gradient(90deg,#e4e9df 20%,#7fa58b 50%,#e4e9df 80%);background-size:200% 100%;animation:loading 2s linear infinite}progress:not([value])::-webkit-progress-bar{background:transparent}.hint{color:var(--muted);font-size:11px;line-height:1.7;margin:14px 0 0}footer{text-align:center;font-size:11px;letter-spacing:2px;color:var(--muted);padding-top:18px}.leaf{transform-origin:115px 140px;animation:sway 4s ease-in-out infinite}.spark{animation:twinkle 3s ease-in-out infinite}#error{margin-top:20px;text-align:left;background:#fff;border:1px solid #e4e9df;border-radius:14px;padding:16px;font-size:13px;line-height:1.7}#error[hidden]{display:none}#error p{margin:0 0 12px}button{font:inherit;border:0;background:var(--green);color:white;border-radius:10px;min-height:44px;padding:10px 18px;cursor:pointer}button:focus-visible{outline:3px solid #d8a75e;outline-offset:3px}details{margin-top:12px;color:var(--muted);font-size:11px}pre{white-space:pre-wrap;overflow-wrap:anywhere}noscript{position:fixed;inset:0;z-index:20;background:var(--paper);display:grid;place-items:center;padding:30px;text-align:center}
+@keyframes sway{50%{transform:rotate(3deg)}}@keyframes twinkle{50%{opacity:.35}}@keyframes loading{to{background-position:-200% 0}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-height:570px){.scene{padding:12px 0}.art{width:130px}.eyebrow{margin:10px 0}h1{font-size:27px;margin-bottom:8px}.subtitle{margin-bottom:18px}footer{padding-top:10px}}@media(min-width:800px){#loading{padding:36px 44px}.art{width:260px}.scene{width:360px}h1{font-size:38px}}
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="一一游廊游戏画面">你的浏览器暂不支持游戏画布，请尝试更新浏览器。</canvas>
+<div id="loading">
+<header class="brand"><span class="brand-mark" aria-hidden="true">游</span>一一游廊</header>
+<main class="scene">
+<svg class="art" viewBox="0 0 240 205" fill="none" aria-hidden="true">
+<ellipse cx="120" cy="184" rx="88" ry="9" fill="#e6e9dc"/>
+<path d="M54 177V92a66 66 0 0 1 132 0v85" fill="#e5ebd9"/>
+<path d="M73 177V94a47 47 0 0 1 94 0v83" fill="#faf6e8"/>
+<path d="M91 174V96a29 29 0 0 1 58 0v78" fill="#b9cdb0"/>
+<path d="M91 174V96a29 29 0 0 1 58 0" stroke="#7a9d80" stroke-width="2"/>
+<g transform="rotate(-14 82 140)"><rect x="48" y="108" width="53" height="68" rx="10" fill="#f4ce86"/><rect x="55" y="115" width="39" height="54" rx="6" stroke="#fff4d8" stroke-width="2"/><path d="m75 129 10 13-10 13-10-13Z" fill="#b77c45"/></g>
+<g transform="rotate(12 153 145)"><rect x="132" y="122" width="52" height="52" rx="12" fill="#26765b"/><g fill="#f9f5e8"><circle cx="145" cy="135" r="3.5"/><circle cx="171" cy="135" r="3.5"/><circle cx="158" cy="148" r="3.5"/><circle cx="145" cy="161" r="3.5"/><circle cx="171" cy="161" r="3.5"/></g></g>
+<circle cx="112" cy="169" r="15" fill="#df8e70"/><path d="M109 155c1-9 7-12 13-10-2 8-7 11-13 10Z" fill="#658b63"/>
+<g class="leaf"><path d="M186 172c12-18 15-36 13-54" stroke="#7a9d80" stroke-width="2" stroke-linecap="round"/><path d="M198 141c-20-1-24-14-22-24 16 0 23 10 22 24Z" fill="#9db88a"/><path d="M200 131c-2-18 8-28 18-29 5 16-3 27-18 29Z" fill="#bdd0a2"/><path d="M193 158c13 1 22-6 24-17-13-3-22 3-24 17Z" fill="#7d9e75"/></g>
+<g class="spark" stroke="#c49b53" stroke-width="2" stroke-linecap="round"><path d="M39 67v12m-6-6h12M188 44v10m-5-5h10"/></g><circle cx="50" cy="97" r="2" fill="#b6c5a8"/><circle cx="169" cy="24" r="2" fill="#c49b53"/>
+</svg>
+<p class="eyebrow">A LITTLE PLAY, EVERY DAY</p>
+<h1>快乐，即将开场</h1>
+<p class="subtitle">把日常放一放，<br>来游廊里，轻轻松松玩一局。</p>
+<div class="loading-row"><span id="message" role="status" aria-live="polite">正在打开游廊</span><span id="amount" aria-hidden="true">连接中</span></div>
+<progress id="progress" aria-label="游戏资源下载进度"></progress>
+<p id="hint" class="hint">首次打开需要一点时间，好玩值得等一小会儿。</p>
+<div id="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">重新加载</button><details><summary>查看详细信息</summary><pre id="error-detail"></pre></details></div>
+</main>
+<footer>无需登录 · 随心玩一局</footer>
+</div>
+<noscript>开启浏览器 JavaScript 后，就能进入一一游廊。</noscript>
+<script>
+(() => {
+ 'use strict';
+ const config = $GODOT_CONFIG;
+ const threads = $GODOT_THREADS_ENABLED;
+ const overlay = document.getElementById('loading');
+ const progress = document.getElementById('progress');
+ const message = document.getElementById('message');
+ const amount = document.getElementById('amount');
+ let failed = false;
+ function fail(error, explanation) {
+  if (failed) return;
+  failed = true;
+  console.error(error);
+  message.textContent = '游廊还没能打开';
+  amount.textContent = '';
+  progress.hidden = true;
+  progress.style.display = 'none';
+  document.getElementById('hint').hidden = true;
+  document.getElementById('error-message').textContent = explanation || '资源暂时没有加载成功，请检查网络后再试一次。';
+  document.getElementById('error-detail').textContent = error instanceof Error ? error.message : String(error);
+  document.getElementById('error').hidden = false;
+ }
+ document.getElementById('retry').addEventListener('click', () => location.reload());
+ const script = document.createElement('script');
+ script.src = '$GODOT_URL';
+ script.onerror = () => fail('Engine script download failed.');
+ script.onload = () => {
+  try {
+   const missing = Engine.getMissingFeatures({threads});
+   if (missing.length) {
+    fail(missing.join('\n'), '当前浏览器暂不支持运行游戏，请尝试更新浏览器，或使用支持 WebGL 2 的浏览器打开。');
+    return;
+   }
+   const engine = new Engine(config);
+   engine.startGame({onProgress(current, total) {
+    if (failed) return;
+    if (total > 0 && current >= 0) {
+     const value = Math.min(current, total);
+     progress.max = total;
+     progress.value = value;
+     amount.textContent = Math.floor(value / total * 100) + '%';
+     message.textContent = value < total ? '正在装进口袋里的快乐' : '正在准备游戏';
+     if (value === total) document.getElementById('hint').textContent = '资源已就绪，马上就好。';
+    } else {
+     progress.removeAttribute('value');
+     amount.textContent = '准备中';
+     message.textContent = '正在准备游戏';
+    }
+   }}).then(() => {
+    if (!failed) {
+     overlay.remove();
+     document.getElementById('canvas').focus();
+    }
+   }).catch(fail);
+  } catch (error) { fail(error); }
+ };
+ document.body.appendChild(script);
+})();
+</script>
+</body>
+</html>

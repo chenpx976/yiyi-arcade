@@ -1,0 +1,17 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const html=fs.readFileSync('builds/web/index.html','utf8');
+const code=html.match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+function setup(mode){
+ const elements=new Map();let script,resolve,reject,options,reloaded=false;
+ const el=id=>{if(!elements.has(id))elements.set(id,{style:{},hidden:id==='error',textContent:'',remove(){this.removed=true},focus(){this.focused=true},removeAttribute(k){delete this[k]},addEventListener(k,fn){this[k]=fn}});return elements.get(id)};
+ class Engine{static getMissingFeatures(){return mode==='missing'?['WebGL2']:[]}startGame(o){options=o;return new Promise((a,b)=>{resolve=a;reject=b})}}
+ vm.runInNewContext(code,{Engine,document:{getElementById:el,createElement:()=>({}),body:{appendChild:s=>script=s}},console:{error(){}},location:{reload(){reloaded=true}}});
+ return {el,script,get options(){return options},finish:()=>resolve(),fail:()=>reject('Network failed'),reload:()=>reloaded};
+}
+(async()=>{
+ let s=setup();s.script.onload();s.options.onProgress(37,100);assert.equal(s.el('progress').value,37);assert.equal(s.el('amount').textContent,'37%');s.options.onProgress(100,100);assert.equal(s.el('message').textContent,'正在准备游戏');assert.ok(!s.el('loading').removed);s.finish();await new Promise(setImmediate);assert.ok(s.el('loading').removed);assert.ok(s.el('canvas').focused);
+ s=setup();s.script.onerror();assert.equal(s.el('error').hidden,false);s.el('retry').click();assert.ok(s.reload());
+ s=setup('missing');s.script.onload();assert.equal(s.el('error').hidden,false);assert.match(s.el('error-message').textContent,/WebGL 2/);
+ s=setup();s.script.onload();s.options.onProgress(0,0);assert.equal(s.el('progress').value,undefined);s.fail();await new Promise(setImmediate);assert.equal(s.el('error').hidden,false);
+ console.log('PASS: real progress, initialization boundary, script failure, unsupported browser, unknown progress, startup rejection, retry.');
+})();
