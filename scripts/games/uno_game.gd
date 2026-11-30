@@ -84,10 +84,15 @@ func _layout() -> void:
 	hand_touch_card = -1
 	var next_compact := size.x < 760
 	var next_narrow := size.x < 380
-	if (compact != next_compact or narrow != next_narrow) and is_instance_valid(table_content):
+	if is_instance_valid(table_content):
 		compact = next_compact
 		narrow = next_narrow
 		refresh()
+
+func _table_card_size() -> Vector2:
+	var width := minf((size.x - (140 if compact else 220)) / 2.0, (size.y - 320) * 0.38)
+	width = clampf(width, 78, 260)
+	return Vector2(width, width * 1.34)
 
 func restart() -> void:
 	rules.manual_uno = true
@@ -130,7 +135,7 @@ func refresh() -> void:
 	var deck_card := ArcadeUI.button("✣\nUNO", _draw_card)
 	ArcadeUI.paint_button(deck_card, ArcadeUI.INK)
 	deck_card.add_theme_font_size_override("font_size", 20 if compact else 24)
-	deck_card.custom_minimum_size = Vector2(78 if size.x < 380 else 92, 124) if compact else Vector2(156, 208)
+	deck_card.custom_minimum_size = _table_card_size()
 	deck_card.disabled = rules.turn != 0 or rules.winner != -1 or rules.drawn_index >= 0 or selected_wild >= 0
 	stack.add_child(deck_card)
 	stack.add_child(ArcadeUI.label("抽牌堆 · %d" % rules.deck.size(), 12, ArcadeUI.MUTED))
@@ -138,7 +143,7 @@ func refresh() -> void:
 	var discard_col := ArcadeUI.column(8)
 	var top: Dictionary = rules.discard.back()
 	var top_panel := ArcadeUI.panel(card_color(top), 14)
-	top_panel.custom_minimum_size = Vector2(78 if size.x < 380 else 92, 124) if compact else Vector2(156, 208)
+	top_panel.custom_minimum_size = _table_card_size()
 	var top_label := ArcadeUI.label(UnoRules.symbol(top), 35, Color.WHITE)
 	top_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	top_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER

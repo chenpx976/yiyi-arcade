@@ -7,7 +7,7 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath));
 Object.assign(manifest, {
   id: './', name: '一一游廊', short_name: '一一游廊', lang: 'zh-CN',
   description: '把日常放一放，轻轻松松玩一局。',
-  start_url: './', scope: './', display: 'standalone', orientation: 'any',
+  start_url: './', scope: './', display: 'standalone', orientation: 'portrait',
   background_color: '#f7f7f1', theme_color: '#f7f7f1'
 });
 manifest.icons.forEach(icon => { icon.purpose = 'any'; });
@@ -16,6 +16,7 @@ manifest.icons.push({src: 'icon-192.png', sizes: '192x192', type: 'image/png', p
 fs.copyFileSync('assets/pwa/icon-192.png', `${dir}/icon-192.png`);
 fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
 fs.copyFileSync('web/pwa.js', `${dir}/pwa.js`);
+fs.copyFileSync('web/portrait.js', `${dir}/portrait.js`);
 const assets = fs.readdirSync(dir).filter(name =>
   !name.startsWith('.') && name !== 'index.service.worker.js' && fs.statSync(`${dir}/${name}`).isFile()
 ).sort().map(path => ({path, integrity: 'sha256-' + crypto.createHash('sha256').update(fs.readFileSync(`${dir}/${path}`)).digest('base64')}));

@@ -27,12 +27,16 @@ func _ready() -> void:
 	ArcadeUI.play_heading(page, game_title, pause_game)
 	body = BoxContainer.new()
 	body.add_theme_constant_override("separation", 22)
-	body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	page.add_child(body)
 	center = CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	center.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(center)
+	center.draw.connect(func():
+		center.draw_style_box(ArcadeUI.style(Color("eef2e8"), 24), Rect2(Vector2.ZERO, center.size))
+	)
+	center.resized.connect(center.queue_redraw)
 	board = make_board()
 	center.add_child(board)
 	side = ArcadeUI.column(6)
@@ -70,7 +74,7 @@ func configure_controls() -> void:
 func add_action(title: String, action: Callable, primary: bool = false) -> Button:
 	var button := ArcadeUI.button(title, action, primary)
 	button.custom_minimum_size.y = 44
-	button.add_theme_font_size_override("font_size", 15)
+	button.add_theme_font_size_override("font_size", 17)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	controls.add_child(button)
 	return button
@@ -94,8 +98,8 @@ func _layout() -> void:
 	var compact := size.x < 600 or size.y >= size.x
 	body.vertical = compact
 	body.move_child(side, 1)
-	center.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	side.size_flags_vertical = Control.SIZE_SHRINK_END if not compact else Control.SIZE_SHRINK_BEGIN
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	side.size_flags_vertical = Control.SIZE_SHRINK_END
 	var stats_parent: Node = page if compact else side
 	for label in [score_label, status_label]:
 		if label.get_parent() != stats_parent:

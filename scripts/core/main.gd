@@ -22,9 +22,12 @@ var favorites_only := false
 var home_scroll_position := 0
 var last_opened_id := ""
 var safe_frame: MarginContainer
+var rotation_owns_pause := false
+var web_layout_elapsed := 0.0
 
 func _ready() -> void:
 	theme = ArcadeUI.make_theme()
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	safe_frame = ArcadeUI.margin(0)
 	safe_frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(safe_frame)
@@ -42,20 +45,58 @@ func _replace_screen(next: Control) -> void:
 		safe_frame.remove_child(screen)
 		screen.queue_free()
 	screen = next
+	screen.process_mode = Node.PROCESS_MODE_PAUSABLE
 	screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	safe_frame.add_child(screen)
 
 func _adapt_canvas() -> void:
 	var window := get_window()
 	var desired := Vector2i.ZERO
-	if OS.has_feature("mobile") or OS.has_feature("web"):
+	if OS.has_feature("web"):
+		# CSS pixels are authoritative; screen scale can differ between Safari and PWA.
+		var dimensions: Variant = JSON.parse_string(str(JavaScriptBridge.eval("JSON.stringify([document.getElementById('canvas').clientWidth, document.getElementById('canvas').clientHeight])")))
+		if dimensions is Array and dimensions.size() == 2:
+			desired = Vector2i(maxi(1, int(dimensions[0])), maxi(1, int(dimensions[1])))
+	elif OS.has_feature("mobile"):
 		desired = DeviceLayout.logical_size(window.size, DisplayServer.screen_get_scale())
 	if window.content_scale_size != desired:
 		window.content_scale_size = desired
 	_update_safe_area.call_deferred()
 
+func _process(delta: float) -> void:
+	if not OS.has_feature("web"):
+		return
+	web_layout_elapsed += delta
+	if web_layout_elapsed < 0.2:
+		return
+	web_layout_elapsed = 0
+	_adapt_canvas()
+	var rotated := bool(JavaScriptBridge.eval("!document.getElementById('rotate-device').hidden"))
+	set_rotation_blocked(rotated)
+
+func set_rotation_blocked(blocked: bool) -> void:
+	if blocked and not get_tree().paused:
+		if screen is ArcadeGame:
+			screen.board.cancel_gesture()
+		elif screen is WatermelonGame:
+			screen.board.active_touch = -1
+			screen.board.pointer_down = false
+		rotation_owns_pause = true
+		get_tree().paused = true
+	elif not blocked and rotation_owns_pause:
+		rotation_owns_pause = false
+		get_tree().paused = false
+
 func _update_safe_area() -> void:
-	if not is_instance_valid(safe_frame) or not OS.has_feature("mobile"):
+	if not is_instance_valid(safe_frame):
+		return
+	if OS.has_feature("web"):
+		var insets: Variant = JSON.parse_string(str(JavaScriptBridge.eval("JSON.stringify(['Left','Top','Right','Bottom'].map(s => parseFloat(getComputedStyle(document.getElementById('safe-area'))['padding'+s]) || 0))")))
+		if insets is Array and insets.size() == 4:
+			for i in range(4):
+				safe_frame.add_theme_constant_override("margin_" + ["left", "top", "right", "bottom"][i], ceili(float(insets[i])))
+		return
+	if not OS.has_feature("mobile"):
 		return
 	apply_safe_area(DisplayServer.get_display_safe_area(), get_window().size)
 

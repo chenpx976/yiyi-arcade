@@ -273,7 +273,7 @@ func _layout() -> void:
 		var tile_style := tile.get_theme_stylebox("panel") as StyleBoxFlat
 		tile_style.content_margin_top = 0 if dense else 5
 		tile_style.content_margin_bottom = 0 if dense else 5
-		(tile.get_child(0) as Label).add_theme_font_size_override("font_size", 12 if dense else 14)
+		(tile.get_child(0) as Label).add_theme_font_size_override("font_size", 14)
 	var board_style := grid.get_parent().get_theme_stylebox("panel") as StyleBoxFlat
 	board_style.content_margin_top = 6 if dense else 10
 	board_style.content_margin_bottom = 6 if dense else 10
@@ -281,7 +281,7 @@ func _layout() -> void:
 	grid.add_theme_constant_override("v_separation", grid_gap)
 	rewards.visible = not dense
 	progress.visible = not dense
-	message.add_theme_font_size_override("font_size", 12 if dense else 13)
+	message.add_theme_font_size_override("font_size", 14)
 	var footer_style := sidebar.get_theme_stylebox("panel") as StyleBoxFlat
 	footer_style.content_margin_top = 6 if dense else 10
 	footer_style.content_margin_bottom = 6 if dense else 10

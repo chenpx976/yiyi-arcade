@@ -37,7 +37,7 @@ func _layout() -> void:
 	var factor := width / FruitBoard.WIDTH
 	custom_minimum_size.y = FruitBoard.HEIGHT * factor
 	viewport_box.scale = Vector2.ONE * factor
-	viewport_box.position = Vector2((size.x - width) / 2.0, 0)
+	viewport_box.position = Vector2((size.x - width) / 2.0, maxf(0, (size.y - FruitBoard.HEIGHT * factor) / 2.0))
 
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(viewport_box) or not is_visible_in_tree():

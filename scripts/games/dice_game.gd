@@ -153,7 +153,7 @@ func _layout() -> void:
 		return
 	var portrait := size.y >= size.x or size.x < 600
 	# Dice have their own rectangular stage; square puzzle limits waste this space.
-	var dock := 210.0 if size.y < 500 else 220.0
+	var dock := 230.0
 	side.custom_minimum_size.x = 0 if portrait else dock
 	board.custom_minimum_size = Vector2(size.x - 16 - (0.0 if portrait else dock + 12), maxf(220, size.y - (214 if portrait else 80)))
 

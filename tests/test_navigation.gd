@@ -77,3 +77,32 @@ func test_pause_is_distinct_from_return_and_cancels_fruit_drag() -> void:
 	assert_bool(app.screen.board.pointer_down).is_false()
 	assert_int(app.screen.board.active_touch).is_equal(-1)
 	(app.screen.get_child(app.screen.get_child_count() - 1) as GameMenu).close()
+
+func test_rotation_pause_preserves_round_and_existing_menu() -> void:
+	var app := await _app()
+	app.open_game("watermelon")
+	await _settle()
+	var game: WatermelonGame = app.screen
+	game.board.pointer_down = true
+	var generation := game.board.generation
+	app.set_rotation_blocked(true)
+	assert_bool(get_tree().paused).is_true()
+	assert_bool(game.board.pointer_down).is_false()
+	app.set_rotation_blocked(false)
+	assert_bool(get_tree().paused).is_false()
+	assert_int(game.board.generation).is_equal(generation)
+	game.pause_game()
+	app.set_rotation_blocked(true)
+	app.set_rotation_blocked(false)
+	assert_bool(get_tree().paused).is_true()
+	(game.get_child(game.get_child_count() - 1) as GameMenu).close()
+
+func test_portrait_controls_use_bottom_of_available_screen() -> void:
+	var app := await _app()
+	for id in ["gomoku", "reversi", "ludo", "2048", "snake", "tap_match", "jigsaw"]:
+		app.open_game(id)
+		await _settle()
+		var game: ArcadeGame = app.screen
+		assert_float(game.side.global_position.y + game.side.size.y).is_greater_equal(810)
+		assert_float(game.board.size.x).is_greater_equal(300)
+		assert_float(game.board.global_position.y).is_greater_equal(120)

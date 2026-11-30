@@ -23,7 +23,7 @@ static func make_theme() -> Theme:
 	var t := Theme.new()
 	var font := preload("res://assets/fonts/NotoSansCJKsc-Regular.otf")
 	t.default_font = font
-	t.default_font_size = 16
+	t.default_font_size = 17
 	t.set_color("font_color", "Label", INK)
 	t.set_color("font_color", "Button", INK)
 	t.set_color("font_hover_color", "Button", INK)
@@ -42,7 +42,7 @@ static func make_theme() -> Theme:
 static func label(text: String, font_size: int = 16, color: Color = INK) -> Label:
 	var l := Label.new()
 	l.text = text
-	l.add_theme_font_size_override("font_size", font_size)
+	l.add_theme_font_size_override("font_size", maxi(14, font_size))
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
@@ -171,7 +171,7 @@ static func navigation_bar(title: String, back: Callable, action: Callable, acti
 	var leading := navigation_button("back", "返回游戏列表", back)
 	leading.name = "NavigateBack"
 	bar.add_child(leading)
-	var caption := label(title, 17)
+	var caption := label(title, 18)
 	caption.name = "NavigationTitle"
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS

@@ -27,7 +27,7 @@ func _ready() -> void:
 	page.add_child(content)
 	stage = FruitStage.new()
 	stage.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	stage.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	stage.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	board = stage.board
 	side = ArcadeUI.column(6)
 	side.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -78,12 +78,22 @@ func _ready() -> void:
 func _layout() -> void:
 	if not is_instance_valid(content):
 		return
-	var compact := size.x < 900
+	var compact := size.y >= size.x or size.x < 900
 	content.vertical = compact
 	stats.vertical = not compact
 	side.custom_minimum_size.x = 0 if compact else 260
 	title.visible = false
-	route.visible = not compact
+	var spare_height := size.y - 205 - (size.x - 16) * FruitBoard.HEIGHT / FruitBoard.WIDTH
+	route.visible = not compact or spare_height > 110
+	var route_parent: Node = content.get_parent() if compact else side
+	if route.get_parent() != route_parent:
+		route.reparent(route_parent)
+	if compact:
+		route_parent.move_child(route, route_parent.get_child_count() - 2)
+		route.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		route.text = "合成路线\n樱桃 · 草莓 · 葡萄 · 橘子 · 柿子 · 苹果\n梨 · 桃子 · 蜜瓜 · 甜瓜 · 大西瓜"
+	else:
+		route.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	best_label.visible = not compact
 	stage.custom_minimum_size.x = 0 if compact else 320
 	stage.max_display_height = maxf(230, size.y - 205) if compact else maxf(230, size.y - 105)

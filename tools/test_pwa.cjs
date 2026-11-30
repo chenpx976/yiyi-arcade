@@ -80,3 +80,19 @@ function get(path, mode = 'same-origin') {
   assert.equal(notice.textContent, '正在使用已保存的离线版本');
   console.log('PASS: offline registration failure retains installed-app status.');
 })();
+
+assert.equal(manifest.orientation, 'portrait');
+{
+  const events = {}, overlay = {hidden: true};
+  const viewport = {innerWidth: 390, innerHeight: 844, addEventListener: (name, fn) => events[name] = fn};
+  vm.runInNewContext(fs.readFileSync('web/portrait.js', 'utf8'), {
+    navigator: {maxTouchPoints: 5}, window: viewport, screen: {},
+    document: {getElementById: () => overlay, addEventListener() {}}
+  });
+  assert.ok(overlay.hidden);
+  viewport.innerWidth = 844; viewport.innerHeight = 390; events.resize();
+  assert.equal(overlay.hidden, false);
+  viewport.innerWidth = 834; viewport.innerHeight = 1194; events.resize();
+  assert.ok(overlay.hidden);
+  console.log('PASS: portrait manifest, unsupported-lock fallback, phone rotation, tablet portrait.');
+}

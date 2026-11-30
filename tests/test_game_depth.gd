@@ -167,7 +167,7 @@ func test_snake_first_swipe_starts_and_direction_buttons_form_cross() -> void:
 	assert_int(game.controls.columns).is_equal(3)
 	assert_str(game.start_button.text).is_equal("暂停")
 
-func test_play_board_and_controls_stay_together_in_both_orientations() -> void:
+func test_play_board_and_controls_fill_available_screen() -> void:
 	var game := await game_screen("gomoku")
 	var app := game.get_parent().get_parent()
 	# The main scene owns the safe-area wrapper and current game screen.
@@ -185,8 +185,9 @@ func test_play_board_and_controls_stay_together_in_both_orientations() -> void:
 			assert_float(dock_rect.end.y).is_less_equal(float(dimensions.y) + 1)
 			assert_bool(game.get_node("PageScroll").get_v_scroll_bar().visible).is_false()
 			if dimensions.y >= dimensions.x:
-				assert_float(dock_rect.position.y - board_rect.end.y).is_between(0.0, 10.0)
-				assert_float(board_rect.position.y).is_less_equal(155.0)
+				assert_float(dock_rect.end.y).is_greater_equal(float(dimensions.y) - 20)
+				assert_float(board_rect.get_center().y).is_equal_approx(game.center.get_global_rect().get_center().y, 1.0)
+				assert_float(board_rect.end.y).is_less_equal(dock_rect.position.y)
 			else:
 				assert_bool(game.body.vertical).is_false()
 				assert_float(board_rect.size.y).is_greater(float(dimensions.y) * 0.75)

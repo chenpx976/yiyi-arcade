@@ -152,3 +152,11 @@ Web 导出启用 PWA，使用「一一游廊」名称和项目骰子图标（含
 `tools/prepare_pwa.cjs` 在导出后生成相对路径 manifest 和带内容版本、文件完整性校验的 Service Worker。`web/service-worker.js` 一次性缓存完整发布文件；新版下载失败保留旧版，下载完成后等待所有游廊窗口关闭再激活，不中断游戏。缓存仅清理当前站点路径的旧版本。`web/pwa.js` 显示离线就绪与更新提示，`web/offline.html` 提供缓存缺失时的说明。无需额外服务器，兼容 GitHub Pages 子路径。
 
 验证：`bash tools/build_web.sh`、`node tools/test_web_loading.cjs`、`node tools/test_pwa.cjs`；PWA 检查覆盖离线启动资源、根路径/查询参数、缓存完整性、作用域隔离和更新行为，CI 自动执行。
+
+### 竖屏游玩与移动端文字
+
+iPhone/iPad 使用竖屏布局；原生项目方向为 Portrait，PWA manifest 为 portrait。`web/portrait.js` 请求浏览器方向锁定；Safari 等不支持强制锁定时，横屏显示转回竖屏提示，Godot 暂停当前对局，转回后恢复，已有暂停菜单保持暂停。
+
+Web 按 canvas 的 CSS 显示尺寸设置逻辑视口，不再通过设备像素比推算；安全区读取 CSS env，适配刘海与底部手势区。共享按钮默认 17px，辅助 Label 最小 14px，导航标题 18px。棋盘保持正确比例并在可用区域居中，操作区靠底；UNO 牌面随屏幕放大，西瓜保留固定物理世界并利用长屏余量展示合成路线。
+
+`tools/capture_portrait.gd` 输出全部 11 款游戏在 320×568、390×844、834×1194、1024×1366 下的截图。移动端回归覆盖页面溢出、底部操作区、旋转暂停所有权及恢复时的对局保留。
