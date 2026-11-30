@@ -1,0 +1,162 @@
+class_name TestNewGameInput
+extends GdUnitTestSuite
+
+func before() -> void:
+	ArcadeProgress.storage_path = "user://test_new_input.cfg"
+
+func after() -> void:
+	get_tree().paused = false
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))
+	ArcadeProgress.storage_path = "user://arcade_progress.cfg"
+
+func make_app(dimensions: Vector2i = Vector2i(390, 844)) -> Control:
+	var viewport := auto_free(SubViewport.new()) as SubViewport
+	viewport.size = dimensions
+	viewport.world_2d = World2D.new()
+	add_child(viewport)
+	var app: Control = load("res://scenes/main.tscn").instantiate()
+	viewport.add_child(app)
+	for _i in range(6):
+		await get_tree().process_frame
+	return app
+
+func touch(point: Vector2, pressed: bool, index: int = 0) -> InputEventScreenTouch:
+	var event := InputEventScreenTouch.new()
+	event.position = point
+	event.pressed = pressed
+	event.index = index
+	return event
+
+func gesture(board: BoardCanvas, from: Vector2, to: Vector2) -> void:
+	var viewport := board.get_viewport()
+	var start := board.global_position + from * board.size
+	var finish := board.global_position + to * board.size
+	viewport.push_input(touch(start, true), true)
+	if start != finish:
+		var event := InputEventScreenDrag.new()
+		event.position = finish
+		event.relative = finish - start
+		event.index = 0
+		viewport.push_input(event, true)
+	viewport.push_input(touch(finish, false), true)
+
+func test_2048_native_swipe_moves_once_and_does_not_scroll_page() -> void:
+	var app := await make_app()
+	app.open_game("2048")
+	await get_tree().create_timer(0.1).timeout
+	var game: Merge2048Game = app.screen
+	game.muted = true
+	game.rules.cells = [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+	gesture(game.board, Vector2(0.8, 0.5), Vector2(0.2, 0.5))
+	assert_int(game.rules.score).is_equal(4)
+	assert_int(game.rules.cells[0]).is_equal(4)
+	assert_int(game.get_node("PageScroll").scroll_vertical).is_equal(0)
+	gesture(game.board, Vector2(0.8, 0.5), Vector2(0.2, 0.5))
+	assert_int(game.rules.score).is_equal(4)
+
+func test_jigsaw_native_drag_snaps_correct_piece() -> void:
+	var app := await make_app()
+	app.open_game("jigsaw")
+	await get_tree().create_timer(0.1).timeout
+	var game: JigsawGame = app.screen
+	game.muted = true
+	var board := game.board as JigsawBoard
+	var piece := board.visible_pieces()[0]
+	var origin := board.tray_rect(0).get_center() / board.size
+	var target := board.target_rect()
+	var cell := target.size.x / game.dimension
+	var destination := (target.position + (Vector2(piece % game.dimension, piece / game.dimension) + Vector2.ONE * 0.5) * cell) / board.size
+	gesture(board, origin, destination)
+	assert_array(game.rules.placed).is_equal([piece])
+	assert_int(game.rules.moves).is_equal(1)
+	assert_bool(board.dragging).is_false()
+
+func test_chess_requires_confirm_and_resize_preserves_selected_position() -> void:
+	var app := await make_app()
+	app.open_game("gomoku")
+	await get_tree().create_timer(0.1).timeout
+	var game: ChessGame = app.screen
+	game.muted = true
+	game.ai_enabled = false
+	gesture(game.board, Vector2(0.5, 0.5), Vector2(0.5, 0.5))
+	assert_int(game.selected).is_equal(112)
+	assert_int(game.rules.history.size()).is_equal(0)
+	app.get_viewport().size = Vector2i(1194, 834)
+	await get_tree().create_timer(0.1).timeout
+	game._confirm()
+	assert_int(game.rules.cells[112]).is_equal(1)
+	assert_int(game.rules.history.size()).is_equal(1)
+
+func test_tap_match_tap_adds_one_tile_and_blocks_covered_tile() -> void:
+	var app := await make_app()
+	app.open_game("tap_match")
+	await get_tree().create_timer(0.1).timeout
+	var game: TapMatchGame = app.screen
+	game.muted = true
+	var index := game.rules.solution[0]
+	var point: Vector2 = game.rules.tiles[index].rect.get_center()
+	gesture(game.board, point, point)
+	assert_int(game.rules.tray.size()).is_equal(1)
+	assert_bool(game.rules.tiles[index].removed).is_true()
+	assert_bool(game.rules.select(0)).is_false()
+
+func test_new_games_resize_preserves_round_and_pause_stops_snake() -> void:
+	var app := await make_app()
+	for id in ["ludo", "2048", "tap_match", "snake", "jigsaw", "reversi"]:
+		app.open_game(id)
+		await get_tree().create_timer(0.05).timeout
+		var game: ArcadeGame = app.screen
+		game.muted = true
+		var serial := game.round_serial
+		app.get_viewport().size = Vector2i(834, 1194)
+		await get_tree().create_timer(0.05).timeout
+		app.get_viewport().size = Vector2i(507, 834)
+		await get_tree().create_timer(0.05).timeout
+		assert_int(game.round_serial).is_equal(serial)
+	app.open_game("snake")
+	await get_tree().create_timer(0.1).timeout
+	var snake: SnakeGame = app.screen
+	snake._start()
+	snake.pause_game()
+	var previous := snake.rules.body.duplicate()
+	await get_tree().create_timer(0.25).timeout
+	assert_array(snake.rules.body).is_equal(previous)
+	var menu := snake.get_child(snake.get_child_count() - 1) as GameMenu
+	menu.close()
+
+func test_ludo_moving_locks_controls_and_restart_invalidates_animation() -> void:
+	var app := await make_app()
+	app.open_game("ludo")
+	await get_tree().create_timer(0.1).timeout
+	var game: LudoGame = app.screen
+	game.muted = true
+	game.rules.roll(6)
+	game._choose(0)
+	assert_bool(game.busy).is_true()
+	assert_bool(game.roll_button.disabled).is_true()
+	game.new_round()
+	await get_tree().create_timer(0.5).timeout
+	assert_bool(game.busy).is_false()
+	assert_int(game.rules.planes[0][0]).is_equal(-1)
+
+func test_canceled_jigsaw_drag_does_not_snap_or_leave_floating_piece() -> void:
+	var app := await make_app()
+	app.open_game("jigsaw")
+	await get_tree().create_timer(0.1).timeout
+	var game: JigsawGame = app.screen
+	var board := game.board as JigsawBoard
+	var start := board.global_position + board.tray_rect(0).get_center()
+	var viewport := app.get_viewport()
+	viewport.push_input(touch(start, true), true)
+	var drag := InputEventScreenDrag.new()
+	drag.position = start - Vector2(0, 80)
+	drag.relative = Vector2(0, -80)
+	drag.index = 0
+	viewport.push_input(drag, true)
+	assert_bool(board.dragging).is_true()
+	var cancel := touch(drag.position, false)
+	cancel.canceled = true
+	viewport.push_input(cancel, true)
+	assert_bool(board.dragging).is_false()
+	assert_int(game.rules.placed.size()).is_equal(0)
+	assert_int(board.touch_id).is_equal(-1)

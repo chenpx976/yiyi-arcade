@@ -1,0 +1,102 @@
+# 一一游廊 · Yiyi Arcade
+
+Godot 4.7.2 / GDScript 实现的离线小游戏合集。打开 `project.godot`，按 F6 运行当前主场景，或按 F5 运行项目。
+
+- 首页：十款游戏卡片，点击爱心收藏 / 取消收藏，收藏项优先排列，同组保持默认顺序。
+- 记忆配对「森林记忆屋」：100 关、10 章，3–8 对伙伴；以整齐网格为主，5 个固定错落布局特色关。包含预览、步数限制、按名单配对、封印卡、连击与限时挑战。逐关解锁、每关最高三星、章节星数及未完成牌局自动保存，保留发牌、翻牌、配对星光、失配抖动与音效。
+- 合成大西瓜：手指按住拖动瞄准，松手投放，鼠标同样可用；同级水果物理碰撞后合成，共 11 级；超线持续 1.6 秒结束，新水果有落下宽限时间。包含预计落点、危险倒计时、合成粒子与音效、连锁提示和结算。
+- UNO：单人与两名电脑对战，108 张牌，支持跳过、反转、+2、换色与 +4。罚抽不叠加，+4 仅无当前颜色的牌时可出，手动喊 UNO，漏喊可被电脑罚抽两张，不设质疑。抽到可用牌时可以打出或保留，牌堆耗尽会回收弃牌。
+
+- 五子棋：15 × 15 自由规则，选点后确认落子；电脑 / 双人同屏、悔棋、建议落点。三档电脑难度，挑战档进行有界两步攻防推演；五子高亮与结算。
+- 飞行棋：四方各 4 架飞机，6 点起飞及连掷、同色跳跃、飞跃、撞机返航、终点反弹；支持单人与三名电脑 / 四人同屏。点飞机预览落点及撞机结果，再次点击确认，也可按编号直接移动；电脑会评估落点受袭风险。采用界面中说明的休闲变体，不设连续三次 6 惩罚。
+- 2048：滑动或键盘控制，菜单提供方向按钮；每回合每块只合并一次，移动、合并弹跳和新块出现动画。最多缓冲两次连续滑动，暂停清空缓冲；一步撤销恢复随机状态，无路可走时可先撤销再决定结算。合出 2048 后可继续。
+- 翻转棋：8 × 8，合法落点提示、确认前高亮将被翻转的棋子、多方向翻转、自动让行、终局子数结算；电脑有 1–3 层搜索难度，支持双人和悔棋。
+- Tap Match：四关递进（30 / 54 / 54 / 90 张），7 格槽三消、点选飞入动画。前两关 3 次撤销和 2 次洗牌，后两关 2 次撤销和 1 次洗牌；过关可直接下一关，失败可消耗剩余撤销补救。关卡按可行消除顺序生成；提示考虑槽内配对和下层露出，避免推荐立即失败的一步；洗牌优先补齐已有配对，6 格全不同时不扣次数并提示先撤销。
+- 贪吃蛇：18 × 18，三档起始速度，吃果子后逐步提速。经典撞墙 / 穿墙模式分别记录成绩；滑动即出发，十字方向按钮和键盘均可操作，双转向缓冲、速度提示、暂停及长度结算。
+- 森林拼图：9 / 16 / 25 片，分组碎片托盘、拖拽或点选拼合、正确位置吸附。菜单可把边缘碎片优先排列；原图每次显示 3 秒，提示同一片只计一次辅助。按耗时、误放和辅助次数计分：无辅助且误放不超过 2 次三星，辅助不超过 3 次二星，其余通关一星。
+
+收藏写入 `user://library.cfg`；成绩写入 `user://arcade_progress.cfg`，按游戏与记忆模式分别记录。所有游戏均支持暂停、规则说明、重新开局和局末结算。无需账号或网络。支持 iPhone、iPad 横竖屏与分屏窗口，以及桌面自适应布局，尚未实现联网对战。
+
+## 移动端
+
+- 默认以 390 × 844 手机窗口预览；移动端按系统显示缩放系数把实际窗口像素转换为逻辑尺寸，不再通过长宽比猜测设备。开启横竖屏旋转，窗口大小变化只调整布局，不重开游戏。
+- 首页按可用宽度分为单列（<700）、双列（700–1039）、三列（≥1040）。iPad 窄分屏自动单列；短屏允许纵向滚动。
+- 记忆配对随 iPad 可用高度放大棋盘；西瓜窄窗口上下布局、宽窗口并排布局，显示放大但物理坐标保持 432 × 510；UNO 平板牌桌和手牌加大。弹窗随旋转重新调整宽度。
+- 新增七款采用紧凑统计、棋盘优先布局；手机常用按钮在棋盘下方，平板宽屏在侧边，难度和对战设置收进暂停菜单。
+- 记忆配对、西瓜、UNO 优先分配空间给游戏区：紧凑导航与统计，规则说明收进暂停菜单；平板放大棋盘及牌桌，避免辅助控件挤占主操作区。
+- 配对棋盘按屏宽调整；西瓜通过独立视口缩放显示，保持物理世界尺寸不变；UNO 手牌可左右拖动，点按出牌。
+- 西瓜支持单指捕获、多指过滤、取消手势和区域外松手取消；UNO 区分点按与滑动，屏蔽触摸生成的重复鼠标事件。
+- 移动设备按系统安全区留出刘海、状态栏和底部手势区。Android 游戏内返回键先打开暂停菜单，首页返回键退出。
+- 测试覆盖 iPhone 320 × 568 至 430 × 932、844 × 390 横屏；iPad 744 × 1133、768 × 1024、820 × 1180、834 × 1194、1024 × 1366、1194 × 834、1366 × 1024；分屏 507 × 1024、694 × 1024。检查 2×/3× Retina 换算、安全区旋转更新、三款游戏局中旋转和分屏不丢状态。
+- `tools/capture_apple_layouts.gd` 在独立视口渲染 iPhone / iPad 及安全区预览，截图输出到 `/tmp/yiyi-apple-*.png`。这些是尺寸模拟，不是 iOS 模拟器或真机认证。
+- iOS 导出时必须选择 iPhone & iPad 设备族（Godot 配置值 2）；本仓库尚无签名后的 iOS 工程，分屏运行能力还需导出后验证 Xcode 的窗口与多任务配置。
+- 当前验证为桌面渲染及注入触摸事件；尚未进行 Android / iOS 真机测试，也未生成安装包。导出时需安装对应 Godot 导出模板及平台工具链。
+
+## 运行
+
+```sh
+/Applications/Godot.app/Contents/MacOS/Godot --path .
+```
+
+其他系统使用 Godot 4.7.2 打开项目，或将 Godot 加入 PATH 后运行 `godot --path .`。
+
+## 验证
+
+```sh
+bash tools/verify.sh
+```
+
+也可以通过 `GODOT_BIN=/path/to/godot bash tools/verify.sh` 指定引擎。验证包含资源导入、项目脚本语法检查、gdUnit4 测试和启动检查。测试覆盖收藏持久化、完整配对、中途重开、真实水果碰撞合成、溢出结算、UNO 特殊牌、抽牌回收，以及 50 局自动对战的 108 张牌守恒。新增覆盖难度切换、超时取消判定、暂停计时、成绩最佳值、UNO 漏喊惩罚与策略、西瓜落点与结算后合成保护。
+
+`tools/capture.gd` 是开发用渲染检查脚本，会把四个界面的样例截图存入 `/tmp/yiyi-*.png`；它不参与正式游戏运行。
+
+`godot --path . --script res://tools/capture_layouts.gd` 检查多个手机、平板与桌面尺寸，额外捕获 UNO 换色状态；截图位于 `/tmp/yiyi-宽x高-页面.png`。
+
+直接试玩新记忆配对：`godot --path . --script res://tools/preview_memory.gd`。
+动画状态截图：`godot --path . --script res://tools/capture_memory.gd`。
+自动动画演示：`godot --path . --script res://tools/demo_memory.gd`，可配合 Godot 的 `--write-movie` 录制。
+
+记忆配对每对基础 100 分，同一连续配对中每次额外增加 50 分；失配清空连击，不扣已有分数。闯关模式的二星、三星目标按关卡配置，在章节详情和暂停页明确显示；一星只需通关，失败无星。通关上一章全部 10 关解锁下一章，不要求满星。发牌和配对判定期间锁定卡牌输入，重开会取消旧动画及延迟结算。素材来源与生成提示词见 [assets/memory/README.md](assets/memory/README.md)。
+
+## 代码与素材
+
+- `scripts/core`：入口、游戏列表和收藏存储。
+- `scripts/games`：十款游戏界面；`scripts/rules` 放置新增七款的独立规则，UNO 规则也独立于界面。
+- `scripts/ui`：公共主题和代码绘制的封面、水果。
+- `assets/fonts`：Noto Sans CJK SC，SIL Open Font License，许可证随字体附带。
+- `addons/gdUnit4`：MIT 许可的 gdUnit4 7.0.0，来自 https://github.com/MikeSchulze/gdUnit4 ，版本提交 `2e4c574fa5fc989396e3e6444dfaeeb04c1a3d9d`。
+
+UNO 使用单局计分：赢家获得其他玩家剩余牌点数，数字牌按数字、功能牌 20、万能牌 50。电脑只使用自己的手牌和公开的对手张数作决策。当前采用数字首牌、无质疑的休闲规则，不含官方 500 分多局赛制。
+
+设备缩放与方向设置参考 [Godot DisplayServer 文档](https://docs.godotengine.org/en/latest/classes/class_displayserver.html)；iOS 打包参考 [官方导出文档](https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_ios.html)。
+
+新增七款的预览脚本：`godot --path . --script res://tools/capture_expansion.gd`，覆盖 iPhone 390 × 844、iPad 834 × 1194 和 1194 × 834。新增规则和触控回归位于 `tests/test_new_games.gd`、`tests/test_new_game_input.gd`；深度玩法、预览与补救回归位于 `tests/test_game_depth.gd`。所有模式均为离线本地玩法，未实现联网对战；拼图目前使用原创森林插画的方形裁片，不含自选照片或异形拼块。
+
+拼图专用原创插画保存在 `assets/jigsaw/woodland-village.png`，内置图像工具生成，完整提示词和来源见 `assets/jigsaw/provenance.txt`。
+
+## 记忆配对闯关
+
+顶部关卡按钮打开章节地图；点击已解锁关卡可查看规则与星级要求，再开始挑战。每关牌面固定，便于重试训练；更高星级覆盖旧成绩，较低星级不会覆盖。暂停时冻结时间与动画。
+
+关卡定义位于 `scripts/data/memory_levels.gd`。进度独立保存到 `user://arcade_progress_memory_campaign.cfg`，通过临时文件替换并保留 `.bak` 备份。完成一次配对判定、暂停、退出及游玩中定期保存；若在翻牌判定动画中退出，恢复最近一次已保存的稳定状态，单张翻开的牌会合上。
+
+`tests/test_memory_campaign.gd` 覆盖全部关卡数据、300 星进度、解锁、恢复、规则及手机/平板尺寸；`tools/capture_memory_campaign.gd` 使用独立测试存档渲染章节页与特色关截图，不改动玩家进度。
+
+深度玩法预览：`godot --path . --script res://tools/capture_game_depth.gd`，展示落点预览、90 张三消与 25 片拼图，截图输出 `/tmp/yiyi-depth-*.png`；已检查的样例位于 `docs/screenshots/depth-*.png`。
+
+## Web 构建与 GitHub Pages
+
+在线试玩：https://chenpx976.github.io/yiyi-arcade/
+
+使用 Godot **4.7.2 stable**，安装同版本官方导出模板后运行：
+
+```sh
+bash tools/build_web.sh
+python3 -m http.server 8000 --directory builds/web
+```
+
+在浏览器打开 `http://localhost:8000`。输出目录为 `builds/web/`，入口为 `index.html`，需通过 HTTP 服务访问，不能直接双击 HTML 文件。导出使用 Compatibility 渲染器和单线程，不要求托管方配置跨源隔离响应头。首次加载需要下载引擎和游戏素材；存档保存在当前浏览器站点数据中，清除站点数据会删除进度。
+
+推送 `main` 后，`.github/workflows/pages.yml` 自动运行完整验证、导出 Web 发布版并部署 GitHub Pages。GitHub 仓库 Settings → Pages 的 Source 使用 **GitHub Actions**。Actions 中保留 `yiyi-arcade-web` 可下载产物 30 天；本地构建产物不提交到源码仓库。
+
+参考：[Godot Web 导出](https://docs.godotengine.org/en/latest/tutorials/export/exporting_for_web.html)、[GitHub Pages 自定义工作流](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)。

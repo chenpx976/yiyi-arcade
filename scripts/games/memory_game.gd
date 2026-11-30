@@ -1,0 +1,577 @@
+class_name MemoryGame
+extends Control
+
+signal back_requested
+
+const SOUNDS := {
+	"flip": preload("res://assets/memory/flip.wav"),
+	"match": preload("res://assets/memory/match.wav"),
+	"miss": preload("res://assets/memory/miss.wav"),
+	"win": preload("res://assets/memory/win.wav")
+}
+const BROWN := Color("64472e")
+const GOLD := Color("c88535")
+var deck: Array[int] = []
+var matched: Array[int] = []
+var opened: Array[int] = []
+var cards: Array[MemoryCard] = []
+var moves := 0
+var elapsed := 0.0
+var started := false
+var locked := false
+var generation := 0
+var score := 0
+var combo := 0
+var best_combo := 0
+var muted := false
+var pair_count := 8
+var time_limit := 0.0
+var round_over := false
+var campaign_enabled := false
+var level_id := 1
+var spec: Dictionary = {}
+var journey: MemoryCampaignStore
+var resume_data: Dictionary = {}
+var save_clock := 0.0
+var preview_done := false
+var profile := ArcadeProgress.new()
+var moves_label: Label
+var timer_label: Label
+var progress_label: Label
+var message: Label
+var score_label: Label
+var combo_label: Label
+var content: BoxContainer
+var sidebar: PanelContainer
+var quest_title: Label
+var quest_subtitle: Label
+var grid: GridContainer
+var progress: ProgressBar
+var effects: MemoryEffects
+var audio: AudioStreamPlayer
+var modal: Control
+var intro_tween: Tween
+var score_tween: Tween
+var progress_tween: Tween
+
+func _ready() -> void:
+	if campaign_enabled:
+		journey = MemoryCampaignStore.new()
+		resume_data = journey.saved_round()
+		level_id = resume_data.get("level", journey.unlocked_level())
+	restart()
+
+func restart() -> void:
+	if campaign_enabled:
+		spec = MemoryLevels.level(level_id)
+		pair_count = spec.pairs
+		time_limit = spec.time_limit
+	preview_done = false
+	generation += 1
+	round_over = false
+	for tween in [intro_tween, score_tween, progress_tween]:
+		if is_instance_valid(tween):
+			tween.kill()
+	deck.clear()
+	matched.clear()
+	opened.clear()
+	cards.clear()
+	moves = 0
+	elapsed = 0.0
+	started = false
+	locked = true
+	score = 0
+	combo = 0
+	best_combo = 0
+	modal = null
+	for value in range(pair_count):
+		deck.append(value)
+		deck.append(value)
+	deck.shuffle()
+	if campaign_enabled:
+		deck = MemoryLevels.make_deck(spec)
+		if not resume_data.is_empty():
+			matched.assign(resume_data.matched)
+			moves = resume_data.moves
+			elapsed = resume_data.elapsed
+			score = resume_data.score
+			combo = resume_data.combo
+			best_combo = resume_data.best_combo
+			preview_done = resume_data.get("preview_done", false)
+			started = elapsed > 0 or moves > 0
+			resume_data = {}
+	_build_ui()
+	for i in range(cards.size()):
+		cards[i].deal(i * 0.025)
+	intro_tween = create_tween()
+	intro_tween.tween_interval(0.78)
+	intro_tween.tween_callback(func():
+		_begin_round(generation)
+	)
+
+func _paper(color: Color = Color("fff3d7"), radius: int = 18) -> PanelContainer:
+	var panel := PanelContainer.new()
+	var box := ArcadeUI.style(color, radius, Color("cba36b"))
+	box.set_border_width_all(2)
+	box.shadow_color = Color(0.27, 0.18, 0.09, 0.15)
+	box.shadow_offset = Vector2(0, 4)
+	box.shadow_size = 2
+	box.content_margin_left = 12
+	box.content_margin_right = 12
+	box.content_margin_top = 10
+	box.content_margin_bottom = 10
+	panel.add_theme_stylebox_override("panel", box)
+	return panel
+
+func _build_ui() -> void:
+	ArcadeUI.clear(self)
+	var local_theme := ArcadeUI.make_theme()
+	for state in ["normal", "hover", "pressed"]:
+		local_theme.set_stylebox(state, "Button", ArcadeUI.style(Color("fff1cd") if state == "normal" else Color("ffe4aa"), 14, Color("caa36c")))
+		local_theme.set_color("font_" + ("color" if state == "normal" else state + "_color"), "Button", BROWN)
+	theme = local_theme
+	var background := TextureRect.new()
+	background.texture = preload("res://assets/memory/forest.png")
+	background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(background)
+	audio = AudioStreamPlayer.new()
+	audio.volume_db = -13
+	add_child(audio)
+	var page := ArcadeUI.play_page(self)
+	page.add_theme_constant_override("separation", 8)
+	var nav := ArcadeUI.row(8)
+	var back := ArcadeUI.button("‹", pause_game)
+	back.tooltip_text = "暂停 / 返回"
+	nav.add_child(back)
+	var mode := ArcadeUI.button(mode_name() + " ▾", choose_mode)
+	mode.add_theme_font_size_override("font_size", 14)
+	mode.clip_text = true
+	nav.add_child(ArcadeUI.expand(mode))
+	var sound := ArcadeUI.button("♪" if not muted else "静", func():
+		muted = not muted
+		if muted:
+			audio.stop()
+	)
+	sound.pressed.connect(func(): sound.text = "静" if muted else "♪")
+	sound.tooltip_text = "开启 / 关闭音效"
+	nav.add_child(sound)
+	nav.add_child(ArcadeUI.button("Ⅱ", pause_game))
+	for button in nav.get_children():
+		button.custom_minimum_size = Vector2(44, 44)
+	page.add_child(nav)
+	var stats := ArcadeUI.row(8)
+	moves_label = ArcadeUI.label("尝试 00", 14, BROWN)
+	timer_label = ArcadeUI.label("用时 00:00", 14, BROWN)
+	progress_label = ArcadeUI.label("伙伴 0 / %d" % pair_count, 14, BROWN)
+	for label in [moves_label, timer_label, progress_label]:
+		var tile := _paper(Color("fff5de"), 14)
+		var tile_style := tile.get_theme_stylebox("panel") as StyleBoxFlat
+		tile_style.content_margin_top = 5
+		tile_style.content_margin_bottom = 5
+		tile_style.content_margin_left = 6
+		tile_style.content_margin_right = 6
+		tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		tile.add_child(label)
+		stats.add_child(tile)
+	page.add_child(stats)
+	content = BoxContainer.new()
+	content.add_theme_constant_override("separation", 14)
+	content.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	page.add_child(content)
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	content.add_child(center)
+	var board := _paper(Color("f3deaf"), 20)
+	var board_style := board.get_theme_stylebox("panel") as StyleBoxFlat
+	board_style.border_color = Color("98764b")
+	board_style.set_border_width_all(4)
+	board_style.shadow_color = Color("816440")
+	board_style.shadow_offset = Vector2(0, 5)
+	center.add_child(board)
+	grid = GridContainer.new()
+	grid.columns = spec.columns if campaign_enabled else 4
+	grid.add_theme_constant_override("h_separation", 7)
+	grid.add_theme_constant_override("v_separation", 7)
+	board.add_child(grid)
+	for i in range(deck.size()):
+		var card := MemoryCard.new()
+		card.creature = deck[i]
+		card.name = "Card_%d" % i
+		card.tooltip_text = "翻开第 %d 张伙伴卡" % (i + 1)
+		card.pressed.connect(flip.bind(i))
+		card.disabled = true
+		cards.append(card)
+		if campaign_enabled:
+			card.back_color = spec.color
+		if campaign_enabled and spec.stagger:
+			var slot := MarginContainer.new()
+			slot.add_theme_constant_override("margin_top", 8 if i % 2 == 0 else 0)
+			slot.add_theme_constant_override("margin_bottom", 0 if i % 2 == 0 else 8)
+			grid.add_child(slot)
+			slot.add_child(card)
+		else:
+			grid.add_child(card)
+		if i in matched:
+			card.face_up = true
+			card.found = true
+	sidebar = _paper()
+	sidebar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sidebar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	content.add_child(sidebar)
+	var notes := ArcadeUI.column(5)
+	sidebar.add_child(notes)
+	quest_title = ArcadeUI.wrapped("森林伙伴集结令", 24, BROWN)
+	quest_subtitle = ArcadeUI.wrapped("找到 %d 对伙伴，点亮记忆之星。连续配对可以获得额外积分！" % pair_count, 15, BROWN)
+	notes.add_child(quest_title)
+	notes.add_child(quest_subtitle)
+	var rewards := ArcadeUI.row(8)
+	score_label = ArcadeUI.label("积分  0", 17, BROWN)
+	rewards.add_child(ArcadeUI.expand(score_label))
+	combo_label = ArcadeUI.label("等待连击", 14, GOLD)
+	rewards.add_child(combo_label)
+	notes.add_child(rewards)
+	progress = ProgressBar.new()
+	progress.max_value = pair_count
+	progress.show_percentage = false
+	progress.custom_minimum_size.y = 8
+	progress.add_theme_stylebox_override("background", ArcadeUI.style(Color("e6d5b4"), 4))
+	progress.add_theme_stylebox_override("fill", ArcadeUI.style(Color("caa34d"), 4))
+	# Progress bars should not inherit the roomy panel content margins.
+	for state in ["background", "fill"]:
+		var box := progress.get_theme_stylebox(state) as StyleBoxFlat
+		box.content_margin_top = 0
+		box.content_margin_bottom = 0
+		box.content_margin_left = 0
+		box.content_margin_right = 0
+	notes.add_child(progress)
+	message = ArcadeUI.wrapped("正在发牌…小伙伴们准备出发！", 13, BROWN)
+	message.custom_minimum_size.y = 20
+	notes.add_child(message)
+	effects = MemoryEffects.new()
+	effects.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(effects)
+	if not resized.is_connected(_layout):
+		resized.connect(_layout)
+	_layout()
+
+func _layout() -> void:
+	if not is_instance_valid(content):
+		return
+	var compact := size.x < 900 and not (size.x > size.y and size.y < 500)
+	content.vertical = compact
+	quest_title.visible = not compact
+	quest_subtitle.visible = not compact
+	sidebar.custom_minimum_size.x = 0 if compact else 240
+	var rows := ceilf(deck.size() / float(grid.columns))
+	var width_budget := size.x - 61 if compact else size.x - 350
+	var height_budget := size.y - (255 if compact else 175)
+	var cell := minf(320, width_budget / float(grid.columns))
+	var card_height := clampf(height_budget / rows, 58, cell * 1.8)
+	for card in cards:
+		card.custom_minimum_size = Vector2(cell, card_height - (8 if campaign_enabled and spec.stagger else 0))
+	if is_instance_valid(modal) and modal.has_node("Center/Result"):
+		var panel: PanelContainer = modal.get_node("Center/Result")
+		panel.custom_minimum_size.x = minf(340, size.x - 40)
+
+func _process(delta: float) -> void:
+	if started and not round_over and matched.size() < deck.size():
+		elapsed += delta
+		save_clock += delta
+		if save_clock > 5 and not locked:
+			save_clock = 0
+			_save_round()
+		var shown := maxi(0, ceili(time_limit - elapsed)) if time_limit > 0 else int(elapsed)
+		timer_label.text = ("剩余" if time_limit > 0 else "用时") + " %02d:%02d" % [shown / 60, shown % 60]
+		if time_limit > 0 and elapsed >= time_limit:
+			locked = true
+			generation += 1
+			_show_result(false)
+
+func _play_sound(which: String, pitch: float = 1.0) -> void:
+	if muted:
+		return
+	audio.stream = SOUNDS[which]
+	audio.pitch_scale = pitch
+	audio.play()
+
+func flip(index: int) -> void:
+	if round_over or locked or _sealed(index) or index < 0 or index >= deck.size() or index in matched or index in opened:
+		return
+	started = true
+	opened.append(index)
+	cards[index].turn_over(true)
+	_play_sound("flip", 1.0 if opened.size() == 1 else 1.12)
+	if opened.size() < 2:
+		return
+	locked = true
+	for card in cards:
+		card.disabled = true
+	moves += 1
+	moves_label.text = "尝试 %02d" % moves
+	_resolve_pair(opened[0], opened[1], generation)
+
+func _resolve_pair(a: int, b: int, round_id: int) -> void:
+	await get_tree().create_timer(0.32, false).timeout
+	if not _current(round_id):
+		return
+	if deck[a] == deck[b] and (not campaign_enabled or not spec.ordered or deck[a] == MemoryLevels.order_for(spec)[matched.size() / 2]):
+		matched.append_array([a, b])
+		combo += 1
+		best_combo = maxi(combo, best_combo)
+		var points := 100 + (combo - 1) * 50
+		var previous_score := score
+		score += points
+		combo_label.text = "%d 连击！" % combo if combo > 1 else "配对成功！"
+		message.text = "%s 找到伙伴啦！%s" % [MemoryCard.NAMES[deck[a]], "连续配对，奖励 +%d" % ((combo - 1) * 50) if combo > 1 else "再接再厉，试试连续配对。"]
+		progress_label.text = "伙伴 %d / %d" % [matched.size() / 2, pair_count]
+		for index in [a, b]:
+			cards[index].celebrate()
+			var point := cards[index].get_global_rect().get_center()
+			effects.burst(point)
+			effects.fly_to(point, progress_label.get_global_rect().get_center())
+		effects.popup("+%d" % points, (cards[a].get_global_rect().get_center() + cards[b].get_global_rect().get_center()) / 2)
+		if combo > 1:
+			effects.popup("%d COMBO!" % combo, combo_label.get_global_rect().get_center(), Color("ffe0a0"))
+		if is_instance_valid(score_tween):
+			score_tween.kill()
+		score_tween = create_tween()
+		score_tween.tween_method(func(value: int): score_label.text = "积分  %d" % value, previous_score, score, 0.35)
+		if is_instance_valid(progress_tween):
+			progress_tween.kill()
+		progress_tween = create_tween()
+		progress_tween.tween_property(progress, "value", matched.size() / 2.0, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_play_sound("match", 1 + minf(combo - 1, 5) * 0.06)
+		opened.clear()
+		if matched.size() == deck.size():
+			message.text = "全部找到啦！森林伙伴集结成功！"
+			await get_tree().create_timer(0.65, false).timeout
+			if _current(round_id):
+				_show_result()
+		else:
+			await get_tree().create_timer(0.2, false).timeout
+			if _current(round_id):
+				_unlock()
+	else:
+		combo = 0
+		combo_label.text = "连击重置"
+		message.text = "不是这一对，记住它们的位置，再试一次。"
+		await get_tree().create_timer(0.25, false).timeout
+		if not _current(round_id):
+			return
+		cards[a].mismatch()
+		cards[b].mismatch()
+		_play_sound("miss")
+		await get_tree().create_timer(0.42, false).timeout
+		if not _current(round_id):
+			return
+		cards[a].turn_over(false)
+		cards[b].turn_over(false)
+		await get_tree().create_timer(0.31, false).timeout
+		if _current(round_id):
+			opened.clear()
+			_unlock()
+
+func _current(round_id: int) -> bool:
+	return is_inside_tree() and generation == round_id
+
+func _unlock() -> void:
+	if campaign_enabled and spec.move_limit > 0 and moves >= spec.move_limit and matched.size() < deck.size():
+		_show_result(false)
+		return
+	locked = false
+	for i in range(cards.size()):
+		cards[i].disabled = i in matched or _sealed(i)
+		cards[i].sealed = _sealed(i)
+		cards[i].queue_redraw()
+	if campaign_enabled:
+		message.text = _objective()
+		_save_round()
+
+func _show_result(won: bool = true) -> void:
+	if campaign_enabled:
+		_campaign_result(won)
+		return
+	if is_instance_valid(modal):
+		return
+	round_over = true
+	profile.record("memory_" + mode_name(), score, won, ceili(elapsed), moves)
+	_play_sound("win" if won else "miss")
+	effects.burst(global_position + size * Vector2(0.25, 0.4), 55, true)
+	effects.burst(global_position + size * Vector2(0.75, 0.4), 55, true)
+	modal = Control.new()
+	modal.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(modal)
+	var shade := ColorRect.new()
+	shade.color = Color(0.13, 0.22, 0.15, 0.5)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	modal.add_child(shade)
+	var center := CenterContainer.new()
+	center.name = "Center"
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	modal.add_child(center)
+	var panel := _paper(Color("fff2d2"), 24)
+	panel.name = "Result"
+	panel.custom_minimum_size.x = minf(340, size.x - 40)
+	center.add_child(panel)
+	var col := ArcadeUI.column(14)
+	panel.add_child(col)
+	var stars := (3 if moves <= pair_count * 1.5 else (2 if moves <= pair_count * 2.5 else 1)) if won else 0
+	var stars_label := ArcadeUI.label("★".repeat(stars) + "☆".repeat(3 - stars), 42, GOLD)
+	stars_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(stars_label)
+	var headline := ArcadeUI.label("伙伴集结！" if won else "时间到啦", 30, BROWN)
+	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(headline)
+	var detail := ArcadeUI.wrapped("%d 次尝试 · %d 秒 · 最高 %d 连击" % [moves, int(elapsed), best_combo], 15, BROWN)
+	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(detail)
+	col.add_child(ArcadeUI.wrapped("本模式最高 %d 分 · 最少 %d 次" % [profile.value("memory_" + mode_name(), "best_score"), profile.value("memory_" + mode_name(), "best_moves")], 13, BROWN))
+	var result_score := ArcadeUI.label("0", 42, Color("658346"))
+	result_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	col.add_child(result_score)
+	col.add_child(ArcadeUI.button("再闯一次  ↗", restart, true))
+	col.add_child(ArcadeUI.button("返回游戏列表", back_requested.emit))
+	_animate_result.call_deferred(panel, result_score, stars_label)
+
+func _animate_result(panel: Control, result_score: Label, stars_label: Label) -> void:
+	if not is_instance_valid(panel):
+		return
+	panel.pivot_offset = panel.size * 0.5
+	panel.scale = Vector2.ONE * 0.75
+	panel.modulate.a = 0
+	var tween := panel.create_tween()
+	tween.tween_property(panel, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(panel, "modulate:a", 1.0, 0.2)
+	tween.tween_method(func(value: int): result_score.text = "%d 分" % value, 0, score, 0.7)
+	stars_label.modulate.a = 0
+	tween.parallel().tween_property(stars_label, "modulate:a", 1.0, 0.5)
+
+func mode_name() -> String:
+	if campaign_enabled: return "第 %03d 关 · 第 %d 章" % [level_id, spec.chapter + 1]
+	return "限时挑战" if time_limit > 0 else ("轻松入门" if pair_count == 6 else "经典森林")
+
+func pause_game() -> void:
+	if campaign_enabled:
+		_save_round()
+		var menu := GameMenu.open(self, "第 %03d 关" % level_id, MemoryLevels.description(spec), restart, back_requested.emit)
+		var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+		col.add_child(ArcadeUI.button("章节地图", func():
+			menu.close()
+			choose_mode()
+		))
+		return
+	GameMenu.open(self, "森林记忆屋", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit)
+
+func choose_mode() -> void:
+	if campaign_enabled:
+		_save_round()
+		MemoryJourneyMenu.open_map(self)
+		return
+	var menu := GameMenu.open(self, "选择冒险", "切换模式会开始新一局。经典模式不计时；挑战模式从第一次翻牌开始倒计时。", restart, back_requested.emit)
+	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+	for setting in [["轻松入门 · 6 对", 6, 0.0], ["经典森林 · 8 对", 8, 0.0], ["限时挑战 · 8 对 / 60 秒", 8, 60.0]]:
+		var option := ArcadeUI.button(setting[0], func():
+			pair_count = setting[1]
+			time_limit = setting[2]
+			menu.close()
+			restart()
+		)
+		col.add_child(option)
+		col.move_child(option, 2)
+
+func start_level(id: int) -> void:
+	if id < 1 or id > journey.unlocked_level(): return
+	level_id = id
+	resume_data = {}
+	restart()
+
+func _begin_round(round_id: int) -> void:
+	moves_label.text = "尝试 %02d" % moves
+	score_label.text = "积分  %d" % score
+	progress_label.text = "伙伴 %d / %d" % [matched.size() / 2, pair_count]
+	progress.value = matched.size() / 2.0
+	combo_label.text = "%d 连击！" % combo if combo > 0 else "等待连击"
+	if campaign_enabled and spec.preview > 0 and not preview_done:
+		message.text = "观察伙伴的位置 · %.1f 秒" % spec.preview
+		for card in cards: card.turn_over(true)
+		await get_tree().create_timer(spec.preview, false).timeout
+		if not _current(round_id): return
+		for i in range(cards.size()):
+			if i not in matched: cards[i].turn_over(false)
+		await get_tree().create_timer(0.35, false).timeout
+		if not _current(round_id): return
+	preview_done = true
+	_unlock()
+	if not campaign_enabled: message.text = "轻点卡片，帮森林伙伴找到另一半。"
+
+func _sealed(index: int) -> bool:
+	return campaign_enabled and index >= 0 and index < deck.size() and spec.seal_after > matched.size() / 2 and deck[index] == MemoryLevels.order_for(spec).back()
+
+func _objective() -> String:
+	var target := "三星 ≤ %d 次" % spec.three_moves
+	if spec.ordered and matched.size() < deck.size():
+		target = "下一对：" + MemoryCard.NAMES[MemoryLevels.order_for(spec)[matched.size() / 2]]
+	elif spec.seal_after > matched.size() / 2:
+		target = "再找 %d 对解封" % (spec.seal_after - matched.size() / 2)
+	elif spec.three_combo > 0:
+		target += " · %d 连击" % spec.three_combo
+	if spec.move_limit > 0: target += " · 剩余 %d 次" % maxi(0, spec.move_limit - moves)
+	return target
+
+func _save_round() -> void:
+	if not campaign_enabled or journey == null or round_over or locked or matched.size() == deck.size(): return
+	journey.save_round({"level": level_id, "deck": deck.duplicate(), "matched": matched.duplicate(), "moves": moves, "elapsed": elapsed, "score": score, "combo": combo, "best_combo": best_combo, "preview_done": preview_done})
+	if journey.last_error != OK and is_instance_valid(message): message.text = "进度保存失败，请检查设备存储空间。"
+
+func _exit_tree() -> void:
+	_save_round()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED and campaign_enabled and is_inside_tree():
+		_save_round()
+		if not get_tree().paused and not round_over: pause_game()
+
+func _campaign_result(won: bool) -> void:
+	if round_over: return
+	round_over = true
+	locked = true
+	var stars := MemoryLevels.stars(spec, moves, elapsed, best_combo, won)
+	if won: journey.record(level_id, stars, moves, elapsed, score)
+	else: journey.clear_round()
+	_play_sound("win" if won else "miss")
+	if won:
+		effects.process_mode = Node.PROCESS_MODE_ALWAYS
+		effects.burst(size * Vector2(0.25, 0.4), 55, true)
+		effects.burst(size * Vector2(0.75, 0.4), 55, true)
+	var title := "★".repeat(stars) + "☆".repeat(3 - stars)
+	var detail := "第 %03d 关 · %s\n%d 次尝试 · %d 秒 · 最高 %d 连击\n" % [level_id, "通关成功" if won else "再试一次", moves, ceili(elapsed), best_combo]
+	detail += MemoryLevels.star_target(spec, 3)
+	if won and level_id % 10 == 0:
+		detail += "\n" + ("恭喜完成全部 100 关！" if level_id == 100 else "下一章节已解锁！")
+	if journey.last_error != OK: detail += "\n保存失败，请检查存储空间。"
+	var menu := GameMenu.result(self, title, detail, restart, back_requested.emit)
+	modal = menu
+	menu.modulate.a = 0
+	menu.create_tween().tween_property(menu, "modulate:a", 1.0, 0.3)
+	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+	if won and level_id < 100:
+		var next := ArcadeUI.button("下一关  →", func():
+			menu.close()
+			start_level(level_id + 1)
+		, true)
+		col.add_child(next)
+		col.move_child(next, 3)
+	col.add_child(ArcadeUI.button("章节地图 · %d / 300 ★" % journey.total_stars(), func():
+		menu.close()
+		choose_mode()
+	))
+
+func restore_campaign_result() -> void:
+	if round_over and (not is_instance_valid(modal) or modal.is_queued_for_deletion()):
+		round_over = false
+		_campaign_result(matched.size() == deck.size())
