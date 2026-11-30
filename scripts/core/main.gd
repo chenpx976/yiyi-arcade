@@ -19,6 +19,8 @@ var store := LibraryStore.new()
 var screen: Control
 var home_grid: GridContainer
 var favorites_only := false
+var home_scroll_position := 0
+var last_opened_id := ""
 var safe_frame: MarginContainer
 
 func _ready() -> void:
@@ -46,7 +48,7 @@ func _replace_screen(next: Control) -> void:
 func _adapt_canvas() -> void:
 	var window := get_window()
 	var desired := Vector2i.ZERO
-	if OS.has_feature("mobile"):
+	if OS.has_feature("mobile") or OS.has_feature("web"):
 		desired = DeviceLayout.logical_size(window.size, DisplayServer.screen_get_scale())
 	if window.content_scale_size != desired:
 		window.content_scale_size = desired
@@ -62,13 +64,26 @@ func apply_safe_area(safe: Rect2i, pixels: Vector2i) -> void:
 	for i in range(4):
 		safe_frame.add_theme_constant_override("margin_" + ["left", "top", "right", "bottom"][i], insets[i])
 
+func _request_back() -> void:
+	if not is_instance_valid(screen) or screen is ScrollContainer:
+		return
+	for child in screen.get_children():
+		if child is GameMenu:
+			child.close()
+			return
+	GameMenu.request_return(screen)
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
-		if is_instance_valid(screen) and not screen is ScrollContainer:
-			if screen.has_method("pause_game") and not get_tree().paused:
-				screen.pause_game()
-		else:
+		if screen is ScrollContainer:
 			get_tree().quit()
+		else:
+			_request_back()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel") and not screen is ScrollContainer:
+		get_viewport().set_input_as_handled()
+		_request_back()
 
 func show_home() -> void:
 	var scroll := ScrollContainer.new()
@@ -81,40 +96,40 @@ func show_home() -> void:
 	var page := ArcadeUI.column(20)
 	margins.add_child(page)
 	var nav := ArcadeUI.row(12)
-	var logo := ArcadeUI.panel(ArcadeUI.GREEN, 13)
-	logo.add_child(ArcadeUI.label("游", 22, Color.WHITE))
-	nav.add_child(logo)
-	nav.add_child(ArcadeUI.label("一一游廊", 22))
-	nav.add_child(ArcadeUI.spacer())
-	var nav_note := ArcadeUI.label("●  随时打开，随心玩一局", 13, ArcadeUI.MUTED)
-	nav.add_child(nav_note)
+	var heading := ArcadeUI.column(4)
+	heading.add_child(ArcadeUI.label("一一游廊", 32))
+	heading.add_child(ArcadeUI.label("挑一款，开心一会儿。", 14, ArcadeUI.MUTED))
+	nav.add_child(ArcadeUI.expand(heading))
+	var surprise := ArcadeUI.button("随心玩", func(): open_game(LibraryStore.IDS.pick_random()))
+	surprise.custom_minimum_size.y = 44
+	surprise.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	surprise.add_theme_font_size_override("font_size", 15)
+	ArcadeUI.paint_button(surprise, Color("e6eee6"), ArcadeUI.GREEN)
+	nav.add_child(surprise)
 	page.add_child(nav)
-	var hero_panel := ArcadeUI.panel(Color("e7eddf"), 22)
-	var hero := ArcadeUI.column(8)
-	hero_panel.add_child(hero)
-	hero.add_child(ArcadeUI.label("给自己，一小段快乐。", 12, ArcadeUI.GREEN))
-	var hero_title := ArcadeUI.wrapped("今天，想玩点什么？", 32, ArcadeUI.INK)
-	hero.add_child(hero_title)
-	hero.add_child(ArcadeUI.wrapped("不用准备，选一个就能开始。", 14))
-	var surprise := ArcadeUI.button("随便玩一局  →", func(): open_game(LibraryStore.IDS.pick_random()), true)
-	surprise.custom_minimum_size.y = 46
-	surprise.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	hero.add_child(surprise)
-	page.add_child(hero_panel)
-	var section := ArcadeUI.row(8)
-	var all_games := ArcadeUI.button("全部游戏 · %d" % GAMES.size(), func():
-		favorites_only = false
-		show_home()
-	, not favorites_only)
-	all_games.custom_minimum_size.y = 44
-	section.add_child(all_games)
-	var saved := ArcadeUI.button("我的收藏 · %d" % store.favorites.size(), func():
-		favorites_only = true
-		show_home()
-	, favorites_only)
-	saved.custom_minimum_size.y = 44
-	section.add_child(saved)
-	page.add_child(section)
+	var segment := ArcadeUI.panel(Color("e9ece5"), 15)
+	var segment_style := ArcadeUI.style(Color("e9ece5"), 15)
+	segment_style.content_margin_left = 4
+	segment_style.content_margin_right = 4
+	segment_style.content_margin_top = 4
+	segment_style.content_margin_bottom = 4
+	segment.add_theme_stylebox_override("panel", segment_style)
+	var section := ArcadeUI.row(4)
+	segment.add_child(section)
+	for only_saved in [false, true]:
+		var text := "我的收藏 · %d" % store.favorites.size() if only_saved else "全部游戏 · %d" % GAMES.size()
+		var tab := ArcadeUI.button(text, func():
+			favorites_only = only_saved
+			home_scroll_position = 0
+			last_opened_id = ""
+			show_home()
+		)
+		tab.custom_minimum_size.y = 44
+		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		tab.add_theme_font_size_override("font_size", 14)
+		ArcadeUI.paint_button(tab, Color.WHITE if favorites_only == only_saved else Color.TRANSPARENT, ArcadeUI.INK if favorites_only == only_saved else ArcadeUI.MUTED)
+		section.add_child(tab)
+	page.add_child(segment)
 	home_grid = GridContainer.new()
 	home_grid.columns = 3
 	home_grid.add_theme_constant_override("h_separation", 22)
@@ -137,95 +152,86 @@ func show_home() -> void:
 	var layout := func():
 		var compact := scroll.size.x < 700
 		grid.columns = 1 if compact else (2 if scroll.size.x < 1040 else 3)
-		nav_note.visible = not compact
 		footer_note.visible = not compact
-		hero_title.add_theme_font_size_override("font_size", 25 if compact else 32)
 		for game_card in grid.get_children():
 			_adapt_home_card(game_card, compact)
 		for side in ["left", "right", "top", "bottom"]:
 			margins.add_theme_constant_override("margin_" + side, 16 if compact else 32)
 	scroll.resized.connect(layout)
 	layout.call()
+	_restore_home_position.call_deferred(scroll)
+
+func _restore_home_position(scroll: ScrollContainer) -> void:
+	if not is_instance_valid(scroll) or scroll != screen:
+		return
+	if not last_opened_id.is_empty():
+		var play := scroll.find_child("Play_" + last_opened_id, true, false) as Button
+		if play: play.grab_focus()
+	scroll.set_deferred("scroll_vertical", home_scroll_position)
 
 func _game_card(id: String) -> Control:
 	var data: Dictionary = GAMES[id]
-	var card := ArcadeUI.panel(Color.WHITE, 24)
+	var card := ArcadeUI.panel(Color.WHITE, 22)
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.add_theme_stylebox_override("panel", ArcadeUI.style(Color.WHITE, 24, ArcadeUI.LINE))
+	var frame := ArcadeUI.style(Color.WHITE, 22, Color("e8ebe4"))
+	frame.content_margin_left = 12
+	frame.content_margin_right = 12
+	frame.content_margin_top = 12
+	frame.content_margin_bottom = 12
+	card.add_theme_stylebox_override("panel", frame)
 	var body := BoxContainer.new()
 	body.vertical = true
-	body.add_theme_constant_override("separation", 12)
+	body.add_theme_constant_override("separation", 14)
 	card.add_child(body)
-	var col := ArcadeUI.column(8)
+	var art := GameCover.new()
+	art.game_id = id
+	art.custom_minimum_size = Vector2(0, 220)
+	body.add_child(art)
+	var col := ArcadeUI.column(6)
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var art_panel := ArcadeUI.panel(data.color, 17)
-	art_panel.custom_minimum_size.y = 124
-	var art := CoverArt.new()
-	art.kind = id
-	art.custom_minimum_size.y = 100
-	art_panel.add_child(art)
-	body.add_child(art_panel)
+	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	body.add_child(col)
-	var top := ArcadeUI.row(8)
-	var title := ArcadeUI.column(3)
-	var english := ArcadeUI.label(data.en, 10, ArcadeUI.MUTED)
-	title.add_child(english)
-	var game_title := ArcadeUI.label(data.title, 23)
-	title.add_child(game_title)
-	top.add_child(ArcadeUI.expand(title))
-	var favorite := id in store.favorites
-	var heart := ArcadeUI.button("♥" if favorite else "♡", func():
+	var title := ArcadeUI.label(data.title, 22)
+	col.add_child(title)
+	var category := ArcadeUI.label(data.tag + " · " + data.time, 12, ArcadeUI.MUTED)
+	category.clip_text = true
+	col.add_child(category)
+	var desc := ArcadeUI.wrapped(data.desc, 13)
+	col.add_child(desc)
+	var actions := ArcadeUI.row(8)
+	var play := ArcadeUI.button("开始", open_game.bind(id))
+	play.name = "Play_" + id
+	play.custom_minimum_size.y = 44
+	play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	play.add_theme_font_size_override("font_size", 15)
+	ArcadeUI.paint_button(play, Color("e7f0e9"), ArcadeUI.GREEN)
+	actions.add_child(play)
+	var heart := ArcadeUI.navigation_button("heart", "取消收藏" if id in store.favorites else "收藏游戏", func():
+		home_scroll_position = (screen as ScrollContainer).scroll_vertical
+		last_opened_id = ""
 		store.toggle(id)
 		show_home()
 	)
 	heart.name = "Favorite_" + id
-	heart.tooltip_text = "取消收藏" if favorite else "收藏游戏"
-	heart.add_theme_font_size_override("font_size", 22)
-	heart.custom_minimum_size = Vector2(44, 44)
-	if favorite:
-		ArcadeUI.paint_button(heart, Color("fceae4"), Color("c87864"))
-	for state in ["normal", "hover", "pressed", "focus"]:
-		var heart_style := ArcadeUI.style(Color("fceae4") if favorite else Color.WHITE, 12, ArcadeUI.GREEN if state == "focus" else ArcadeUI.LINE)
-		if state in ["hover", "pressed"]:
-			heart_style.bg_color = Color("edf4e9")
-		heart_style.content_margin_left = 6
-		heart_style.content_margin_right = 6
-		heart_style.content_margin_top = 2
-		heart_style.content_margin_bottom = 2
-		heart.add_theme_stylebox_override(state, heart_style)
-	top.add_child(heart)
-	col.add_child(top)
-	var desc := ArcadeUI.label(data.desc, 13, ArcadeUI.MUTED)
-	desc.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	desc.custom_minimum_size.y = 28
-	col.add_child(desc)
-	var tags := ArcadeUI.row(8)
-	tags.add_child(ArcadeUI.pill(data.tag))
-	var duration := ArcadeUI.label(data.time, 12, ArcadeUI.MUTED)
-	tags.add_child(duration)
-	col.add_child(tags)
-	var play := ArcadeUI.button("开始玩  →", open_game.bind(id), true)
-	play.name = "Play_" + id
-	play.custom_minimum_size.y = 44
-	col.add_child(play)
-	card.set_meta("layout", [body, art_panel, art, english, game_title, desc, duration])
+	heart.selected = id in store.favorites
+	actions.add_child(heart)
+	col.add_child(actions)
+	card.set_meta("layout", [body, art, title, desc])
 	return card
 
 func _adapt_home_card(card: Control, compact: bool) -> void:
 	var parts: Array = card.get_meta("layout")
 	parts[0].vertical = not compact
-	var art_style := parts[1].get_theme_stylebox("panel").duplicate() as StyleBoxFlat
-	art_style.content_margin_left = 2 if compact else 18
-	art_style.content_margin_right = 2 if compact else 18
-	parts[1].add_theme_stylebox_override("panel", art_style)
-	parts[1].custom_minimum_size = Vector2(82, 0) if compact else Vector2(0, 124)
-	parts[2].custom_minimum_size = Vector2(0, 0) if compact else Vector2(0, 100)
+	var edge := 100.0 if screen.size.x < 360 else 120.0
+	parts[1].custom_minimum_size = Vector2(edge, edge) if compact else Vector2(0, 220)
+	parts[1].size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	parts[2].add_theme_font_size_override("font_size", 19 if compact else 22)
 	parts[3].visible = not compact
-	parts[4].add_theme_font_size_override("font_size", 20 if compact else 23)
-	parts[5].visible = not compact
-	parts[6].visible = not compact
 
 func open_game(id: String) -> void:
+	if screen is ScrollContainer:
+		home_scroll_position = screen.scroll_vertical
+		last_opened_id = id
 	var game: Control
 	match id:
 		"memory":

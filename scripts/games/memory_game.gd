@@ -147,26 +147,18 @@ func _build_ui() -> void:
 	var page := ArcadeUI.play_page(self)
 	play_column = page
 	page.add_theme_constant_override("separation", 8)
-	var nav := ArcadeUI.row(8)
-	var back := ArcadeUI.button("‹", pause_game)
-	back.tooltip_text = "暂停 / 返回"
-	nav.add_child(back)
+	var nav := ArcadeUI.play_heading(page, "森林记忆屋", pause_game)
+	var caption := nav.get_node("NavigationTitle")
+	nav.remove_child(caption)
+	caption.queue_free()
 	var mode := ArcadeUI.button(mode_name() + " ▾", choose_mode)
-	mode.add_theme_font_size_override("font_size", 14)
+	mode.name = "ChapterNavigation"
+	mode.add_theme_font_size_override("font_size", 15)
+	mode.custom_minimum_size.y = 44
 	mode.clip_text = true
+	ArcadeUI.paint_button(mode, Color("f7f7f1"), ArcadeUI.INK)
 	nav.add_child(ArcadeUI.expand(mode))
-	var sound := ArcadeUI.button("♪" if not muted else "静", func():
-		muted = not muted
-		if muted:
-			audio.stop()
-	)
-	sound.pressed.connect(func(): sound.text = "静" if muted else "♪")
-	sound.tooltip_text = "开启 / 关闭音效"
-	nav.add_child(sound)
-	nav.add_child(ArcadeUI.button("Ⅱ", pause_game))
-	for button in nav.get_children():
-		button.custom_minimum_size = Vector2(44, 44)
-	page.add_child(nav)
+	nav.move_child(mode, 1)
 	stats = ArcadeUI.row(8)
 	moves_label = ArcadeUI.label("尝试 00", 14, BROWN)
 	timer_label = ArcadeUI.label("用时 00:00", 14, BROWN)
@@ -299,7 +291,7 @@ func _layout() -> void:
 	quest_subtitle.hide()
 	sidebar.custom_minimum_size.x = 0
 	var margins := get_node("PageScroll/PageMargins") as MarginContainer
-	margins.add_theme_constant_override("margin_top", 4 if dense else (6 if short_screen else 12))
+	margins.add_theme_constant_override("margin_top", 60)
 	margins.add_theme_constant_override("margin_bottom", 4 if dense else (6 if short_screen else 12))
 	# Only complete rectangular grids. Wider cards on narrow portrait screens
 	# keep dense boards usable without sacrificing rows or minimum touch size.
@@ -513,12 +505,21 @@ func pause_game() -> void:
 		_save_round()
 		var menu := GameMenu.open(self, "第 %03d 关" % level_id, MemoryLevels.description(spec), restart, back_requested.emit)
 		var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+		_add_sound_option(menu)
 		col.add_child(ArcadeUI.button("章节地图", func():
 			menu.close()
 			choose_mode()
 		))
 		return
-	GameMenu.open(self, "森林记忆屋", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit)
+	_add_sound_option(GameMenu.open(self, "森林记忆屋", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit))
+
+func _add_sound_option(menu: GameMenu) -> void:
+	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+	col.add_child(ArcadeUI.button("音效：" + ("关" if muted else "开"), func():
+		muted = not muted
+		if muted: audio.stop()
+		menu.close()
+	))
 
 func choose_mode() -> void:
 	if campaign_enabled:

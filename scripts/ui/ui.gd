@@ -28,6 +28,7 @@ static func make_theme() -> Theme:
 	t.set_color("font_color", "Button", INK)
 	t.set_color("font_hover_color", "Button", INK)
 	t.set_color("font_pressed_color", "Button", INK)
+	t.set_color("font_focus_color", "Button", INK)
 	t.set_color("font_disabled_color", "Button", Color("9ba49e"))
 	t.set_stylebox("normal", "Button", style(Color.WHITE, 14, LINE))
 	t.set_stylebox("hover", "Button", style(Color("edf4e9"), 14, GREEN.lightened(0.5)))
@@ -60,7 +61,7 @@ static func paint_button(b: Button, color: Color, foreground: Color = Color.WHIT
 	b.add_theme_stylebox_override("normal", style(color, 14))
 	b.add_theme_stylebox_override("hover", style(color.lightened(0.12), 14))
 	b.add_theme_stylebox_override("pressed", style(color.darkened(0.12), 14))
-	for state in ["font_color", "font_hover_color", "font_pressed_color"]:
+	for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
 		b.add_theme_color_override(state, foreground)
 
 static func column(separation: int = 16) -> VBoxContainer:
@@ -143,17 +144,66 @@ static func game_page(root: Control) -> VBoxContainer:
 	margins.add_child(page)
 	return page
 
-static func play_heading(parent: Node, title: String, pause: Callable) -> void:
-	var bar := row(8)
-	var back := button("‹", pause)
-	back.tooltip_text = "暂停 / 返回"
-	back.custom_minimum_size = Vector2(44, 44)
-	bar.add_child(back)
-	bar.add_child(expand(label(title, 19)))
-	var menu := button("Ⅱ 菜单", pause)
-	menu.custom_minimum_size.y = 44
-	bar.add_child(menu)
-	parent.add_child(bar)
+static func navigation_button(symbol: String, hint: String, callback: Callable) -> NavigationButton:
+	var control := NavigationButton.new()
+	control.symbol = symbol
+	control.tooltip_text = hint
+	control.custom_minimum_size = Vector2(44, 44)
+	control.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	control.pressed.connect(callback)
+	for state in ["normal", "hover", "pressed", "focus"]:
+		var box := style(Color("ffffffeb") if state == "normal" else Color("e4eee7"), 22)
+		box.content_margin_left = 0
+		box.content_margin_right = 0
+		box.content_margin_top = 0
+		box.content_margin_bottom = 0
+		if state == "focus":
+			box.bg_color = Color.TRANSPARENT
+			box.border_color = GREEN
+			box.set_border_width_all(2)
+		control.add_theme_stylebox_override(state, box)
+	return control
+
+static func navigation_bar(title: String, back: Callable, action: Callable, action_symbol: String = "pause") -> HBoxContainer:
+	var bar := row(12)
+	bar.name = "NavigationBar"
+	bar.custom_minimum_size.y = 44
+	var leading := navigation_button("back", "返回游戏列表", back)
+	leading.name = "NavigateBack"
+	bar.add_child(leading)
+	var caption := label(title, 17)
+	caption.name = "NavigationTitle"
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	caption.clip_text = true
+	bar.add_child(expand(caption))
+	var trailing := navigation_button(action_symbol, "暂停与设置", action)
+	trailing.name = "PauseGame"
+	bar.add_child(trailing)
+	return bar
+
+static func play_heading(parent: Node, title: String, pause: Callable) -> HBoxContainer:
+	var game := parent.get_parent().get_parent().get_parent() as Control
+	var bar := navigation_bar(title, func(): GameMenu.request_return(game), pause)
+	# Keep the content index used by responsive game layouts, while pinning navigation.
+	var placeholder := Control.new()
+	placeholder.name = "NavigationPlaceholder"
+	parent.add_child(placeholder)
+	var surface := PanelContainer.new()
+	surface.name = "NavigationSurface"
+	surface.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	var box := style(Color("f7f7f1"), 0, LINE)
+	box.set_border_width_all(0)
+	box.border_width_bottom = 1
+	box.content_margin_left = 12
+	box.content_margin_right = 12
+	box.content_margin_top = 6
+	box.content_margin_bottom = 6
+	surface.add_theme_stylebox_override("panel", box)
+	game.add_child(surface)
+	surface.add_child(bar)
+	(parent.get_parent() as MarginContainer).add_theme_constant_override("margin_top", 60)
+	return bar
 
 static func play_page(root: Control) -> VBoxContainer:
 	var page := game_page(root)

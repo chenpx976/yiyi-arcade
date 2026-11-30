@@ -25,12 +25,17 @@ func build() -> void:
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
 	body = ArcadeUI.game_page(self)
-	var nav := ArcadeUI.row(8)
-	nav.add_child(ArcadeUI.button("‹", close))
-	nav.add_child(ArcadeUI.expand(ArcadeUI.label("森林旅程", 20)))
-	nav.add_child(ArcadeUI.label("%d / 300 ★" % game.journey.total_stars(), 14))
+	var nav := ArcadeUI.navigation_bar("森林旅程", close, close, "close")
+	var leading := nav.get_child(0)
+	nav.remove_child(leading)
+	leading.queue_free()
+	var balance := Control.new()
+	balance.custom_minimum_size.x = 44
+	nav.add_child(balance)
+	nav.move_child(balance, 0)
+	nav.get_node("PauseGame").tooltip_text = "关闭章节地图"
 	body.add_child(nav)
-	body.add_child(ArcadeUI.wrapped("100 关 · 通关获得至少一星，逐关解锁；每章 10 关。", 14))
+	body.add_child(ArcadeUI.wrapped("已收集 %d / 300 颗星 · 100 关森林旅程" % game.journey.total_stars(), 14))
 	var tabs := GridContainer.new()
 	tabs.columns = 5
 	tabs.add_theme_constant_override("h_separation", 6)

@@ -1,0 +1,33 @@
+class_name GameCover
+extends Control
+
+const IMAGES := {
+ "memory": preload("res://assets/covers/memory.jpg"),
+ "watermelon": preload("res://assets/covers/watermelon.jpg"),
+ "uno": preload("res://assets/covers/uno.jpg"),
+ "gomoku": preload("res://assets/covers/gomoku.jpg"),
+ "ludo": preload("res://assets/covers/ludo.jpg"),
+ "2048": preload("res://assets/covers/2048.jpg"),
+ "reversi": preload("res://assets/covers/reversi.jpg"),
+ "tap_match": preload("res://assets/covers/tap_match.jpg"),
+ "snake": preload("res://assets/covers/snake.jpg"),
+ "jigsaw": preload("res://assets/covers/jigsaw.jpg"),
+ "dice": preload("res://assets/covers/dice.jpg"),
+}
+var game_id := "memory"
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	var picture := TextureRect.new()
+	picture.texture = IMAGES[game_id]
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	picture.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(picture)
+	resized.connect(queue_redraw)
+
+func _draw() -> void:
+	var mask := ArcadeUI.style(Color.WHITE, 16)
+	draw_style_box(mask, Rect2(Vector2.ZERO, size))

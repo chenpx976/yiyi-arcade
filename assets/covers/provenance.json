@@ -1,0 +1,48 @@
+{
+  "generator": "Built-in image_gen",
+  "date": "2026-11-30",
+  "purpose": "Independent editorial game cover images. Original generated PNGs retained; shipped as 768px JPEGs for Web download size.",
+  "memory_prompt": "Use case: stylized-concept. Create one premium casual game cover image for a Chinese cozy mini-game collection Yiyi Arcade: MEMORY MATCH. Square full bleed image, no typography, no logos, no UI, no border. A pair of thick rounded cream playing tiles each bearing the same charming woodland fox face, one other tile turned face down, on a tiny mossy forest tabletop with a single fern and warm sunlight. High-end tactile clay and paper miniature diorama, sophisticated soft 3D illustration, clean large readable shapes, subtle grain, gentle shadows, sage green, cream, warm terracotta palette. Main matching pair fills center 70 percent, all essential content safe within central square, calm softly colored background with depth, no busy scenery. Must look like lovingly art-directed iOS game editorial artwork rather than primitive vector shapes. Landscape-friendly center composition, square 1024 output.",
+  "prompts": [
+    {
+      "id": "watermelon",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. MERGE WATERMELON: a big round striped green watermelon with cute tiny face, a juicy red watermelon wedge, smaller peach and orange clustered on a pale butter yellow tabletop. Fresh sunny sage and coral palette. Clear fruit merging theme."
+    },
+    {
+      "id": "uno",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. COLOR CARD GAME: an elegant fanned hand of thick red coral, mustard yellow, sage green and muted sky blue playing cards with clear white numbers 2, 7, 4, and a curved skip-arrow symbol, floating slightly over blush pink tabletop. Energetic arc, no UNO logo or branding."
+    },
+    {
+      "id": "gomoku",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. GOMOKU: a warm honey wooden square board with fine grid lines, five black rounded stones aligned diagonally prominently, a few white stones beside them, one stone gently hovering ready to land. Quiet Japanese-inspired studio setting in cream and caramel."
+    },
+    {
+      "id": "ludo",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. LUDO AIRPLANE RACE: four adorable wooden toy airplanes in coral, mustard, sage and sky blue circling a tiny cross-shaped board with colored stepping-stone paths on a soft blue tabletop, fluffy small clouds. Friendly playful flight theme, no realistic aircraft."
+    },
+    {
+      "id": "2048",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. 2048 NUMBER MERGE: chunky rounded ivory, apricot and forest green square blocks in a small ascending cluster, clean visible embossed numerals 2, 4, 8, and 2048 on different blocks, warm cream background. One big green 2048 hero tile, soft tactile ceramic, satisfying orderly puzzle."
+    },
+    {
+      "id": "reversi",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. REVERSI OTHELLO: deep sage green board with subtle square grid, polished creamy ivory and charcoal black round disks, one central disk flipped upward revealing white upper face and black lower edge. Calm mint and dark forest green atmosphere, luxurious tactile toy."
+    },
+    {
+      "id": "tap_match",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. TRIPLE TILE MATCH: three thick ivory rounded square tiles each bearing the same friendly orange woodland fox face arranged in a row over a loose layered stack of leaf and mushroom tiles, soft moss green backdrop, a few tiny golden sparkles. Clearly three identical faces not two."
+    },
+    {
+      "id": "snake",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. SNAKE: a charming curved emerald green toy snake with simple smiling eyes and a rounded segmented body weaving across pale mint checkerboard towards one shiny coral apple, diagonal composition. Friendly rather than scary, playful clean shapes."
+    },
+    {
+      "id": "jigsaw",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. FOREST JIGSAW: thick interlocking puzzle pieces with a beautiful tiny woodland cottage illustration on them, assembled nearly fully with one obvious puzzle-shaped piece hovering above its empty matching slot. Cream, moss, peach accents, warm storybook miniature diorama."
+    },
+    {
+      "id": "dice",
+      "prompt": "Use case: stylized-concept. One premium square full-bleed game cover for Yiyi Arcade, a cozy Chinese iOS mini-game collection. Art direction: tactile clay and paper miniature diorama, polished soft 3D illustration, warm natural light, sophisticated muted colors, matte texture, gentle shadows, large immediately recognizable central objects filling 70% of composition, simple atmospheric background. No logos, watermarks, UI, framing border, or title text. Keep central subject visible in a wide center crop. 1024 square. DICE ROLL: three chunky rounded ivory dice with indented dark forest green pips tumbling over a plush sage green tray, one die midair with softly blurred shadow, pale cream background with subtle golden glints. Correct standard dice pips, playful tactile satisfying toy rendering."
+    }
+  ]
+}

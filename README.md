@@ -134,3 +134,11 @@ python3 -m http.server 8000 --directory builds/web
 32 张牌辨识度优化：手机密集牌阵统计栏采用紧凑单行、保留 44 点导航按钮与原有牌缝，减薄棋盘内衬和小卡阴影；320×548 可用安全区中卡片为 67×49.25，角色可用高度由约 35.25 提升至 44.25。小卡角色完整等比显示，大卡保留名称与装饰。五尺寸原生渲染见 `docs/screenshots/memory-readable-*.png`，可用 `tools/capture_memory_readability.gd` 复现，使用独立存档。
 
 Web 加载页模板位于 `web/loading.html`：内联矢量插画、真实下载进度、初始化状态和失败重试，支持减少动画偏好。导出后运行 `node tools/test_web_loading.cjs` 检查加载状态与错误处理；GitHub Actions 会自动执行该检查。
+
+## 封面与导航
+
+11 款游戏使用独立原创封面，位于 `assets/covers/`；内置图像生成工具的提示词与来源记录在 `assets/covers/provenance.json`。发布素材为 768px JPEG，Godot 使用有损纹理导入控制网页包体。
+
+首页采用大标题与分段筛选；手机展示方形封面列表，平板与桌面展示封面网格。游戏内导航固定于顶部：左侧返回，居中标题或章节入口，右侧暂停。触控区域至少 44 × 44 逻辑像素，留出系统安全区。返回会暂停并确认；继续玩保持当前对局，返回列表保留滚动位置和键盘焦点。记忆闯关使用现有自动存档恢复稳定进度。
+
+设计参考 [Apple 游戏设计指南](https://developer.apple.com/design/human-interface-guidelines/designing-for-games) 和 [工具栏导航指南](https://developer.apple.com/design/human-interface-guidelines/toolbars)。这是 Godot 自定义 UI，并非 UIKit 原生导航栏。Web 与移动端均按屏幕缩放系数换算逻辑尺寸，避免 Retina 网页上的按钮与文字过小。`tests/test_navigation.gd` 覆盖固定导航、返回确认、暂停区别和列表位置恢复；`tools/capture_navigation.gd` 输出手机及平板截图到 `/tmp/yiyi-navigation-*.png`。
