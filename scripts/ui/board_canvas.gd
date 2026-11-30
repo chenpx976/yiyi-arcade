@@ -10,6 +10,7 @@ var gesture_surface: Control
 var touch_id := -1
 var pressed_at := Vector2.ZERO
 var moving := false
+var drag_threshold := 14.0
 var mouse_down := false
 var font := preload("res://assets/fonts/NotoSansCJKsc-Regular.otf")
 
@@ -43,7 +44,7 @@ func _input(event: InputEvent) -> void:
 			else:
 				cancel_gesture()
 	elif event.index == touch_id:
-		moving = moving or local.distance_to(pressed_at) > 14
+		moving = moving or local.distance_to(pressed_at) > drag_threshold
 		if moving:
 			dragged.emit(local / size)
 		get_viewport().set_input_as_handled()
@@ -61,7 +62,7 @@ func _gui_input(event: InputEvent) -> void:
 			finish_gesture(event.position)
 		accept_event()
 	elif event is InputEventMouseMotion and mouse_down:
-		moving = moving or event.position.distance_to(pressed_at) > 14
+		moving = moving or event.position.distance_to(pressed_at) > drag_threshold
 		if moving:
 			dragged.emit(event.position / size)
 		accept_event()

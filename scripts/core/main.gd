@@ -11,7 +11,15 @@ const GAMES := {
 	"tap_match": {"title": "Tap Match", "en": "THREE LITTLE FRIENDS", "tag": "叠层三消", "time": "约 3 分钟", "desc": "三个相同伙伴，刚刚好一起消除。", "color": Color("e5eacb")},
 	"snake": {"title": "贪吃蛇", "en": "ONE MORE BITE", "tag": "反应挑战", "time": "约 2 分钟", "desc": "吃一口果子，再长大一点点。", "color": Color("e1ead1")},
 	"jigsaw": {"title": "森林拼图", "en": "PIECE BY PIECE", "tag": "图片拼合", "time": "约 4 分钟", "desc": "一片一片，把森林风景拼回来。", "color": Color("e8dfcf")},
-	"dice": {"title": "摇骰子", "en": "SHAKE & ROLL", "tag": "轻松互动", "time": "随手一摇", "desc": "点一下，或晃一晃，让骰子决定这一刻。", "color": Color("deeadc")}
+	"dice": {"title": "摇骰子", "en": "SHAKE & ROLL", "tag": "轻松互动", "time": "随手一摇", "desc": "点一下，或晃一晃，让骰子决定这一刻。", "color": Color("deeadc")},
+	"tetris": {"title": "俄罗斯方块", "en": "BLOCK BY BLOCK", "tag": "经典消行", "time": "约 5 分钟", "desc": "旋转、落下，填满一行就能消除。", "color": Color("eee2cb")},
+	"bubble": {"title": "泡泡龙", "en": "BUBBLE GARDEN", "tag": "瞄准消除", "time": "约 3 分钟", "desc": "借墙反弹，让三颗同色泡泡碰面。", "color": Color("e3ecd9")},
+	"mole": {"title": "打地鼠", "en": "HELLO LITTLE MOLE", "tag": "眼明手快", "time": "约 30 秒", "desc": "小地鼠冒头啦，轻轻一点抓住它。", "color": Color("e6eacd")},
+	"breakout": {"title": "打砖块", "en": "BOUNCE & BLOOM", "tag": "弹球挑战", "time": "约 3 分钟", "desc": "接住弹球，把彩色砖块一块块打光。", "color": Color("e6e9e0")},
+	"sokoban": {"title": "推箱子", "en": "BUNNY DELIVERY", "tag": "经典解谜", "time": "约 3 分钟", "desc": "帮小兔推好木箱，每一步都想一想。", "color": Color("e9e1cc")},
+	"link": {"title": "连连看", "en": "FIND THE CONNECTION", "tag": "图案消除", "time": "约 3 分钟", "desc": "相同图案牵牵手，两次转弯就能连。", "color": Color("e9ecd6")},
+	"spot": {"title": "找不同", "en": "LOOK A LITTLE CLOSER", "tag": "观察发现", "time": "约 2 分钟", "desc": "两幅果园画，找找哪里不一样。", "color": Color("e1ebdb")},
+	"mines": {"title": "扫雷", "en": "SECRET GARDEN", "tag": "数字推理", "time": "约 3 分钟", "desc": "看懂数字的线索，找出所有安全格。", "color": Color("e5ead2")}
 
 }
 
@@ -291,6 +299,9 @@ func open_game(id: String) -> void:
 		"snake": game = SnakeGame.new()
 		"jigsaw": game = JigsawGame.new()
 		"dice": game = DiceGame.new()
+		"tetris", "bubble", "mole", "breakout", "sokoban", "link", "spot", "mines":
+			game = ClassicGame.new()
+			game.game_id = id
 		_: return
 	game.back_requested.connect(show_home)
 	_replace_screen(game)

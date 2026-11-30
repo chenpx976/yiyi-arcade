@@ -1,0 +1,71 @@
+{
+  "backend": "native image_gen.imagegen",
+  "model": "not reported by tool",
+  "date": "2026-12-01",
+  "license_note": "AI-generated original project artwork; no third-party source images. Do not inherit the previous SVG CC0 declaration.",
+  "style": "Premium woodland felt-and-clay toy dioramas; tactile fur, ceramic and wood; warm lighting; clear mobile silhouettes.",
+  "files": {
+    "classicMascots": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-a7e2a274-13ef-446e-b62f-5a397d481ef7.png",
+      "brief": "Transparent 4x2 atlas: red panda, duckling, mint frog, blue penguin, lavender bunny, coral kitten, honey bear, chocolate mole; tactile felt and clay, front/three-quarter, separate cells.",
+      "archived_source": "res://assets/classics/source/classicMascots.png"
+    },
+    "classicGarden": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-43421fce-a909-466d-a11a-68cedd8daba2.png",
+      "brief": "Portrait felt woodland garden, quiet moss lawn center, treehouse and foliage on edges, warm cream/sage/honey palette.",
+      "archived_source": "res://assets/classics/source/classicGarden.png"
+    },
+    "classicSky": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-16cf1812-db44-462d-ae31-97e0169c499a.png",
+      "brief": "Portrait midnight teal and indigo velvety sky, stitched stars, warm felt moon and clouds at margins, quiet center.",
+      "archived_source": "res://assets/classics/source/classicSky.png"
+    },
+    "classicProps": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-15aa02e2-3619-49af-b005-e0598a32f2e6.png",
+      "brief": "Transparent 4x3 atlas: wooden crate, moss stone wall, grass tile, daisy goal ring; mole burrow, ivory tile, coral flag, golden felt star; ceramic square block, ceramic brick, glass orb, padded wooden paddle.",
+      "archived_source": "res://assets/classics/source/classicProps.png"
+    },
+    "cover_tetris": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-81b3437e-a4ec-4797-9106-b2f8677ed50b.png",
+      "archived_source": "res://assets/classics/source/cover_tetris.png"
+    },
+    "cover_bubble": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-132e1a8b-15a5-4dc6-82aa-b71f2d0f83d9.png",
+      "archived_source": "res://assets/classics/source/cover_bubble.png"
+    },
+    "cover_mole": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-68aea524-8a86-47e2-870d-d38b3e06ff83.png",
+      "archived_source": "res://assets/classics/source/cover_mole.png"
+    },
+    "cover_breakout": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-dde5b748-e066-499d-9671-cd6fe1b30166.png",
+      "archived_source": "res://assets/classics/source/cover_breakout.png"
+    },
+    "cover_sokoban": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-1a3703bb-20ae-4fee-998a-2be91a014e7d.png",
+      "archived_source": "res://assets/classics/source/cover_sokoban.png"
+    },
+    "cover_link": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-b8ab56db-546b-4ae7-b33d-80dbefb20a54.png",
+      "archived_source": "res://assets/classics/source/cover_link.png"
+    },
+    "cover_spot": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-2b097a44-278a-4dd0-815d-60502f384a5e.png",
+      "archived_source": "res://assets/classics/source/cover_spot.png"
+    },
+    "cover_mines": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-da98b7b4-7d32-413c-858a-a952892aa4e3.png",
+      "archived_source": "res://assets/classics/source/cover_mines.png"
+    },
+    "classicSpotScene": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-932700b5-41df-4569-bf58-e9177316c13d.png",
+      "prompt": "A square detailed children's spot-the-difference game scene BACKGROUND, no characters or loose foreground objects. Beautiful handcrafted miniature felt-and-clay woodland picnic garden. Three shallow terraces of soft mossy lawn connected by tiny cream stepping-stone paths; a small round-doored treehouse and glowing windows at upper left, a quiet curved blue pond with a wooden footbridge at upper right, a little wooden garden fence along the bottom, mushrooms, daisies and lush ferns at edges. View almost straight-on with a slightly elevated camera, layered storybook depth. Leave twelve broad quiet lawn patches distributed in a regular 4-column by 3-row arrangement across the central area for animal sprites to be overlaid in a game; avoid distinct grid lines or boxes. Gorgeous tactile moss/felt/wood textures, warm dappled sunlight, soft ambient shadows, thoughtful cream, sage, honey, aqua palette. Delightful boutique children's picture-book art, sophisticated and cohesive. No animals, no people, no text, no UI, no watermark.",
+      "archived_source": "res://assets/classics/source/classicSpotScene.png"
+    },
+    "classicTray": {
+      "source": "/Users/color/.codex/generated_images/01a22d1f-27aa-7a93-a560-150ba9fbbde9/exec-9aa27dc0-baee-4ec5-a529-3cac567f63d7.png",
+      "prompt": "Production game UI asset: one EMPTY SQUARE carved wooden board tray, exact flat top-down orthographic view. Rounded outer corners, thin beautifully crafted honey oak frame about 4 percent of width, subtle carved tiny leaf details only at the four corners, visible polished woodgrain and gentle upper-left highlights. Interior is a perfectly flat very dark desaturated olive-brown felt playing surface, uniform low-contrast fine textile texture, no gradients or hotspots, suitable for putting bright ivory game tiles on top. Exquisite premium handmade toy aesthetic, softly dimensional beveled frame, no exaggerated perspective, no feet. Entire tray isolated on TRUE TRANSPARENT alpha background, fills 94 percent of image with padding. NO pieces, NO grid, NO markings, NO text, NO numbers, no shadow outside asset, no watermark.",
+      "archived_source": "res://assets/classics/source/classicTray.png"
+    }
+  }
+}

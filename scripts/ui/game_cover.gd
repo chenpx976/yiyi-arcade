@@ -13,6 +13,14 @@ const IMAGES := {
  "snake": preload("res://assets/covers/snake.jpg"),
  "jigsaw": preload("res://assets/covers/jigsaw.jpg"),
  "dice": preload("res://assets/covers/dice.jpg"),
+ "tetris": preload("res://assets/classics/v2/cover_tetris.jpg"),
+ "bubble": preload("res://assets/classics/v2/cover_bubble.jpg"),
+ "mole": preload("res://assets/classics/v2/cover_mole.jpg"),
+ "breakout": preload("res://assets/classics/v2/cover_breakout.jpg"),
+ "sokoban": preload("res://assets/classics/v2/cover_sokoban.jpg"),
+ "link": preload("res://assets/classics/v2/cover_link.jpg"),
+ "spot": preload("res://assets/classics/v2/cover_spot.jpg"),
+ "mines": preload("res://assets/classics/v2/cover_mines.jpg"),
 }
 var game_id := "memory"
 

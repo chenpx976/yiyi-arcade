@@ -1,0 +1,80 @@
+class_name ClassicMinesRules
+extends RefCounted
+
+var width := 5
+var height := 5
+var mine_count := 3
+var mines: Array[int] = []
+var opened: Array[int] = []
+var flags: Array[int] = []
+var started := false
+var ended := false
+var won := false
+var rng := RandomNumberGenerator.new()
+
+func start(level: int = 1) -> void:
+	width = 5 if level < 4 else 6
+	height = width
+	mine_count = mini(8, 2 + level)
+	mines.clear()
+	opened.clear()
+	flags.clear()
+	started = false
+	ended = false
+	won = false
+
+func neighbors(index: int) -> Array[int]:
+	var result: Array[int] = []
+	for y in range(maxi(0, index / width - 1), mini(height, index / width + 2)):
+		for x in range(maxi(0, index % width - 1), mini(width, index % width + 2)):
+			if y * width + x != index: result.append(y * width + x)
+	return result
+
+func count(index: int) -> int:
+	var total := 0
+	for n in neighbors(index):
+		if n in mines: total += 1
+	return total
+
+func flag(index: int) -> bool:
+	if ended or index < 0 or index >= width * height or index in opened: return false
+	if index in flags: flags.erase(index)
+	elif flags.size() < mine_count: flags.append(index)
+	else: return false
+	return true
+
+func reveal(index: int) -> bool:
+	if ended or index < 0 or index >= width * height or index in flags or index in opened: return false
+	if not started:
+		var safe := neighbors(index)
+		safe.append(index)
+		var available: Array[int] = []
+		for i in range(width * height):
+			if i not in safe: available.append(i)
+		for _i in range(mine_count):
+			var pick := rng.randi_range(0, available.size() - 1)
+			mines.append(available[pick])
+			available.remove_at(pick)
+		started = true
+	if index in mines:
+		opened.append(index)
+		ended = true
+		return true
+	var queue: Array[int] = [index]
+	while not queue.is_empty():
+		var current: int = queue.pop_back()
+		if current in opened or current in flags: continue
+		opened.append(current)
+		if count(current) == 0:
+			for n in neighbors(current):
+				if n not in opened and n not in mines: queue.append(n)
+	won = opened.size() == width * height - mine_count
+	ended = won
+	return true
+
+func hint() -> int:
+	if not started: return width * (height / 2) + width / 2
+	# Hints explicitly reveal one safe square; no pretending it is a logical deduction.
+	for i in range(width * height):
+		if i not in mines and i not in opened and i not in flags: return i
+	return -1

@@ -1,7 +1,7 @@
 class_name LibraryStore
 extends RefCounted
 
-const IDS := ["memory", "watermelon", "uno", "gomoku", "ludo", "2048", "reversi", "tap_match", "snake", "jigsaw", "dice"]
+const IDS := ["memory", "watermelon", "uno", "gomoku", "ludo", "2048", "reversi", "tap_match", "snake", "jigsaw", "dice", "tetris", "bubble", "mole", "breakout", "sokoban", "link", "spot", "mines"]
 var favorites: Array[String] = []
 var file_path := "user://library.cfg"
 var last_error := OK

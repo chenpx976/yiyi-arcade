@@ -3,10 +3,12 @@ extends GdUnitTestSuite
 
 func before() -> void:
 	ArcadeProgress.storage_path = "user://test_refinements.cfg"
+	# A previous interrupted run must not change the expected win count.
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_refinements.cfg"))
 
 func after() -> void:
 	get_tree().paused = false
-	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_refinements.cfg"))
 	ArcadeProgress.storage_path = "user://arcade_progress.cfg"
 
 func test_records_keep_best_and_other_game_results() -> void:
