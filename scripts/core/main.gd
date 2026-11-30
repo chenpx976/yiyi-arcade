@@ -212,7 +212,17 @@ func show_home() -> void:
 			margins.add_theme_constant_override("margin_" + side, 16 if compact else 32)
 	scroll.resized.connect(layout)
 	layout.call()
+	_allow_home_scroll(margins)
 	_restore_home_position.call_deferred(scroll)
+
+func _allow_home_scroll(node: Control) -> void:
+	# Touch drags must reach ScrollContainer even when they begin on a card
+	# or button. Its scroll notification also cancels pressed child buttons.
+	if node.mouse_filter == Control.MOUSE_FILTER_STOP:
+		node.mouse_filter = Control.MOUSE_FILTER_PASS
+	for child in node.get_children():
+		if child is Control:
+			_allow_home_scroll(child)
 
 func _restore_home_position(scroll: ScrollContainer) -> void:
 	if not is_instance_valid(scroll) or scroll != screen:
