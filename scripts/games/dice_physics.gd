@@ -20,16 +20,27 @@ var dice_hits := 0
 
 func _ready() -> void:
 	rng.randomize()
-	_make_static("Felt", Vector3(0, -0.15, 0), Vector3(6, 0.3, 9.4), Color("24493f"), 0.85, 0.12)
-	_make_static("LeftRim", Vector3(-2.9, 0.3, 0), Vector3(0.4, 0.6, 9.6), Color("553b2c"), 0.6, 0.22)
-	_make_static("RightRim", Vector3(2.9, 0.3, 0), Vector3(0.4, 0.6, 9.6), Color("553b2c"), 0.6, 0.22)
-	_make_static("BackRim", Vector3(0, 0.3, -4.6), Vector3(5.4, 0.6, 0.4), Color("634634"), 0.6, 0.22)
-	_make_static("FrontRim", Vector3(0, 0.3, 4.6), Vector3(5.4, 0.6, 0.4), Color("634634"), 0.6, 0.22)
+	_make_static("Felt", Vector3(0, -0.15, 0), Vector3(6, 0.3, 9.4), Color("123c32"), 0.65, 0.18)
+	_make_static("LeftRim", Vector3(-2.9, 0.3, 0), Vector3(0.4, 0.6, 9.6), Color("241c20"), 0.6, 0.22)
+	_make_static("RightRim", Vector3(2.9, 0.3, 0), Vector3(0.4, 0.6, 9.6), Color("241c20"), 0.6, 0.22)
+	_make_static("BackRim", Vector3(0, 0.3, -4.6), Vector3(5.4, 0.6, 0.4), Color("302329"), 0.6, 0.22)
+	_make_static("FrontRim", Vector3(0, 0.3, 4.6), Vector3(5.4, 0.6, 0.4), Color("302329"), 0.6, 0.22)
 	# Fine brass inlay follows the rim, away from the rolling surface.
 	for x in [-2.9, 2.9]:
 		_decoration(Vector3(x, 0.608, 0), Vector3(0.025, 0.015, 9.25), Color("ad8960"))
 	for z in [-4.6, 4.6]:
 		_decoration(Vector3(0, 0.608, z), Vector3(5.8, 0.015, 0.025), Color("ad8960"))
+
+	var stamp := Label3D.new()
+	stamp.text = "YIYI  /  DICE CLUB"
+	stamp.font = preload("res://assets/fonts/NotoSansCJKsc-Regular.otf")
+	stamp.font_size = 48
+	stamp.pixel_size = 0.004
+	stamp.outline_size = 0
+	stamp.modulate = Color("b99b62")
+	stamp.position = Vector3(0, 0.012, -3.55)
+	stamp.rotation_degrees.x = -90
+	add_child(stamp)
 
 func _decoration(pos: Vector3, dimensions: Vector3, color: Color) -> void:
 	var mesh := MeshInstance3D.new()
@@ -71,6 +82,10 @@ func _make_static(label: String, pos: Vector3, dimensions: Vector3, color: Color
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = dimensions
+	if label != "Felt":
+		# Contain energetic throws without making the visible rim obscure the dice.
+		box.size.y = 3.0
+		shape.position.y = 1.2
 	shape.shape = box
 	body.add_child(shape)
 	var mesh := MeshInstance3D.new()
@@ -100,7 +115,7 @@ func reset(count: int) -> void:
 		body.hide()
 		body.queue_free()
 	bodies.clear()
-	var points: PackedVector3Array = DiceModel.rounded_cube().surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var points: PackedVector3Array = DiceModel.rounded_cube(Vector3.ONE, 0.045).surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
 	for i in range(points.size()):
 		points[i] *= EDGE
 	var hull := ConvexPolygonShape3D.new()
@@ -114,10 +129,11 @@ func reset(count: int) -> void:
 		body.contact_monitor = true
 		body.max_contacts_reported = 12
 		body.linear_damp = 0.15
-		body.angular_damp = 0.35
+		body.angular_damp = 0.18
+		body.gravity_scale = 1.7
 		var material := PhysicsMaterial.new()
-		material.friction = 0.7
-		material.bounce = 0.28
+		material.friction = 0.62
+		material.bounce = 0.32
 		body.physics_material_override = material
 		var collision := CollisionShape3D.new()
 		collision.shape = hull
@@ -143,15 +159,18 @@ func throw_dice() -> void:
 	for i in range(bodies.size()):
 		var body := bodies[i]
 		body.freeze = true
-		body.position = Vector3((i - (bodies.size() - 1) * 0.5) * 1.55, 1.25 + i * 0.12, -2.2)
+		body.position = Vector3((i - (bodies.size() - 1) * 0.5) * 1.55, 1.35 + i * 0.12, -2.2)
 		body.quaternion = Quaternion(rng.randfn(), rng.randfn(), rng.randfn(), rng.randfn()).normalized()
 		body.linear_velocity = Vector3.ZERO
 		body.angular_velocity = Vector3.ZERO
 		body.freeze = false
 		body.sleeping = false
-		var velocity := Vector3(rng.randf_range(-1.8, 1.8), rng.randf_range(0.3, 1.2), rng.randf_range(3.8, 5.0))
+		body.linear_damp = 0.12
+		body.angular_damp = 0.18
+		var velocity := Vector3(rng.randf_range(-2.8, 2.8), rng.randf_range(0.6, 1.3), rng.randf_range(7.5, 9.0))
 		body.apply_central_impulse(velocity * body.mass)
-		body.apply_torque_impulse(Vector3(rng.randf_range(-0.22, 0.22), rng.randf_range(-0.22, 0.22), rng.randf_range(-0.22, 0.22)))
+		var axis := Vector3(rng.randf_range(0.6, 1.0), rng.randf_range(-0.7, 0.7), rng.randf_range(-1.0, 1.0)).normalized()
+		body.angular_velocity = axis * rng.randf_range(24.0, 32.0)
 
 static func upward_face(basis: Basis) -> int:
 	var best := -1.0
@@ -171,6 +190,10 @@ func _physics_process(delta: float) -> void:
 	var stable := true
 	var faces: Array[int] = []
 	for body in bodies:
+		# Fast launch, then progressively stronger damping: never snap or fake a face.
+		var braking := smoothstep(0.65, 1.8, age)
+		body.linear_damp = lerpf(0.12, 1.6, braking)
+		body.angular_damp = lerpf(0.18, 3.2, braking)
 		if body.position.y < -1 or absf(body.position.x) > 3.5 or absf(body.position.z) > 5.2:
 			_end_invalid("骰子飞出了骰盘，请重新投掷。")
 			return
@@ -178,7 +201,7 @@ func _physics_process(delta: float) -> void:
 			stable = false
 		faces.append(upward_face(body.basis))
 	still_time = still_time + delta if stable and age > 0.5 else 0.0
-	if still_time >= 0.7:
+	if still_time >= 0.32:
 		if 0 in faces:
 			_end_invalid("骰子斜卡着，点数不明确，请重新投掷。")
 		else:

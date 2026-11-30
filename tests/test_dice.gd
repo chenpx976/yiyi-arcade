@@ -66,12 +66,15 @@ func test_real_physics_settles_and_scores_only_the_upward_face() -> void:
 		await get_tree().physics_frame
 		game.board.physics.rng.seed = 1
 		game.roll()
+		for die in game.board.physics.bodies:
+			assert_float(die.angular_velocity.length()).is_greater_equal(23.9)
 		game.roll()
 		assert_bool(game.rolling).is_true()
 		game._process(100) # Wall-clock processing cannot manufacture a result.
 		assert_int(game.history.size()).is_equal(0)
 		await wait_until_settled(game)
 		assert_bool(game.has_result).is_true()
+		assert_float(game.board.physics.age).is_less(6.0)
 		assert_int(game.history.size()).is_equal(1)
 		assert_int(game.board.physics.floor_hits).is_greater(0)
 		for i in range(count):

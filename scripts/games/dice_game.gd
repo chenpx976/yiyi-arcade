@@ -78,7 +78,7 @@ func roll() -> void:
 	roll_button.disabled = true
 	count_button.disabled = true
 	_refresh()
-	sound("flip", 0.85)
+	_impact_sound(0.95)
 
 func _process(delta: float) -> void:
 	if not is_instance_valid(board):
@@ -204,8 +204,8 @@ func _impact_sound(strength: float) -> void:
 	if muted:
 		return
 	audio.stream = KNOCK
-	audio.volume_db = lerpf(-30, -13, strength)
-	audio.pitch_scale = lerpf(0.85, 1.15, strength)
+	audio.volume_db = lerpf(-27, -9, strength)
+	audio.pitch_scale = lerpf(0.95, 1.30, strength)
 	audio.play()
 
 func sound(kind: String = "flip", pitch: float = 1.0) -> void:

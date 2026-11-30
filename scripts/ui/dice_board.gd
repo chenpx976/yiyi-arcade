@@ -36,17 +36,28 @@ func _ready() -> void:
 	settings.background_mode = Environment.BG_COLOR
 	settings.background_color = Color.TRANSPARENT
 	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	settings.ambient_light_color = Color("fff3df")
-	settings.ambient_light_energy = 0.30
+	settings.ambient_light_color = Color("f4f5ff")
+	settings.ambient_light_energy = 0.48
+	var sky := Sky.new()
+	var sky_material := PanoramaSkyMaterial.new()
+	sky_material.panorama = _studio_reflections()
+	sky.sky_material = sky_material
+	settings.sky = sky
+	settings.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environment.environment = settings
 	physics.add_child(environment)
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-55, -25, 0)
-	key.light_energy = 0.65
-	key.light_color = Color("fff1dc")
+	key.light_energy = 0.85
+	key.light_color = Color("fff6e9")
 	key.directional_shadow_max_distance = 30.0
 	key.shadow_enabled = true
 	physics.add_child(key)
+	var fill := DirectionalLight3D.new()
+	fill.rotation_degrees = Vector3(-35, 135, 0)
+	fill.light_color = Color("dbe8ff")
+	fill.light_energy = 0.40
+	physics.add_child(fill)
 	var texture := TextureRect.new()
 	texture.texture = scene_view.get_texture()
 	texture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -55,6 +66,18 @@ func _ready() -> void:
 	add_child(texture)
 	resized.connect(_resize_scene)
 	_resize_scene()
+
+static func _studio_reflections() -> ImageTexture:
+	# Broad softboxes produce moving highlights on the resin without screen-space effects.
+	var image := Image.create(256, 128, false, Image.FORMAT_RGBF)
+	for y in range(128):
+		for x in range(256):
+			var uv := Vector2(x / 256.0, y / 128.0)
+			var panel := (1 - smoothstep(0.055, 0.075, absf(uv.x - 0.23))) * (1 - smoothstep(0.10, 0.14, absf(uv.y - 0.30)))
+			var strip := (1 - smoothstep(0.018, 0.035, absf(uv.x - 0.72))) * (1 - smoothstep(0.16, 0.20, absf(uv.y - 0.40)))
+			var base := Color("293b43").srgb_to_linear()
+			image.set_pixel(x, y, base + Color(1.8, 1.65, 1.4) * panel + Color(1.0, 1.2, 1.5) * strip)
+	return ImageTexture.create_from_image(image)
 
 func _resize_scene() -> void:
 	if is_instance_valid(scene_view):
@@ -115,4 +138,4 @@ func hit(point: Vector2) -> bool:
 	return Rect2(Vector2.ZERO, Vector2.ONE).has_point(point)
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("e8e4d9"), 26), Rect2(Vector2.ZERO, size))
+	draw_style_box(ArcadeUI.style(Color("1b302a"), 26), Rect2(Vector2.ZERO, size))
