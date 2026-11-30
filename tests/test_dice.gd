@@ -180,3 +180,41 @@ func test_cocked_dice_do_not_create_a_made_up_score() -> void:
 	assert_int(game.history.size()).is_equal(0)
 	assert_bool(game.status_label.text.contains("斜卡")).is_true()
 	assert_bool(game.roll_button.disabled).is_false()
+
+func test_tray_touch_and_direct_count_selection_keep_results_honest() -> void:
+	var game := await make_game()
+	game._set_count(3)
+	await get_tree().physics_frame
+	assert_int(game.board.physics.bodies.size()).is_equal(3)
+	assert_bool(game.result_panel.confirmed).is_false()
+	# Tap empty felt, rather than a die, to begin the throw.
+	game.board.tapped.emit(Vector2(0.1, 0.1))
+	assert_bool(game.rolling).is_true()
+	assert_bool(game.result_panel.rolling).is_true()
+	for choice in game.count_choices:
+		assert_bool(choice.disabled).is_true()
+	game._set_count(1)
+	assert_int(game.count).is_equal(3)
+	await wait_until_settled(game)
+	assert_bool(game.result_panel.confirmed).is_equal(game.has_result)
+	if game.has_result:
+		assert_array(game.result_panel.values).is_equal(game.values)
+	game._set_count(2)
+	assert_bool(game.result_panel.confirmed).is_false()
+	assert_bool(game.result_panel.rolling).is_false()
+	assert_int(game.board.physics.bodies.size()).is_equal(2)
+
+func test_phone_dice_are_large_and_controls_stay_inside_short_viewport() -> void:
+	var game := await make_game()
+	for dimensions in [Vector2i(440, 956), Vector2i(440, 780)]:
+		game.get_viewport().size = dimensions
+		for amount in [1, 3]:
+			game._set_count(amount)
+			for frame in range(10): await get_tree().process_frame
+			assert_float(game.controls.get_global_rect().end.y).is_less_equal(float(dimensions.y))
+			assert_float(game.result_panel.size.y).is_greater_equal(76)
+			assert_bool(game.get_node("PageScroll").get_v_scroll_bar().visible).is_false()
+			for i in range(amount):
+				assert_float(game.board.die_rect(i).size.x).is_greater_equal(52)
+			for choice in game.count_choices:
+				assert_float(choice.size.y).is_greater_equal(44)

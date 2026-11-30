@@ -16,11 +16,13 @@ var motion_active := true
 var roll_button: Button
 var count_button: Button
 var motion_button: Button
+var result_panel: DiceResultPanel
+var count_choices: Array[Button] = []
 
 func _ready() -> void:
 	game_id = "dice"
 	game_title = "摇骰子"
-	instructions = "点一下骰子或“摇一次”即可投掷，可选择 1–3 颗骰子。骰子在骰盘内真实滚动、碰撞和弹跳，稳定后按朝上的那一面计点。\n手机、iPad 可通过来回晃动触发；摇动结束后先保持静止，再进行下一次。普通转屏不算摇骰子，动画中重复点按或摇晃不会重复投掷。\n设备不提供传感器时仍可点按。最近五次结果仅保留在本次游玩中。"
+	instructions = "轻触骰盘或“掷出好运”即可投掷，可选择 1–3 颗骰子。骰子在骰盘内真实滚动、碰撞和弹跳，稳定后按朝上的那一面计点。\n手机、iPad 可通过来回晃动触发；摇动结束后先保持静止，再进行下一次。普通转屏不算摇骰子，动画中重复点按或摇晃不会重复投掷。\n设备不提供传感器时仍可点按。最近五次结果仅保留在本次游玩中。"
 	super._ready()
 
 func make_board() -> BoardCanvas:
@@ -35,8 +37,22 @@ func make_board() -> BoardCanvas:
 	return result
 
 func configure_controls() -> void:
-	roll_button = add_action("摇一次", roll, true)
-	count_button = add_action("骰子：1 颗", _change_count)
+	controls.columns = 1
+	result_panel = DiceResultPanel.new()
+	side.add_child(result_panel)
+	side.move_child(result_panel, 1)
+	var choices := ArcadeUI.row(8)
+	side.add_child(choices)
+	side.move_child(choices, 2)
+	for amount in range(1, 4):
+		var choice := ArcadeUI.button("%d 颗" % amount, _set_count.bind(amount))
+		choice.custom_minimum_size.y = 44
+		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		choices.add_child(choice)
+		count_choices.append(choice)
+	roll_button = add_action("掷出好运", roll, true)
+	roll_button.custom_minimum_size.y = 54
+	count_button = add_menu_action("切换骰子数量", _change_count)
 	add_menu_action("最近五次结果", _show_history)
 	motion_button = add_menu_action("摇晃触发：开", _toggle_motion)
 
@@ -61,8 +77,7 @@ func roll() -> void:
 	detector.reset()
 	roll_button.disabled = true
 	count_button.disabled = true
-	score_label.text = "好运正在路上…"
-	status_label.text = "等待骰子落定"
+	_refresh()
 	sound("flip", 0.85)
 
 func _process(delta: float) -> void:
@@ -117,24 +132,35 @@ func _refresh() -> void:
 	roll_button.disabled = rolling
 	count_button.disabled = rolling
 	count_button.text = "骰子：%d 颗" % count
+	for i in range(count_choices.size()):
+		var choice := count_choices[i]
+		choice.disabled = rolling
+		ArcadeUI.paint_button(choice, ArcadeUI.GREEN if i + 1 == count else Color("e5e9df"))
+		choice.add_theme_color_override("font_color", Color.WHITE if i + 1 == count else ArcadeUI.INK)
+	result_panel.values = values.duplicate()
+	result_panel.confirmed = has_result
+	result_panel.rolling = rolling
+	result_panel.queue_redraw()
+	roll_button.text = "正在投掷…" if rolling else ("再掷一次" if has_result else "掷出好运")
 	motion_button.text = "摇晃触发：" + ("开" if motion_enabled else "关")
-	score_label.text = "点骰子，试试手气" if not has_result else ("朝上点数：%d" if count == 1 else "朝上合计：%d") % total()
-	status_label.text = "轻晃设备或点击骰子" if motion_seen and motion_enabled else ("点击骰子即可投掷 · 摇晃触发已关闭" if not motion_enabled else "点击骰子即可投掷 · 支持的移动设备可摇晃")
+	score_label.text = "掌心骰局"
+	status_label.text = "轻触骰盘即可投掷 · 也可以来回摇晃" if motion_seen and motion_enabled else "轻触骰盘，让好运落定"
 	if has_result and not history.is_empty():
-		status_label.text = history[0] + " · 再点一次继续投掷"
-	elif OS.has_feature("web"):
-		status_label.text = "点骰子或下方按钮投掷 · 右下切换数量"
+		status_label.text = "已落定 · " + history[0]
 	best_label.text = "最近记录\n" + "  ·  ".join(history) if not history.is_empty() else "真实物理投掷 · 朝上一面计点"
 	best_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if rolling:
-		score_label.text = "好运正在路上…"
+		score_label.text = "掌心骰局"
 		status_label.text = "等待骰子落定"
 
 func _change_count() -> void:
-	if rolling:
+	_set_count(count % 3 + 1)
+
+func _set_count(amount: int) -> void:
+	if rolling or amount < 1 or amount > 3:
 		return
 	has_result = false
-	count = count % 3 + 1
+	count = amount
 	board.reset_dice(count)
 	values.resize(count)
 	values.fill(1)
@@ -159,7 +185,8 @@ func _layout() -> void:
 	# Dice have their own rectangular stage; square puzzle limits waste this space.
 	var dock := 230.0
 	side.custom_minimum_size.x = 0 if portrait else dock
-	board.custom_minimum_size = Vector2(size.x - 16 - (0.0 if portrait else dock + 12), maxf(220, size.y - (214 if portrait else 80)))
+	score_label.add_theme_font_size_override("font_size", 25 if portrait else 22)
+	board.custom_minimum_size = Vector2(size.x - 24 - (0.0 if portrait else dock + 12), maxf(220, size.y - (180 + side.get_combined_minimum_size().y if portrait else 80)))
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:

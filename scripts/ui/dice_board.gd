@@ -37,12 +37,14 @@ func _ready() -> void:
 	settings.background_color = Color.TRANSPARENT
 	settings.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	settings.ambient_light_color = Color("fff3df")
-	settings.ambient_light_energy = 0.5
+	settings.ambient_light_energy = 0.30
 	environment.environment = settings
 	physics.add_child(environment)
 	var key := DirectionalLight3D.new()
 	key.rotation_degrees = Vector3(-55, -25, 0)
-	key.light_energy = 1.0
+	key.light_energy = 0.65
+	key.light_color = Color("fff1dc")
+	key.directional_shadow_max_distance = 30.0
 	key.shadow_enabled = true
 	physics.add_child(key)
 	var texture := TextureRect.new()
@@ -59,20 +61,20 @@ func _resize_scene() -> void:
 		var resolution_scale := minf(1.5, 1536.0 / maxf(size.x, size.y))
 		scene_view.size = Vector2i(size * resolution_scale).max(Vector2i(1, 1))
 		var long_ratio := maxf(size.x, size.y) / maxf(1, minf(size.x, size.y))
-		var elevation := clampf(6.2 * long_ratio / 13.2, 0.58, 0.97)
+		var elevation := clampf(6.2 * long_ratio / 9.6, 0.58, 0.97)
 		camera.position = Vector3(0, 14, 14 * sqrt(1 - elevation * elevation) / elevation)
 		camera.look_at(Vector3(0, 0.2, 0))
-		if size.x > size.y:
+		if get_viewport_rect().size.x > get_viewport_rect().size.y:
 			camera.rotate_object_local(Vector3.FORWARD, PI * 0.5)
 		# Fit the actual tray corners, without stretching the 3D image.
 		camera.size = 10
 		var extent := Vector2.ZERO
 		for x in [-3.1, 3.1]:
 			for y in [0.0, 0.6]:
-				for z in [-6.6, 6.6]:
+				for z in [-4.8, 4.8]:
 					var point := camera.unproject_position(Vector3(x, y, z))
 					extent = extent.max((point / Vector2(scene_view.size) - Vector2.ONE * 0.5).abs() * 2)
-		camera.size *= maxf(extent.x, extent.y) / 0.94
+		camera.size *= maxf(extent.x, extent.y) / 0.95
 
 func reset_dice(count: int) -> void:
 	physics.reset(count)
@@ -109,12 +111,8 @@ func die_rect(index: int) -> Rect2:
 	return Rect2(minimum, maximum - minimum)
 
 func hit(point: Vector2) -> bool:
-	for i in range(physics.bodies.size()):
-		var rect := die_rect(i)
-		var padding := maxf(8, (44 - minf(rect.size.x, rect.size.y)) * 0.5)
-		if rect.grow(padding).has_point(point * size):
-			return true
-	return false
+	# The tray is a generous target; no need to chase a small moving die.
+	return Rect2(Vector2.ZERO, Vector2.ONE).has_point(point)
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("deeadc"), 26), Rect2(Vector2.ZERO, size))
+	draw_style_box(ArcadeUI.style(Color("e8e4d9"), 26), Rect2(Vector2.ZERO, size))

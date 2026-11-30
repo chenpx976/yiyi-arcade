@@ -5,7 +5,9 @@ signal settled(faces: Array[int])
 signal invalid_roll(reason: String)
 signal impact(strength: float)
 
-const EDGE := 1.05
+const EDGE := 1.30
+static var felt_texture: ImageTexture
+static var wood_texture: ImageTexture
 var bodies: Array[RigidBody3D] = []
 var rng := RandomNumberGenerator.new()
 var rolling := false
@@ -18,11 +20,45 @@ var dice_hits := 0
 
 func _ready() -> void:
 	rng.randomize()
-	_make_static("Felt", Vector3(0, -0.15, 0), Vector3(6, 0.3, 13), Color("27634f"), 0.85, 0.12)
-	_make_static("LeftRim", Vector3(-2.9, 0.3, 0), Vector3(0.4, 0.6, 13.2), Color("a97948"), 0.6, 0.22)
-	_make_static("RightRim", Vector3(2.9, 0.3, 0), Vector3(0.4, 0.6, 13.2), Color("a97948"), 0.6, 0.22)
-	_make_static("BackRim", Vector3(0, 0.3, -6.4), Vector3(5.4, 0.6, 0.4), Color("bd915e"), 0.6, 0.22)
-	_make_static("FrontRim", Vector3(0, 0.3, 6.4), Vector3(5.4, 0.6, 0.4), Color("bd915e"), 0.6, 0.22)
+	_make_static("Felt", Vector3(0, -0.15, 0), Vector3(6, 0.3, 9.4), Color("24493f"), 0.85, 0.12)
+	_make_static("LeftRim", Vector3(-2.9, 0.3, 0), Vector3(0.4, 0.6, 9.6), Color("553b2c"), 0.6, 0.22)
+	_make_static("RightRim", Vector3(2.9, 0.3, 0), Vector3(0.4, 0.6, 9.6), Color("553b2c"), 0.6, 0.22)
+	_make_static("BackRim", Vector3(0, 0.3, -4.6), Vector3(5.4, 0.6, 0.4), Color("634634"), 0.6, 0.22)
+	_make_static("FrontRim", Vector3(0, 0.3, 4.6), Vector3(5.4, 0.6, 0.4), Color("634634"), 0.6, 0.22)
+	# Fine brass inlay follows the rim, away from the rolling surface.
+	for x in [-2.9, 2.9]:
+		_decoration(Vector3(x, 0.608, 0), Vector3(0.025, 0.015, 9.25), Color("ad8960"))
+	for z in [-4.6, 4.6]:
+		_decoration(Vector3(0, 0.608, z), Vector3(5.8, 0.015, 0.025), Color("ad8960"))
+
+func _decoration(pos: Vector3, dimensions: Vector3, color: Color) -> void:
+	var mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = dimensions
+	mesh.mesh = box
+	mesh.position = pos
+	var material := StandardMaterial3D.new()
+	material.albedo_color = color
+	material.metallic = 0.5
+	material.roughness = 0.38
+	mesh.material_override = material
+	add_child(mesh)
+
+static func surface_texture(wood: bool) -> ImageTexture:
+	if wood and wood_texture != null: return wood_texture
+	if not wood and felt_texture != null: return felt_texture
+	var image := Image.create(256, 256, false, Image.FORMAT_RGB8)
+	var random := RandomNumberGenerator.new()
+	random.seed = 741
+	for y in range(256):
+		for x in range(256):
+			var grain := sin(y * 0.21 + sin(x * 0.014) * 2.0) * 0.10 if wood else sin(x * PI) * 0.025
+			var shade := 0.90 + grain + random.randf_range(-0.075, 0.075)
+			image.set_pixel(x, y, Color(shade, shade, shade))
+	var result := ImageTexture.create_from_image(image)
+	if wood: wood_texture = result
+	else: felt_texture = result
+	return result
 
 func _make_static(label: String, pos: Vector3, dimensions: Vector3, color: Color, friction: float, bounce: float) -> void:
 	var body := StaticBody3D.new()
@@ -38,12 +74,17 @@ func _make_static(label: String, pos: Vector3, dimensions: Vector3, color: Color
 	shape.shape = box
 	body.add_child(shape)
 	var mesh := MeshInstance3D.new()
-	var box_mesh := BoxMesh.new()
-	box_mesh.size = dimensions
-	mesh.mesh = box_mesh
+	if label == "Felt":
+		var box_mesh := BoxMesh.new()
+		box_mesh.size = dimensions
+		mesh.mesh = box_mesh
+	else:
+		mesh.mesh = DiceModel.rounded_cube(dimensions, 0.075)
 	var surface := StandardMaterial3D.new()
 	surface.albedo_color = color
-	surface.roughness = 0.95
+	surface.roughness = 0.98 if label == "Felt" else 0.38
+	surface.albedo_texture = surface_texture(label != "Felt")
+	surface.uv1_scale = Vector3(3, 4, 1) if label == "Felt" else Vector3(1, 2, 1)
 	mesh.material_override = surface
 	body.add_child(mesh)
 	add_child(body)
@@ -84,7 +125,7 @@ func reset(count: int) -> void:
 		var model := DiceModel.new()
 		model.scale = Vector3.ONE * EDGE
 		body.add_child(model)
-		body.position = Vector3((i - (count - 1) * 0.5) * 1.4, EDGE * 0.5 + 0.005, 0)
+		body.position = Vector3((i - (count - 1) * 0.5) * 1.55, EDGE * 0.5 + 0.005, 0)
 		body.quaternion = Quaternion(Vector3.BACK, Vector3.UP)
 		add_child(body)
 		body.body_entered.connect(_contact.bind(body))
@@ -102,7 +143,7 @@ func throw_dice() -> void:
 	for i in range(bodies.size()):
 		var body := bodies[i]
 		body.freeze = true
-		body.position = Vector3((i - (bodies.size() - 1) * 0.5) * 1.4, 1.25 + i * 0.12, -2.2)
+		body.position = Vector3((i - (bodies.size() - 1) * 0.5) * 1.55, 1.25 + i * 0.12, -2.2)
 		body.quaternion = Quaternion(rng.randfn(), rng.randfn(), rng.randfn(), rng.randfn()).normalized()
 		body.linear_velocity = Vector3.ZERO
 		body.angular_velocity = Vector3.ZERO
@@ -130,7 +171,7 @@ func _physics_process(delta: float) -> void:
 	var stable := true
 	var faces: Array[int] = []
 	for body in bodies:
-		if body.position.y < -1 or absf(body.position.x) > 3.5 or absf(body.position.z) > 7.0:
+		if body.position.y < -1 or absf(body.position.x) > 3.5 or absf(body.position.z) > 5.2:
 			_end_invalid("骰子飞出了骰盘，请重新投掷。")
 			return
 		if body.linear_velocity.length() > 0.045 or body.angular_velocity.length() > 0.08 or body.get_contact_count() == 0:

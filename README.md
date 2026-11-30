@@ -180,3 +180,11 @@ Web 按 canvas 的 CSS 显示尺寸设置逻辑视口，不再通过设备像素
 | 摇骰子 | 展示各颗点数的加总过程；Web 明确点按与数量切换入口 |
 
 `tests/test_phone_experience.gd` 覆盖上述安全区与关键交互；`tools/capture_phone_experience.gd` 生成 11 款游戏的操作后截图及总览到 `/tmp/yiyi-17-*.png`。截图节选位于 `docs/screenshots/iphone-17-pro-max/`。
+
+### UNO 与骰子视觉重做
+
+UNO 使用新生成的四色牌面、万能牌与深绿金饰牌背图集（见 `assets/uno/README.md`）。牌面数值、功能图形和中文说明由 `UnoCard` 精确绘制，避免图片文字失真；牌桌明确区分抽牌、弃牌、对手手牌和当前颜色。手机短视口选色时收起中央大牌，确保选色与取消入口完整可见，原有规则与手牌触摸滑动保持独立。
+
+骰子采用圆角陶瓷网格与真实下凹点数，增大实体、缩短木质骰盘，并加入织物纹理与柔和光照。整片骰盘可点按投掷，底部直接选择 1–3 颗；结果条展示各颗点数与合计。结果仍来自刚体停稳后的朝上面，斜卡不会产生虚构分数；暂停、重开、传感器触发与碰撞回归继续覆盖。
+
+`tools/capture_uno_redesign.gd`、`tools/capture_dice_redesign.gd` 用于渲染检查；`tests/test_uno_redesign.gd` 和 `tests/test_dice.gd` 覆盖新界面与真实投掷行为。
