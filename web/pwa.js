@@ -1,35 +1,70 @@
 (() => {
-  if (!('serviceWorker' in navigator)) return;
   const notice = document.getElementById('pwa-notice');
-  let timer;
+  let timer, registration, applying = false;
+  const state = {status: 'idle', message: '联网后可检查新版本。'};
+  function set(status, message) { Object.assign(state, {status, message}); }
   function inform(text) {
-    notice.textContent = text;
-    notice.hidden = false;
-    clearTimeout(timer);
-    timer = setTimeout(() => { notice.hidden = true; }, 9000);
+    notice.textContent = text; notice.hidden = false;
+    clearTimeout(timer); timer = setTimeout(() => { notice.hidden = true; }, 9000);
   }
-  navigator.serviceWorker.register('index.service.worker.js', {updateViaCache: 'none'}).then(registration => {
-    if (registration.waiting) inform('新版已准备好，关闭所有游廊窗口后重新打开即可更新。');
-    else if (registration.active) inform('已可离线游玩');
+  function ready() {
+    set('ready', '新版已下载完成，点击“更新并重启”即可使用。');
+    inform('新版已准备好，可在首页右上角设置中更新。');
+  }
+  window.YiyiUpdate = {
+    state: () => JSON.stringify(state),
+    async check() {
+      if (['checking', 'downloading', 'applying'].includes(state.status)) return;
+      set('checking', '正在检查更新…');
+      try {
+        registration = registration || await navigator.serviceWorker.getRegistration();
+        if (!registration) throw new Error('unavailable');
+        await registration.update();
+        if (registration.waiting) ready();
+        else if (registration.installing) set('downloading', '正在下载新版，请保持联网…');
+        else set('current', '当前已是最新版本。');
+      } catch (_) { set('error', '暂时无法检查更新，请确认网络后重试。'); }
+    },
+    apply() {
+      if (!registration?.waiting || applying) return;
+      applying = true; set('applying', '正在更新，即将重新打开…');
+      registration.waiting.postMessage({type: 'YIYI_APPLY_UPDATE'});
+    }
+  };
+  if (!('serviceWorker' in navigator)) {
+    set('unsupported', '此浏览器不支持离线更新，请重新打开网页获取新版。'); return;
+  }
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (applying) window.location.reload();
+  });
+  navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type === 'YIYI_UPDATE_BLOCKED') {
+      applying = false;
+      set('ready', '请先关闭其他游廊标签页或主屏幕窗口，再点“更新并重启”。');
+    }
+  });
+  navigator.serviceWorker.register('index.service.worker.js', {updateViaCache: 'none'}).then(reg => {
+    registration = reg;
+    if (reg.waiting) ready();
+    else if (reg.active) inform('已可离线游玩');
     function observe(worker) {
       if (!worker) return;
       function changed() {
-        if (worker.state === 'installed' && navigator.serviceWorker.controller)
-          inform('新版已准备好，关闭所有游廊窗口后重新打开即可更新。');
-        if (worker.state === 'activated') inform('已可离线游玩 · 可以添加到主屏幕');
-        if (worker.state === 'redundant') inform('离线资源暂未保存成功，联网游玩不受影响，请稍后重试。');
+        if (worker.state === 'installing') set('downloading', '正在下载离线资源，请保持联网…');
+        if (worker.state === 'installed' && navigator.serviceWorker.controller) ready();
+        if (worker.state === 'activated') { set('current', '当前已是最新版本。'); inform('已可离线游玩 · 可以添加到主屏幕'); }
+        if (worker.state === 'redundant') set('error', '下载未完成，当前版本仍可使用，请重试。');
       }
-      worker.addEventListener('statechange', changed);
-      changed();
+      worker.addEventListener('statechange', changed); changed();
     }
-    observe(registration.installing);
-    registration.addEventListener('updatefound', () => observe(registration.installing));
+    observe(reg.installing);
+    reg.addEventListener('updatefound', () => observe(reg.installing));
   }).catch(async () => {
-    // Offline registration/update checks may reject even with a usable installation.
+    set('error', '暂时无法检查更新，请联网后重试。');
     try {
-      const existing = await navigator.serviceWorker.getRegistration();
-      if (existing && existing.active) { inform('正在使用已保存的离线版本'); return; }
-    } catch (_) { /* Storage access may be restricted. */ }
+      registration = await navigator.serviceWorker.getRegistration();
+      if (registration?.active) { inform('正在使用已保存的离线版本'); return; }
+    } catch (_) { /* Keep the saved installation untouched. */ }
     inform('暂时无法保存离线资源，请联网后重试。');
   });
 })();

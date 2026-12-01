@@ -13,8 +13,20 @@ self.addEventListener('install', event => {
     new Request(new URL(asset.path, BASE), {cache: 'reload', integrity: asset.integrity})
   ))));
 });
+self.addEventListener('message', event => {
+  if (event.data?.type !== 'YIYI_APPLY_UPDATE' || !event.source) return;
+  event.waitUntil((async () => {
+    const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    const own = windows.filter(client => new URL(client.url).origin === BASE.origin && new URL(client.url).pathname.startsWith(BASE.pathname));
+    // Never interrupt a game running in another tab or installed window.
+    if (own.length !== 1 || own[0].id !== event.source.id) {
+      event.source.postMessage({type: 'YIYI_UPDATE_BLOCKED'}); return;
+    }
+    await self.skipWaiting();
+  })());
+});
 self.addEventListener('activate', event => {
-  // No skipWaiting: keep the current release until all its windows are closed.
+  // Activation is automatic after all windows close, or explicitly requested from settings.
   event.waitUntil(caches.keys().then(keys => Promise.all(keys
     .filter(key => key.startsWith(PREFIX) && key !== CACHE)
     .map(key => caches.delete(key)))).then(() => self.clients.claim()));

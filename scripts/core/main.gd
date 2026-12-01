@@ -144,8 +144,12 @@ func show_home() -> void:
 	surprise.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	surprise.add_theme_font_size_override("font_size", 15)
 	ArcadeUI.paint_button(surprise, Color("e6eee6"), ArcadeUI.GREEN)
-	nav.add_child(surprise)
+	var settings := ArcadeUI.navigation_button("settings", "设置", show_settings)
+	settings.name = "OpenSettings"
+	settings.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	nav.add_child(settings)
 	page.add_child(nav)
+	page.add_child(surprise)
 	var segment := ArcadeUI.panel(Color("e9ece5"), 15)
 	var segment_style := ArcadeUI.style(Color("e9ece5"), 15)
 	segment_style.content_margin_left = 4
@@ -200,6 +204,13 @@ func show_home() -> void:
 	layout.call()
 	_allow_home_scroll(margins)
 	_restore_home_position.call_deferred(scroll)
+
+func show_settings() -> void:
+	if screen is ScrollContainer:
+		home_scroll_position = screen.scroll_vertical
+	var settings := AppSettings.new()
+	settings.back_requested.connect(show_home)
+	_replace_screen(settings)
 
 func _allow_home_scroll(node: Control) -> void:
 	# Touch drags must reach ScrollContainer even when they begin on a card

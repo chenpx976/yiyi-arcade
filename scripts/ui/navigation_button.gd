@@ -8,6 +8,12 @@ func _draw() -> void:
 	var ink := ArcadeUI.GREEN if not disabled else ArcadeUI.MUTED
 	var c := size * 0.5
 	match symbol:
+		"settings":
+			draw_arc(c, 7, 0, TAU, 32, ink, 2, true)
+			draw_circle(c, 2.5, ink, false, 2, true)
+			for i in range(8):
+				var direction := Vector2.from_angle(i * TAU / 8)
+				draw_line(c + direction * 7, c + direction * 11, ink, 2.5, true)
 		"back":
 			draw_polyline(PackedVector2Array([c + Vector2(4, -8), c + Vector2(-4, 0), c + Vector2(4, 8)]), ink, 2.4, true)
 		"more":

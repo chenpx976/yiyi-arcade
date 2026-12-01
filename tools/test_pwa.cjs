@@ -10,7 +10,8 @@ for (const icon of manifest.icons) assert.ok(fs.existsSync(root + icon.src));
 assert.match(fs.readFileSync(root + 'index.html', 'utf8'), /apple-touch-icon/);
 const base = 'https://example.test/yiyi-arcade/';
 const stores = new Map([['unrelated-cache', new Map()], ['yiyi-arcade:/yiyi-arcade/:old', new Map()]]);
-let online = true, claimed = false;
+let online = true, claimed = false, skipped = false;
+let windows = [{id: "one", url: base}];
 const network = async request => {
   if (!online) throw new Error('offline');
   const path = new URL(typeof request === 'string' ? request : request.url).pathname.slice('/yiyi-arcade/'.length);
@@ -35,7 +36,8 @@ const caches = {
 const handlers = {};
 vm.runInNewContext(code, {URL, Request, caches, fetch: network, self: {
   location: {href: base + 'index.service.worker.js'},
-  clients: {claim: async () => {claimed = true;}},
+  clients: {claim: async () => {claimed = true;}, matchAll: async () => windows},
+  skipWaiting: async () => {skipped = true;},
   addEventListener: (name, fn) => handlers[name] = fn
 }});
 async function lifecycle(name) { let work; handlers[name]({waitUntil(p) {work = p;}}); await work; }
@@ -64,7 +66,15 @@ function get(path, mode = 'same-origin') {
   stores.get(current).delete(base + 'index.html');
   assert.match(await (await get('./', 'navigate')).text(), /离线资源还未保存完整/);
   await assert.rejects(lifecycle('install'), /offline/, 'partial install must fail');
-  assert.ok(!code.includes('self.skipWaiting('), 'updates must not interrupt a game');
+  assert.equal(skipped, false, 'no automatic activation');
+  let work, blocked = false;
+  const source = {id: 'one', postMessage: () => {blocked = true;}};
+  windows.push({id: 'two', url: base + '#game=uno'});
+  handlers.message({data: {type: 'YIYI_APPLY_UPDATE'}, source, waitUntil(p) {work = p;}});
+  await work; assert.ok(blocked); assert.equal(skipped, false);
+  windows.pop();
+  handlers.message({data: {type: 'YIYI_APPLY_UPDATE'}, source, waitUntil(p) {work = p;}});
+  await work; assert.equal(skipped, true, 'single window explicit activation');
   console.log('PASS: manifest/icons, integrity, full offline boot assets, directory/query URLs, scope isolation, offline fallback, failed install, safe update cleanup.');
 })();
 
@@ -72,9 +82,9 @@ function get(path, mode = 'same-origin') {
 (async () => {
   const notice = {hidden: true};
   vm.runInNewContext(fs.readFileSync('web/pwa.js', 'utf8'), {
-    document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
+    window: {}, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
     navigator: {serviceWorker: {
-      register: async () => {throw new Error('offline');},
+      addEventListener() {}, register: async () => {throw new Error('offline');},
       getRegistration: async () => ({active: {}})
     }}
   });
@@ -98,3 +108,36 @@ assert.equal(manifest.orientation, 'portrait');
   assert.ok(overlay.hidden);
   console.log('PASS: portrait manifest, unsupported-lock fallback, phone rotation, tablet portrait.');
 }
+
+(async () => {
+  const events = {}, notice = {}, messages = [];
+  let reloads = 0, failure = false;
+  const registration = {
+    active: {}, waiting: null, installing: null, addEventListener() {},
+    async update() { if (failure) throw new Error('offline'); }
+  };
+  const window = {location: {reload() {reloads++;}}};
+  vm.runInNewContext(fs.readFileSync('web/pwa.js', 'utf8'), {
+    window, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
+    navigator: {serviceWorker: {
+      controller: {}, addEventListener: (name, fn) => events[name] = fn,
+      register: async () => registration, getRegistration: async () => registration
+    }}
+  });
+  await new Promise(setImmediate);
+  await window.YiyiUpdate.check();
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'current');
+  failure = true; await window.YiyiUpdate.check();
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'error');
+  failure = false;
+  registration.waiting = {postMessage: message => messages.push(message)};
+  await window.YiyiUpdate.check();
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'ready');
+  events.controllerchange(); assert.equal(reloads, 0);
+  window.YiyiUpdate.apply(); assert.equal(messages[0].type, 'YIYI_APPLY_UPDATE');
+  events.message({data: {type: 'YIYI_UPDATE_BLOCKED'}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'ready');
+  events.controllerchange(); assert.equal(reloads, 0);
+  window.YiyiUpdate.apply(); events.controllerchange(); assert.equal(reloads, 1);
+  console.log('PASS: manual check, offline retry, update readiness, explicit reload and other-window protection.');
+})();
