@@ -45,6 +45,7 @@ $GODOT_HEAD_INCLUDE
 <div class="loading-row"><span id="message" role="status" aria-live="polite">正在打开游廊</span><span id="amount" aria-hidden="true">连接中</span></div>
 <progress id="progress" aria-label="游戏资源下载进度"></progress>
 <p id="hint" class="hint">首次打开需要一点时间，好玩值得等一小会儿。</p>
+<div id="slow" hidden><p class="hint">等待时间较长。你可以继续等待，或检查网络后重新加载；已保存的进度不会被清除。</p><button id="slow-retry" type="button">重新加载</button></div>
 <div id="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button">重新加载</button><details><summary>查看详细信息</summary><pre id="error-detail"></pre></details></div>
 </main>
 <footer>无需登录 · 随心玩一局</footer>
@@ -70,9 +71,27 @@ $GODOT_HEAD_INCLUDE
  const message = document.getElementById('message');
  const amount = document.getElementById('amount');
  let failed = false;
+ let finished = false;
+ let lastChange = Date.now();
+ let lastBytes = -1;
+ let phase = '连接游戏服务';
+ let phaseStarted = Date.now();
+ const timer = setInterval(() => {
+  if (failed || finished) return;
+  const seconds = Math.floor((Date.now() - phaseStarted) / 1000);
+  if (phase !== '下载游戏资源') amount.textContent = `已等待 ${seconds} 秒`;
+  document.getElementById('slow').hidden = Date.now() - lastChange < 20000;
+ }, 1000);
+ function setPhase(next) {
+  phase = next;
+  phaseStarted = lastChange = Date.now();
+  message.textContent = next;
+ }
  function fail(error, explanation) {
   if (failed) return;
   failed = true;
+  clearInterval(timer);
+  document.getElementById('slow').hidden = true;
   console.error(error);
   message.textContent = '游廊还没能打开';
   amount.textContent = '';
@@ -84,6 +103,7 @@ $GODOT_HEAD_INCLUDE
   document.getElementById('error').hidden = false;
  }
  document.getElementById('retry').addEventListener('click', () => location.reload());
+ document.getElementById('slow-retry').addEventListener('click', () => location.reload());
  const script = document.createElement('script');
  script.src = '$GODOT_URL';
  script.onerror = () => fail('Engine script download failed.');
@@ -97,30 +117,50 @@ $GODOT_HEAD_INCLUDE
    // pwa.js owns registration and handles offline update failures.
    const onProgress = (current, total) => {
     if (failed) return;
+    if (current !== lastBytes) { lastBytes = current; lastChange = Date.now(); }
+    const mb = (current / 1048576).toFixed(1);
     if (total > 0 && current >= 0) {
      const value = Math.min(current, total);
      progress.max = total;
      progress.value = value;
      amount.textContent = Math.floor(value / total * 100) + '%';
-     message.textContent = value < total ? '正在装进口袋里的快乐' : '正在准备游戏';
-     if (value === total) document.getElementById('hint').textContent = '资源已就绪，马上就好。';
+     document.getElementById('hint').textContent = `已下载 ${mb} / ${(total / 1048576).toFixed(1)} MB`;
+     if (value === total) {
+      setPhase('正在初始化游戏');
+      progress.removeAttribute('value');
+      amount.textContent = '资源下载完成';
+      document.getElementById('hint').textContent = '正在初始化运行环境，首次打开可能较慢。';
+     } else message.textContent = '正在下载游戏资源';
     } else {
      progress.removeAttribute('value');
-     amount.textContent = '准备中';
-     message.textContent = '正在准备游戏';
+     amount.textContent = `已下载 ${mb} MB`;
+     message.textContent = '正在下载游戏资源';
     }
    };
-   const fileSizes = {...config.fileSizes};
+   const fileSizes = {...config.fileSizes, 'packs.json': __YIYI_MANIFEST_SIZE__};
    for (const pack of packs) fileSizes[pack.path] = pack.size;
    const engine = new Engine({...config, fileSizes, serviceWorker: '', onProgress});
+   setPhase('下载游戏资源');
+   const mainPack = config.mainPack || `${config.executable}.pck`;
+   // init enables the engine's progress pump. Start it alongside all downloads,
+   // then call start only after every pack is available for the autoload to mount.
    Promise.all([
+    engine.init(config.executable),
+    engine.preloadFile(mainPack, mainPack),
     engine.preloadFile('packs.json', '/packs.json'),
     ...packs.map(pack => engine.preloadFile(pack.path, '/' + pack.path))
-   ]).then(() => engine.startGame({onProgress})).then(() => {
+   ]).then(() => {
+    if (failed) return;
+    setPhase('正在打开游戏大厅');
+    return engine.start({args: ['--main-pack', mainPack, ...(config.args || [])]});
+   }).then(() => {
+    if (failed) return;
     if (globalThis.YiyiPackError || !globalThis.YiyiPacksMounted) {
      throw new Error(globalThis.YiyiPackError || '游戏资源包尚未挂载完成');
     }
     if (!failed) {
+     finished = true;
+     clearInterval(timer);
      overlay.remove();
      document.getElementById('canvas').focus();
      globalThis.YiyiShare?.refreshTitle();

@@ -95,6 +95,7 @@ def main():
     (root/'packs.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':'))+'\n')
     html = (root/'index.html').read_text()
     html = html.replace('__YIYI_PACKS__', json.dumps(packs[1:], separators=(',', ':')))
+    html = html.replace('__YIYI_MANIFEST_SIZE__', str((root/'packs.json').stat().st_size))
     html = re.sub(r'("index.pck"\s*:\s*)\d+', lambda m: m[1]+str(packs[0]['size']), html)
     (root/'index.html').write_text(html)
     print('Split packs: ' + ', '.join(f"{p['id']}={p['size']}" for p in packs))
