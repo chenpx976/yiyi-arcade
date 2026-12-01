@@ -89,3 +89,13 @@ func apply_state(state: Dictionary) -> void:
 	progress_label.visible = progress_bar.visible
 	progress_bar.value = float(state.get("progress", 0))
 	progress_label.text = "%d%% · %.1f / %.1f MB" % [int(progress_bar.value), loaded / 1048576.0, total / 1048576.0]
+
+	if progress_label.visible:
+		var speed := maxf(0.0, float(state.get("bytesPerSecond", 0)))
+		var speed_text := "%.1f MB/s" % (speed / 1048576.0) if speed >= 1048576.0 else "%.0f KB/s" % (speed / 1024.0)
+		var phase := str(state.get("phase", "downloading"))
+		if status == "downloading" and phase == "downloading":
+			progress_label.text += "\n下载速度：" + speed_text
+		var packages := int(state.get("totalPackages", 0))
+		var remaining := int(state.get("remainingPackages", 0))
+		progress_label.text += "\n资源包：剩余 %d / 共 %d 个" % [remaining, packages]

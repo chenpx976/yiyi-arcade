@@ -32,6 +32,11 @@ for(const game of ['memory','watermelon','uno','gomoku','ludo','2048','reversi',
  const shot=await send('Page.captureScreenshot',{format:'png'});
  await fs.writeFile(`/tmp/yiyi-split-${game}.png`,Buffer.from(shot.data,'base64'));
  await touch(34,28);await delay(250);
+ // A fresh save can finish Sokoban's first level on the test tap. The result
+ // modal then owns input; continuing saves may instead return directly above.
+ if(game==='sokoban' && await evaluate('window.YiyiShare.getGame()')==='sokoban') {
+  await touch(220,519);await touch(34,28);await delay(250);
+ }
  assert.equal(await evaluate('window.YiyiShare.getGame()'),'','back '+game);
  console.log('OFFLINE GAME / TOUCH / BACK',game);
 }

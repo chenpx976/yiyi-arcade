@@ -1,7 +1,23 @@
 (() => {
   const notice = document.getElementById('pwa-notice');
   let timer, registration, observedWorker, applying = false;
-  const state = {status: 'idle', message: '联网后可检查新版本。', currentVersion: '__RELEASE_TIME__', availableVersion: '', bytesLoaded: 0, totalBytes: 0, progress: 0};
+  const state = {status: 'idle', message: '联网后可检查新版本。', currentVersion: '__RELEASE_TIME__', availableVersion: '', bytesLoaded: 0, totalBytes: 0, progress: 0, totalPackages: 0, remainingPackages: 0, bytesPerSecond: 0, phase: 'preparing'};
+  let speedSamples = [], lastByteAt = 0;
+  function trackTransfer(data) {
+    const now = Date.now();
+    if (data.phase === 'preparing' || data.bytesLoaded < state.bytesLoaded) speedSamples = [];
+    if (data.bytesLoaded > state.bytesLoaded) lastByteAt = now;
+    speedSamples.push({time: now, bytes: data.bytesLoaded});
+    while (speedSamples.length > 1 && speedSamples[1].time <= now - 2000) speedSamples.shift();
+    const first = speedSamples[0];
+    state.bytesPerSecond = data.phase === 'downloading' && now > first.time
+      ? Math.max(0, (data.bytesLoaded - first.bytes) * 1000 / (now - first.time)) : 0;
+    state.phase = data.phase;
+    if (Number.isInteger(data.totalPackages) && Number.isInteger(data.remainingPackages)
+        && data.totalPackages >= 0 && data.remainingPackages >= 0 && data.remainingPackages <= data.totalPackages) {
+      state.totalPackages = data.totalPackages; state.remainingPackages = data.remainingPackages;
+    }
+  }
   function set(status, message) { Object.assign(state, {status, message}); }
   function inform(text) {
     notice.textContent = text; notice.hidden = false;
@@ -9,13 +25,14 @@
   }
   function ready() {
     registration?.waiting?.postMessage({type: 'YIYI_RELEASE_INFO'});
+    state.bytesPerSecond = 0; state.remainingPackages = 0;
     state.progress = 100;
     state.bytesLoaded = state.totalBytes;
     set('ready', '新版已下载完成，点击“更新并重启”即可使用。');
     inform('新版已准备好，可在首页右上角设置中更新。');
   }
   window.YiyiUpdate = {
-    state: () => JSON.stringify(state),
+    state: () => JSON.stringify({...state, bytesPerSecond: state.status === 'downloading' && Date.now() - lastByteAt <= 2000 ? state.bytesPerSecond : 0}),
     async check() {
       if (['checking', 'downloading', 'applying'].includes(state.status)) return;
       set('checking', '正在检查更新…');
@@ -45,6 +62,7 @@
         event.source === registration?.installing && !['ready', 'applying'].includes(state.status)) {
       const {bytesLoaded, totalBytes, phase} = event.data;
       if (!Number.isFinite(bytesLoaded) || !Number.isFinite(totalBytes) || totalBytes < 0) return;
+      trackTransfer(event.data);
       Object.assign(state, {bytesLoaded, totalBytes, progress: totalBytes > 0 ? Math.min(99, Math.floor(bytesLoaded / totalBytes * 100)) : 0});
       set(phase === 'error' ? 'error' : 'downloading', phase === 'error'
         ? '下载未完成，当前版本仍可使用，请重试。'
@@ -53,6 +71,8 @@
     }
     if (event.data?.type === 'YIYI_RELEASE_INFO' && event.source === registration?.waiting) {
       state.availableVersion = event.data.releasedAt;
+      if (Number.isInteger(event.data.totalPackages) && event.data.totalPackages >= 0) state.totalPackages = event.data.totalPackages;
+      state.remainingPackages = 0; state.bytesPerSecond = 0;
       if (Number.isFinite(event.data.totalBytes) && event.data.totalBytes >= 0) {
         state.totalBytes = event.data.totalBytes; state.bytesLoaded = event.data.totalBytes;
       }
@@ -69,7 +89,8 @@
     function observe(worker) {
       if (!worker) return;
       observedWorker = worker;
-      Object.assign(state, {bytesLoaded: 0, totalBytes: 0, progress: 0});
+      speedSamples = []; lastByteAt = 0;
+      Object.assign(state, {bytesLoaded: 0, totalBytes: 0, progress: 0, totalPackages: 0, remainingPackages: 0, bytesPerSecond: 0, phase: 'preparing'});
       worker.postMessage({type: 'YIYI_UPDATE_PROGRESS'});
       function changed() {
         if (worker !== observedWorker) return;

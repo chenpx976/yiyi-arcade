@@ -35,16 +35,18 @@ func run() -> void:
 		settings.set_process(false)
 		settings.apply_state({"currentVersion": "2026-12-01 23:59:59", "status": "downloading",
 			"message": "正在下载更新，可以继续游玩。", "bytesLoaded": 49283072,
-			"totalBytes": 117440512, "progress": 41})
+			"totalBytes": 117440512, "progress": 41, "phase": "downloading",
+			"bytesPerSecond": 1572864, "totalPackages": 66, "remainingPackages": 39})
 		await settle()
 		await RenderingServer.frame_post_draw
 		viewport.get_texture().get_image().save_png("/tmp/yiyi-settings-%dx%d.png" % [dimensions.x, dimensions.y])
 		settings.apply_state({"currentVersion": "2026-12-01 23:59:59", "availableVersion": "2026-12-02 00:00:00",
 			"status": "ready", "message": "新版已下载完成，点击“更新并重启”即可使用。",
-			"bytesLoaded": 117440512, "totalBytes": 117440512, "progress": 100})
+			"bytesLoaded": 117440512, "totalBytes": 117440512, "progress": 100, "totalPackages": 66, "remainingPackages": 0})
 		await settle()
 		assert(settings.update_button.visible and not settings.update_button.disabled)
 		assert(settings.update_button.get_global_rect().end.x <= dimensions.x)
+		assert(settings.update_button.get_global_rect().end.y <= dimensions.y)
 		await RenderingServer.frame_post_draw
 		viewport.get_texture().get_image().save_png("/tmp/yiyi-settings-ready-%dx%d.png" % [dimensions.x, dimensions.y])
 		settings.back_requested.emit()

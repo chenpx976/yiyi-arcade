@@ -60,6 +60,23 @@ def owner(path):
             if stem.startswith((game+'_', 'classic_'+game+'_')): return game
     return 'common'
 
+# Large resources get a stable pack identity derived from their source path,
+# never from content or ordinal position: changing/adding one cannot reshuffle others.
+LARGE_RESOURCE_BYTES = 512 * 1024
+MAX_RESOURCE_PACK_BYTES = 5 * 1024 * 1024
+
+
+def resource_pack(original, size):
+    if size >= LARGE_RESOURCE_BYTES or original.startswith('assets/fonts/'):
+        label = re.sub(r'[^a-z0-9-]+', '-', Path(original).stem.lower()).strip('-')[:40]
+        suffix = hashlib.sha256(original.encode()).hexdigest()[:12]
+        return f'asset-{label}-{suffix}'
+    group = owner(original)
+    # Fixed buckets keep small shared art bounded without size-based reshuffling.
+    bucket = '-' + str(int(hashlib.sha256(original.encode()).hexdigest()[:8], 16) % 4) if group == 'common' else ''
+    return 'assets-' + group + bucket
+
+
 def partition(entries):
     origins = {}
     for path, content in entries.items():
@@ -69,14 +86,20 @@ def partition(entries):
                 if target in entries:
                     assert target not in origins or origins[target] == original
                     origins[target] = original
+    # An import descriptor and all of its generated files are indivisible.
+    sizes = {}
+    for path, content in entries.items():
+        original = origins.get(path, path)
+        sizes[original] = sizes.get(original, 0) + len(content)
     groups = {name: {} for name in ['common'] + GAMES}
     for path, content in entries.items():
         assert not path.startswith(('.godot/imported/', '.godot/exported/')) or path in origins, 'Missing import/remap: ' + path
         original = origins.get(path, path)
-        groups[owner(original)][path] = content
+        name = resource_pack(original, sizes[original]) if original.startswith('assets/') else owner(original)
+        groups.setdefault(name, {})[path] = content
     assert all(groups.values()), 'Every game must have its own nonempty pack'
     assert sum(map(len, groups.values())) == len(entries)
-    return groups
+    return {name: groups[name] for name in ['common'] + GAMES + sorted(set(groups) - {'common', *GAMES})}
 
 def main():
     catalog = Path('scripts/core/main.gd').read_text().split('var store', 1)[0]
@@ -86,9 +109,14 @@ def main():
     groups = partition(entries)
     packs = []
     for name, group in groups.items():
-        path = 'index.pck' if name == 'common' else f'game-{name}.pck'
+        path = 'index.pck' if name == 'common' else f'game-{name}.pck' if name in GAMES else f'{name}.pck'
         content = write_pack(group)
         assert read_pack(content) == group
+        # Fonts may exceed the budget as a single resource; do not silently grow
+        # other packs or redistribute their contents when they become oversized.
+        is_font = any(path.endswith('.fontdata') for path in group)
+        assert is_font or len(content) <= MAX_RESOURCE_PACK_BYTES, f'{name} exceeds 5 MiB; split or optimize its resources'
+
         (root/path).write_bytes(content)
         packs.append({'id': name, 'path': path, 'size': len(content), 'sha256': hashlib.sha256(content).hexdigest()})
     manifest = {'schema': 1, 'engine': '4.7.2', 'packs': packs}

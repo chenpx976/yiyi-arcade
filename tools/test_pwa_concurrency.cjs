@@ -58,12 +58,14 @@ function fixture(reuse=0){
   }
   await until(()=>f.events.some(e=>e.phase==='verifying'&&e.bytesLoaded===e.totalBytes));
   assert.equal(settled,false,'all bytes are insufficient while a cache write is pending');
+  assert.ok(f.events.at(-1).remainingPackages >= 1, 'pending cache write still counts as remaining');
   assert.ok(!f.events.some(e=>e.phase==='complete'));
   f.release();await install;
   assert.equal(f.peak,3);assert.equal(f.active,0);assert.equal(f.skipped,false);
   const last=f.events.at(-1);assert.equal(last.phase,'complete');
   assert.equal(last.totalBytes,f.bodies.slice(reused).reduce((n,b)=>n+b.length,0));
   assert.equal(last.bytesLoaded,last.totalBytes);
+  assert.equal(last.totalPackages,8-reused);assert.equal(last.remainingPackages,0);
   for(let i=1;i<f.events.length;i++)assert.ok(f.events[i].bytesLoaded>=f.events[i-1].bytesLoaded,'aggregate progress is monotonic');
   if(reused)assert.equal(await f.old.get(f.base+f.assets[2].path).text(),'old 2','old release untouched');
  }

@@ -122,14 +122,14 @@ assert.equal(manifest.orientation, 'portrait');
 
 (async () => {
   const events = {}, notice = {}, messages = [];
-  let reloads = 0, failure = false;
+  let reloads = 0, failure = false, now = 1000;
   const registration = {
     active: {}, waiting: null, installing: null, addEventListener() {},
     async update() { if (failure) throw new Error('offline'); }
   };
   const window = {location: {reload() {reloads++;}}};
   vm.runInNewContext(fs.readFileSync('web/pwa.js', 'utf8'), {
-    window, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
+    Date: {now: () => now}, window, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
     navigator: {serviceWorker: {
       controller: {}, addEventListener: (name, fn) => events[name] = fn,
       register: async () => registration, getRegistration: async () => registration
@@ -145,13 +145,20 @@ assert.equal(manifest.orientation, 'portrait');
   events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 0, totalBytes: 0, phase: 'preparing'}});
   assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 0);
   assert.match(JSON.parse(window.YiyiUpdate.state()).message, /校验本地资源/);
-  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 50, totalBytes: 100, phase: 'downloading'}});
+  now = 2000;
+  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 50, totalBytes: 100, phase: 'downloading', totalPackages: 3, remainingPackages: 2}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).bytesPerSecond, 50);
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).totalPackages, 3);
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).remainingPackages, 2);
+  now = 4500;
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).bytesPerSecond, 0, 'stalled transfer clears stale speed');
   assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 50);
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'downloading');
   events.message({source: registration.active, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 10, totalBytes: 100}});
   assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 50, 'ignore other worker');
   events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 100, totalBytes: 100, phase: 'verifying'}});
   assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 99, 'not complete before verified installation');
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).bytesPerSecond, 0, 'verification is not downloading');
   events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 100, totalBytes: 100, phase: 'error'}});
   registration.installing = null;
   registration.waiting = {postMessage: message => messages.push(message)};
@@ -223,18 +230,22 @@ assert.equal(manifest.orientation, 'portrait');
   const first = worker('v2'); await first.run('install');
   assert.deepEqual(downloads,['game.pck'],'only changed file downloads; unrelated caches excluded');
   assert.equal(first.events.at(-1).totalBytes,Buffer.byteLength(bodies['game.pck']));
+  assert.equal(first.events.at(-1).totalPackages,1);
+  assert.equal(first.events.at(-1).remainingPackages,0);
   assert.equal(first.events.at(-1).reusedBytes,Buffer.byteLength(bodies['engine.wasm']+bodies['icon.png']));
   assert.equal(await (await legacy.match(scope+'game.pck')).text(),'old game','active cache never mutated');
   downloads=[]; fail=true;
   const second=worker('v3'); await second.run('install');
   assert.deepEqual(downloads,[],'unchanged release can install fully offline');
   assert.equal(second.events.at(-1).totalBytes,0);
+  assert.equal(second.events.at(-1).totalPackages,0);
+  assert.equal(second.events.at(-1).remainingPackages,0);
   await second.run('activate');
   assert.ok(local.has('other-site')); assert.ok(!local.has(prefix+'legacy'));
   // Worker restart must retain the actual update size, not the full app size.
   const restarted=worker('v3'); let work,info;
   restarted.handlers.message({data:{type:'YIYI_RELEASE_INFO'},source:{postMessage:value=>info=value},waitUntil(p){work=p;}});
-  await work; assert.equal(info.totalBytes,0); assert.ok(info.reusedBytes>0);
+  await work; assert.equal(info.totalBytes,0); assert.equal(info.totalPackages,0); assert.equal(info.remainingPackages,0); assert.ok(info.reusedBytes>0);
   const active = await cacheAPI.open(prefix+'v3');
   await active.put(scope+'icon.png',new Response('broken icon'));
   downloads=[]; fail=false;

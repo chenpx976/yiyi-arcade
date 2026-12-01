@@ -24,7 +24,10 @@ await evaluate(`(async()=>{const reg=await navigator.serviceWorker.ready;await r
 await delay(500);
 await touch(394,54);
 const path='builds/web/index.service.worker.js';
-const assetPath='builds/web/game-bubble.pck';
+const gameId=process.argv[4] || 'bubble';
+assert.match(gameId,/^[a-z0-9_]+$/);
+const assetName=`game-${gameId}.pck`;
+const assetPath=`builds/web/${assetName}`;
 const manifestPath='builds/web/packs.json';
 const htmlPath='builds/web/index.html';
 const original=await fs.readFile(path,'utf8');
@@ -34,11 +37,12 @@ const originalHtml=await fs.readFile(htmlPath,'utf8');
 // A harmless trailing marker changes the valid PCK's content hash without gameplay edits.
 const changed=Buffer.concat([originalAsset,Buffer.from(`incremental probe ${Date.now()}`)]);
 const plan=JSON.parse(originalManifest);
-const bubble=plan.packs.find(p=>p.id==='bubble');
-bubble.size=changed.length;bubble.sha256=crypto.createHash('sha256').update(changed).digest('hex');
+const gamePack=plan.packs.find(p=>p.id===gameId);
+assert.ok(gamePack,'game pack exists');
+gamePack.size=changed.length;gamePack.sha256=crypto.createHash('sha256').update(changed).digest('hex');
 const changedManifest=JSON.stringify(plan)+'\n';
 const changedHtml=originalHtml.replace(/const packs = .*;/,'const packs = '+JSON.stringify(plan.packs.slice(1))+';');
-const changedFiles={'game-bubble.pck':changed,'packs.json':Buffer.from(changedManifest),'index.html':Buffer.from(changedHtml)};
+const changedFiles={[assetName]:changed,'packs.json':Buffer.from(changedManifest),'index.html':Buffer.from(changedHtml)};
 const assets=JSON.parse(original.match(/const ASSETS = (.*);/)[1]);
 for(const [name,bytes] of Object.entries(changedFiles)){
  const asset=assets.find(a=>a.path===name);asset.size=bytes.length;asset.integrity='sha256-'+crypto.createHash('sha256').update(bytes).digest('base64');
@@ -64,6 +68,11 @@ async function update(suffix,expectedBytes) {
  assert.ok(complete,'all files verified and saved');
  assert.equal(complete.totalBytes,expectedBytes);
  assert.equal(complete.bytesLoaded,expectedBytes);
+ assert.equal(complete.totalPackages,expectedBytes > 0 ? 1 : 0);
+ assert.equal(complete.remainingPackages,0);
+ assert.equal(samples.at(-1).totalPackages,complete.totalPackages);
+ assert.equal(samples.at(-1).remainingPackages,0);
+ assert.equal(samples.at(-1).bytesPerSecond,0);
  assert.ok(complete.reusedBytes>100000000,'large engine and game packages reused locally');
  assert.ok(transfer.some(p=>p.phase==='preparing'),'local cache verification is reported');
  console.log('REAL INCREMENTAL UPDATE',suffix,JSON.stringify(complete));

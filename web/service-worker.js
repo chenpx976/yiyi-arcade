@@ -9,7 +9,7 @@ const urls = new Set(ASSETS.map(asset => new URL(asset.path, BASE).href));
 
 const PROGRESS_URL = new URL('__update_progress__', BASE).href;
 const progress = {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 0,
-  totalBytes: 0, reusedBytes: 0, phase: 'preparing'};
+  totalBytes: 0, reusedBytes: 0, totalPackages: 0, remainingPackages: 0, phase: 'preparing'};
 let lastReport = 0;
 async function report(force = false) {
   if (!force && Date.now() - lastReport < 150) return;
@@ -39,7 +39,7 @@ async function reusable(asset, sources) {
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     try {
-      Object.assign(progress, {bytesLoaded: 0, totalBytes: 0, reusedBytes: 0, phase: 'preparing'});
+      Object.assign(progress, {bytesLoaded: 0, totalBytes: 0, reusedBytes: 0, totalPackages: 0, remainingPackages: 0, phase: 'preparing'});
       const cache = await caches.open(CACHE);
       await report(true);
       const keys = (await caches.keys()).filter(key => key.startsWith(PREFIX));
@@ -56,6 +56,8 @@ self.addEventListener('install', event => {
         await report();
       }
       progress.totalBytes = downloads.reduce((sum, asset) => sum + asset.size, 0);
+      progress.totalPackages = downloads.filter(asset => asset.path.endsWith('.pck')).length;
+      progress.remainingPackages = progress.totalPackages;
       progress.phase = 'downloading';
       await report(true);
       const controller = new AbortController();
@@ -88,6 +90,8 @@ self.addEventListener('install', event => {
         const headers = new Headers(response.headers);
         headers.delete('content-encoding'); headers.set('content-length', String(length));
         await cache.put(url.href, new Response(bytes, {status: response.status, statusText: response.statusText, headers}));
+        if (asset.path.endsWith('.pck')) progress.remainingPackages--;
+        await report(true);
       }
       // Each slot includes streaming, verification and cache writes, bounding both
       // network concurrency and the number of complete package buffers in memory.
@@ -123,7 +127,8 @@ self.addEventListener('message', event => {
       const saved = await (await caches.open(CACHE)).match(PROGRESS_URL);
       const completed = saved ? await saved.json() : progress;
       event.source?.postMessage({type: 'YIYI_RELEASE_INFO', releasedAt: RELEASED_AT,
-        totalBytes: completed.totalBytes, reusedBytes: completed.reusedBytes});
+        totalBytes: completed.totalBytes, reusedBytes: completed.reusedBytes,
+        totalPackages: completed.totalPackages || 0, remainingPackages: completed.remainingPackages || 0});
     })());
     return;
   }
