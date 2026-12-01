@@ -14,7 +14,7 @@ func run() -> void:
 	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	app.store.file_path = "user://capture_settings_library.cfg"
 	viewport.add_child(app)
-	for dimensions in [Vector2i(320, 568), Vector2i(440, 780), Vector2i(834, 1194)]:
+	for dimensions in [Vector2i(320, 568), Vector2i(440, 780), Vector2i(440, 956), Vector2i(834, 1194)]:
 		viewport.size = dimensions
 		await settle()
 		app.show_home()
@@ -33,15 +33,20 @@ func run() -> void:
 		assert(settings.check_button.size.y >= 44)
 		# Preview Web metadata at its longest width without invoking a browser bridge.
 		settings.set_process(false)
-		settings.version_label.text = "当前版本：2026-12-01 23:59:59\n北京时间 · 发布时间"
-		settings.available_label.text = "可更新版本：2026-12-02 00:00:00"
-		settings.available_label.show()
-		settings.status_label.text = "新版已下载完成，点击“更新并重启”即可使用。"
-		settings.check_button.disabled = false
-		settings.update_button.show()
+		settings.apply_state({"currentVersion": "2026-12-01 23:59:59", "status": "downloading",
+			"message": "正在下载更新，可以继续游玩。", "bytesLoaded": 49283072,
+			"totalBytes": 117440512, "progress": 41})
 		await settle()
 		await RenderingServer.frame_post_draw
 		viewport.get_texture().get_image().save_png("/tmp/yiyi-settings-%dx%d.png" % [dimensions.x, dimensions.y])
+		settings.apply_state({"currentVersion": "2026-12-01 23:59:59", "availableVersion": "2026-12-02 00:00:00",
+			"status": "ready", "message": "新版已下载完成，点击“更新并重启”即可使用。",
+			"bytesLoaded": 117440512, "totalBytes": 117440512, "progress": 100})
+		await settle()
+		assert(settings.update_button.visible and not settings.update_button.disabled)
+		assert(settings.update_button.get_global_rect().end.x <= dimensions.x)
+		await RenderingServer.frame_post_draw
+		viewport.get_texture().get_image().save_png("/tmp/yiyi-settings-ready-%dx%d.png" % [dimensions.x, dimensions.y])
 		settings.back_requested.emit()
 		await settle()
 		assert(app.screen is ScrollContainer)

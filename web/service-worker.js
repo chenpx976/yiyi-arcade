@@ -7,16 +7,67 @@ const PREFIX = `yiyi-arcade:${BASE.pathname}:`;
 const CACHE = PREFIX + VERSION;
 const urls = new Set(ASSETS.map(asset => new URL(asset.path, BASE).href));
 
+const progress = {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 0,
+  totalBytes: ASSETS.reduce((sum, asset) => sum + asset.size, 0), phase: 'downloading'};
+let lastReport = 0;
+async function report(force = false) {
+  if (!force && Date.now() - lastReport < 150) return;
+  lastReport = Date.now();
+  const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+  for (const client of windows) {
+    const url = new URL(client.url);
+    if (url.origin === BASE.origin && url.pathname.startsWith(BASE.pathname)) client.postMessage({...progress});
+  }
+}
 self.addEventListener('install', event => {
-  // One atomic precache: a partial download must never replace a working release.
-  // Integrity checks reject mixed files if a deployment changes mid-download.
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(ASSETS.map(asset =>
-    new Request(new URL(asset.path, BASE), {cache: 'reload', integrity: asset.integrity})
-  ))));
+  event.waitUntil((async () => {
+    try {
+      progress.bytesLoaded = 0; progress.phase = 'downloading';
+      const cache = await caches.open(CACHE);
+      await report(true);
+      for (const asset of ASSETS) {
+        const url = new URL(asset.path, BASE);
+        // Read decoded bytes for accurate progress even when HTTP uses compression.
+        // Verify before caching; installation cannot succeed with mixed release files.
+        const response = await fetch(new Request(url, {cache: 'reload'}));
+        if (!response.ok) throw new Error('Download failed');
+        const reader = response.body.getReader();
+        const bytes = new Uint8Array(asset.size);
+        let length = 0;
+        progress.phase = 'downloading';
+        while (true) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          if (length + value.byteLength > asset.size) { await reader.cancel(); throw new Error('Release size mismatch'); }
+          bytes.set(value, length); length += value.byteLength;
+          progress.bytesLoaded += value.byteLength;
+          await report();
+        }
+        progress.phase = 'verifying';
+        await report(true);
+        if (length !== asset.size) throw new Error('Release size mismatch');
+        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+        const integrity = 'sha256-' + btoa(String.fromCharCode(...digest));
+        if (integrity !== asset.integrity) throw new Error('Release integrity mismatch');
+        const headers = new Headers(response.headers);
+        headers.delete('content-encoding'); headers.set('content-length', String(length));
+        await cache.put(url.href, new Response(bytes, {status: response.status, statusText: response.statusText, headers}));
+      }
+      progress.phase = 'complete';
+      await report(true);
+    } catch (error) {
+      progress.phase = 'error';
+      await report(true);
+      throw error;
+    }
+  })());
 });
 self.addEventListener('message', event => {
+  if (event.data?.type === 'YIYI_UPDATE_PROGRESS') {
+    event.source?.postMessage({...progress}); return;
+  }
   if (event.data?.type === 'YIYI_RELEASE_INFO') {
-    event.source?.postMessage({type: 'YIYI_RELEASE_INFO', releasedAt: RELEASED_AT});
+    event.source?.postMessage({type: 'YIYI_RELEASE_INFO', releasedAt: RELEASED_AT, totalBytes: progress.totalBytes});
     return;
   }
   if (event.data?.type !== 'YIYI_APPLY_UPDATE' || !event.source) return;

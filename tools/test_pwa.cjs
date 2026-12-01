@@ -10,12 +10,15 @@ for (const icon of manifest.icons) assert.ok(fs.existsSync(root + icon.src));
 assert.match(fs.readFileSync(root + 'index.html', 'utf8'), /apple-touch-icon/);
 const base = 'https://example.test/yiyi-arcade/';
 const stores = new Map([['unrelated-cache', new Map()], ['yiyi-arcade:/yiyi-arcade/:old', new Map()]]);
+let corrupt = false;
 let online = true, claimed = false, skipped = false;
-let windows = [{id: "one", url: base}];
+const progressEvents = [];
+let windows = [{id: "one", url: base, postMessage: message => progressEvents.push(message)}];
 const network = async request => {
   if (!online) throw new Error('offline');
   const path = new URL(typeof request === 'string' ? request : request.url).pathname.slice('/yiyi-arcade/'.length);
   const bytes = fs.readFileSync(root + path);
+  if (corrupt) bytes[0] ^= 1;
   if (request.integrity) assert.equal(request.integrity, 'sha256-' + crypto.createHash('sha256').update(bytes).digest('base64'));
   return new Response(bytes);
 };
@@ -29,12 +32,13 @@ const caches = {
         const responses = await Promise.all(requests.map(network));
         requests.forEach((request, i) => data.set(request.url, responses[i]));
       },
+      async put(url, response) { data.set(String(url), response); },
       async match(url) { return data.get(String(url))?.clone(); }
     };
   }
 };
 const handlers = {};
-vm.runInNewContext(code, {URL, Request, caches, fetch: network, self: {
+vm.runInNewContext(code, {URL, Request, Response, Headers, Uint8Array, crypto: crypto.webcrypto, btoa, caches, fetch: network, self: {
   location: {href: base + 'index.service.worker.js'},
   clients: {claim: async () => {claimed = true;}, matchAll: async () => windows},
   skipWaiting: async () => {skipped = true;},
@@ -48,6 +52,9 @@ function get(path, mode = 'same-origin') {
 }
 (async () => {
   await lifecycle('install');
+  assert.ok(progressEvents.some(p => p.bytesLoaded > 0 && p.phase === 'verifying'));
+  assert.equal(progressEvents.at(-1).phase, 'complete');
+  assert.equal(progressEvents.at(-1).bytesLoaded, progressEvents.at(-1).totalBytes);
   assert.ok(stores.has('yiyi-arcade:/yiyi-arcade/:old'), 'install must not delete active release');
   await lifecycle('activate'); assert.ok(claimed);
   assert.ok(stores.has('unrelated-cache')); assert.ok(!stores.has('yiyi-arcade:/yiyi-arcade/:old'));
@@ -66,6 +73,10 @@ function get(path, mode = 'same-origin') {
   stores.get(current).delete(base + 'index.html');
   assert.match(await (await get('./', 'navigate')).text(), /离线资源还未保存完整/);
   await assert.rejects(lifecycle('install'), /offline/, 'partial install must fail');
+  online = true; corrupt = true;
+  await assert.rejects(lifecycle('install'), /integrity mismatch/, 'mixed deployment must fail verification');
+  assert.equal(progressEvents.at(-1).phase, 'error');
+  corrupt = false;
   assert.equal(skipped, false, 'no automatic activation');
   let work, blocked = false;
   const source = {id: 'one', postMessage: () => {blocked = true;}};
@@ -130,9 +141,26 @@ assert.equal(manifest.orientation, 'portrait');
   failure = true; await window.YiyiUpdate.check();
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'error');
   failure = false;
+  registration.installing = {};
+  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 50, totalBytes: 100, phase: 'downloading'}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 50);
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'downloading');
+  events.message({source: registration.active, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 10, totalBytes: 100}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 50, 'ignore other worker');
+  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 100, totalBytes: 100, phase: 'verifying'}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 99, 'not complete before verified installation');
+  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 100, totalBytes: 100, phase: 'error'}});
+  registration.installing = null;
   registration.waiting = {postMessage: message => messages.push(message)};
   await window.YiyiUpdate.check();
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'ready');
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 100);
+  registration.installing = {};
+  await window.YiyiUpdate.check();
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'downloading', 'new install takes priority over older waiting release');
+  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 30, totalBytes: 100, phase: 'error'}});
+  registration.installing = null;
+  await window.YiyiUpdate.check();
   const currentVersion = JSON.parse(window.YiyiUpdate.state()).currentVersion;
   events.message({source: registration.waiting, data: {type: 'YIYI_RELEASE_INFO', releasedAt: '2026-12-01 12:34:56'}});
   assert.equal(JSON.parse(window.YiyiUpdate.state()).availableVersion, '2026-12-01 12:34:56');

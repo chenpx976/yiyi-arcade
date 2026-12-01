@@ -1,7 +1,7 @@
 (() => {
   const notice = document.getElementById('pwa-notice');
-  let timer, registration, applying = false;
-  const state = {status: 'idle', message: '联网后可检查新版本。', currentVersion: '__RELEASE_TIME__', availableVersion: ''};
+  let timer, registration, observedWorker, applying = false;
+  const state = {status: 'idle', message: '联网后可检查新版本。', currentVersion: '__RELEASE_TIME__', availableVersion: '', bytesLoaded: 0, totalBytes: 0, progress: 0};
   function set(status, message) { Object.assign(state, {status, message}); }
   function inform(text) {
     notice.textContent = text; notice.hidden = false;
@@ -9,6 +9,8 @@
   }
   function ready() {
     registration?.waiting?.postMessage({type: 'YIYI_RELEASE_INFO'});
+    state.progress = 100;
+    state.bytesLoaded = state.totalBytes;
     set('ready', '新版已下载完成，点击“更新并重启”即可使用。');
     inform('新版已准备好，可在首页右上角设置中更新。');
   }
@@ -21,8 +23,8 @@
         registration = registration || await navigator.serviceWorker.getRegistration();
         if (!registration) throw new Error('unavailable');
         await registration.update();
-        if (registration.waiting) ready();
-        else if (registration.installing) set('downloading', '正在下载新版，请保持联网…');
+        if (registration.installing) set('downloading', '正在下载新版，请保持联网…');
+        else if (registration.waiting) ready();
         else set('current', '当前已是最新版本。');
       } catch (_) { set('error', '暂时无法检查更新，请确认网络后重试。'); }
     },
@@ -39,8 +41,20 @@
     if (applying) window.location.reload();
   });
   navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type === 'YIYI_UPDATE_PROGRESS' && event.source &&
+        event.source === registration?.installing && !['ready', 'applying'].includes(state.status)) {
+      const {bytesLoaded, totalBytes, phase} = event.data;
+      if (!Number.isFinite(bytesLoaded) || !Number.isFinite(totalBytes) || totalBytes <= 0) return;
+      Object.assign(state, {bytesLoaded, totalBytes, progress: Math.min(99, Math.floor(bytesLoaded / totalBytes * 100))});
+      set(phase === 'error' ? 'error' : 'downloading', phase === 'error'
+        ? '下载未完成，当前版本仍可使用，请重试。'
+        : phase === 'verifying' || phase === 'complete' ? '正在校验并保存资源…' : '正在下载更新，可以继续游玩。');
+    }
     if (event.data?.type === 'YIYI_RELEASE_INFO' && event.source === registration?.waiting) {
       state.availableVersion = event.data.releasedAt;
+      if (Number.isFinite(event.data.totalBytes) && event.data.totalBytes > 0) {
+        state.totalBytes = event.data.totalBytes; state.bytesLoaded = event.data.totalBytes;
+      }
     }
     if (event.data?.type === 'YIYI_UPDATE_BLOCKED') {
       applying = false;
@@ -53,7 +67,11 @@
     else if (reg.active) inform('已可离线游玩');
     function observe(worker) {
       if (!worker) return;
+      observedWorker = worker;
+      Object.assign(state, {bytesLoaded: 0, totalBytes: 0, progress: 0});
+      worker.postMessage({type: 'YIYI_UPDATE_PROGRESS'});
       function changed() {
+        if (worker !== observedWorker) return;
         if (worker.state === 'installing') set('downloading', '正在下载离线资源，请保持联网…');
         if (worker.state === 'installed' && navigator.serviceWorker.controller) ready();
         if (worker.state === 'activated') { set('current', '当前已是最新版本。'); inform('已可离线游玩 · 可以添加到主屏幕'); }

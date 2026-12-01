@@ -25,7 +25,7 @@ fs.copyFileSync('web/portrait.js', `${dir}/portrait.js`);
 fs.copyFileSync('web/share.js', `${dir}/share.js`);
 const assets = fs.readdirSync(dir).filter(name =>
   !name.startsWith('.') && name !== 'index.service.worker.js' && fs.statSync(`${dir}/${name}`).isFile()
-).sort().map(path => ({path, integrity: 'sha256-' + crypto.createHash('sha256').update(fs.readFileSync(`${dir}/${path}`)).digest('base64')}));
+).sort().map(path => ({path, size: fs.statSync(`${dir}/${path}`).size, integrity: 'sha256-' + crypto.createHash('sha256').update(fs.readFileSync(`${dir}/${path}`)).digest('base64')}));
 const version = crypto.createHash('sha256').update(JSON.stringify(assets)).digest('hex').slice(0, 20);
 const worker = fs.readFileSync('web/service-worker.js', 'utf8').replace('__VERSION__', version).replace('__ASSETS__', JSON.stringify(assets)).replace('__RELEASE_TIME__', releasedAt);
 fs.writeFileSync(`${dir}/index.service.worker.js`, worker);
