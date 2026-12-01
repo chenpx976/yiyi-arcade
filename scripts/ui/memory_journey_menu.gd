@@ -33,7 +33,7 @@ func build() -> void:
 	balance.custom_minimum_size.x = 44
 	nav.add_child(balance)
 	nav.move_child(balance, 0)
-	nav.get_node("MoreActions").tooltip_text = "关闭章节地图"
+	nav.get_node("MoreActions").accessibility_name = "关闭章节地图"
 	body.add_child(nav)
 	body.add_child(ArcadeUI.wrapped("已收集 %d / 300 颗星 · 100 关森林旅程" % game.journey.total_stars(), 14))
 	var tabs := GridContainer.new()

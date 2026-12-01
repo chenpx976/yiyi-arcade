@@ -147,7 +147,8 @@ static func game_page(root: Control) -> VBoxContainer:
 static func navigation_button(symbol: String, hint: String, callback: Callable) -> NavigationButton:
 	var control := NavigationButton.new()
 	control.symbol = symbol
-	control.tooltip_text = hint
+	# Touch-generated mouse hover can leave navigation tooltips over the game.
+	control.accessibility_name = hint
 	control.custom_minimum_size = Vector2(44, 44)
 	control.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	control.pressed.connect(callback)
