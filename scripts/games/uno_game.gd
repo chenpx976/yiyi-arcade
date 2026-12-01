@@ -301,7 +301,9 @@ func _hand_page(change: int) -> void:
 func pause_game() -> void:
 	if choosing_difficulty: return
 	hand_row.cancel_gesture()
-	GameMenu.open(self, "UNO", "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。", show_setup, back_requested.emit)
+	var menu := GameMenu.open(self, "UNO", "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。", show_setup, back_requested.emit)
+
+	menu.organize(str(menu.content.get_child(1).text))
 
 func _finish_round() -> void:
 	if not is_inside_tree() or rules.winner == -1:
@@ -379,24 +381,27 @@ func show_setup() -> void:
 	add_child(setup_panel)
 	setup_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var shade := ColorRect.new()
-	shade.color = Color("edf2e8")
+	shade.color = Color("f5e6dc")
 	setup_panel.add_child(shade)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var scroll := ScrollContainer.new()
+	var scroll := preload("res://scripts/ui/menu_scroll.gd").new()
 	setup_panel.add_child(scroll)
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_top = 58
+	scroll.offset_bottom = -8
+	scroll.scroll_deadzone = 12
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
-	var panel := ArcadeUI.panel(Color("fbfcf8"), 24)
+	var panel := ArcadeUI.panel(Color("fff5eb"), 24)
 	panel.custom_minimum_size.x = minf(420, size.x - 32)
 	center.add_child(panel)
 	setup_panel.resized.connect(func(): panel.custom_minimum_size.x = minf(420, size.x - 32))
-	var col := ArcadeUI.column(14)
+	var col := ArcadeUI.column(8)
 	panel.add_child(col)
-	var title := ArcadeUI.label("UNO · 四人牌局", 24, ArcadeUI.GREEN)
+	var title := ArcadeUI.label("UNO · 四人牌局", 22, Color("a54c43"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(title)
 	col.add_child(ArcadeUI.wrapped("你 + 3 位电脑玩家，每人 7 张牌。", 15))
@@ -405,6 +410,7 @@ func show_setup() -> void:
 	for level in range(3):
 		var button := ArcadeUI.button("", _select_difficulty.bind(level))
 		button.name = "Difficulty%d" % level
+		button.custom_minimum_size.y = 44
 		col.add_child(button)
 		difficulty_buttons.append(button)
 	difficulty_detail = ArcadeUI.wrapped("", 14)
@@ -413,11 +419,20 @@ func show_setup() -> void:
 	start_button.name = "StartUno"
 	col.add_child(start_button)
 	col.add_child(ArcadeUI.button("返回游戏列表", back_requested.emit))
+	var back := ArcadeUI.button("返回列表  ‹", back_requested.emit)
+	back.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	back.offset_left = -156
+	back.offset_right = -16
+	back.offset_top = 8
+	back.offset_bottom = 52
+	back.custom_minimum_size.y = 44
+	setup_panel.add_child(back)
+	ArcadeUI.paint_button(start_button, Color("a54c43"))
 	_select_difficulty(rules.difficulty)
 
 func _select_difficulty(level: int) -> void:
 	rules.difficulty = level as UnoRules.Difficulty
 	for index in range(difficulty_buttons.size()):
 		difficulty_buttons[index].text = ("●  " if index == level else "○  ") + UnoRules.DIFFICULTY_NAMES[index] + (" · 默认" if index == UnoRules.Difficulty.MEDIUM else "")
-		ArcadeUI.paint_button(difficulty_buttons[index], ArcadeUI.GREEN if index == level else Color("687d70"))
+		ArcadeUI.paint_button(difficulty_buttons[index], Color("a54c43") if index == level else Color("8b7768"))
 	difficulty_detail.text = ["轻松练习：电脑随机选择可出的牌。", "均衡挑战：电脑整理颜色，合理保留万能牌。", "策略挑战：电脑观察剩余牌数，用功能牌拦截对手。"][level]

@@ -59,7 +59,7 @@ func configure_controls() -> void:
 	add_action("旋转 ↻", _rotate, true)
 	hold_button = add_action("暂存", _hold)
 	start_button = add_action("开始", _start)
-	add_action("模式", _mode_menu)
+	add_menu_action("挑战模式", _mode_menu)
 	add_action("落下 ↓", _drop, true)
 	for button in controls.get_children():
 		button.custom_minimum_size.y = 48

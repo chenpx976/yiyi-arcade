@@ -2,37 +2,112 @@ class_name GameMenu
 extends Control
 
 var owns_pause := false
+var content: VBoxContainer
+var accent := Color("26765b")
+var paper := Color("fbfcf8")
+var ink := Color("203d35")
+var close_action: Callable
+var leave_button: Button
+
+static func palette(game: Control) -> Array[Color]:
+	var id := str(game.get("game_id")) if game is ArcadeGame else ""
+	if game is UnoGame: id = "uno"
+	if game is MemoryGame: id = "memory"
+	if game is WatermelonGame: id = "watermelon"
+	match id:
+		"tetris", "breakout": return [Color("324e77"), Color("edf3fc"), Color("162b48")]
+		"sokoban": return [Color("906634"), Color("faf1df"), Color("453522")]
+		"bubble", "mines": return [Color("246d7d"), Color("ecf6f5"), Color("183e49")]
+		"uno": return [Color("a54c43"), Color("fff2e7"), Color("56372e")]
+		"gomoku", "reversi", "ludo", "ludo_express": return [Color("79613c"), Color("f6f0e3"), Color("463c2b")]
+		"2048": return [Color("916432"), Color("faf0df"), Color("4c3924")]
+		"spot", "jigsaw": return [Color("796585"), Color("f5f0f7"), Color("473c50")]
+		_: return [Color("26765b"), Color("f2f7ea"), Color("203d35")]
+
+func _fit_content() -> void:
+	if not is_instance_valid(content): return
+	for node in content.find_children("*", "Button", true, false):
+		var button := node as Button
+		button.custom_minimum_size.y = maxf(44, button.custom_minimum_size.y)
+		button.custom_minimum_size.x = maxf(44, button.custom_minimum_size.x)
+		button.add_theme_font_size_override("font_size", 15)
+		if button.toggle_mode:
+			button.add_theme_stylebox_override("pressed", ArcadeUI.style(accent.lightened(0.8), 12, accent))
+			button.add_theme_color_override("font_pressed_color", ink)
+		# Text wraps instead of forcing a wide panel on narrow phones.
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		for state in ["normal", "hover", "pressed", "disabled"]:
+			var box := button.get_theme_stylebox(state).duplicate() as StyleBox
+			box.content_margin_left = 10
+			box.content_margin_right = 10
+			button.add_theme_stylebox_override(state, box)
+
+func organize(rules: String) -> void:
+	content.get_child(1).hide()
+	var help := ArcadeUI.button("玩法说明  +", func(): pass)
+	help.toggle_mode = true
+	help.toggled.connect(func(expanded: bool):
+		content.get_child(1).visible = expanded
+		help.text = "收起说明  −" if expanded else "玩法说明  +"
+	)
+	content.add_child(help)
+	content.move_child(help, 5)
+	content.get_child(1).text = rules
+	_arrange_actions.call_deferred()
+	content.get_child(0).text = content.get_child(0).text.replace(" · 已暂停", " · 更多")
+
+
+func _arrange_actions() -> void:
+	# These references are captured after callers have finished adding game actions.
+	if not is_instance_valid(content) or content.get_child_count() < 6: return
+	var restart := content.get_child(3)
+	var leave := content.get_child(4)
+	var help := content.get_child(5)
+	content.move_child(help, content.get_child_count() - 1)
+	content.move_child(restart, content.get_child_count() - 1)
+	content.move_child(leave, content.get_child_count() - 1)
 
 static func open(game: Control, title: String, rules: String, restart: Callable, leave: Callable) -> GameMenu:
 	var menu := GameMenu.new()
 	menu.theme = ArcadeUI.make_theme()
+	var colors := palette(game)
+	menu.accent = colors[0]
+	menu.paper = colors[1]
+	menu.ink = colors[2]
 	menu.process_mode = Node.PROCESS_MODE_ALWAYS
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	game.add_child(menu)
 	var shade := ColorRect.new()
-	shade.color = Color(0.08, 0.14, 0.12, 0.38)
+	shade.color = Color(0.04, 0.08, 0.12, 0.58)
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	menu.add_child(shade)
-	var scroll := ScrollContainer.new()
+	var scroll := preload("res://scripts/ui/menu_scroll.gd").new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_top = 64
+	scroll.offset_bottom = -12
+	scroll.scroll_deadzone = 12
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	menu.add_child(scroll)
 	var center := CenterContainer.new()
 	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
-	var panel := ArcadeUI.panel(Color("fbfcf8"), 26)
+	var panel := ArcadeUI.panel(menu.paper, 24)
 	panel.custom_minimum_size.x = minf(480, maxf(260, game.size.x - 32))
 	center.add_child(panel)
 	menu.resized.connect(func(): panel.custom_minimum_size.x = minf(480, maxf(260, menu.size.x - 32)))
-	var col := ArcadeUI.column(16)
+	var col := ArcadeUI.column(10)
+	menu.content = col
+	col.child_entered_tree.connect(func(_child: Node): menu._fit_content.call_deferred())
 	panel.add_child(col)
 	var heading := ArcadeUI.label(title + " · 已暂停", 20)
+	heading.add_theme_color_override("font_color", menu.ink)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(heading)
 	col.add_child(ArcadeUI.wrapped(rules, 14))
 	col.add_child(ArcadeUI.button("继续游戏", menu.close, true))
+	ArcadeUI.paint_button(col.get_child(2), menu.accent)
 	col.add_child(ArcadeUI.button("重新开局", func():
 		menu.close()
 		restart.call()
@@ -44,11 +119,29 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 	# Read-only records/help panels may intentionally omit destructive actions.
 	col.get_child(3).visible = restart.is_valid()
 	col.get_child(4).visible = leave.is_valid()
+	menu.leave_button = col.get_child(4)
 	if OS.has_feature("web"):
 		col.add_child(ArcadeUI.button("分享这个游戏", func(): JavaScriptBridge.eval("window.YiyiShare.open()")))
-	menu.owns_pause = true
+	menu.add_dismiss()
+	menu.owns_pause = not menu.get_tree().paused
 	menu.get_tree().paused = true
 	return menu
+
+func add_dismiss() -> void:
+	var menu := self
+	var dismiss := ArcadeUI.button("返回游戏  ×", func():
+		if menu.close_action.is_valid(): menu.close_action.call()
+		else: menu.close()
+	)
+	dismiss.name = "DismissMenu"
+	dismiss.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
+	dismiss.offset_left = -156
+	dismiss.offset_right = -16
+	dismiss.offset_top = 8
+	dismiss.offset_bottom = 52
+	dismiss.custom_minimum_size.y = 44
+	ArcadeUI.paint_button(dismiss, menu.paper, menu.ink)
+	menu.add_child(dismiss)
 
 func close() -> void:
 	if owns_pause:
@@ -71,4 +164,5 @@ static func result(game: Control, title: String, detail: String, restart: Callab
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
-		close()
+		if close_action.is_valid(): close_action.call()
+		else: close()

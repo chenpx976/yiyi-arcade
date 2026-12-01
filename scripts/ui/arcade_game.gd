@@ -156,6 +156,7 @@ func pause_game() -> void:
 		menu.close()
 	)
 	col.add_child(toggle)
+	menu.organize(instructions)
 
 func finish(title: String, detail: String, score: int, won: bool) -> void:
 	if round_over:

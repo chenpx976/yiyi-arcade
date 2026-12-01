@@ -530,6 +530,7 @@ func pause_game() -> void:
 	_add_sound_option(GameMenu.open(self, "记忆大挑战", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit))
 
 func _add_sound_option(menu: GameMenu) -> void:
+	menu.organize(str(menu.content.get_child(1).text))
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	col.add_child(ArcadeUI.wrapped("观察难度 · 当前选择从下一局或重新开局生效", 13))
 	var choices := HBoxContainer.new()

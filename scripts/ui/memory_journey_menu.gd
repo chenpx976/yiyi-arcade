@@ -24,7 +24,8 @@ func build() -> void:
 	background.color = Color("edf0df")
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(background)
-	body = ArcadeUI.game_page(self)
+	body = ArcadeUI.game_page(self, true)
+	body.get_parent().get_parent().offset_top = 64
 	var nav := ArcadeUI.navigation_bar("森林旅程", close, close, "close")
 	var leading := nav.get_child(0)
 	nav.remove_child(leading)
@@ -34,7 +35,12 @@ func build() -> void:
 	nav.add_child(balance)
 	nav.move_child(balance, 0)
 	nav.get_node("MoreActions").accessibility_name = "关闭章节地图"
-	body.add_child(nav)
+	add_child(nav)
+	nav.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	nav.offset_left = 16
+	nav.offset_right = -16
+	nav.offset_top = 8
+	nav.offset_bottom = 52
 	body.add_child(ArcadeUI.wrapped("已收集 %d / 300 颗星 · 100 关森林旅程" % game.journey.total_stars(), 14))
 	var tabs := GridContainer.new()
 	tabs.columns = 5

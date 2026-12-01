@@ -139,7 +139,7 @@ func show_home() -> void:
 	heading.add_child(ArcadeUI.label("一一游廊", 32))
 	heading.add_child(ArcadeUI.label("挑一款，开心一会儿。", 14, ArcadeUI.MUTED))
 	nav.add_child(ArcadeUI.expand(heading))
-	var surprise := ArcadeUI.button("随心玩", func(): open_game(LibraryStore.IDS.pick_random()))
+	var surprise := ArcadeUI.button("随心玩", func(): enter_game(LibraryStore.IDS.pick_random()))
 	surprise.custom_minimum_size.y = 44
 	surprise.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	surprise.add_theme_font_size_override("font_size", 15)
@@ -231,7 +231,7 @@ func _restore_home_position(scroll: ScrollContainer) -> void:
 
 func _game_card(id: String) -> Control:
 	var data: Dictionary = GAMES[id]
-	var card := ArcadeUI.panel(Color.WHITE, 22)
+	var card := preload("res://scripts/ui/home_game_card.gd").new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var frame := ArcadeUI.style(Color.WHITE, 22, Color("e8ebe4"))
 	frame.content_margin_left = 12
@@ -259,7 +259,8 @@ func _game_card(id: String) -> Control:
 	var desc := ArcadeUI.wrapped(data.desc, 13)
 	col.add_child(desc)
 	var actions := ArcadeUI.row(8)
-	var play := ArcadeUI.button("开始", open_game.bind(id))
+	card.activated.connect(enter_game.bind(id))
+	var play := ArcadeUI.button("开始", enter_game.bind(id))
 	play.name = "Play_" + id
 	play.custom_minimum_size.y = 44
 	play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -287,6 +288,11 @@ func _adapt_home_card(card: Control, compact: bool) -> void:
 	parts[1].size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	parts[2].add_theme_font_size_override("font_size", 19 if compact else 22)
 	parts[3].visible = not compact
+
+func enter_game(id: String) -> void:
+	open_game(id)
+	if current_game_id != id: return
+	preload("res://scripts/ui/game_entry.gd").open(screen, id, GAMES[id].title, GAMES[id].desc)
 
 func open_game(id: String) -> void:
 	if not GAMES.has(id):
@@ -342,4 +348,4 @@ func apply_game_route(id: String) -> void:
 	get_tree().paused = false
 	rotation_owns_pause = false
 	if destination.is_empty(): show_home()
-	else: open_game(destination)
+	else: enter_game(destination)

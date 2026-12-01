@@ -365,9 +365,8 @@ func pause_game() -> void:
 	_save_session()
 	super.pause_game()
 	for child in get_children():
-		if child is GameMenu:
-			var col := child.get_child(1).get_child(0).get_child(0).get_child(0)
-			col.get_child(4).text = "保存并返回列表"
+		if child is GameMenu and is_instance_valid(child.leave_button):
+			child.leave_button.text = "保存并返回列表"
 
 func _exit_tree() -> void:
 	_save_session()

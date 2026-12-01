@@ -27,6 +27,8 @@ static func choose(game: Control, title: String, selected: int, apply: Callable,
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var next := ArcadeUI.button("下一页", func(): pass)
+	previous.custom_minimum_size.x = 80
+	next.custom_minimum_size.x = 80
 	nav.add_child(previous)
 	nav.add_child(label)
 	nav.add_child(next)

@@ -80,6 +80,7 @@ func configure_controls() -> void:
 	add_action("↓", _direction.bind(Vector2i.DOWN), true)
 	add_action("→", _direction.bind(Vector2i.RIGHT), true)
 	next_button = add_action("关卡", _level_menu)
+	add_menu_action("配送手册 · 选择关卡", _level_menu)
 	for button in controls.get_children():
 		button.custom_minimum_size = Vector2(44, 48)
 		button.add_theme_font_size_override("font_size", 16)

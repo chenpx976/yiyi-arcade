@@ -128,8 +128,8 @@ static func wrapped(text: String, font_size: int = 14, color: Color = MUTED) -> 
 	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return result
 
-static func game_page(root: Control) -> VBoxContainer:
-	var scroll := ScrollContainer.new()
+static func game_page(root: Control, touch_menu: bool = false) -> VBoxContainer:
+	var scroll: ScrollContainer = preload("res://scripts/ui/menu_scroll.gd").new() if touch_menu else ScrollContainer.new()
 	scroll.name = "PageScroll"
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

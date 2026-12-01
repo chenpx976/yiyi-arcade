@@ -21,10 +21,6 @@ func make_board() -> BoardCanvas:
 	return result
 
 func configure_controls() -> void:
-	add_menu_action("←", _move.bind(Vector2i.LEFT))
-	add_menu_action("↑", _move.bind(Vector2i.UP))
-	add_menu_action("↓", _move.bind(Vector2i.DOWN))
-	add_menu_action("→", _move.bind(Vector2i.RIGHT))
 	undo_button = add_action("撤销一步", _undo)
 	end_button = add_action("结算本局", _settle)
 

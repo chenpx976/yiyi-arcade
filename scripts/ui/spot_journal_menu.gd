@@ -13,8 +13,10 @@ func present(owner_game: SpotArcadeGame, result: bool) -> void:
 	shade.color = Color("172c25c8")
 	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(shade)
-	var scroll := ScrollContainer.new()
+	var scroll := preload("res://scripts/ui/menu_scroll.gd").new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	scroll.offset_top = 64
+	scroll.offset_bottom = -12
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	add_child(scroll)
 	var center := CenterContainer.new()
@@ -71,5 +73,6 @@ func present(owner_game: SpotArcadeGame, result: bool) -> void:
 		close()
 		game.back_requested.emit()
 	))
+	add_dismiss()
 	owns_pause = true
 	get_tree().paused = true

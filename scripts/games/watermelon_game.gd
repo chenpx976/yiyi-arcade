@@ -116,7 +116,9 @@ func restart() -> void:
 func pause_game() -> void:
 	board.active_touch = -1
 	board.pointer_down = false
-	GameMenu.open(self, "合成大西瓜", "历史最高 %d 分\n" % profile.value("watermelon", "best_score") + "按住拖动，松手投放。空心圆表示当前水果的预计落点，实际会受滚动和碰撞影响。\n相同水果碰撞后升级，连续合成会显示连锁。新水果有落下宽限时间；越过虚线持续 1.6 秒才会结束，及时合成可以解除危险。\n大西瓜诞生后仍可继续挑战高分。", restart, back_requested.emit)
+	var menu := GameMenu.open(self, "合成大西瓜", "历史最高 %d 分\n" % profile.value("watermelon", "best_score") + "按住拖动，松手投放。空心圆表示当前水果的预计落点，实际会受滚动和碰撞影响。\n相同水果碰撞后升级，连续合成会显示连锁。新水果有落下宽限时间；越过虚线持续 1.6 秒才会结束，及时合成可以解除危险。\n大西瓜诞生后仍可继续挑战高分。", restart, back_requested.emit)
+
+	menu.organize(str(menu.content.get_child(1).text))
 
 func _finish_round(value: int) -> void:
 	profile.record("watermelon", value, false)
