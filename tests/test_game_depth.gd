@@ -72,6 +72,9 @@ func test_2048_buffers_swipes_and_undo_restores_ended_board() -> void:
 	game.set_process(false)
 	game.rules.cells = [2, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 	game._move(Vector2i.LEFT)
+	# Undo restores the state before the queued move, which may itself merge.
+	var score := game.rules.score
+	var before_queued_move := game.rules.cells.duplicate()
 	var expected := Merge2048Rules.new()
 	expected.cells.assign(game.rules.cells)
 	expected.score = game.rules.score
@@ -83,7 +86,6 @@ func test_2048_buffers_swipes_and_undo_restores_ended_board() -> void:
 	game._process(0)
 	assert_int(game.pending_moves.size()).is_equal(0)
 	assert_array(game.rules.cells).is_equal(expected.cells)
-	var score := game.rules.score
 	game.rules.ended = true
 	game.board.progress = 1
 	game._refresh()
@@ -91,6 +93,7 @@ func test_2048_buffers_swipes_and_undo_restores_ended_board() -> void:
 	game._undo()
 	assert_bool(game.rules.ended).is_false()
 	assert_int(game.rules.score).is_equal(score)
+	assert_array(game.rules.cells).is_equal(before_queued_move)
 
 func test_reversi_previews_captures_without_committing() -> void:
 	var game := await game_screen("reversi") as ChessGame
