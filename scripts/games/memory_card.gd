@@ -83,7 +83,7 @@ func turn_over(show_face: bool) -> void:
 	flip_tween.tween_property(self, "flip_width", 1.0, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	flip_tween.tween_callback(func(): flipping = false)
 
-func preview_spin() -> void:
+func preview_spin(seconds: float = PREVIEW_SPIN_SECONDS) -> void:
 	if is_instance_valid(flip_tween): flip_tween.kill()
 	if is_instance_valid(effect_tween): effect_tween.kill()
 	flipping = true
@@ -91,7 +91,7 @@ func preview_spin() -> void:
 	_set_preview_angle(0.0)
 	flip_tween = create_tween()
 	# Continuous axial rotation, without a front-face hold or bounce.
-	flip_tween.tween_method(_set_preview_angle, 0.0, TAU, PREVIEW_SPIN_SECONDS)
+	flip_tween.tween_method(_set_preview_angle, 0.0, TAU, seconds)
 	flip_tween.tween_callback(func():
 		_set_preview_angle(TAU)
 		flipping = false

@@ -20,6 +20,14 @@ func stars_for(id: int) -> int:
 	var value: Variant = config.get_value("stars", str(id), 0)
 	return clampi(value, 0, 3) if value is int else 0
 
+func preview_difficulty() -> int:
+	var value: Variant = config.get_value("settings", "preview_difficulty", 2)
+	return clampi(value, 0, 2) if value is int else 2
+
+func set_preview_difficulty(value: int) -> void:
+	config.set_value("settings", "preview_difficulty", clampi(value, 0, 2))
+	save()
+
 func unlocked_level() -> int:
 	for id in range(1, 101):
 		if stars_for(id) == 0:

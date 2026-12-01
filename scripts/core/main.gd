@@ -1,7 +1,7 @@
 extends Control
 
 const GAMES := {
-	"memory": {"title": "记忆配对", "en": "WOODLAND FRIENDS", "tag": "记忆力", "time": "约 2 分钟", "desc": "走进森林记忆屋，寻找成双的小伙伴。", "color": Color("e7edd5")},
+	"memory": {"title": "记忆大挑战", "en": "WOODLAND FRIENDS", "tag": "记忆力", "time": "约 2 分钟", "desc": "走进森林记忆屋，寻找成双的小伙伴。", "color": Color("e7edd5")},
 	"watermelon": {"title": "合成大西瓜", "en": "A LITTLE BIG MELON", "tag": "轻松合成", "time": "约 5 分钟", "desc": "碰一碰，长大一点。下一个是西瓜！", "color": Color("eef2d8")},
 	"uno": {"title": "UNO", "en": "ONE CARD, MORE FUN", "tag": "卡牌对战", "time": "约 5 分钟", "desc": "颜色相遇，欢乐出牌，抢先清空手牌。", "color": Color("f5e4dc")},
 	"gomoku": {"title": "五子棋", "en": "FIVE IN A ROW", "tag": "策略对弈", "time": "约 5 分钟", "desc": "黑白落子，连成属于你的五子线。", "color": Color("eee1c6")},

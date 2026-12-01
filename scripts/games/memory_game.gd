@@ -11,6 +11,10 @@ const SOUNDS := {
 }
 const BROWN := Color("64472e")
 const GOLD := Color("c88535")
+const DIFFICULTIES := ["简单", "普通", "困难"]
+const PREVIEW_TIMINGS := [Vector3(1.8, 0.28, 0.25), Vector3(1.35, 0.21, 0.20), Vector3(1.0, 0.16, 0.15)]
+var difficulty := 2
+var round_difficulty := 2
 var deck: Array[int] = []
 var matched: Array[int] = []
 var opened: Array[int] = []
@@ -60,13 +64,15 @@ var score_tween: Tween
 var progress_tween: Tween
 
 func _ready() -> void:
+	journey = MemoryCampaignStore.new()
+	difficulty = journey.preview_difficulty()
 	if campaign_enabled:
-		journey = MemoryCampaignStore.new()
 		resume_data = journey.saved_round()
 		level_id = resume_data.get("level", journey.unlocked_level())
 	restart()
 
 func restart() -> void:
+	round_difficulty = difficulty
 	if campaign_enabled:
 		spec = MemoryLevels.level(level_id)
 		pair_count = spec.pairs
@@ -157,7 +163,7 @@ func _build_ui() -> void:
 	var page := ArcadeUI.play_page(self)
 	play_column = page
 	page.add_theme_constant_override("separation", 8)
-	var nav := ArcadeUI.play_heading(page, "森林记忆屋", pause_game)
+	var nav := ArcadeUI.play_heading(page, "记忆大挑战", pause_game)
 	var caption := nav.get_node("NavigationTitle")
 	nav.remove_child(caption)
 	caption.queue_free()
@@ -521,10 +527,27 @@ func pause_game() -> void:
 			choose_mode()
 		))
 		return
-	_add_sound_option(GameMenu.open(self, "森林记忆屋", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit))
+	_add_sound_option(GameMenu.open(self, "记忆大挑战", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit))
 
 func _add_sound_option(menu: GameMenu) -> void:
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+	col.add_child(ArcadeUI.wrapped("观察难度 · 当前选择从下一局或重新开局生效", 13))
+	var choices := HBoxContainer.new()
+	choices.add_theme_constant_override("separation", 8)
+	col.add_child(choices)
+	var group := ButtonGroup.new()
+	for index in range(DIFFICULTIES.size()):
+		var choice := ArcadeUI.button(DIFFICULTIES[index], func():
+			difficulty = index
+			journey.set_preview_difficulty(index)
+		)
+		choice.toggle_mode = true
+		choice.button_group = group
+		choice.button_pressed = difficulty == index
+		choice.add_theme_stylebox_override("pressed", ArcadeUI.style(Color("24775d"), 14))
+		choice.add_theme_color_override("font_pressed_color", Color.WHITE)
+		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		choices.add_child(choice)
 	col.add_child(ArcadeUI.button("音效：" + ("关" if muted else "开"), func():
 		muted = not muted
 		if muted: audio.stop()
@@ -557,10 +580,11 @@ func start_level(id: int) -> void:
 func opening_preview_spacing() -> float:
 	# Reference: MapleSchool BV1tp421R7yN, opening sweep at 00:26–00:32.
 	# Keep the readable band narrow even on a 32-card board.
-	return MemoryLevels.preview_spacing(spec) if campaign_enabled else 0.16
+	var timings: Vector3 = PREVIEW_TIMINGS[round_difficulty]
+	return (MemoryLevels.preview_spacing(spec) if campaign_enabled else 0.16) * timings.y / 0.16
 
 func opening_preview_seconds() -> float:
-	return (cards.size() - 1) * opening_preview_spacing() + MemoryCard.PREVIEW_SPIN_SECONDS
+	return (cards.size() - 1) * opening_preview_spacing() + PREVIEW_TIMINGS[round_difficulty].x
 
 func _begin_round(round_id: int) -> void:
 	if not _current(round_id): return
@@ -579,19 +603,20 @@ func _begin_round(round_id: int) -> void:
 func _preview_wave(round_id: int) -> bool:
 	# Each card completes its own back → front → back revolution.
 	var spacing := opening_preview_spacing()
+	var timings: Vector3 = PREVIEW_TIMINGS[round_difficulty]
 	preview_tween = create_tween()
 	for i in range(cards.size()):
 		if i > 0: preview_tween.tween_interval(spacing)
 		var index := i
 		preview_tween.tween_callback(func():
 			if not _current(round_id) or index in matched: return
-			cards[index].preview_spin()
+			cards[index].preview_spin(timings.x)
 			# One soft tick per row, rather than a wall of overlapping sounds.
 			if index % grid.columns == 0:
 				_play_sound("flip", 1.0 + float(index) / cards.size() * 0.15)
 		)
 	# Allow the last card's full revolution to settle before accepting input.
-	preview_tween.tween_interval(MemoryCard.PREVIEW_SPIN_SECONDS + 0.15)
+	preview_tween.tween_interval(timings.x + timings.z)
 	await preview_tween.finished
 	return _current(round_id)
 
