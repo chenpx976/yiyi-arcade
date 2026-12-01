@@ -28,6 +28,21 @@ func tick(delta: float) -> void:
 func impact(index: int, result: String, points: int) -> void:
 	effects.append({"index":index,"result":result,"points":points,"time":0.48})
 
+func draw_hammer(index: int, progress: float, scale_factor: float) -> void:
+	var origin := hole(index) - Vector2(0, 28 * scale_factor)
+	var swing := sin(minf(1.0, progress / 0.32) * PI * 0.5)
+	var recoil := maxf(0.0, (progress - 0.32) / 0.68)
+	var angle := lerpf(-1.15, -0.12, swing) - recoil * 0.65
+	var alpha := minf(1.0, (1.0 - progress) * 4.0)
+	draw_set_transform(origin + Vector2(22, 24) * scale_factor, angle, Vector2.ONE * scale_factor)
+	var wood := Color("c48b51", alpha)
+	var head := Color("f1d49b", alpha)
+	draw_style_box(ArcadeUI.style(wood, 4), Rect2(-5, -39, 10, 56))
+	draw_style_box(ArcadeUI.style(Color("725237", alpha), 7), Rect2(-28, -58, 56, 26))
+	draw_style_box(ArcadeUI.style(head, 6), Rect2(-28, -60, 56, 23))
+	draw_line(Vector2(-18, -56), Vector2(18, -56), Color("fff0c7", alpha), 3, true)
+	draw_set_transform(Vector2.ZERO)
+
 func hole(index: int) -> Vector2:
 	return Vector2(size.x * (0.18 + (index % 3) * 0.32), 100 + (size.y - 155) * (0.19 + (index / 3) * 0.31))
 
@@ -48,7 +63,8 @@ func ellipse(center: Vector2, radius: Vector2, color: Color) -> void:
 func _draw() -> void:
 	if not is_instance_valid(game): return
 	var r = game.rules
-	draw_style_box(ArcadeUI.style(Color("163b36"),24),Rect2(Vector2.ZERO,size))
+	if not game.has_meta("scene_palette"):
+		draw_style_box(ArcadeUI.style(Color("163b36"),24),Rect2(Vector2.ZERO,size))
 	# Fine orchard contours and understated seed flecks.
 	for j in range(12):
 		var y := 108 + j * (size.y - 110) / 12
@@ -96,15 +112,18 @@ func _draw() -> void:
 			draw_line(p+v*(25+t*20)*scale_factor,p+v*(31+t*28)*scale_factor,color,2,true)
 		var caption: String = "+%d" % e.points if e.result == "hit" else ("再点一次" if e.result == "armor" else ("兔子 −25" if e.result == "rabbit" else "点空了"))
 		text_at(caption,p-Vector2(0,28+t*23),18,color)
+	if not effects.is_empty():
+		var strike: Dictionary = effects.back()
+		draw_hammer(strike.index, 1.0 - strike.time / 0.48, maxf(0.65, scale_factor))
 	var hint := "金色加分 · 连续命中提升倍率"
 	if r.wave == 2: hint = "长耳绿围巾是兔子 · 请放过它"
 	if r.wave == 3: hint = "头盔点两次 · 小心兔子"
 	text_at(hint,Vector2(size.x/2,size.y-22),13,Color("c2ccb0"))
 	if not r.running and not r.ended:
-		var box := Rect2(20,size.y*0.43,size.x-40,108)
+		var box := Rect2(20,size.y*0.43,size.x-40,164)
 		draw_style_box(ArcadeUI.style(Color("f2e7ca"),16),box)
-		text_at(("本轮 %d 星！" % r.wave_stars()) if r.intermission else ("进度已恢复" if game.resumed else "守住丰收的果园"),box.get_center()-Vector2(0,19),23,Color("23483c"))
-		text_at("点下方按钮进入下一轮" if r.intermission else ("点继续，计时才会开始" if game.resumed else "露头再点 · 三轮逐步挑战"),box.get_center()+Vector2(0,18),15,Color("64715c"))
+		text_at(("本轮 %d 星！" % r.wave_stars()) if r.intermission else ("进度已恢复" if game.resumed else "守住丰收的果园"),Vector2(box.get_center().x, box.position.y + 25),23,Color("23483c"))
+		if not game.has_meta("scene_palette"): text_at("点下方按钮进入下一轮" if r.intermission else ("点继续，计时才会开始" if game.resumed else "露头再点 · 三轮逐步挑战"),box.get_center()+Vector2(0,18),15,Color("64715c"))
 
 func character(base: Vector2, s: float, kind: int, rise: float, armor: int) -> void:
 	if not character_theme:

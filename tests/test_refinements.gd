@@ -65,10 +65,13 @@ func test_memory_modes_and_timeout_cancel_pending_resolution() -> void:
 	game.flip(0)
 	var other := game.deck.rfind(game.deck[0])
 	game.flip(other)
+	# Matching now awards immediately; timeout must prevent later animation awards.
+	var earned_before_timeout := game.score
+	assert_int(earned_before_timeout).is_greater(0)
 	game._process(1.1)
 	assert_bool(game.round_over).is_true()
 	await get_tree().create_timer(0.4).timeout
-	assert_int(game.score).is_equal(0)
+	assert_int(game.score).is_equal(earned_before_timeout)
 	assert_bool(is_instance_valid(game.modal)).is_true()
 
 func test_pause_stops_memory_clock_and_resumes() -> void:

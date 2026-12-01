@@ -32,7 +32,9 @@ func _ready() -> void:
 	_refresh()
 	_save_round()
 	instructions = "左右拖动球场控制球拍；击球靠近两端时反弹更斜，中心更直。点发球或轻点球场发球。方向键或长按左右也可控制。\n\n装甲砖需击中两次；带星芒的爆破砖会伤及相邻砖；钢墙不可消除，也不计入过关。连续击砖提高分数，回到球拍后连击重置。\n\n每破坏七块砖掉落一个道具：加宽14秒、慢球12秒、护盾挡一次失球。共八个独立布局，每局三球。失球后慢球5秒；剩余不超过三砖且8秒未击中时，可免费收球瞄准一次。通关保留三球/两球/一球分别获得三星/二星/一星。自动保存进度，续玩需点继续。右上角可暂停、重开或选关。"
-	center.draw.connect(func(): center.draw_style_box(ArcadeUI.style(Color("101c31"), 18), Rect2(Vector2.ZERO, center.size)))
+	center.draw.connect(func():
+		if has_meta("scene_palette"): return
+		center.draw_style_box(ArcadeUI.style(Color("101c31"), 18), Rect2(Vector2.ZERO, center.size)))
 	center.resized.connect(_fit_board.call_deferred)
 
 func make_board() -> BoardCanvas:

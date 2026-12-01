@@ -3,9 +3,10 @@ extends Button
 
 var symbol := "back"
 var selected := false
+var symbol_color := ArcadeUI.GREEN
 
 func _draw() -> void:
-	var ink := ArcadeUI.GREEN if not disabled else ArcadeUI.MUTED
+	var ink := symbol_color if not disabled else ArcadeUI.MUTED
 	var c := size * 0.5
 	match symbol:
 		"settings":

@@ -327,6 +327,7 @@ func open_game(id: String) -> void:
 		_: return
 	game.back_requested.connect(show_home)
 	_replace_screen(game)
+	preload("res://scripts/ui/game_atmosphere.gd").install(game, id)
 	current_game_id = id
 	_sync_web_route()
 

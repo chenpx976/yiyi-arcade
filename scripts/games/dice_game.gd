@@ -52,7 +52,7 @@ func configure_controls() -> void:
 		count_choices.append(choice)
 	roll_button = add_action("掷出好运", roll, true)
 	roll_button.custom_minimum_size.y = 54
-	count_button = add_menu_action("切换骰子数量", _change_count)
+	count_button = add_menu_action("骰子数量", _count_menu)
 	add_menu_action("最近五次结果", _show_history)
 	motion_button = add_menu_action("摇晃触发：开", _toggle_motion)
 
@@ -137,6 +137,11 @@ func _refresh() -> void:
 		choice.disabled = rolling
 		ArcadeUI.paint_button(choice, ArcadeUI.GREEN if i + 1 == count else Color("e5e9df"))
 		choice.add_theme_color_override("font_color", Color.WHITE if i + 1 == count else ArcadeUI.INK)
+	if has_node("GameAtmosphere"):
+		for i in range(count_choices.size()):
+			var choice := count_choices[i]
+			choice.text = ("● " if i + 1 == count else "") + str(i+1) + " 颗"
+			get_node("GameAtmosphere").style_button(choice)
 	result_panel.values = values.duplicate()
 	result_panel.confirmed = has_result
 	result_panel.rolling = rolling
@@ -186,7 +191,7 @@ func _layout() -> void:
 	var dock := 230.0
 	side.custom_minimum_size.x = 0 if portrait else dock
 	score_label.add_theme_font_size_override("font_size", 25 if portrait else 22)
-	board.custom_minimum_size = Vector2(size.x - 24 - (0.0 if portrait else dock + 12), maxf(220, size.y - (180 + side.get_combined_minimum_size().y if portrait else 80)))
+	board.custom_minimum_size = Vector2(size.x - 24 - (0.0 if portrait else dock + 12), maxf(180, size.y - (180 + side.get_combined_minimum_size().y if portrait else 80)))
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
@@ -211,3 +216,13 @@ func _impact_sound(strength: float) -> void:
 func sound(kind: String = "flip", pitch: float = 1.0) -> void:
 	audio.volume_db = -17
 	super.sound(kind, pitch)
+
+func _count_menu() -> void:
+	var menu := GameMenu.open(self, "骰子数量", "停稳后可调整数量；下次投掷使用新的数量。", Callable(), back_requested.emit)
+	for amount in range(1,4):
+		var choice := ArcadeUI.button(("● " if amount == count else "") + str(amount) + " 颗", func():
+			menu.close()
+			_set_count(amount)
+		)
+		choice.disabled = rolling
+		menu.content.add_child(choice)

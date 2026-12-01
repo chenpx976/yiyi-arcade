@@ -56,7 +56,8 @@ func _draw() -> void:
 	var rect := grid_rect()
 	var step := rect.size.x / (n if reversi else n - 1)
 	var grid_color := Color("193c2b") if reversi else Color("806039")
-	draw_style_box(ArcadeUI.style(Color("244d38") if reversi else Color("dfb878"), 14, Color("183c2a") if reversi else Color("b38b51")), Rect2(Vector2.ZERO, size))
+	if not has_meta("immersive_scene"):
+		draw_style_box(ArcadeUI.style(Color("244d38") if reversi else Color("dfb878"), 14, Color("183c2a") if reversi else Color("b38b51")), Rect2(Vector2.ZERO, size))
 	if reversi:
 		draw_rect(rect, Color("398357"))
 	for i in range(n + 1 if reversi else n):

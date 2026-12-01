@@ -98,12 +98,13 @@ func test_rotation_pause_preserves_round_and_existing_menu() -> void:
 	assert_bool(get_tree().paused).is_true()
 	(game.get_child(game.get_child_count() - 1) as GameMenu).close()
 
-func test_portrait_controls_use_bottom_of_available_screen() -> void:
+func test_portrait_controls_stay_next_to_board_and_inside_screen() -> void:
 	var app := await _app()
 	for id in ["gomoku", "reversi", "ludo", "2048", "snake", "tap_match", "jigsaw"]:
 		app.open_game(id)
 		await _settle()
 		var game: ArcadeGame = app.screen
-		assert_float(game.side.global_position.y + game.side.size.y).is_greater_equal(810)
+		assert_float(game.side.get_global_rect().position.y - game.board.get_global_rect().end.y).is_between(0.0, 12.0)
+		assert_bool(game.get_global_rect().encloses(game.side.get_global_rect())).is_true()
 		assert_float(game.board.size.x).is_greater_equal(300)
 		assert_float(game.board.global_position.y).is_greater_equal(120)

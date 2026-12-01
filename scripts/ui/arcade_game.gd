@@ -34,6 +34,7 @@ func _ready() -> void:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	body.add_child(center)
 	center.draw.connect(func():
+		if has_meta("scene_palette"): return
 		center.draw_style_box(ArcadeUI.style(Color("eef2e8"), 24), Rect2(Vector2.ZERO, center.size))
 	)
 	center.resized.connect(center.queue_redraw)
@@ -103,16 +104,21 @@ func _layout() -> void:
 	if not is_instance_valid(board):
 		return
 	board.cancel_gesture()
+	if has_meta("scene_table") and size.x < size.y:
+		_layout_scene_table()
+		return
+	body.alignment = BoxContainer.ALIGNMENT_BEGIN
+	for label in [score_label, status_label]: label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	# Orientation matters even on a phone: short landscape windows need a side dock.
 	var compact := size.x < 600 or size.y >= size.x
 	body.vertical = compact
-	body.move_child(side, 1)
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	side.size_flags_vertical = Control.SIZE_SHRINK_END
 	var stats_parent: Node = page if compact else side
 	for label in [score_label, status_label]:
 		if label.get_parent() != stats_parent:
 			label.reparent(stats_parent)
+	body.move_child(side, 1)
 	if compact:
 		page.move_child(score_label, 1)
 		page.move_child(status_label, 2)
@@ -170,3 +176,31 @@ func show_finish(title: String, detail: String, serial: int) -> void:
 	if not is_inside_tree() or serial != round_serial or not round_over:
 		return
 	GameMenu.result(self, title, detail + "\n最佳成绩 %d · 共完成 %d 局" % [profile.value(game_id, "best_score"), profile.value(game_id, "played")], new_round, back_requested.emit)
+
+func _layout_scene_table() -> void:
+	body.vertical = true
+	body.alignment = BoxContainer.ALIGNMENT_CENTER
+	body.add_theme_constant_override("separation", 10)
+	center.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	side.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	side.custom_minimum_size.x = 0
+	best_label.hide()
+	for label in [score_label, status_label]:
+		if label.get_parent() != body: label.reparent(body)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.custom_minimum_size.y = 0
+	body.move_child(score_label, 0)
+	body.move_child(status_label, 1)
+	body.move_child(center, 2)
+	body.move_child(side, 3)
+	score_label.add_theme_font_size_override("font_size", 20)
+	status_label.add_theme_font_size_override("font_size", 14)
+	var aspect := 1.44 if game_id == "jigsaw" else 1.0
+	var margins := page.get_parent() as MarginContainer
+	var occupied := margins.get_theme_constant("margin_top") + margins.get_theme_constant("margin_bottom") + 40.0
+	for child in page.get_children():
+		if child is Control and child.visible and child != body: occupied += child.get_combined_minimum_size().y + page.get_theme_constant("separation")
+	occupied += score_label.get_combined_minimum_size().y + status_label.get_combined_minimum_size().y + side.get_combined_minimum_size().y
+	var edge := minf(size.x - 16, maxf(180, (size.y - occupied) / aspect))
+	board.custom_minimum_size = Vector2(edge, edge * aspect)

@@ -38,7 +38,9 @@ func _ready() -> void:
 	side.resized.connect(_fit_board.call_deferred)
 	score_label.resized.connect(_fit_board.call_deferred)
 	_fit_board.call_deferred()
-	center.draw.connect(func(): center.draw_style_box(ArcadeUI.style(Color("101c2c"), 20), Rect2(Vector2.ZERO, center.size)))
+	center.draw.connect(func():
+		if has_meta("scene_palette"): return
+		center.draw_style_box(ArcadeUI.style(Color("101c2c"), 20), Rect2(Vector2.ZERO, center.size)))
 	instructions = "填满横行即可消除。长按左右连续移动；旋转允许贴墙与贴地修正。落地后有 0.45 秒调整时间，每块最多重置 15 次。\n\n暂存每块可用一次，右侧预览接下来三块。慢落每格 1 分，落下每格 2 分；一次消除 1 / 2 / 3 / 4 行得 100 / 300 / 500 / 800 分，随速度等级倍增，连续消行和连续四行另有加分。\n\n屏幕按钮支持长按；键盘方向键移动、上键旋转、空格落下、C 暂存。手势：左右滑动移动，上滑旋转，下滑落下。"
 
 func make_board() -> BoardCanvas:
@@ -253,6 +255,7 @@ func _refresh(redraw: bool = true) -> void:
 	status_label.text = ""
 	start_button.text = "暂停" if running else ("继续" if resumed else "开始")
 	hold_button.disabled = rules.hold_used or round_over
+	if has_meta("scene_palette"): start_button.visible = not running and not round_over
 	if redraw: board.queue_redraw()
 
 func _check_end() -> void:
@@ -309,3 +312,34 @@ func _notification(what: int) -> void:
 
 func _exit_tree() -> void:
 	if session_ready: session.checkpoint(self)
+
+func install_scene_actions() -> void:
+	# The actual held-piece well is the touch target, including keyboard focus.
+	hold_button.reparent(board)
+	hold_button.text = ""
+	hold_button.accessibility_name = "暂存方块"
+	hold_button.set_meta("scene_hotspot", true)
+	for state in ["normal", "hover", "pressed", "disabled"]:
+		hold_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
+	board.scene_actions.append(hold_button)
+	start_button.reparent(board)
+	board.scene_actions.append(start_button)
+	start_button.custom_minimum_size = Vector2(100,44)
+	# Five frequent controls become a four-key row and a full-width hard drop.
+	for button in controls.get_children():
+		if button is Button and button.text == "落下 ↓": button.reparent(side)
+	board.resized.connect(_fit_scene_actions.call_deferred)
+	_fit_scene_actions.call_deferred()
+	_refresh()
+
+func _fit_scene_actions() -> void:
+	if not has_meta("scene_palette") or board.size.x < 1 or board.size.y < 1: return
+	var bounds: Vector2 = board.logical_size()
+	var scale_factor := board.size / bounds
+	var well: Rect2 = board.well()
+	var sidebar := Rect2(well.end.x+14,well.position.y,400-well.end.x-26,well.size.y)
+	var hold_top := sidebar.position.y + (170 if sidebar.size.y < 460 else 210)
+	hold_button.size = Vector2(maxf(44,sidebar.size.x*scale_factor.x),maxf(44,55*scale_factor.y))
+	hold_button.position = Vector2(sidebar.get_center().x*scale_factor.x-hold_button.size.x/2,(hold_top+44.5)*scale_factor.y-hold_button.size.y/2)
+	start_button.size = Vector2(minf(160,well.size.x*scale_factor.x-12),44)
+	start_button.position = (well.get_center()+Vector2(0,88))*scale_factor-start_button.size/2

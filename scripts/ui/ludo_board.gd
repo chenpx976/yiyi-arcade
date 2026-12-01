@@ -110,7 +110,8 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	draw_texture_rect(BACKGROUND, Rect2(Vector2.ZERO, size), false)
+	if not has_meta("immersive_scene"):
+		draw_texture_rect(BACKGROUND, Rect2(Vector2.ZERO, size), false)
 	if rules == null or tile_textures.is_empty():
 		return
 	var unit := size.x * 0.96 / 15

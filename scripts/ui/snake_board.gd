@@ -10,7 +10,8 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("eaf0db"), 22), Rect2(Vector2.ZERO, size))
+	if not has_meta("immersive_scene"):
+		draw_style_box(ArcadeUI.style(Color("eaf0db"), 22), Rect2(Vector2.ZERO, size))
 	var unit := size.x * 0.92 / SnakeRules.SIZE
 	var origin := size * 0.04
 	for y in range(SnakeRules.SIZE):

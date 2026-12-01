@@ -30,7 +30,8 @@ func hit(point: Vector2) -> int:
 	return -1
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("dce8c8"), 24), Rect2(Vector2.ZERO, size))
+	if not has_meta("immersive_scene"):
+		draw_style_box(ArcadeUI.style(Color("dce8c8"), 24), Rect2(Vector2.ZERO, size))
 	if rules == null:
 		return
 	for i in range(rules.tiles.size()):

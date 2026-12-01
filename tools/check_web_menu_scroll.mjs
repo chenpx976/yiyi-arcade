@@ -22,7 +22,8 @@ await send('Page.navigate',{url:gameURL});
 try {await ready();} catch(e){console.log(await evaluate('({error:window.YiyiPackError,mounted:window.YiyiPacksMounted,text:document.body.innerText})'),errors);throw e;}
 assert.equal(await evaluate('window.YiyiPacksMounted'),true);
 
-const out='docs/menu-review/';
+const out=process.env.YIYI_SCREENSHOT_DIR || 'docs/menu-review/';
+await fs.mkdir(out,{recursive:true});
 async function shot(name){const image=await send('Page.captureScreenshot',{format:'png'});await fs.writeFile(out+name+'.png',Buffer.from(image.data,'base64'));}
 
 await evaluate("location.hash='game=ludo'");await delay(1000);

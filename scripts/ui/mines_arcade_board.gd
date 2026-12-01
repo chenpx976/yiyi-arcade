@@ -86,7 +86,8 @@ func point_at(index: int) -> Vector2:
 	return (offset + (Vector2(index % rules.width, index / rules.width) + Vector2.ONE * 0.5) * cell) / size
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("122c39"), 18), Rect2(Vector2.ZERO, size))
+	if not has_meta("immersive_scene"):
+		draw_style_box(ArcadeUI.style(Color("122c39"), 18), Rect2(Vector2.ZERO, size))
 	if rules == null: return
 	var colors := [Color.WHITE, Color("2078b5"), Color("21805b"), Color("c45343"), Color("7355a3"), Color("923f58"), Color("127c80"), Color("333b48"), Color("666666")]
 	for i in range(rules.width * rules.height):

@@ -435,4 +435,5 @@ func _select_difficulty(level: int) -> void:
 	for index in range(difficulty_buttons.size()):
 		difficulty_buttons[index].text = ("●  " if index == level else "○  ") + UnoRules.DIFFICULTY_NAMES[index] + (" · 默认" if index == UnoRules.Difficulty.MEDIUM else "")
 		ArcadeUI.paint_button(difficulty_buttons[index], Color("a54c43") if index == level else Color("8b7768"))
+	if has_node("GameAtmosphere"): get_node("GameAtmosphere").apply_chrome(self)
 	difficulty_detail.text = ["轻松练习：电脑随机选择可出的牌。", "均衡挑战：电脑整理颜色，合理保留万能牌。", "策略挑战：电脑观察剩余牌数，用功能牌拦截对手。"][level]

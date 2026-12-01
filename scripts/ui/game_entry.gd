@@ -40,6 +40,8 @@ static func open(game: Control, id: String, title: String, description: String) 
 	match id:
 		"memory":
 			choice(options, pending, "difficulty", "观察难度", MemoryGame.DIFFICULTIES, [0,1,2], game.difficulty)
+		"mole":
+			choice(options, pending, "mole_difficulty", "守卫难度", ["简单", "普通", "困难"], [0,1,2], game.rules.difficulty)
 		"snake":
 			choice(options, pending, "speed", "移动速度", ["悠闲", "标准", "敏捷"], [0.20,0.16,0.11], game.speed)
 			choice(options, pending, "wrap", "边界", ["经典撞墙", "穿墙环绕"], [false,true], game.rules.wrap_edges)
@@ -74,6 +76,7 @@ static func open(game: Control, id: String, title: String, description: String) 
 	var start := ArcadeUI.button("开始新一局" if saved else "开始游戏", func():
 		for key in pending:
 			if key == "wrap": game.rules.wrap_edges = pending[key]
+			elif key == "mole_difficulty": game.rules.difficulty = pending[key]
 			else: game.set(key, pending[key])
 		if game is MemoryGame: game.journey.set_preview_difficulty(game.difficulty)
 		menu.close()

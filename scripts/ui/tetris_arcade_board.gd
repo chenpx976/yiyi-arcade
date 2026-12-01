@@ -51,7 +51,8 @@ func _draw() -> void:
 	var r: ClassicTetrisRules = game.rules
 	var bounds := logical_size()
 	draw_set_transform(Vector2.ZERO, 0, size / bounds)
-	panel(Rect2(Vector2.ZERO, bounds), Color("101c2c"), 18)
+	if not game.has_meta("scene_palette"):
+		panel(Rect2(Vector2.ZERO, bounds), Color("101c2c"), 18)
 	var area := well()
 	var unit := area.size.x / 10
 	var shake := sin(game.impact_clock * 65) * game.impact_clock * 12
@@ -121,25 +122,30 @@ func _draw_sidebar(rect: Rect2) -> void:
 	var r: ClassicTetrisRules = game.rules
 	var cx := rect.get_center().x
 	var compact := rect.size.y < 460
-	text_at("接下来", Vector2(cx, rect.position.y + 12), 16, MUTED)
+	_sidebar_text("接下来", Vector2(cx, rect.position.y + 12), 16, MUTED)
 	for i in range(3):
 		var tile := Rect2(rect.position.x, rect.position.y + 32 + i * (44 if compact else 54), rect.size.x, 38 if compact else 46)
 		panel(tile, Color("17273b"), 7)
 		preview(r.upcoming[i], tile.grow(-7))
 	var hold_top := rect.position.y + (170 if compact else 210)
-	text_at("暂存", Vector2(cx, hold_top), 16, MUTED)
+	_sidebar_text("暂存", Vector2(cx, hold_top), 14, MUTED)
 	var hold_rect := Rect2(rect.position.x, hold_top + 17, rect.size.x, 55)
 	panel(hold_rect, Color("17273b"), 7)
 	preview(r.held, hold_rect.grow(-8), r.hold_used)
 	var top := hold_top + 99
-	text_at("速度", Vector2(cx, top), 14, MUTED)
-	text_at("%02d" % game.speed_level(), Vector2(cx, top + 32), 32, INK)
+	_sidebar_text("速度", Vector2(cx, top), 14, MUTED)
+	_sidebar_text("%02d" % game.speed_level(), Vector2(cx, top + 32), 32, INK)
 	var progress_rect := Rect2(rect.position.x + 6, top + 56, rect.size.x - 12, 4)
 	draw_rect(progress_rect, Color("2b4058"))
 	progress_rect.size.x *= (r.lines % 10) / 10.0
 	draw_rect(progress_rect, Color("59d7c1"))
-	text_at("%d / 10 行" % (r.lines % 10), Vector2(cx, top + 78), 14, MUTED)
+	_sidebar_text("%d / 10 行" % (r.lines % 10), Vector2(cx, top + 78), 14, MUTED)
 	var clock_y := maxf(top + 113, rect.end.y - 60)
-	text_at("剩余时间" if game.mode == 2 else "用时", Vector2(cx, clock_y), 14, MUTED)
-	text_at(TetrisArcadeGame.time_text(maxf(0, 120 - game.elapsed) if game.mode == 2 else game.elapsed), Vector2(cx, clock_y + 28), 22, INK)
-	if game.mode == 1: text_at("%d / 40" % r.lines, Vector2(cx, rect.end.y - 4), 15, Color("59d7c1"))
+	_sidebar_text("剩余时间" if game.mode == 2 else "用时", Vector2(cx, clock_y), 14, MUTED)
+	_sidebar_text(TetrisArcadeGame.time_text(maxf(0, 120 - game.elapsed) if game.mode == 2 else game.elapsed), Vector2(cx, clock_y + 28), 22, INK)
+	if game.mode == 1: _sidebar_text("%d / 40" % r.lines, Vector2(cx, rect.end.y - 4), 15, Color("59d7c1"))
+
+func _sidebar_text(caption: String, point: Vector2, font_size: int, color: Color) -> void:
+	# Sidebar labels must remain legible when the 400-unit board scales down.
+	var readable := maxi(font_size, ceili(12.0 * 400.0 / maxf(size.x,1)))
+	text_at(caption, point, readable, color)

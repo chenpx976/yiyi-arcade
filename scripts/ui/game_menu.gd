@@ -8,8 +8,13 @@ var paper := Color("fbfcf8")
 var ink := Color("203d35")
 var close_action: Callable
 var leave_button: Button
+var button_art_family := ""
 
 static func palette(game: Control) -> Array[Color]:
+	if game.has_meta("scene_palette"):
+		var colors: Array[Color] = []
+		colors.assign(game.get_meta("scene_palette"))
+		return colors
 	var id := str(game.get("game_id")) if game is ArcadeGame else ""
 	if game is UnoGame: id = "uno"
 	if game is MemoryGame: id = "memory"
@@ -26,13 +31,24 @@ static func palette(game: Control) -> Array[Color]:
 
 func _fit_content() -> void:
 	if not is_instance_valid(content): return
+	var dark := paper.get_luminance() < 0.45
+	if dark:
+		for label in content.find_children("*", "Label", true, false):
+			if label.find_parent("Character*") == null: label.add_theme_color_override("font_color", ink)
 	for node in content.find_children("*", "Button", true, false):
 		var button := node as Button
 		button.custom_minimum_size.y = maxf(44, button.custom_minimum_size.y)
 		button.custom_minimum_size.x = maxf(44, button.custom_minimum_size.x)
 		button.add_theme_font_size_override("font_size", 15)
+		# Portrait tiles own their selection color and caption contrast.
+		if button.name.begins_with("Character"): continue
+		if dark:
+			for state in ["normal", "hover", "pressed", "disabled"]:
+				button.add_theme_stylebox_override(state, ArcadeUI.style(paper.lightened(0.06 if state == "normal" else 0.12), 12))
+			for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]: button.add_theme_color_override(state, ink)
+			button.add_theme_color_override("font_disabled_color", ink.lerp(paper,0.4))
 		if button.toggle_mode:
-			button.add_theme_stylebox_override("pressed", ArcadeUI.style(accent.lightened(0.8), 12, accent))
+			button.add_theme_stylebox_override("pressed", ArcadeUI.style(paper.lightened(0.16) if dark else accent.lightened(0.8), 12, accent))
 			button.add_theme_color_override("font_pressed_color", ink)
 		# Text wraps instead of forcing a wide panel on narrow phones.
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -41,6 +57,8 @@ func _fit_content() -> void:
 			box.content_margin_left = 10
 			box.content_margin_right = 10
 			button.add_theme_stylebox_override(state, box)
+
+		if button_art_family != "": preload("res://scripts/ui/game_button_art.gd").apply(button, button_art_family)
 
 func organize(rules: String) -> void:
 	content.get_child(1).hide()
@@ -70,6 +88,7 @@ func _arrange_actions() -> void:
 static func open(game: Control, title: String, rules: String, restart: Callable, leave: Callable) -> GameMenu:
 	var menu := GameMenu.new()
 	menu.theme = ArcadeUI.make_theme()
+	menu.button_art_family = str(game.get_meta("button_art_family", ""))
 	var colors := palette(game)
 	menu.accent = colors[0]
 	menu.paper = colors[1]
@@ -141,6 +160,7 @@ func add_dismiss() -> void:
 	dismiss.offset_bottom = 52
 	dismiss.custom_minimum_size.y = 44
 	ArcadeUI.paint_button(dismiss, menu.paper, menu.ink)
+	if button_art_family != "": preload("res://scripts/ui/game_button_art.gd").apply(dismiss, button_art_family)
 	menu.add_child(dismiss)
 
 func close() -> void:

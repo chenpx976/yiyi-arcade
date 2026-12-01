@@ -21,8 +21,8 @@ func stars_for(id: int) -> int:
 	return clampi(value, 0, 3) if value is int else 0
 
 func preview_difficulty() -> int:
-	var value: Variant = config.get_value("settings", "preview_difficulty", 2)
-	return clampi(value, 0, 2) if value is int else 2
+	var value: Variant = config.get_value("settings", "preview_difficulty", 0)
+	return clampi(value, 0, 2) if value is int else 0
 
 func set_preview_difficulty(value: int) -> void:
 	config.set_value("settings", "preview_difficulty", clampi(value, 0, 2))

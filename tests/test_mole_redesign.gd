@@ -142,3 +142,42 @@ func test_growth_and_corruption_recovery() -> void:
 	assert_int(store.data.stars[0]).is_equal(3)
 	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(store.path + suffix)
 	ArcadeProgress.storage_path = previous
+
+func test_difficulty_changes_pace_and_survives_all_waves_and_restore() -> void:
+	var normal := Rules.new()
+	normal.start(1)
+	for level in range(3):
+		var r := Rules.new()
+		r.start(level)
+		assert_int(r.quota).is_equal(10 + Rules.DIFFICULTIES[level].quota)
+		if level == 0:
+			assert_float(r.interval).is_greater(normal.interval)
+			assert_float(r.lifetime).is_greater(normal.lifetime)
+		if level == 2:
+			assert_float(r.interval).is_less(normal.interval)
+			assert_float(r.lifetime).is_less(normal.lifetime)
+		for stage in range(1, 4):
+			assert_int(r.difficulty).is_equal(level)
+			var saved := r.snapshot()
+			assert_bool(Rules.valid_snapshot(saved)).is_true()
+			var restored := Rules.new()
+			restored.restore(saved)
+			assert_int(restored.difficulty).is_equal(level)
+			assert_float(restored.interval).is_equal(r.interval)
+			r.intermission = true
+			if stage < 3: r.next_wave()
+	var legacy := normal.snapshot()
+	legacy.erase("difficulty")
+	assert_bool(Rules.valid_snapshot(legacy)).is_true()
+	var restored := Rules.new()
+	restored.restore(legacy)
+	assert_int(restored.difficulty).is_equal(1)
+
+func test_memory_default_is_easy_without_overriding_saved_choice() -> void:
+	var store := MemoryCampaignStore.new("user://test_immersive_memory_default.cfg")
+	store.config.clear()
+	assert_int(store.preview_difficulty()).is_equal(0)
+	store.set_preview_difficulty(2)
+	var reloaded := MemoryCampaignStore.new(store.path)
+	assert_int(reloaded.preview_difficulty()).is_equal(2)
+	for suffix in ["", ".bak", ".tmp"]: DirAccess.remove_absolute(store.path + suffix)

@@ -47,6 +47,7 @@ func test_unlock_all_chapters_and_keep_highest_stars_after_reload() -> void:
 
 func _game(id: int = 1, wait_for_preview: bool = true) -> MemoryGame:
 	var store := MemoryCampaignStore.new()
+	store.set_preview_difficulty(2)
 	for previous in range(1, id): store.record(previous, 1, 8, 10, 100)
 	var game := MemoryGame.new()
 	game.campaign_enabled = true

@@ -49,7 +49,9 @@ func _ready() -> void:
 	if rules.won: _complete.call_deferred()
 	_save()
 	_refresh()
-	center.draw.connect(func(): center.draw_style_box(ArcadeUI.style(Color("182f36"), 22), Rect2(Vector2.ZERO, center.size)))
+	center.draw.connect(func():
+		if has_meta("scene_palette"): return
+		center.draw_style_box(ArcadeUI.style(Color("182f36"), 22), Rect2(Vector2.ZERO, center.size)))
 	center.resized.connect(_fit_board.call_deferred)
 	orientation_label = ArcadeUI.label("请转回竖屏 · 对局已暂停", 22, Color.WHITE)
 	orientation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

@@ -16,7 +16,8 @@ func rect_for(index: int) -> Rect2:
 	return Rect2(Vector2(gap, gap) + Vector2(index % 4, index / 4) * (edge + gap), Vector2.ONE * edge)
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("b8b3a3"), 22), Rect2(Vector2.ZERO, size))
+	if not has_meta("immersive_scene"):
+		draw_style_box(ArcadeUI.style(Color("b8b3a3"), 22), Rect2(Vector2.ZERO, size))
 	for i in range(16):
 		draw_style_box(ArcadeUI.style(Color("cec9bb"), 12), rect_for(i))
 	if rules == null:

@@ -27,23 +27,26 @@ func _update_launch() -> void:
 	game.rules.launch = ClassicBubbleRules.LAUNCH
 	if not game.rules.flying: game.rules.ball = game.rules.launch
 
+func _input(event: InputEvent) -> void:
+	# The next-ammo dock is an actual 60-point Button layered on this canvas.
+	# Let its touches reach GUI dispatch instead of consuming them as shots.
+	if event is InputEventScreenTouch and touch_id == -1 and is_instance_valid(game.swap_button):
+		if game.swap_button.get_global_rect().has_point(event.position): return
+	super._input(event)
+
 func _draw() -> void:
 	if game == null or game.rules == null: return
 	var r = game.rules
 	var launch: Vector2 = r.launch
 	var dock_y := launch.y - 438.0
-	draw_style_box(ArcadeUI.style(Color("102a3d"), 22), Rect2(Vector2.ZERO, size))
 	draw_set_transform(offset(), 0, Vector2.ONE * factor())
-	# Engraved observatory frame: restrained stars, contour lines, luminous rails.
-	for i in range(24):
-		var p := Vector2(26 + fmod(i * 87.7, 348), 22 + fmod(i * 61.3, 350))
-		draw_circle(p, 1.1, Color(0.5, 0.8, 0.85, 0.16))
-	for y in [310, 330, 350]:
-		draw_arc(Vector2(200, 510), y, PI * 1.16, PI * 1.84, 60, Color(0.3, 0.7, 0.75, 0.07), 1, true)
-	draw_line(Vector2(10, 30), Vector2(10, launch.y - 48), Color("357380"), 2, true)
-	draw_line(Vector2(390, 30), Vector2(390, launch.y - 48), Color("357380"), 2, true)
-	draw_line(Vector2(25, 8), Vector2(375, 8), Color("72b9ba"), 2, true)
-	for x in range(22, 380, 12): draw_line(Vector2(x, 365), Vector2(x + 5, 365), Color(0.9, 0.5, 0.45, 0.35), 1, true)
+	# Thin luminous boundaries belong to the playfield, with no enclosing UI card.
+	for x in [20, 380]:
+		draw_line(Vector2(x, 18), Vector2(x, 354), Color(0.4, 0.8, 0.75, 0.18), 1, true)
+	var danger := false
+	for index in range(64, r.cells.size()): danger = danger or r.cells[index] > 0
+	if danger:
+		for x in range(22, 380, 12): draw_line(Vector2(x, 365), Vector2(x + 5, 365), Color(0.95, 0.6, 0.4, 0.6), 1, true)
 	for i in range(r.cells.size()):
 		if r.cells[i] == 0: continue
 		var scale_b := 1.0
@@ -71,13 +74,14 @@ func _draw() -> void:
 			if i < points.size() - 1: draw_circle(points[i], 5, Color("d5eee4"), false, 1.5, true)
 		if route.slot >= 0: draw_arc(r.center(route.slot), 19, 0, TAU, 48, Color(COLORS[r.current], 0.85), 2, true)
 	# Brass launcher and preview dock.
-	draw_arc(launch, 32, PI, TAU, 48, Color("a4c3bd"), 2, true)
+	draw_circle(launch, 33, Color(0.35, 0.85, 0.75, 0.1), true, -1, true)
+	draw_arc(launch, 32, PI * 0.1, PI * 0.9, 48, Color("8bbfb2"), 2, true)
 	draw_line(Vector2(165, 464 + dock_y), Vector2(235, 464 + dock_y), Color("638e95"), 3, true)
 	var d: Vector2 = r.direction_to(game.aim_point)
 	draw_line(launch + d * 19, launch + d * 35, Color("bed9d5"), 10, true)
 	bubble(r.ball if r.flying else launch, game.impact_color if r.flying else r.current, 19, false)
 	bubble(Vector2(310, 438 + dock_y), r.upcoming, 14, false)
-	text_at("下一颗", Vector2(310, 468 + dock_y), 12, Color("9cbcc7"))
+	text_at("⇄ 交换", Vector2(310, 468 + dock_y), 12, Color("b3d9ce"))
 	text_at("%02d" % r.shots_left, Vector2(87, 435 + dock_y), 25, Color("f3deaf"))
 	text_at("剩余发射", Vector2(87, 462 + dock_y), 12, Color("9cbcc7"))
 	text_at(game.last_message if game.aim_point.y <= launch.y - 33 else "松手取消", Vector2(200, 389 + dock_y), 13, Color("a9ccd0"))

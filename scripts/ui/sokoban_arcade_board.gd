@@ -39,7 +39,8 @@ func _draw() -> void:
 	var rect := geometry()
 	var tile: float = rect.size.x / r.width
 	var scale := tile / 50.0
-	slab(Rect2(Vector2.ZERO, size), Color("182f36"), 22)
+	if not game.has_meta("scene_palette"):
+		slab(Rect2(Vector2.ZERO, size), Color("182f36"), 22)
 	# Fine architectural register, rather than decorative objects over the puzzle.
 	for x in range(16, int(size.x), 24):
 		for y in range(18, int(size.y), 24): draw_circle(Vector2(x, y), 0.7, Color("2a444a"))

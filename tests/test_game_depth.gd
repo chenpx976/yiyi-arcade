@@ -188,7 +188,7 @@ func test_play_board_and_controls_fill_available_screen() -> void:
 			assert_float(dock_rect.end.y).is_less_equal(float(dimensions.y) + 1)
 			assert_bool(game.get_node("PageScroll").get_v_scroll_bar().visible).is_false()
 			if dimensions.y >= dimensions.x:
-				assert_float(dock_rect.end.y).is_greater_equal(float(dimensions.y) - 20)
+				assert_float(game.side.get_global_rect().position.y - board_rect.end.y).is_between(0.0, 12.0)
 				assert_float(board_rect.get_center().y).is_equal_approx(game.center.get_global_rect().get_center().y, 1.0)
 				assert_float(board_rect.end.y).is_less_equal(dock_rect.position.y)
 			else:

@@ -2,10 +2,13 @@ class_name TestMemoryEffects
 extends GdUnitTestSuite
 
 func before() -> void:
-	ArcadeProgress.storage_path = "user://test_arcade_progress.cfg"
+	ArcadeProgress.storage_path = "user://test_memory_effects_progress.cfg"
+	MemoryCampaignStore.new().set_preview_difficulty(2)
 
 func after() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ArcadeProgress.storage_path.get_basename() + "_memory_campaign.cfg" + suffix)
 	ArcadeProgress.storage_path = "user://arcade_progress.cfg"
 
 func _new_game() -> MemoryGame:

@@ -6,6 +6,8 @@ const Rules = preload("res://scripts/rules/classic_mole_rules.gd")
 const Board = preload("res://scripts/ui/mole_arcade_board.gd")
 var rules := Rules.new()
 var start_button: Button
+var difficulty_choices: HBoxContainer
+var difficulty_buttons: Array[Button] = []
 var store = preload("res://scripts/rules/mole_progress_store.gd").new()
 var initialized := false
 var resumed := false
@@ -37,16 +39,30 @@ func configure_controls() -> void:
 	add_menu_action("守卫手册与个人纪录", _records)
 	controls.columns = 1
 	start_button = add_action("开始守卫", _start, true)
+	difficulty_choices = ArcadeUI.row(6)
+	side.add_child(difficulty_choices)
+	for index in range(Rules.DIFFICULTIES.size()):
+		var button := ArcadeUI.button(Rules.DIFFICULTIES[index].name, _choose_difficulty.bind(index))
+		button.toggle_mode = true
+		button.custom_minimum_size.y = 44
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		difficulty_choices.add_child(button)
+		difficulty_buttons.append(button)
 
 func new_round() -> void:
 	super.new_round()
-	rules.start()
+	rules.start(rules.difficulty)
 	resumed = false
 	reward_recorded = false
 	if initialized:
 		store.data.session = {}
 		store.save()
 	if is_instance_valid(board): board.reset_effects()
+	_refresh()
+
+func _choose_difficulty(index: int) -> void:
+	if rules.running or resumed or rules.hits > 0 or rules.wave > 1: return
+	rules.start(index)
 	_refresh()
 
 func _start() -> void:
@@ -105,7 +121,11 @@ func _tap(point: Vector2) -> void:
 
 func _refresh() -> void:
 	if not is_instance_valid(score_label): return
-	score_label.text = "%04d 分   ·   连击 %d   ·   第 %d / 3 轮" % [rules.score, rules.combo, rules.wave]
+	difficulty_choices.visible = not rules.running and not rules.ended and not resumed and rules.wave == 1 and rules.hits == 0
+	for index in range(difficulty_buttons.size()):
+		difficulty_buttons[index].set_pressed_no_signal(index == rules.difficulty)
+	score_label.text = Rules.DIFFICULTIES[rules.difficulty].name + " · " + "%04d 分   ·   连击 %d   ·   第 %d / 3 轮" % [rules.score, rules.combo, rules.wave]
+	if has_meta("scene_palette"): start_button.visible = not rules.running and not rules.ended
 	start_button.text = "下一轮 · %s" % ("小心兔子" if rules.wave == 1 else "头盔需点两次") if rules.intermission else ("暂停" if rules.running else ("继续守卫 · 已恢复" if resumed else "开始守卫"))
 	board.queue_redraw()
 
@@ -123,3 +143,20 @@ func pause_game() -> void:
 
 func _records() -> void:
 	GameMenu.open(self, "守卫成长记录", "第一轮：认准金冠，练习连击\n第二轮：保护绿围巾兔子\n第三轮：敲掉头盔，再点一次\n\n每轮达标得一星；不误击兔子再得一星；\n无误击且超额命中3只获得三星。\n\n逐轮最佳：%d / %d / %d 星\n最长连击：%d" % [store.data.stars[0], store.data.stars[1], store.data.stars[2], store.data.best_combo], Callable(), Callable())
+
+func install_scene_actions() -> void:
+	difficulty_choices.reparent(board)
+	board.scene_actions.append(difficulty_choices)
+	start_button.reparent(board)
+	board.scene_actions.append(start_button)
+	board.resized.connect(_fit_scene_action)
+	_fit_scene_action()
+	_refresh()
+
+func _fit_scene_action() -> void:
+	if not has_meta("scene_palette"): return
+	start_button.size = Vector2(minf(280,board.size.x-64),44)
+	start_button.position = Vector2((board.size.x-start_button.size.x)/2,board.size.y*0.43+108)
+
+	difficulty_choices.size = Vector2(minf(280, board.size.x - 64), 44)
+	difficulty_choices.position = Vector2((board.size.x - difficulty_choices.size.x) / 2, board.size.y * 0.43 + 54)

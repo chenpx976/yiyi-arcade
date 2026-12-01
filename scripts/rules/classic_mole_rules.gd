@@ -1,6 +1,13 @@
 class_name ClassicMoleRules
 extends RefCounted
 
+const DIFFICULTIES := [
+	{"name": "简单", "interval": 1.18, "lifetime": 1.35, "quota": -3},
+	{"name": "普通", "interval": 1.0, "lifetime": 1.0, "quota": 0},
+	{"name": "困难", "interval": 0.82, "lifetime": 0.78, "quota": 3},
+]
+var difficulty := 1
+
 # Deterministic simulation; rendering reads age/kind and never owns timers.
 var active: Array[float] = []
 var ages: Array[float] = []
@@ -30,6 +37,7 @@ var target_bag: Array[int] = []
 var grace: Array[float] = []
 
 func start(level: int = 1) -> void:
+	difficulty = clampi(level, 0, 2)
 	active.assign([0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0])
 	ages.assign(active)
 	grace.assign(active)
@@ -46,15 +54,16 @@ func start(level: int = 1) -> void:
 	won = false
 	intermission = false
 	last_result = ""
-	configure_wave(clampi(level, 1, 3))
+	configure_wave()
 
-func configure_wave(difficulty: int = 1) -> void:
+func configure_wave() -> void:
+	var preset: Dictionary = DIFFICULTIES[difficulty]
 	remaining = 18.0
 	wave_mistakes = mistakes
 	wave_hits = 0
-	quota = 8 + wave * 2
-	interval = maxf(0.40, 0.93 - wave * 0.13 - (difficulty - 1) * 0.04)
-	lifetime = maxf(0.95, 1.95 - wave * 0.18)
+	quota = 8 + wave * 2 + preset.quota
+	interval = maxf(0.40, (0.93 - wave * 0.13) * preset.interval)
+	lifetime = maxf(0.75, (1.95 - wave * 0.18) * preset.lifetime)
 	spawn_clock = 0.65
 	target_bag.clear()
 	grace.fill(0.0)
@@ -152,6 +161,7 @@ func snapshot() -> Dictionary:
 	var result := {}
 	for key in SNAPSHOT_KEYS: result[key] = get(key)
 	result["rng_state"] = rng.state
+	result["difficulty"] = difficulty
 	return result.duplicate(true)
 
 const SNAPSHOT_KEYS := ["active", "ages", "kinds", "armor", "grace", "remaining", "spawn_clock", "interval", "lifetime", "score", "hits", "combo", "best_combo", "wave", "wave_hits", "quota", "mistakes", "wave_mistakes", "intermission", "target_bag"]
@@ -167,7 +177,9 @@ static func valid_snapshot(value: Dictionary) -> bool:
 		if not value[key] is int or value[key] < 0 or value[key] > 1000000: return false
 	for key in ["remaining", "spawn_clock", "interval", "lifetime"]:
 		if not (value[key] is float or value[key] is int) or not is_finite(float(value[key])): return false
-	if value.wave < 1 or value.wave > 3 or value.quota != 8 + value.wave * 2: return false
+	var level: Variant = value.get("difficulty", 1)
+	if not level is int or level < 0 or level >= DIFFICULTIES.size(): return false
+	if value.wave < 1 or value.wave > 3 or value.quota != 8 + value.wave * 2 + DIFFICULTIES[level].quota: return false
 	if value.remaining < 0 or value.remaining > 18 or value.interval <= 0 or value.lifetime <= 0: return false
 	if not value.intermission is bool or not value.get("rng_state") is int: return false
 	if not value.target_bag is Array or value.target_bag.size() > 5: return false
@@ -180,7 +192,7 @@ static func valid_snapshot(value: Dictionary) -> bool:
 	return true
 
 func restore(value: Dictionary) -> void:
-	start()
+	start(value.get("difficulty", 1))
 	for key in SNAPSHOT_KEYS: set(key, value[key])
 	rng.state = value.rng_state
 	running = false

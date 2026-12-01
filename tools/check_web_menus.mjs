@@ -25,7 +25,8 @@ const expectedVersion=(await fs.readFile('builds/web/pwa.js','utf8')).match(/cur
 assert.equal(await evaluate('JSON.parse(window.YiyiUpdate.state()).currentVersion'),expectedVersion);
 console.log('CURRENT LOCAL BUILD',expectedVersion);
 
-const out='docs/menu-review/';
+const out=process.env.YIYI_SCREENSHOT_DIR || 'docs/menu-review/';
+await fs.mkdir(out,{recursive:true});
 async function shot(name){const image=await send('Page.captureScreenshot',{format:'png'});await fs.writeFile(out+name+'.png',Buffer.from(image.data,'base64'));}
 await shot('web-home');
 await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:80,y:330}]});

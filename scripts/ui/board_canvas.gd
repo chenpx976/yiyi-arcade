@@ -7,6 +7,7 @@ signal dragged(point: Vector2)
 signal released(point: Vector2)
 
 var gesture_surface: Control
+var scene_actions: Array[Control] = []
 var touch_id := -1
 var pressed_at := Vector2.ZERO
 var moving := false
@@ -31,6 +32,7 @@ func _input(event: InputEvent) -> void:
 		var inside := Rect2(Vector2.ZERO, size).has_point(local)
 		if is_instance_valid(gesture_surface):
 			inside = gesture_surface.get_global_rect().has_point(event.position)
+		if event.pressed and _over_scene_action(event.position): return
 		if event.pressed and touch_id == -1 and inside:
 			touch_id = event.index
 			pressed_at = local
@@ -49,9 +51,15 @@ func _input(event: InputEvent) -> void:
 			dragged.emit(local / size)
 		get_viewport().set_input_as_handled()
 
+func _over_scene_action(global_point: Vector2) -> bool:
+	for action in scene_actions:
+		if is_instance_valid(action) and action.is_visible_in_tree() and action.get_global_rect().has_point(global_point): return true
+	return false
+
 func _gui_input(event: InputEvent) -> void:
 	if event is InputEventMouse and event.device == -1:
 		return
+	if event is InputEventMouseButton and event.pressed and _over_scene_action(get_global_transform_with_canvas() * event.position): return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			mouse_down = true

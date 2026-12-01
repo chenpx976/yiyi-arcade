@@ -17,7 +17,8 @@ func box(rect: Rect2, color: Color, radius: int = 6, border: Color = Color.TRANS
 func _draw() -> void:
 	if game == null or game.rules == null: return
 	var r = game.rules
-	box(Rect2(0, 0, 400, 480), INK, 16)
+	if not game.has_meta("scene_palette"):
+		box(Rect2(0, 0, 400, 480), INK, 16)
 	for x in range(20, 400, 24):
 		for y in range(36, 460, 24): draw_circle(p(Vector2(x, y)), 0.8, Color("25344b"))
 	draw_line(p(Vector2(0, 30)), p(Vector2(400, 30)), Color("33435a"), 1)

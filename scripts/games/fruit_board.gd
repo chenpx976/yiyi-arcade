@@ -210,7 +210,14 @@ func landing_y() -> float:
 	return maxf(37, landing)
 
 func _draw() -> void:
-	draw_style_box(ArcadeUI.style(Color("fffdf3"), 18, Color("d7dfc3")), Rect2(Vector2.ZERO, Vector2(WIDTH, HEIGHT)))
+	if has_meta("immersive_scene"):
+		var vessel := ArcadeUI.style(Color("fffdf3", 0.22), 18, Color("7e9c69"))
+		vessel.set_border_width_all(3)
+		draw_style_box(vessel, Rect2(Vector2.ZERO, Vector2(WIDTH, HEIGHT)))
+		for x in [7.0, WIDTH - 7.0]:
+			draw_line(Vector2(x, 14), Vector2(x, HEIGHT - 22), Color("ffffeb", 0.6), 2, true)
+	else:
+		draw_style_box(ArcadeUI.style(Color("fffdf3"), 18, Color("d7dfc3")), Rect2(Vector2.ZERO, Vector2(WIDTH, HEIGHT)))
 	for x in range(14, int(WIDTH) - 8, 17):
 		draw_line(Vector2(x, LIMIT), Vector2(x + 8, LIMIT), Color("dc6753") if danger > 0 else Color("dcb6a0"), 3.0 if danger > 0 else 1.5)
 	if danger > 0:

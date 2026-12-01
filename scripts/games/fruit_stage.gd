@@ -20,11 +20,15 @@ func _ready() -> void:
 	viewport.size_2d_override = Vector2i(int(FruitBoard.WIDTH), int(FruitBoard.HEIGHT))
 	viewport.size_2d_override_stretch = true
 	viewport.size = viewport.size_2d_override
+	viewport.transparent_bg = true
 	viewport.world_2d = World2D.new()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	viewport.handle_input_locally = true
 	viewport_box.add_child(viewport)
 	var picture := TextureRect.new()
+	var canvas_material := CanvasItemMaterial.new()
+	canvas_material.blend_mode = CanvasItemMaterial.BLEND_MODE_PREMULT_ALPHA
+	picture.material = canvas_material
 	picture.texture = viewport.get_texture()
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
