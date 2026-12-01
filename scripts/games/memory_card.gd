@@ -2,6 +2,7 @@ class_name MemoryCard
 extends Button
 
 const PREVIEW_SPIN_SECONDS := 1.0
+const FLIP_SECONDS := 0.22
 
 const ATLAS = MonsterCatalog.ATLASES[0]
 const ATLASES = MonsterCatalog.ATLASES
@@ -14,6 +15,7 @@ var creature := 0
 var face_up := false
 var found := false
 var flipping := false
+var reacting := false
 var flip_tween: Tween
 var effect_tween: Tween
 var flip_width := 1.0:
@@ -44,19 +46,25 @@ func _ready() -> void:
 		add_theme_stylebox_override(state, StyleBoxEmpty.new())
 	resized.connect(queue_redraw)
 	mouse_entered.connect(func():
-		if not disabled and not found and not flipping:
+		if not disabled and not found and not flipping and not reacting:
 			_pulse(1.04, 0.13)
 	)
 	mouse_exited.connect(func():
-		if not found and not flipping:
+		if not found and not flipping and not reacting:
 			_pulse(1.0, 0.13)
 	)
 	button_down.connect(func():
-		if not found and not flipping:
+		if not found and not flipping and not reacting:
 			_pulse(0.94, 0.07)
 	)
 
+	button_up.connect(func():
+		if not found and not flipping and not reacting:
+			_pulse(1.0, 0.1)
+	)
+
 func deal(delay: float) -> void:
+	reacting = true
 	zoom = 0.08
 	shift = Vector2(0, -28)
 	modulate.a = 0
@@ -65,6 +73,7 @@ func deal(delay: float) -> void:
 	effect_tween.tween_property(self, "zoom", 1.0, 0.36).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	effect_tween.parallel().tween_property(self, "shift", Vector2.ZERO, 0.36)
 	effect_tween.parallel().tween_property(self, "modulate:a", 1.0, 0.16)
+	effect_tween.tween_callback(func(): reacting = false)
 
 func turn_over(show_face: bool) -> void:
 	if is_instance_valid(flip_tween):
@@ -72,21 +81,25 @@ func turn_over(show_face: bool) -> void:
 	if is_instance_valid(effect_tween):
 		effect_tween.kill()
 	flipping = true
+	reacting = false
+	flash = 0
+	shine = -1
 	zoom = 1
 	shift = Vector2.ZERO
 	flip_tween = create_tween()
-	flip_tween.tween_property(self, "flip_width", 0.03, 0.11).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	flip_tween.tween_property(self, "flip_width", 0.03, 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	flip_tween.tween_callback(func():
 		face_up = show_face
 		queue_redraw()
 	)
-	flip_tween.tween_property(self, "flip_width", 1.0, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	flip_tween.tween_property(self, "flip_width", 1.0, FLIP_SECONDS - 0.08).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	flip_tween.tween_callback(func(): flipping = false)
 
 func preview_spin(seconds: float = PREVIEW_SPIN_SECONDS) -> void:
 	if is_instance_valid(flip_tween): flip_tween.kill()
 	if is_instance_valid(effect_tween): effect_tween.kill()
 	flipping = true
+	reacting = false
 	zoom = 1.0
 	_set_preview_angle(0.0)
 	flip_tween = create_tween()
@@ -105,26 +118,32 @@ func _set_preview_angle(angle: float) -> void:
 	queue_redraw()
 
 func celebrate() -> void:
+	reacting = true
 	found = true
 	face_up = true
 	tooltip_text = NAMES[creature] + " · 已找到"
 	if is_instance_valid(effect_tween):
 		effect_tween.kill()
 	effect_tween = create_tween()
-	effect_tween.tween_property(self, "zoom", 1.12, 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	effect_tween.tween_property(self, "zoom", 1.0, 0.32).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	effect_tween.tween_property(self, "zoom", 1.0 + minf(0.045, 4.0 / maxf(size.x, size.y)), 0.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	effect_tween.tween_property(self, "zoom", 1.0, 0.24).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	shine = 0
 	effect_tween.parallel().tween_property(self, "shine", 1.0, 0.45)
-	effect_tween.tween_callback(func(): shine = -1)
+	effect_tween.tween_callback(func():
+		shine = -1
+		reacting = false
+	)
 
 func mismatch() -> void:
+	reacting = true
 	if is_instance_valid(effect_tween):
 		effect_tween.kill()
-	flash = 0.65
+	flash = 0.35
 	effect_tween = create_tween()
-	for x in [-4.0, 4.0, -3.0, 2.0, 0.0]:
-		effect_tween.tween_property(self, "shift:x", x, 0.055)
-	effect_tween.tween_property(self, "flash", 0.0, 0.15)
+	for x in [-2.0, 2.0, -1.0, 0.0]:
+		effect_tween.tween_property(self, "shift:x", x, 0.04)
+	effect_tween.parallel().tween_property(self, "flash", 0.0, 0.12)
+	effect_tween.tween_callback(func(): reacting = false)
 
 func _pulse(target: float, duration: float) -> void:
 	if is_instance_valid(effect_tween):
@@ -184,10 +203,11 @@ func _draw() -> void:
 	else:
 		MemoryCardArt.draw_back(self, inner, back_color.darkened(0.12), chapter)
 	if flash > 0:
-		draw_style_box(ArcadeUI.style(Color(0.95, 0.45, 0.35, flash * 0.4), 10), rect)
+		draw_style_box(ArcadeUI.style(Color.TRANSPARENT, 10, Color(0.95, 0.65, 0.35, flash)), rect)
 	if shine >= 0:
-		var x := lerpf(inner.position.x, inner.end.x, shine)
-		draw_line(Vector2(x, inner.position.y + 3), Vector2(x, inner.end.y - 3), Color(1, 1, 0.8, 0.4 * sin(shine * PI)), 7)
+		var glow := ArcadeUI.style(Color.TRANSPARENT, 10, Color(1, 0.88, 0.45, sin(shine * PI)))
+		glow.set_border_width_all(2)
+		draw_style_box(glow, rect)
 	if has_focus() and not disabled:
 		draw_style_box(ArcadeUI.style(Color.TRANSPARENT, 11, Color("ffe3a0")), rect.grow(2))
 	if sealed and not face_up:

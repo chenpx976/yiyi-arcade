@@ -94,6 +94,7 @@ func saved_round() -> Dictionary:
 		var value: Variant = raw.get(key, 0)
 		if not value is int or value < 0 or value > 1000000: return {}
 	if not raw.get("preview_done", false) is bool: return {}
+	if not raw.get("has_flipped", false) is bool: return {}
 	if raw.get("moves", 0) < matched.size() / 2: return {}
 	var elapsed: Variant = raw.get("elapsed", 0.0)
 	if not (elapsed is float or elapsed is int) or not is_finite(float(elapsed)) or elapsed < 0 or elapsed > 864000: return {}

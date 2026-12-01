@@ -304,14 +304,154 @@ func test_ordered_round_resumes_the_same_monsters_and_target() -> void:
 	assert_int(resumed.matched.size()).is_equal(4)
 	resumed.free()
 
-func test_resume_interrupted_preview_does_not_reveal_layout_again() -> void:
-	var game := await _game(4, false)
+func test_untouched_round_replays_preview_on_reentry() -> void:
+	# Both an interrupted preview and an idle board should welcome the player again.
+	for finish_preview in [false, true]:
+		var game := await _game(4, finish_preview)
+		var original := game.deck.duplicate()
+		game.free()
+		game = await _game(1, false)
+		await get_tree().create_timer(0.3).timeout
+		assert_int(game.level_id).is_equal(4)
+		assert_array(game.deck).is_equal(original)
+		assert_bool(game.preview_done).is_false()
+		assert_bool(game.locked).is_true()
+		assert_bool(game.cards[0].face_up).is_true()
+		assert_float(game.elapsed).is_equal(0.0)
+		assert_bool(game.has_flipped).is_false()
+		game.free()
+		_cleanup()
+
+func test_single_flip_immediate_exit_does_not_replay_preview() -> void:
+	var game := await _game()
+	game.flip(0)
+	# No frame or pair decision has elapsed: the explicit first-tap marker matters.
+	assert_int(game.moves).is_equal(0)
+	assert_float(game.elapsed).is_equal(0.0)
 	var original := game.deck.duplicate()
 	game.free()
-	game = await _game()
-	assert_int(game.level_id).is_equal(4)
+	game = await _game(1, false)
 	assert_array(game.deck).is_equal(original)
+	assert_bool(game.has_flipped).is_true()
 	assert_bool(game.preview_done).is_true()
 	assert_bool(game.locked).is_false()
+	assert_array(game.opened).is_empty()
 	for card in game.cards: assert_bool(card.face_up).is_false()
+	game.free()
+
+func test_last_pair_is_persisted_before_result_animation_finishes() -> void:
+	var game := await _game()
+	var order := MemoryLevels.order_for(game.spec)
+	for kind in order.slice(0, order.size() - 1): await _pair(game, kind)
+	var last: int = order.back()
+	game.flip(game.deck.find(last))
+	game.flip(game.deck.rfind(last))
+	await get_tree().create_timer(0.4).timeout
+	assert_int(game.matched.size()).is_equal(game.deck.size())
+	assert_bool(game.round_over).is_false()
+	# Leaving during the celebration must not roll the win back to one pair left.
+	game.free()
+	var restored := MemoryCampaignStore.new()
+	assert_int(restored.stars_for(1)).is_greater(0)
+	assert_int(restored.unlocked_level()).is_equal(2)
+	assert_dict(restored.saved_round()).is_empty()
+	await get_tree().create_timer(0.7).timeout
+
+func test_timed_resume_does_not_spend_remaining_time_on_dealing() -> void:
+	var store := MemoryCampaignStore.new()
+	for id in range(1, 73): store.record(id, 1, 20, 30, 100)
+	var spec := MemoryLevels.level(73)
+	var remaining := 0.4
+	store.save_round({"level": 73, "deck": MemoryLevels.make_deck(spec), "matched": [], "moves": 1,
+		"elapsed": spec.time_limit - remaining, "score": 0, "combo": 0, "best_combo": 0, "preview_done": true})
+	var game := MemoryGame.new()
+	game.campaign_enabled = true
+	game.muted = true
+	game.size = Vector2(440, 780)
+	add_child(game)
+	await get_tree().create_timer(0.6).timeout
+	assert_bool(game.locked).is_true()
+	assert_bool(game.started).is_false()
+	assert_bool(game.round_over).is_false()
+	assert_float(game.elapsed).is_equal(spec.time_limit - remaining)
+	for _frame in range(120):
+		if not game.locked: break
+		await get_tree().process_frame
+	assert_bool(game.locked).is_false()
+	assert_bool(game.started).is_true()
+	assert_bool(game.round_over).is_false()
+	await get_tree().create_timer(0.5).timeout
+	assert_bool(game.round_over).is_true()
+	game.free()
+
+func test_escape_keeps_win_and_loss_results_and_primary_actions_working() -> void:
+	var game := await _game()
+	for won in [true, false]:
+		game._campaign_result(won)
+		var result := game.modal
+		var cancel := InputEventKey.new()
+		cancel.keycode = KEY_ESCAPE
+		cancel.pressed = true
+		get_viewport().push_input(cancel)
+		await get_tree().process_frame
+		assert_bool(is_instance_valid(result)).is_true()
+		assert_bool(get_tree().paused).is_true()
+		assert_bool(game.round_over).is_true()
+		var primary := result.find_child("PrimaryAction", true, false) as Button
+		primary.pressed.emit()
+		await get_tree().process_frame
+		assert_bool(get_tree().paused).is_false()
+		assert_bool(game.round_over).is_false()
+		assert_int(game.level_id).is_equal(2)
+	game.free()
+
+func test_ordered_pairs_can_complete_without_waiting_for_animations() -> void:
+	var game := await _game(43)
+	for kind in MemoryLevels.order_for(game.spec):
+		game.flip(game.deck.find(kind))
+		game.flip(game.deck.rfind(kind))
+	assert_int(game.moves).is_equal(game.pair_count)
+	assert_int(game.matched.size()).is_equal(game.deck.size())
+	assert_int(game.combo).is_equal(game.pair_count)
+	assert_int(MemoryCampaignStore.new().stars_for(43)).is_equal(3)
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(game.round_over).is_true()
+	game.free()
+
+func test_final_attempt_cannot_be_exceeded_by_rapid_taps() -> void:
+	var game := await _game(31)
+	game.moves = game.spec.move_limit - 1
+	var roles := MemoryLevels.order_for(game.spec)
+	game.flip(game.deck.find(roles[0]))
+	game.flip(game.deck.find(roles[1]))
+	game.flip(game.deck.find(roles[2]))
+	game.flip(game.deck.rfind(roles[2]))
+	assert_int(game.moves).is_equal(game.spec.move_limit)
+	assert_array(game.opened).is_empty()
+	assert_array(game.matched).is_empty()
+	assert_dict(MemoryCampaignStore.new().saved_round()).is_empty()
+	await get_tree().create_timer(1.0).timeout
+	assert_bool(game.round_over).is_true()
+	assert_int(game.journey.stars_for(31)).is_equal(0)
+	game.free()
+
+func test_exit_during_overlapping_pairs_resumes_committed_decisions() -> void:
+	var game := await _game()
+	var roles := MemoryLevels.order_for(game.spec)
+	game.flip(game.deck.find(roles[0]))
+	game.flip(game.deck.rfind(roles[0]))
+	game.flip(game.deck.find(roles[1]))
+	game.flip(game.deck.find(roles[2]))
+	game.flip(game.deck.find(roles[3]))
+	var deck := game.deck.duplicate()
+	game.free()
+	game = await _game()
+	assert_array(game.deck).is_equal(deck)
+	assert_int(game.moves).is_equal(2)
+	assert_int(game.score).is_equal(100)
+	assert_int(game.combo).is_equal(0)
+	assert_int(game.matched.size()).is_equal(2)
+	assert_array(game.opened).is_empty()
+	for i in range(game.cards.size()):
+		assert_bool(game.cards[i].face_up).is_equal(i in game.matched)
 	game.free()

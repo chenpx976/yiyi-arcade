@@ -14,7 +14,7 @@ func _new_game() -> MemoryGame:
 	add_child(game)
 	return game
 
-func test_dealing_and_resolving_block_extra_taps() -> void:
+func test_dealing_blocks_taps_but_resolving_accepts_next_card() -> void:
 	var game := _new_game()
 	game.flip(0)
 	assert_array(game.opened).is_empty()
@@ -23,9 +23,9 @@ func test_dealing_and_resolving_block_extra_taps() -> void:
 	game.flip(0)
 	game.flip(second)
 	game.flip(2 if second != 2 else 3)
-	assert_int(game.opened.size()).is_equal(2)
+	assert_int(game.opened.size()).is_equal(1)
 	assert_int(game.moves).is_equal(1)
-	assert_bool(game.locked).is_true()
+	assert_bool(game.locked).is_false()
 	await get_tree().create_timer(0.56).timeout
 	assert_int(game.matched.size()).is_equal(2)
 	assert_int(game.score).is_equal(100)
@@ -156,3 +156,98 @@ func test_opening_wave_never_reveals_a_wall_of_cards() -> void:
 		if not game.locked: break
 	assert_int(maximum_visible).is_greater(0)
 	assert_bool(game.locked).is_false()
+
+func test_success_accepts_the_next_pair_while_celebration_is_running() -> void:
+	var game := _new_game()
+	await _wait_ready(game)
+	var first := game.deck[0]
+	game.flip(0)
+	game.flip(game.deck.rfind(first))
+	await get_tree().create_timer(0.3).timeout
+	assert_bool(game.locked).is_false()
+	assert_bool(game.cards[0].reacting).is_true()
+	var next := -1
+	for i in range(game.deck.size()):
+		if game.deck[i] != first:
+			next = i
+			break
+	game.flip(next)
+	game.flip(game.deck.rfind(game.deck[next]))
+	await get_tree().create_timer(0.3).timeout
+	assert_int(game.moves).is_equal(2)
+	assert_int(game.matched.size()).is_equal(4)
+	assert_int(game.combo).is_equal(2)
+	assert_int(game.score).is_equal(250)
+	assert_bool(game.locked).is_false()
+
+func test_mismatch_pause_preserves_reading_time_and_recovers_cleanly() -> void:
+	var game := _new_game()
+	await _wait_ready(game)
+	var other := -1
+	for i in range(1, game.deck.size()):
+		if game.deck[i] != game.deck[0]:
+			other = i
+			break
+	game.flip(0)
+	game.flip(other)
+	await get_tree().create_timer(0.3).timeout
+	get_tree().paused = true
+	await get_tree().create_timer(0.5).timeout
+	assert_bool(game.cards[0].face_up).is_true()
+	assert_bool(game.cards[other].face_up).is_true()
+	assert_bool(game.cards[other].disabled).is_true()
+	assert_bool(game.locked).is_false()
+	get_tree().paused = false
+	await get_tree().create_timer(0.65).timeout
+	assert_bool(game.locked).is_false()
+	assert_array(game.opened).is_empty()
+	for index in [0, other]:
+		assert_bool(game.cards[index].face_up).is_false()
+		assert_bool(game.cards[index].flipping).is_false()
+		assert_bool(game.cards[index].reacting).is_false()
+		assert_vector(game.cards[index].shift).is_equal(Vector2.ZERO)
+		assert_float(game.cards[index].flash).is_equal(0.0)
+
+func test_uninterrupted_taps_keep_pair_order_and_do_not_clear_next_selection() -> void:
+	var game := _new_game()
+	await _wait_ready(game)
+	var roles: Array[int] = []
+	for kind in game.deck:
+		if not kind in roles: roles.append(kind)
+	# All seven taps arrive before any flip animation can finish.
+	for index in [game.deck.find(roles[0]), game.deck.rfind(roles[0]),
+		game.deck.find(roles[1]), game.deck.find(roles[2]),
+		game.deck.find(roles[3]), game.deck.rfind(roles[3]), game.deck.find(roles[4])]:
+		game.flip(index)
+	assert_int(game.moves).is_equal(3)
+	assert_int(game.matched.size()).is_equal(4)
+	assert_int(game.score).is_equal(200)
+	assert_int(game.combo).is_equal(1)
+	assert_int(game.best_combo).is_equal(1)
+	assert_array(game.opened).is_equal([game.deck.find(roles[4])])
+	# Repeated taps on an already selected or resolving card never add attempts.
+	game.flip(game.deck.find(roles[4]))
+	game.flip(game.deck.find(roles[1]))
+	assert_int(game.moves).is_equal(3)
+	await get_tree().create_timer(1.0).timeout
+	assert_array(game.opened).is_equal([game.deck.find(roles[4])])
+	assert_bool(game.cards[game.deck.find(roles[4])].face_up).is_true()
+	assert_bool(game.cards[game.deck.find(roles[1])].disabled).is_false()
+	game.flip(game.deck.rfind(roles[4]))
+	assert_int(game.score).is_equal(350)
+	assert_int(game.combo).is_equal(2)
+
+func test_restart_cancels_multiple_pending_pairs() -> void:
+	var game := _new_game()
+	await _wait_ready(game)
+	for i in range(8): game.flip(i)
+	game.restart()
+	await _wait_ready(game)
+	assert_array(game.resolving).is_empty()
+	assert_array(game.opened).is_empty()
+	assert_array(game.matched).is_empty()
+	assert_int(game.moves).is_equal(0)
+	assert_int(game.score).is_equal(0)
+	for card in game.cards:
+		assert_bool(card.face_up).is_false()
+		assert_bool(card.disabled).is_false()

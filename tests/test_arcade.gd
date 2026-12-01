@@ -60,7 +60,8 @@ func test_memory_restart_during_mismatch_cancels_old_timer() -> void:
 		if game.deck[i] != game.deck[0]:
 			game.flip(i)
 			break
-	assert_bool(game.locked).is_true()
+	assert_bool(game.locked).is_false()
+	assert_int(game.resolving.size()).is_equal(2)
 	game.restart()
 	await _wait_memory_ready(game)
 	game.flip(0)

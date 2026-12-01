@@ -5,6 +5,11 @@ const INK := Color("64472e")
 const GOLD := Color("e7a536")
 var reward_stars: Array[Control] = []
 
+func _unhandled_key_input(event: InputEvent) -> void:
+	# A finished board cannot resume; keep its navigation actions available.
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+
 class RewardStar extends Control:
 	var earned := false
 	func _draw() -> void:
@@ -141,18 +146,20 @@ func _text(value: String, font_size: int, color: Color) -> Label:
 func _animate(panel: Control, score_label: Label, score: int, won: bool) -> void:
 	if not is_instance_valid(panel): return
 	panel.pivot_offset = panel.size * 0.5
-	panel.scale = Vector2.ONE * 0.86
+	panel.scale = Vector2.ONE * 0.94
 	panel.modulate.a = 0
 	var tween := panel.create_tween()
-	tween.tween_property(panel, "scale", Vector2.ONE, 0.38).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(panel, "scale", Vector2.ONE, 0.26).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(panel, "modulate:a", 1.0, 0.2)
+	# Score and stars arrive together, while the actions stay usable.
+	var count_up := score_label.create_tween()
+	count_up.tween_method(func(value: int): score_label.text = "%d 分" % value, 0, score, 0.55)
 	for star in reward_stars:
 		star.pivot_offset = star.size * 0.5
-		star.scale = Vector2.ONE * 0.1
+		star.scale = Vector2.ONE * 0.65
 		star.modulate.a = 0
-		tween.tween_property(star, "scale", Vector2.ONE, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		tween.tween_property(star, "scale", Vector2.ONE, 0.14).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tween.parallel().tween_property(star, "modulate:a", 1.0, 0.12)
-	tween.tween_method(func(value: int): score_label.text = "%d 分" % value, 0, score, 0.5)
 	if won:
 		var overlay := Control.new()
 		overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE

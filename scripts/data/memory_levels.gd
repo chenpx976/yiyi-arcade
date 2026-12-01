@@ -122,7 +122,7 @@ static func preview_spacing(spec: Dictionary) -> float:
 
 static func description(spec: Dictionary) -> String:
 	var parts: Array[String] = ["从 %d 种伙伴中选出 %d 种 · %d 张牌，每种角色恰好两张。重开会更换伙伴和位置，续玩保留原局。" % [MonsterCatalog.NAMES.size(), spec.pairs, spec.pairs * 2]]
-	parts.append("开局卡片逐张转一圈，留意伙伴的位置。预览不计时，续玩不重复展示。")
+	parts.append("开局卡片逐张转一圈，留意伙伴的位置。预览不计时；尚未翻牌时重新进场会重播，开始翻牌后续玩不重复展示。")
 	if spec.ordered: parts.append("按提示名单依次配对；顺序不符也计一次尝试。")
 	if spec.seal_after > 0: parts.append("先找到 %d 对伙伴，金叶封印卡才会解锁。" % spec.seal_after)
 	if spec.move_limit > 0: parts.append("最多 %d 次尝试，失败可重新挑战。" % spec.move_limit)

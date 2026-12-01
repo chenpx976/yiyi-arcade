@@ -18,19 +18,24 @@ var round_difficulty := 2
 var deck: Array[int] = []
 var matched: Array[int] = []
 var opened: Array[int] = []
+# Cards in a decided pair animate independently of the next selection.
+var resolving: Array[int] = []
 var cards: Array[MemoryCard] = []
 var moves := 0
 var elapsed := 0.0
 var started := false
+var has_flipped := false
 var locked := false
 var generation := 0
 var score := 0
+var displayed_score := 0
 var combo := 0
 var best_combo := 0
 var muted := false
 var pair_count := 8
 var time_limit := 0.0
 var round_over := false
+var result_recorded := false
 var campaign_enabled := false
 var level_id := 1
 var spec: Dictionary = {}
@@ -62,6 +67,8 @@ var preview_tween: Tween
 var intro_tween: Tween
 var score_tween: Tween
 var progress_tween: Tween
+var feedback_tween: Tween
+var feedback_audio: AudioStreamPlayer
 
 func _ready() -> void:
 	journey = MemoryCampaignStore.new()
@@ -80,16 +87,19 @@ func restart() -> void:
 	preview_done = false
 	generation += 1
 	round_over = false
-	for tween in [intro_tween, preview_tween, score_tween, progress_tween]:
+	result_recorded = false
+	for tween in [intro_tween, preview_tween, score_tween, progress_tween, feedback_tween]:
 		if is_instance_valid(tween):
 			tween.kill()
 	deck.clear()
 	matched.clear()
 	opened.clear()
+	resolving.clear()
 	cards.clear()
 	moves = 0
 	elapsed = 0.0
 	started = false
+	has_flipped = false
 	locked = true
 	score = 0
 	combo = 0
@@ -112,12 +122,13 @@ func restart() -> void:
 			score = resume_data.score
 			combo = resume_data.combo
 			best_combo = resume_data.best_combo
-			# A resumed layout is never revealed again, including interrupted intros.
-			preview_done = true
-			started = elapsed > 0 or moves > 0
+			# Replay the welcome preview only if the player has never turned a card.
+			has_flipped = resume_data.get("has_flipped", false) or elapsed > 0 or moves > 0
+			preview_done = has_flipped
 			resume_data = {}
 		# Persist the new layout before dealing/preview, including immediate exits.
 		journey.save_round(_round_snapshot())
+	displayed_score = score
 	_build_ui()
 	for i in range(cards.size()):
 		cards[i].deal(i * 0.025)
@@ -160,6 +171,9 @@ func _build_ui() -> void:
 	audio = AudioStreamPlayer.new()
 	audio.volume_db = -13
 	add_child(audio)
+	feedback_audio = AudioStreamPlayer.new()
+	feedback_audio.volume_db = -15
+	add_child(feedback_audio)
 	var page := ArcadeUI.play_page(self)
 	play_column = page
 	page.add_theme_constant_override("separation", 8)
@@ -312,7 +326,7 @@ func _layout() -> void:
 	# Only complete rectangular grids. Wider cards on narrow portrait screens
 	# keep dense boards usable without sacrificing rows or minimum touch size.
 	var maximum_ratio := 1.0 if tablet and landscape else 2.2
-	var grid_height := maxf(100, size.y - (126 if dense else (214 if short_screen else (228 if tablet else 234))))
+	var grid_height := maxf(100, size.y - (144 if dense else (214 if short_screen else (228 if tablet else 234))))
 	var cell := 58.0
 	var card_height := 58.0
 	grid.columns = 4
@@ -355,99 +369,121 @@ func _process(delta: float) -> void:
 func _play_sound(which: String, pitch: float = 1.0) -> void:
 	if muted:
 		return
-	audio.stream = SOUNDS[which]
-	audio.pitch_scale = pitch
-	audio.play()
+	var voice := audio if which == "flip" else feedback_audio
+	voice.stream = SOUNDS[which]
+	voice.pitch_scale = pitch
+	voice.play()
 
 func flip(index: int) -> void:
-	if round_over or locked or _sealed(index) or index < 0 or index >= deck.size() or index in matched or index in opened:
+	if round_over or locked or _sealed(index) or index < 0 or index >= deck.size() or index in matched or index in opened or index in resolving:
 		return
+	var first_flip := not has_flipped
 	started = true
+	has_flipped = true
 	opened.append(index)
+	cards[index].disabled = true
 	cards[index].turn_over(true)
 	_play_sound("flip", 1.0 if opened.size() == 1 else 1.12)
 	if opened.size() < 2:
+		if first_flip: _save_round()
 		return
-	locked = true
-	for card in cards:
-		card.disabled = true
+	var a := opened[0]
+	var b := opened[1]
+	opened.clear()
+	resolving.append_array([a, b])
 	moves += 1
 	moves_label.text = "尝试 %02d" % moves
-	_resolve_pair(opened[0], opened[1], generation)
-
-func _resolve_pair(a: int, b: int, round_id: int) -> void:
-	await get_tree().create_timer(0.32, false).timeout
-	if not _current(round_id):
-		return
-	if deck[a] == deck[b] and (not campaign_enabled or not spec.ordered or deck[a] == MemoryLevels.order_for(spec)[matched.size() / 2]):
+	# Commit in tap order, before animation: combos, ordered targets and saves
+	# must never depend on which pair's tween finishes first.
+	var success: bool = deck[a] == deck[b] and (not campaign_enabled or not spec.ordered or deck[a] == MemoryLevels.order_for(spec)[matched.size() / 2])
+	if success:
 		matched.append_array([a, b])
 		combo += 1
 		best_combo = maxi(combo, best_combo)
 		var points := 100 + (combo - 1) * 50
-		var previous_score := score
+		var previous_score := displayed_score
 		score += points
 		combo_label.text = "%d 连击！" % combo if combo > 1 else "配对成功！"
-		message.text = "%s 找到伙伴啦！%s" % [MemoryCard.NAMES[deck[a]], "连续配对，奖励 +%d" % ((combo - 1) * 50) if combo > 1 else "再接再厉，试试连续配对。"]
 		progress_label.text = "伙伴 %d / %d" % [matched.size() / 2, pair_count]
-		for index in [a, b]:
-			cards[index].celebrate()
-			var point := cards[index].get_global_rect().get_center()
-			effects.burst(point)
-			effects.fly_to(point, progress_label.get_global_rect().get_center())
-		effects.popup("+%d" % points, (cards[a].get_global_rect().get_center() + cards[b].get_global_rect().get_center()) / 2)
-		if combo > 1:
-			effects.popup("%d COMBO!" % combo, combo_label.get_global_rect().get_center(), Color("ffe0a0"))
-		if is_instance_valid(score_tween):
-			score_tween.kill()
+		if is_instance_valid(score_tween): score_tween.kill()
 		score_tween = create_tween()
-		score_tween.tween_method(func(value: int): score_label.text = "积分  %d" % value, previous_score, score, 0.35)
-		if is_instance_valid(progress_tween):
-			progress_tween.kill()
+		score_tween.tween_method(func(value: int):
+			displayed_score = value
+			score_label.text = "积分  %d" % value
+		, previous_score, score, 0.22)
+		if is_instance_valid(progress_tween): progress_tween.kill()
 		progress_tween = create_tween()
-		progress_tween.tween_property(progress, "value", matched.size() / 2.0, 0.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-		_play_sound("match", 1 + minf(combo - 1, 5) * 0.06)
-		opened.clear()
-		if matched.size() == deck.size():
-			message.text = "全部找到啦！森林伙伴集结成功！"
-			await get_tree().create_timer(0.65, false).timeout
-			if _current(round_id):
-				_show_result()
-		else:
-			await get_tree().create_timer(0.2, false).timeout
-			if _current(round_id):
-				_unlock()
+		progress_tween.tween_property(progress, "value", matched.size() / 2.0, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_match_feedback(points)
 	else:
 		combo = 0
 		combo_label.text = "连击重置"
-		message.text = "不是这一对，记住它们的位置，再试一次。"
-		await get_tree().create_timer(0.25, false).timeout
-		if not _current(round_id):
-			return
+		if is_instance_valid(feedback_tween): feedback_tween.kill()
+		message.modulate = Color.WHITE
+		message.text = _objective() if campaign_enabled and spec.ordered else "记住位置，继续找下一对"
+	_animate_pair(a, b, success, combo, generation)
+	var won := matched.size() == deck.size()
+	var exhausted: bool = campaign_enabled and spec.move_limit > 0 and moves >= spec.move_limit
+	if won or exhausted:
+		locked = true
+		if campaign_enabled: _record_campaign_result(won)
+		if won: message.text = "全部找到啦！森林伙伴集结成功！"
+		_finish_round(won, generation)
+	_refresh_cards()
+	_save_round()
+
+func _animate_pair(a: int, b: int, success: bool, pair_combo: int, round_id: int) -> void:
+	await get_tree().create_timer(MemoryCard.FLIP_SECONDS + 0.02, false).timeout
+	if not _current(round_id): return
+	if success:
+		cards[a].celebrate()
+		cards[b].celebrate()
+		_play_sound("match", 1 + minf(pair_combo - 1, 5) * 0.06)
+	else:
 		cards[a].mismatch()
 		cards[b].mismatch()
 		_play_sound("miss")
-		await get_tree().create_timer(0.42, false).timeout
-		if not _current(round_id):
-			return
+		await get_tree().create_timer(0.4, false).timeout
+		if not _current(round_id): return
 		cards[a].turn_over(false)
 		cards[b].turn_over(false)
-		await get_tree().create_timer(0.31, false).timeout
-		if _current(round_id):
-			opened.clear()
-			_unlock()
+		await get_tree().create_timer(MemoryCard.FLIP_SECONDS + 0.02, false).timeout
+		if not _current(round_id): return
+	resolving.erase(a)
+	resolving.erase(b)
+	_refresh_cards()
 
-func _current(round_id: int) -> bool:
-	return is_inside_tree() and generation == round_id
+func _finish_round(won: bool, round_id: int) -> void:
+	await get_tree().create_timer(MemoryCard.FLIP_SECONDS + 0.67, false).timeout
+	if _current(round_id): _show_result(won)
 
-func _unlock() -> void:
-	if campaign_enabled and spec.move_limit > 0 and moves >= spec.move_limit and matched.size() < deck.size():
-		_show_result(false)
-		return
-	locked = false
+func _refresh_cards() -> void:
 	for i in range(cards.size()):
-		cards[i].disabled = i in matched or _sealed(i)
+		cards[i].disabled = locked or round_over or i in matched or i in opened or i in resolving or _sealed(i)
 		cards[i].sealed = _sealed(i)
 		cards[i].queue_redraw()
+
+func _match_feedback(points: int) -> void:
+	if round_over: return
+	if is_instance_valid(feedback_tween): feedback_tween.kill()
+	# Ordered rounds always keep the next target visible; feedback stays off the board.
+	message.text = _objective() if campaign_enabled and spec.ordered else ("配对成功 +%d" % points if combo == 1 else "%d 连击！ +%d" % [combo, points])
+	message.modulate = Color("d4edb5")
+	feedback_tween = create_tween()
+	feedback_tween.tween_property(message, "modulate", Color.WHITE, 0.24)
+	feedback_tween.tween_interval(0.65)
+	var round_id := generation
+	feedback_tween.tween_callback(func():
+		if _current(round_id) and not round_over and not locked:
+			message.text = _objective() if campaign_enabled else "帮伙伴找到另一半。"
+	)
+
+func _current(round_id: int) -> bool:
+	return is_inside_tree() and generation == round_id and not round_over
+
+func _unlock() -> void:
+	locked = false
+	_refresh_cards()
 	if campaign_enabled:
 		message.text = _objective()
 		_save_round()
@@ -551,7 +587,9 @@ func _add_sound_option(menu: GameMenu) -> void:
 		choices.add_child(choice)
 	col.add_child(ArcadeUI.button("音效：" + ("关" if muted else "开"), func():
 		muted = not muted
-		if muted: audio.stop()
+		if muted:
+			audio.stop()
+			feedback_audio.stop()
 		menu.close()
 	))
 
@@ -598,6 +636,8 @@ func _begin_round(round_id: int) -> void:
 		message.text = "记住伙伴的位置"
 		if not await _preview_wave(round_id): return
 	preview_done = true
+	# Resumed rounds only resume their clock once dealing has finished.
+	started = has_flipped
 	_unlock()
 	message.text = "开始配对！ · " + _objective() if campaign_enabled else "开始配对！帮伙伴找到另一半。"
 
@@ -641,7 +681,7 @@ func _objective() -> String:
 	return target
 
 func _round_snapshot() -> Dictionary:
-	return {"level": level_id, "deck": deck.duplicate(), "matched": matched.duplicate(), "moves": moves, "elapsed": elapsed, "score": score, "combo": combo, "best_combo": best_combo, "preview_done": preview_done}
+	return {"level": level_id, "deck": deck.duplicate(), "matched": matched.duplicate(), "moves": moves, "elapsed": elapsed, "score": score, "combo": combo, "best_combo": best_combo, "preview_done": preview_done, "has_flipped": has_flipped}
 
 func _save_round() -> void:
 	if not campaign_enabled or journey == null or round_over or locked or matched.size() == deck.size(): return
@@ -656,13 +696,19 @@ func _notification(what: int) -> void:
 		_save_round()
 		if not get_tree().paused and not round_over: pause_game()
 
+func _record_campaign_result(won: bool) -> void:
+	if result_recorded: return
+	var stars := MemoryLevels.stars(spec, moves, elapsed, best_combo, won)
+	if won: journey.record(level_id, stars, moves, elapsed, score)
+	else: journey.clear_round()
+	result_recorded = journey.last_error == OK
+
 func _campaign_result(won: bool) -> void:
 	if round_over: return
 	round_over = true
 	locked = true
+	_record_campaign_result(won)
 	var stars := MemoryLevels.stars(spec, moves, elapsed, best_combo, won)
-	if won: journey.record(level_id, stars, moves, elapsed, score)
-	else: journey.clear_round()
 	_play_sound("win" if won else "miss")
 	var menu := preload("res://scripts/ui/memory_result.gd").new()
 	modal = menu
