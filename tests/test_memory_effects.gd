@@ -92,7 +92,7 @@ func test_repeated_restart_and_exit_during_flip_cleanup() -> void:
 	assert_bool(is_instance_valid(game)).is_false()
 
 func _wait_ready(game: MemoryGame) -> void:
-	for _tick in range(60):
+	for _tick in range(100):
 		if not game.locked: return
 		await get_tree().create_timer(0.1).timeout
 	assert_bool(game.locked).is_false()
@@ -101,7 +101,8 @@ func test_preview_blocks_taps_and_clock_until_all_cards_are_hidden() -> void:
 	var game := _new_game()
 	await get_tree().create_timer(1.2).timeout
 	assert_bool(game.locked).is_true()
-	for card in game.cards: assert_bool(card.face_up).is_true()
+	assert_bool(game.cards[0].face_up).is_true()
+	assert_bool(game.cards.back().face_up).is_false()
 	game.flip(0)
 	assert_array(game.opened).is_empty()
 	assert_int(game.moves).is_equal(0)
@@ -119,9 +120,39 @@ func test_restart_during_preview_cannot_unlock_new_intro() -> void:
 	var game := _new_game()
 	await get_tree().create_timer(1.2).timeout
 	game.restart()
-	await get_tree().create_timer(1.4).timeout
+	await get_tree().create_timer(1.2).timeout
 	assert_bool(game.locked).is_true()
-	for card in game.cards: assert_bool(card.face_up).is_true()
+	assert_bool(game.cards[0].face_up).is_true()
+	assert_bool(game.cards.back().face_up).is_false()
 	assert_int(game.moves).is_equal(0)
 	await _wait_ready(game)
 	assert_bool(game.preview_done).is_true()
+
+func test_preview_revolutions_finish_in_order_without_global_hide_wave() -> void:
+	var game := _new_game()
+	await get_tree().create_timer(3.5).timeout
+	assert_bool(game.cards[0].face_up).is_false()
+	assert_bool(game.cards[0].flipping).is_false()
+	assert_bool(game.cards.back().face_up).is_true()
+	assert_bool(game.cards.back().flipping).is_true()
+	assert_bool(game.locked).is_true()
+	game.flip(0)
+	assert_array(game.opened).is_empty()
+	await _wait_ready(game)
+	for card in game.cards:
+		assert_bool(card.face_up).is_false()
+		assert_float(card.flip_width).is_equal(1.0)
+
+func test_opening_wave_never_reveals_a_wall_of_cards() -> void:
+	var game := _new_game()
+	var maximum_visible := 0
+	for _frame in range(120):
+		await get_tree().create_timer(0.04).timeout
+		var visible_count := 0
+		for card in game.cards:
+			if card.face_up: visible_count += 1
+		maximum_visible = maxi(maximum_visible, visible_count)
+		assert_int(visible_count).is_less_equal(4)
+		if not game.locked: break
+	assert_int(maximum_visible).is_greater(0)
+	assert_bool(game.locked).is_false()

@@ -1,6 +1,8 @@
 class_name MemoryCard
 extends Button
 
+const PREVIEW_SPIN_SECONDS := 1.0
+
 const ATLAS = MonsterCatalog.ATLASES[0]
 const ATLASES = MonsterCatalog.ATLASES
 const NAMES = MonsterCatalog.NAMES
@@ -80,6 +82,27 @@ func turn_over(show_face: bool) -> void:
 	)
 	flip_tween.tween_property(self, "flip_width", 1.0, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	flip_tween.tween_callback(func(): flipping = false)
+
+func preview_spin() -> void:
+	if is_instance_valid(flip_tween): flip_tween.kill()
+	if is_instance_valid(effect_tween): effect_tween.kill()
+	flipping = true
+	zoom = 1.0
+	_set_preview_angle(0.0)
+	flip_tween = create_tween()
+	# Continuous axial rotation, without a front-face hold or bounce.
+	flip_tween.tween_method(_set_preview_angle, 0.0, TAU, PREVIEW_SPIN_SECONDS)
+	flip_tween.tween_callback(func():
+		_set_preview_angle(TAU)
+		flipping = false
+	)
+
+func _set_preview_angle(angle: float) -> void:
+	# Project rotation around the vertical axis; keep the front artwork readable.
+	flip_width = maxf(0.025, absf(cos(angle)))
+	face_up = angle > PI * 0.5 and angle < PI * 1.5
+	shift = Vector2.ZERO
+	queue_redraw()
 
 func celebrate() -> void:
 	found = true

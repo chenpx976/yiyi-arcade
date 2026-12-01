@@ -26,9 +26,18 @@ func run() -> void:
 		root.add_child(game)
 		for id in range(1, entry[1]): game.journey.record(id, 3, 8, 10, 100)
 		game.start_level(entry[1])
-		await create_timer(1.5).timeout
+		# Sample the actual reveal, independent of startup/rendering latency.
+		for _tick in range(100):
+			if game.cards[0].face_up: break
+			await create_timer(0.04).timeout
 		assert(game.locked)
-		for card in game.cards: assert(card.face_up)
+		var visible_count := 0
+		for card in game.cards:
+			if card.face_up: visible_count += 1
+		assert(visible_count > 0 and visible_count <= 4)
+		assert(not game.cards.back().face_up)
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("/tmp/memory-wave-%d.png" % entry[1])
 		await tap(game.cards[0])
 		assert(game.opened.is_empty() and game.elapsed == 0)
 		await RenderingServer.frame_post_draw

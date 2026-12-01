@@ -128,7 +128,7 @@ func test_failed_attempt_does_not_unlock_and_preview_restart_is_safe() -> void:
 	game = await _game(4, false)
 	assert_bool(game.locked).is_true()
 	game.start_level(1)
-	await get_tree().create_timer(4.0).timeout
+	await get_tree().create_timer(6.0).timeout
 	assert_int(game.level_id).is_equal(1)
 	assert_bool(game.locked).is_false()
 	assert_array(game.opened).is_empty()

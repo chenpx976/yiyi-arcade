@@ -54,6 +54,7 @@ var progress: ProgressBar
 var effects: MemoryEffects
 var audio: AudioStreamPlayer
 var modal: Control
+var preview_tween: Tween
 var intro_tween: Tween
 var score_tween: Tween
 var progress_tween: Tween
@@ -73,7 +74,7 @@ func restart() -> void:
 	preview_done = false
 	generation += 1
 	round_over = false
-	for tween in [intro_tween, score_tween, progress_tween]:
+	for tween in [intro_tween, preview_tween, score_tween, progress_tween]:
 		if is_instance_valid(tween):
 			tween.kill()
 	deck.clear()
@@ -553,10 +554,13 @@ func start_level(id: int) -> void:
 	resume_data = {}
 	restart()
 
+func opening_preview_spacing() -> float:
+	# Reference: MapleSchool BV1tp421R7yN, opening sweep at 00:26–00:32.
+	# Keep the readable band narrow even on a 32-card board.
+	return MemoryLevels.preview_spacing(spec) if campaign_enabled else 0.16
+
 func opening_preview_seconds() -> float:
-	if campaign_enabled and spec.preview > 0:
-		return float(spec.preview)
-	return 1.8 if pair_count > 10 else 1.2
+	return (cards.size() - 1) * opening_preview_spacing() + MemoryCard.PREVIEW_SPIN_SECONDS
 
 func _begin_round(round_id: int) -> void:
 	if not _current(round_id): return
@@ -567,27 +571,29 @@ func _begin_round(round_id: int) -> void:
 	combo_label.text = "%d 连击！" % combo if combo > 0 else "等待连击"
 	if not preview_done:
 		message.text = "记住伙伴的位置"
-		_play_sound("flip")
-		for card in cards: card.turn_over(true)
-		# Start the observation interval only once the faces are fully visible.
-		await get_tree().create_timer(0.30, false).timeout
-		if not _current(round_id): return
-		var remaining := opening_preview_seconds()
-		while remaining > 0:
-			message.text = "记住伙伴的位置 · %.1f 秒" % remaining
-			var tick := minf(0.1, remaining)
-			await get_tree().create_timer(tick, false).timeout
-			if not _current(round_id): return
-			remaining -= tick
-		message.text = "准备好，伙伴要藏起来啦"
-		_play_sound("flip", 0.92)
-		for i in range(cards.size()):
-			if i not in matched: cards[i].turn_over(false)
-		await get_tree().create_timer(0.35, false).timeout
-		if not _current(round_id): return
+		if not await _preview_wave(round_id): return
 	preview_done = true
 	_unlock()
 	message.text = "开始配对！ · " + _objective() if campaign_enabled else "开始配对！帮伙伴找到另一半。"
+
+func _preview_wave(round_id: int) -> bool:
+	# Each card completes its own back → front → back revolution.
+	var spacing := opening_preview_spacing()
+	preview_tween = create_tween()
+	for i in range(cards.size()):
+		if i > 0: preview_tween.tween_interval(spacing)
+		var index := i
+		preview_tween.tween_callback(func():
+			if not _current(round_id) or index in matched: return
+			cards[index].preview_spin()
+			# One soft tick per row, rather than a wall of overlapping sounds.
+			if index % grid.columns == 0:
+				_play_sound("flip", 1.0 + float(index) / cards.size() * 0.15)
+		)
+	# Allow the last card's full revolution to settle before accepting input.
+	preview_tween.tween_interval(MemoryCard.PREVIEW_SPIN_SECONDS + 0.15)
+	await preview_tween.finished
+	return _current(round_id)
 
 func _sealed(index: int) -> bool:
 	return campaign_enabled and index >= 0 and index < deck.size() and spec.seal_after > matched.size() / 2 and deck[index] == MemoryLevels.order_for(spec).back()
