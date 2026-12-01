@@ -92,14 +92,58 @@ func shuffle_remaining() -> void:
 		cells[slots[k]] = value
 	selected = -1
 	path.clear()
-	# Guarantee a legal pair even on a sparse board: take two consecutive occupied
-	# cells in the topmost occupied row (straight path), then swap a matching tile in.
+	# Find a geometrically reachable pair first, then swap a matching symbol in.
+	# Sparse layouts can have only one occupied cell in their topmost row.
 	if slots.size() >= 2 and hint().is_empty():
-		var a := slots[0]
-		var b := slots[1]
-		for candidate in slots.slice(2):
-			if cells[candidate] == cells[a]:
-				var value := cells[b]
-				cells[b] = cells[candidate]
-				cells[candidate] = value
-				break
+		for ai in range(slots.size()):
+			var a := slots[ai]
+			for bi in range(ai + 1, slots.size()):
+				var b := slots[bi]
+				var original := cells[b]
+				cells[b] = cells[a]
+				var reachable := not connection(a, b).is_empty()
+				cells[b] = original
+				if not reachable: continue
+				for candidate in slots:
+					if candidate != a and cells[candidate] == cells[a]:
+						cells[b] = cells[candidate]
+						cells[candidate] = original
+						return
+
+# Redesign entry keeps the original start/select API compatible with ClassicGame.
+var mode := 0
+var layout_id := 0
+var rescues := 0
+
+func start_mode(chosen_mode: int, stage: int) -> void:
+	mode = chosen_mode
+	layout_id = (stage - 1) % 3
+	width = 6
+	height = 6
+	cells.clear()
+	cells.resize(36)
+	cells.fill(0)
+	var slots: Array[int] = []
+	for i in range(36):
+		var p := point(i)
+		if layout_id == 1 and p.x in [2, 3] and p.y in [2, 3]: continue
+		if layout_id == 2 and p.y in [2, 3] and p.x in [0, 5]: continue
+		slots.append(i)
+	for j in range(slots.size()): cells[slots[j]] = (j / 2) % mini(12, 5 + stage) + 1
+	selected = -1
+	moves = 0
+	won = false
+	rescues = 0
+	shuffle_remaining()
+
+func settle() -> void:
+	if mode == 1:
+		for x in range(width):
+			var values: Array[int] = []
+			for y in range(height):
+				if cells[y * width + x] != 0: values.append(cells[y * width + x])
+			for y in range(height): cells[y * width + x] = 0
+			for j in range(values.size()): cells[(height - values.size() + j) * width + x] = values[j]
+	if not won and hint().is_empty():
+		shuffle_remaining()
+		rescues += 1

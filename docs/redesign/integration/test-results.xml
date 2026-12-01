@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-01" name="report_166" tests="205" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="test_tetris_redesign" package="tests" timestamp="2026-12-01T02:23:04" hostname="localhost" tests="7" failures="0" errors="0" skipped="0" flaky="0" time="0.580">
+		<testcase name="test_hold_has_cooldown_and_does_not_consume_preview_when_swapping" classname="test_tetris_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_four_line_combo_and_back_to_back_scoring_and_animation_snapshot" classname="test_tetris_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_floor_and_wall_rotation_stay_legal" classname="test_tetris_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_lock_delay_grants_adjustment_time_and_resets_are_bounded" classname="test_tetris_redesign" time="0.132">
+		</testcase>
+		<testcase name="test_clear_animation_blocks_input_restart_cancels_old_effects" classname="test_tetris_redesign" time="0.082">
+		</testcase>
+		<testcase name="test_modes_finish_and_resize_does_not_restart_round" classname="test_tetris_redesign" time="0.163">
+		</testcase>
+		<testcase name="test_pause_cancels_repeat_and_preserves_timer_and_position" classname="test_tetris_redesign" time="0.180">
+		</testcase>
+	</testsuite>
+	<testsuite id="1" name="test_monster_catalog" package="tests" timestamp="2026-12-01T02:23:05" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="0.266">
+		<testcase name="test_catalog_has_104_named_usable_portraits" classname="test_monster_catalog" time="0.020">
+		</testcase>
+		<testcase name="test_rounds_use_distinct_silhouettes_and_valid_pairs" classname="test_monster_catalog" time="0.013">
+		</testcase>
+		<testcase name="test_categories_group_variants_without_grouping_all_toys" classname="test_monster_catalog" time="0.003">
+		</testcase>
+		<testcase name="test_large_rounds_keep_16_distinct_categories_and_valid_pairs" classname="test_monster_catalog" time="0.059">
+		</testcase>
+		<testcase name="test_tap_match_shares_catalog_and_remains_solvable_at_every_level" classname="test_monster_catalog" time="0.148">
+		</testcase>
+	</testsuite>
+	<testsuite id="2" name="test_mole_redesign" package="tests" timestamp="2026-12-01T02:23:05" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="0.015">
+		<testcase name="test_targets_combo_and_no_double_score" classname="test_mole_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_helmet_and_rabbit" classname="test_mole_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_three_waves_and_pause" classname="test_mole_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_miss_and_early_touch" classname="test_mole_redesign" time="0.001">
+		</testcase>
+	</testsuite>
+	<testsuite id="3" name="test_home_scroll" package="tests" timestamp="2026-12-01T02:23:05" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.489">
+		<testcase name="test_swipes_from_cover_text_and_buttons_scroll_without_activation" classname="test_home_scroll" time="0.348">
+		</testcase>
+		<testcase name="test_tap_still_opens_game_and_desktop_wheel_scrolls" classname="test_home_scroll" time="0.134">
+		</testcase>
+	</testsuite>
+	<testsuite id="4" name="test_new_game_input" package="tests" timestamp="2026-12-01T02:23:06" hostname="localhost" tests="11" failures="0" errors="0" skipped="0" flaky="0" time="3.727">
+		<testcase name="test_2048_native_swipe_moves_once_and_does_not_scroll_page" classname="test_new_game_input" time="0.136">
+		</testcase>
+		<testcase name="test_jigsaw_native_drag_snaps_correct_piece" classname="test_new_game_input" time="0.145">
+		</testcase>
+		<testcase name="test_chess_requires_confirm_and_resize_preserves_selected_position" classname="test_new_game_input" time="0.247">
+		</testcase>
+		<testcase name="test_tap_match_tap_adds_one_tile_and_blocks_covered_tile" classname="test_new_game_input" time="0.144">
+		</testcase>
+		<testcase name="test_new_games_resize_preserves_round_and_pause_stops_snake" classname="test_new_game_input" time="1.390">
+		</testcase>
+		<testcase name="test_ludo_moving_locks_controls_and_restart_invalidates_animation" classname="test_new_game_input" time="0.647">
+		</testcase>
+		<testcase name="test_canceled_jigsaw_drag_does_not_snap_or_leave_floating_piece" classname="test_new_game_input" time="0.144">
+		</testcase>
+		<testcase name="test_chess_confirmation_retargets_and_second_tap_commits_once" classname="test_new_game_input" time="0.248">
+		</testcase>
+		<testcase name="test_chess_direct_tap_drag_hint_and_turn_guard" classname="test_new_game_input" time="0.142">
+		</testcase>
+		<testcase name="test_chess_mode_persists_per_game_without_restarting_or_committing" classname="test_new_game_input" time="0.453">
+		</testcase>
+		<testcase name="test_chess_grid_hit_testing_matches_stones_and_keeps_edges_inside_board" classname="test_new_game_input" time="0.018">
+		</testcase>
+	</testsuite>
+	<testsuite id="5" name="test_refinements" package="tests" timestamp="2026-12-01T02:23:09" hostname="localhost" tests="6" failures="0" errors="0" skipped="0" flaky="0" time="2.355">
+		<testcase name="test_records_keep_best_and_other_game_results" classname="test_refinements" time="0.002">
+		</testcase>
+		<testcase name="test_uno_declare_and_catch_do_not_steal_turn" classname="test_refinements" time="0.001">
+		</testcase>
+		<testcase name="test_uno_ai_blocks_nearly_finished_opponent" classname="test_refinements" time="0.001">
+		</testcase>
+		<testcase name="test_memory_modes_and_timeout_cancel_pending_resolution" classname="test_refinements" time="1.205">
+		</testcase>
+		<testcase name="test_pause_stops_memory_clock_and_resumes" classname="test_refinements" time="1.132">
+		</testcase>
+		<testcase name="test_fruit_landing_and_finished_merge_guard" classname="test_refinements" time="0.002">
+		</testcase>
+	</testsuite>
+	<testsuite id="6" name="test_game_depth" package="tests" timestamp="2026-12-01T02:23:12" hostname="localhost" tests="11" failures="0" errors="0" skipped="0" flaky="0" time="3.041">
+		<testcase name="test_challenge_search_preserves_board_and_blocks_immediate_win" classname="test_game_depth" time="0.004">
+		</testcase>
+		<testcase name="test_all_four_tap_levels_have_a_complete_generated_solution" classname="test_game_depth" time="0.435">
+		</testcase>
+		<testcase name="test_snake_wraps_but_still_collides_with_body" classname="test_game_depth" time="0.001">
+		</testcase>
+		<testcase name="test_2048_buffers_swipes_and_undo_restores_ended_board" classname="test_game_depth" time="0.021">
+		</testcase>
+		<testcase name="test_reversi_previews_captures_without_committing" classname="test_game_depth" time="0.083">
+		</testcase>
+		<testcase name="test_ludo_board_selection_previews_then_confirms" classname="test_game_depth" time="0.531">
+		</testcase>
+		<testcase name="test_jigsaw_reference_is_free_and_hint_places_a_piece" classname="test_game_depth" time="0.090">
+		</testcase>
+		<testcase name="test_tap_loss_can_be_undone_before_final_score" classname="test_game_depth" time="0.069">
+		</testcase>
+		<testcase name="test_tap_hint_avoids_immediate_overflow_and_preserves_tiles" classname="test_game_depth" time="0.081">
+		</testcase>
+		<testcase name="test_snake_first_swipe_starts_and_direction_buttons_form_cross" classname="test_game_depth" time="0.083">
+		</testcase>
+		<testcase name="test_play_board_and_controls_fill_available_screen" classname="test_game_depth" time="1.628">
+		</testcase>
+	</testsuite>
+	<testsuite id="7" name="test_hidpi" package="tests" timestamp="2026-12-01T02:23:15" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="0.588">
+		<testcase name="test_render_budget_handles_fractional_density_and_extreme_sizes" classname="test_hidpi" time="0.001">
+		</testcase>
+		<testcase name="test_fruit_density_changes_preserve_world_and_touch_coordinates" classname="test_hidpi" time="0.272">
+		</testcase>
+		<testcase name="test_dice_density_updates_without_logical_resize_or_reset" classname="test_hidpi" time="0.301">
+		</testcase>
+		<testcase name="test_parent_scale_is_included_once_in_render_resolution" classname="test_hidpi" time="0.001">
+		</testcase>
+	</testsuite>
+	<testsuite id="8" name="test_redesign_integration" package="tests" timestamp="2026-12-01T02:23:15" hostname="localhost" tests="1" failures="0" errors="0" skipped="0" flaky="0" time="5.928">
+		<testcase name="test_production_routes_resize_safe_areas_pause_and_return" classname="test_redesign_integration" time="5.915">
+		</testcase>
+	</testsuite>
+	<testsuite id="9" name="test_phone_experience" package="tests" timestamp="2026-12-01T02:23:21" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="3.917">
+		<testcase name="test_all_eleven_games_fit_phone_safe_area_and_short_browser_viewport" classname="test_phone_experience" time="2.921">
+		</testcase>
+		<testcase name="test_swiping_playfield_margin_controls_2048_and_snake" classname="test_phone_experience" time="0.281">
+		</testcase>
+		<testcase name="test_chess_preview_and_jigsaw_selection_are_explicit_without_auto_commit" classname="test_phone_experience" time="0.349">
+		</testcase>
+		<testcase name="test_fruit_preview_ludo_primary_action_and_blank_tile_taps" classname="test_phone_experience" time="0.350">
+		</testcase>
+	</testsuite>
+	<testsuite id="10" name="test_memory_campaign" package="tests" timestamp="2026-12-01T02:23:25" hostname="localhost" tests="15" failures="0" errors="0" skipped="0" flaky="0" time="55.739">
+		<testcase name="test_all_hundred_levels_are_solvable_and_stars_attainable" classname="test_memory_campaign" time="0.023">
+		</testcase>
+		<testcase name="test_unlock_all_chapters_and_keep_highest_stars_after_reload" classname="test_memory_campaign" time="0.102">
+		</testcase>
+		<testcase name="test_resume_preserves_pairs_moves_and_deck" classname="test_memory_campaign" time="2.178">
+		</testcase>
+		<testcase name="test_sealed_cards_unlock_and_order_rejects_wrong_pair" classname="test_memory_campaign" time="6.675">
+		</testcase>
+		<testcase name="test_final_allowed_attempt_wins_and_next_level_unlocks" classname="test_memory_campaign" time="8.043">
+		</testcase>
+		<testcase name="test_failed_attempt_does_not_unlock_and_preview_restart_is_safe" classname="test_memory_campaign" time="7.318">
+		</testcase>
+		<testcase name="test_representative_levels_fit_iphone_ipad_and_map_pause" classname="test_memory_campaign" time="6.815">
+		</testcase>
+		<testcase name="test_invalid_resume_data_is_rejected_and_backup_recovers_progress" classname="test_memory_campaign" time="0.003">
+		</testcase>
+		<testcase name="test_closing_map_after_result_restores_summary" classname="test_memory_campaign" time="6.704">
+		</testcase>
+		<testcase name="test_old_small_round_is_discarded_without_losing_stars" classname="test_memory_campaign" time="0.003">
+		</testcase>
+		<testcase name="test_progression_introduces_unique_roles_before_extra_constraints" classname="test_memory_campaign" time="0.002">
+		</testcase>
+		<testcase name="test_final_stage_all_sixteen_roles_pair_and_unlock" classname="test_memory_campaign" time="11.343">
+		</testcase>
+		<testcase name="test_restart_shuffles_and_immediate_exit_resumes_new_round" classname="test_memory_campaign" time="2.321">
+		</testcase>
+		<testcase name="test_legacy_layout_resumes_and_invalid_card_contents_are_rejected" classname="test_memory_campaign" time="0.857">
+		</testcase>
+		<testcase name="test_ordered_round_resumes_the_same_monsters_and_target" classname="test_memory_campaign" time="3.328">
+		</testcase>
+	</testsuite>
+	<testsuite id="11" name="test_mines_redesign" package="tests" timestamp="2026-12-01T02:24:21" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.148">
+		<testcase name="test_modes_safe_openings_and_complete_wins" classname="test_mines_redesign" time="0.078">
+		</testcase>
+		<testcase name="test_chord_correct_flags_and_wrong_flags" classname="test_mines_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_input_cancel_drag_long_press_and_restart_generation" classname="test_mines_redesign" time="0.055">
+		</testcase>
+	</testsuite>
+	<testsuite id="12" name="test_sokoban_redesign" package="tests" timestamp="2026-12-01T02:24:21" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="4.966">
+		<testcase name="test_every_authored_level_has_replayable_solution" classname="test_sokoban_redesign" time="4.945">
+		</testcase>
+		<testcase name="test_no_pulling_no_double_push_and_undo_restores_pushes" classname="test_sokoban_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_static_dead_squares_and_frozen_cluster" classname="test_sokoban_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_invalid_direction_and_search_limit_do_not_mutate" classname="test_sokoban_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_incremental_hint_yields_and_preserves_live_state" classname="test_sokoban_redesign" time="0.003">
+		</testcase>
+	</testsuite>
+	<testsuite id="13" name="test_new_games" package="tests" timestamp="2026-12-01T02:24:26" hostname="localhost" tests="14" failures="0" errors="0" skipped="0" flaky="0" time="0.312">
+		<testcase name="test_gomoku_four_directions_and_no_row_wrap" classname="test_new_games" time="0.001">
+		</testcase>
+		<testcase name="test_gomoku_ai_wins_blocks_and_undo_restores_turn" classname="test_new_games" time="0.002">
+		</testcase>
+		<testcase name="test_reversi_opening_captures_undo_and_terminal_score" classname="test_new_games" time="0.002">
+		</testcase>
+		<testcase name="test_reversi_complete_games_only_make_legal_moves" classname="test_new_games" time="0.049">
+		</testcase>
+		<testcase name="test_2048_merge_once_and_undo_replays_same_random_spawn" classname="test_new_games" time="0.001">
+		</testcase>
+		<testcase name="test_2048_invalid_moves_do_not_spawn_and_full_board_can_merge" classname="test_new_games" time="0.001">
+		</testcase>
+		<testcase name="test_snake_turn_queue_growth_and_tail_vacancy" classname="test_new_games" time="0.001">
+		</testcase>
+		<testcase name="test_snake_walls_and_food_never_on_body" classname="test_new_games" time="0.006">
+		</testcase>
+		<testcase name="test_tap_match_generated_layers_have_a_valid_solution" classname="test_new_games" time="0.124">
+		</testcase>
+		<testcase name="test_tap_match_shuffle_preserves_counts_and_resolves_tray" classname="test_new_games" time="0.022">
+		</testcase>
+		<testcase name="test_jigsaw_swap_preserves_tiles_locks_matches_and_completes" classname="test_new_games" time="0.002">
+		</testcase>
+		<testcase name="test_ludo_takeoff_bonus_capture_home_and_bounce" classname="test_new_games" time="0.002">
+		</testcase>
+		<testcase name="test_ludo_complete_ai_game_progress_and_legal_moves" classname="test_new_games" time="0.045">
+		</testcase>
+		<testcase name="test_tap_match_full_tray_shuffle_completes_pair_first" classname="test_new_games" time="0.030">
+		</testcase>
+	</testsuite>
+	<testsuite id="14" name="test_uno_fan" package="tests" timestamp="2026-12-01T02:24:26" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.932">
+		<testcase name="test_fan_layers_and_rotated_hit_areas_remain_reachable" classname="test_uno_fan" time="0.394">
+		</testcase>
+		<testcase name="test_large_hands_page_without_playing_and_keep_short_phone_actions_visible" classname="test_uno_fan" time="0.529">
+		</testcase>
+	</testsuite>
+	<testsuite id="15" name="test_mobile" package="tests" timestamp="2026-12-01T02:24:27" hostname="localhost" tests="11" failures="0" errors="0" skipped="0" flaky="0" time="20.970">
+		<testcase name="test_phone_widths_have_no_horizontal_page_overflow" classname="test_mobile" time="16.427">
+		</testcase>
+		<testcase name="test_resize_keeps_current_memory_round_and_fruit_physics_world" classname="test_mobile" time="1.096">
+		</testcase>
+		<testcase name="test_touch_drag_multitouch_and_cancel_drop_exactly_once" classname="test_mobile" time="0.116">
+		</testcase>
+		<testcase name="test_safe_area_padding_reduces_screen_without_hiding_controls" classname="test_mobile" time="0.120">
+		</testcase>
+		<testcase name="test_scaled_stage_forwards_touch_without_scrolling_page" classname="test_mobile" time="0.116">
+		</testcase>
+		<testcase name="test_uno_hand_drag_does_not_accidentally_play_a_card" classname="test_mobile" time="0.143">
+		</testcase>
+		<testcase name="test_uno_touch_tap_plays_card_and_wild_can_be_canceled" classname="test_mobile" time="0.240">
+		</testcase>
+		<testcase name="test_retina_windows_use_points_not_aspect_ratio" classname="test_mobile" time="0.002">
+		</testcase>
+		<testcase name="test_safe_area_updates_when_rotating_and_clears_stale_insets" classname="test_mobile" time="0.284">
+		</testcase>
+		<testcase name="test_ipad_rotation_and_split_view_keep_all_game_state" classname="test_mobile" time="1.491">
+		</testcase>
+		<testcase name="test_primary_play_areas_take_priority_over_controls" classname="test_mobile" time="0.917">
+		</testcase>
+	</testsuite>
+	<testsuite id="16" name="test_arcade" package="tests" timestamp="2026-12-01T02:24:48" hostname="localhost" tests="11" failures="0" errors="0" skipped="0" flaky="0" time="12.275">
+		<testcase name="test_favorites_persist_and_sort_without_duplicates" classname="test_arcade" time="0.002">
+		</testcase>
+		<testcase name="test_memory_pairs_win_and_duplicate_click_is_ignored" classname="test_arcade" time="6.966">
+		</testcase>
+		<testcase name="test_memory_restart_during_mismatch_cancels_old_timer" classname="test_arcade" time="2.494">
+		</testcase>
+		<testcase name="test_fruits_physically_merge_once_and_restart_clears_board" classname="test_arcade" time="0.349">
+		</testcase>
+		<testcase name="test_overflow_ends_game_and_blocks_new_drops" classname="test_arcade" time="1.856">
+		</testcase>
+		<testcase name="test_uno_color_number_wild_and_draw_four_restriction" classname="test_arcade" time="0.002">
+		</testcase>
+		<testcase name="test_uno_reverse_skip_and_penalty_turns" classname="test_arcade" time="0.002">
+		</testcase>
+		<testcase name="test_uno_draw_can_only_play_drawn_card_and_recycles_discard" classname="test_arcade" time="0.002">
+		</testcase>
+		<testcase name="test_uno_last_action_card_still_penalizes_and_wins" classname="test_arcade" time="0.002">
+		</testcase>
+		<testcase name="test_uno_fifty_complete_games_conserve_all_108_cards" classname="test_arcade" time="0.072">
+		</testcase>
+		<testcase name="test_all_screens_open_and_return_home" classname="test_arcade" time="0.507">
+		</testcase>
+	</testsuite>
+	<testsuite id="17" name="test_rotation_playthrough" package="tests" timestamp="2026-12-01T02:25:00" hostname="localhost" tests="9" failures="0" errors="0" skipped="0" flaky="0" time="13.573">
+		<testcase name="test_both_chess_games_play_and_undo_after_every_rotation" classname="test_rotation_playthrough" time="1.264">
+		</testcase>
+		<testcase name="test_ludo_selection_and_launch_after_every_rotation" classname="test_rotation_playthrough" time="6.415">
+		</testcase>
+		<testcase name="test_merge_swipe_and_undo_after_every_rotation" classname="test_rotation_playthrough" time="2.138">
+		</testcase>
+		<testcase name="test_tap_match_selection_and_undo_after_every_rotation" classname="test_rotation_playthrough" time="1.898">
+		</testcase>
+		<testcase name="test_snake_direction_pad_after_every_rotation" classname="test_rotation_playthrough" time="0.655">
+		</testcase>
+		<testcase name="test_jigsaw_drag_after_every_rotation" classname="test_rotation_playthrough" time="0.654">
+		</testcase>
+		<testcase name="test_small_finger_jitter_is_a_tap_not_a_drag" classname="test_rotation_playthrough" time="0.102">
+		</testcase>
+		<testcase name="test_resize_during_drag_cancels_even_when_board_size_is_unchanged" classname="test_rotation_playthrough" time="0.159">
+		</testcase>
+		<testcase name="test_resize_cancels_pending_swipe_without_starting_or_moving_game" classname="test_rotation_playthrough" time="0.273">
+		</testcase>
+	</testsuite>
+	<testsuite id="18" name="test_breakout_redesign" package="tests" timestamp="2026-12-01T02:25:14" hostname="localhost" tests="9" failures="0" errors="0" skipped="0" flaky="0" time="0.429">
+		<testcase name="test_layouts_and_steel_exclusion" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_armor_resolves_once_and_does_not_trap_ball" classname="test_breakout_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_paddle_edge_angle_and_center_return" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_explosion_damage_and_steel_survives" classname="test_breakout_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_power_lifetime_loss_and_restart" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_long_simulation_finite_bounded_speed_and_no_wall_escape" classname="test_breakout_redesign" time="0.324">
+		</testcase>
+		<testcase name="test_clear_ignores_remaining_steel_and_loss_ends_after_three" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_collect_drop_and_expire_power" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_touch_cancel_and_simulated_mouse_do_not_launch" classname="test_breakout_redesign" time="0.079">
+		</testcase>
+	</testsuite>
+	<testsuite id="19" name="test_ludo_polish" package="tests" timestamp="2026-12-01T02:25:14" hostname="localhost" tests="6" failures="0" errors="0" skipped="0" flaky="0" time="3.338">
+		<testcase name="test_express_launches_on_five_without_bonus_turn" classname="test_ludo_polish" time="0.001">
+		</testcase>
+		<testcase name="test_express_finishes_at_two_and_classic_requires_four" classname="test_ludo_polish" time="0.002">
+		</testcase>
+		<testcase name="test_center_die_rolls_once_and_resets_on_restart" classname="test_ludo_polish" time="0.795">
+		</testcase>
+		<testcase name="test_capture_return_is_locked_and_pauses_with_game" classname="test_ludo_polish" time="1.309">
+		</testcase>
+		<testcase name="test_restart_clears_capture_flight_and_old_completion" classname="test_ludo_polish" time="1.108">
+		</testcase>
+		<testcase name="test_art_atlases_are_loaded_with_transparent_sprite_padding" classname="test_ludo_polish" time="0.109">
+		</testcase>
+	</testsuite>
+	<testsuite id="20" name="test_memory_effects" package="tests" timestamp="2026-12-01T02:25:18" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="8.566">
+		<testcase name="test_dealing_and_resolving_block_extra_taps" classname="test_memory_effects" time="1.386">
+		</testcase>
+		<testcase name="test_mismatch_resets_combo_and_turns_both_cards_back" classname="test_memory_effects" time="2.794">
+		</testcase>
+		<testcase name="test_restarting_during_match_does_not_reward_new_round" classname="test_memory_effects" time="1.828">
+		</testcase>
+		<testcase name="test_repeated_restart_and_exit_during_flip_cleanup" classname="test_memory_effects" time="2.545">
+		</testcase>
+	</testsuite>
+	<testsuite id="21" name="test_navigation" package="tests" timestamp="2026-12-01T02:25:26" hostname="localhost" tests="5" failures="0" errors="0" skipped="0" flaky="0" time="7.868">
+		<testcase name="test_all_games_have_pinned_back_and_more_controls" classname="test_navigation" time="6.489">
+		</testcase>
+		<testcase name="test_direct_return_restores_list_position_and_focus" classname="test_navigation" time="0.345">
+		</testcase>
+		<testcase name="test_more_actions_pause_and_cancel_fruit_drag" classname="test_navigation" time="0.176">
+		</testcase>
+		<testcase name="test_rotation_pause_preserves_round_and_existing_menu" classname="test_navigation" time="0.174">
+		</testcase>
+		<testcase name="test_portrait_controls_use_bottom_of_available_screen" classname="test_navigation" time="0.670">
+		</testcase>
+	</testsuite>
+	<testsuite id="22" name="test_link_redesign" package="tests" timestamp="2026-12-01T02:25:34" hostname="localhost" tests="4" failures="0" errors="0" skipped="0" flaky="0" time="1.244">
+		<testcase name="test_all_modes_layouts_complete_and_preserve_even_counts" classname="test_link_redesign" time="0.389">
+		</testcase>
+		<testcase name="test_blocked_and_outside_paths" classname="test_link_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_gravity_compacts_columns_and_shuffle_keeps_multiset" classname="test_link_redesign" time="0.003">
+		</testcase>
+		<testcase name="test_sparse_shuffle_always_provides_legal_pair" classname="test_link_redesign" time="0.837">
+		</testcase>
+	</testsuite>
+	<testsuite id="23" name="test_classics" package="tests" timestamp="2026-12-01T02:25:36" hostname="localhost" tests="20" failures="0" errors="0" skipped="0" flaky="0" time="4.043">
+		<testcase name="test_tetris_seven_bag_rotation_and_line_clear" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_tetris_top_out_blocks_mutation" classname="test_classics" time="0.001">
+		</testcase>
+		<testcase name="test_mines_first_click_neighborhood_safe_and_all_safe_cells_win" classname="test_classics" time="0.035">
+		</testcase>
+		<testcase name="test_mines_flags_prevent_reveal_and_mine_ends_round" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_link_two_turn_paths_and_complete_randomized_boards" classname="test_classics" time="0.169">
+		</testcase>
+		<testcase name="test_link_blocked_pair_rejected_and_shuffle_conserves_pairs" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_all_eight_sokoban_levels_solve_with_legal_pushes_and_undo" classname="test_classics" time="2.099">
+		</testcase>
+		<testcase name="test_sokoban_cannot_push_two_boxes_or_through_wall" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_bubble_matching_drops_unanchored_and_single_shot_is_locked" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_bubble_five_misses_advance_ceiling_and_preserve_grid_parity" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_breakout_collision_paddle_and_life_loss" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_mole_no_double_hits_and_expiry_ends_round" classname="test_classics" time="0.002">
+		</testcase>
+		<testcase name="test_spot_exact_differences_unique_hits_and_new_round_reset" classname="test_classics" time="0.003">
+		</testcase>
+		<testcase name="test_touch_cancel_and_real_tap_complete_spot_without_double_count" classname="test_classics" time="0.050">
+		</testcase>
+		<testcase name="test_resize_and_pause_preserve_classic_rounds" classname="test_classics" time="0.260">
+		</testcase>
+		<testcase name="test_all_classic_controls_fit_small_phone_and_have_touch_targets" classname="test_classics" time="0.442">
+		</testcase>
+		<testcase name="test_bubble_drag_cancel_second_finger_and_emulated_mouse_do_not_fire" classname="test_classics" time="0.051">
+		</testcase>
+		<testcase name="test_restart_cancels_deferred_result_and_resets_timed_game" classname="test_classics" time="0.064">
+		</testcase>
+		<testcase name="test_short_safe_area_grid_targets_and_resize_preserve_state" classname="test_classics" time="0.774">
+		</testcase>
+		<testcase name="test_breakout_small_drag_responds_without_launching" classname="test_classics" time="0.054">
+		</testcase>
+	</testsuite>
+	<testsuite id="24" name="test_jigsaw_redesign" package="tests" timestamp="2026-12-01T02:25:40" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.149">
+		<testcase name="test_two_taps_swap_tiles_and_locked_tiles_cannot_move" classname="test_jigsaw_redesign" time="0.068">
+		</testcase>
+		<testcase name="test_invalid_drop_and_reference_preserve_board_and_hint_can_finish" classname="test_jigsaw_redesign" time="0.066">
+		</testcase>
+		<testcase name="test_nonmatching_swap_is_allowed_and_preserves_all_pieces" classname="test_jigsaw_redesign" time="0.001">
+		</testcase>
+	</testsuite>
+	<testsuite id="25" name="test_spot_redesign" package="tests" timestamp="2026-12-01T02:25:40" hostname="localhost" tests="3" failures="0" errors="0" skipped="0" flaky="0" time="0.019">
+		<testcase name="test_chapters_exact_masks_unique_completion" classname="test_spot_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_hotspots_scale_and_have_44_point_targets" classname="test_spot_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_hint_does_not_solve_and_rating_has_no_failure" classname="test_spot_redesign" time="0.002">
+		</testcase>
+	</testsuite>
+	<testsuite id="26" name="test_bubble_redesign" package="tests" timestamp="2026-12-01T02:25:40" hostname="localhost" tests="6" failures="0" errors="0" skipped="0" flaky="0" time="0.195">
+		<testcase name="test_preview_and_flight_agree_for_all_angles_and_levels" classname="test_bubble_redesign" time="0.036">
+		</testcase>
+		<testcase name="test_three_color_match_separates_pop_and_drop" classname="test_bubble_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_layout_targets_connected_and_colors_stay_classic" classname="test_bubble_redesign" time="0.014">
+		</testcase>
+		<testcase name="test_finite_ammo_retry_is_deterministic_and_cancels_flight" classname="test_bubble_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_large_delta_and_fine_steps_have_identical_outcome" classname="test_bubble_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_ui_cancel_emulated_mouse_pause_and_restart" classname="test_bubble_redesign" time="0.125">
+		</testcase>
+	</testsuite>
+	<testsuite id="27" name="test_game_routes" package="tests" timestamp="2026-12-01T02:25:40" hostname="localhost" tests="2" failures="0" errors="0" skipped="0" flaky="0" time="0.244">
+		<testcase name="test_each_route_opens_game_and_invalid_route_returns_home" classname="test_game_routes" time="0.163">
+		</testcase>
+		<testcase name="test_browser_navigation_clears_old_menu_pause_ownership" classname="test_game_routes" time="0.069">
+		</testcase>
+	</testsuite>
+	<testsuite id="28" name="test_uno_redesign" package="tests" timestamp="2026-12-01T02:25:40" hostname="localhost" tests="7" failures="0" errors="0" skipped="0" flaky="0" time="1.337">
+		<testcase name="test_cards_keep_exact_values_and_share_generated_atlas" classname="test_uno_redesign" time="0.169">
+		</testcase>
+		<testcase name="test_phone_actions_fit_normal_and_wild_color_selection" classname="test_uno_redesign" time="0.766">
+		</testcase>
+		<testcase name="test_setup_defaults_to_medium_and_requires_start" classname="test_uno_redesign" time="0.182">
+		</testcase>
+		<testcase name="test_setup_stops_background_hand_from_consuming_native_touches" classname="test_uno_redesign" time="0.168">
+		</testcase>
+		<testcase name="test_four_player_wrap_penalty_scoring_and_stalemate" classname="test_uno_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_all_difficulties_finish_and_conserve_cards" classname="test_uno_redesign" time="0.037">
+		</testcase>
+		<testcase name="test_hard_interrupts_while_medium_manages_own_colors" classname="test_uno_redesign" time="0.002">
+		</testcase>
+	</testsuite>
+	<testsuite id="29" name="test_dice" package="tests" timestamp="2026-12-01T02:25:42" hostname="localhost" tests="11" failures="0" errors="0" skipped="0" flaky="0" time="17.386">
+		<testcase name="test_rotation_and_single_impulse_do_not_roll" classname="test_dice" time="0.003">
+		</testcase>
+		<testcase name="test_gyro_back_and_forth_triggers_once_until_rest" classname="test_dice" time="0.002">
+		</testcase>
+		<testcase name="test_accelerometer_only_shake_and_no_sensor_fallback" classname="test_dice" time="0.003">
+		</testcase>
+		<testcase name="test_real_physics_settles_and_scores_only_the_upward_face" classname="test_dice" time="8.517">
+		</testcase>
+		<testcase name="test_wall_collision_and_floor_bounce_are_real" classname="test_dice" time="1.300">
+		</testcase>
+		<testcase name="test_pause_rotation_and_restart_preserve_or_cancel_physics" classname="test_dice" time="1.560">
+		</testcase>
+		<testcase name="test_native_touch_and_motion_use_physical_throw" classname="test_dice" time="0.094">
+		</testcase>
+		<testcase name="test_top_face_reader_handles_all_faces_and_rejects_cocked_dice" classname="test_dice" time="0.002">
+		</testcase>
+		<testcase name="test_cocked_dice_do_not_create_a_made_up_score" classname="test_dice" time="2.692">
+		</testcase>
+		<testcase name="test_tray_touch_and_direct_count_selection_keep_results_honest" classname="test_dice" time="2.886">
+		</testcase>
+		<testcase name="test_phone_dice_are_large_and_controls_stay_inside_short_viewport" classname="test_dice" time="0.304">
+		</testcase>
+	</testsuite>
+</testsuites>

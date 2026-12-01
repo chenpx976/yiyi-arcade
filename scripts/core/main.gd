@@ -13,13 +13,13 @@ const GAMES := {
 	"jigsaw": {"title": "森林拼图", "en": "PIECE BY PIECE", "tag": "图片拼合", "time": "约 4 分钟", "desc": "一片一片，把森林风景拼回来。", "color": Color("e8dfcf")},
 	"dice": {"title": "摇骰子", "en": "SHAKE & ROLL", "tag": "轻松互动", "time": "随手一摇", "desc": "点一下，或晃一晃，让骰子决定这一刻。", "color": Color("deeadc")},
 	"tetris": {"title": "俄罗斯方块", "en": "STACK · CLEAR · REPEAT", "tag": "街机挑战", "time": "2 分钟起", "desc": "暂存、连消、四行全消。三种模式，挑战你的最佳表现。", "color": Color("dee6ef")},
-	"bubble": {"title": "泡泡龙", "en": "BUBBLE GARDEN", "tag": "瞄准消除", "time": "约 3 分钟", "desc": "借墙反弹，让三颗同色泡泡碰面。", "color": Color("e3ecd9")},
-	"mole": {"title": "打地鼠", "en": "HELLO LITTLE MOLE", "tag": "眼明手快", "time": "约 30 秒", "desc": "小地鼠冒头啦，轻轻一点抓住它。", "color": Color("e6eacd")},
-	"breakout": {"title": "打砖块", "en": "BOUNCE & BLOOM", "tag": "弹球挑战", "time": "约 3 分钟", "desc": "接住弹球，把彩色砖块一块块打光。", "color": Color("e6e9e0")},
-	"sokoban": {"title": "推箱子", "en": "BUNNY DELIVERY", "tag": "经典解谜", "time": "约 3 分钟", "desc": "帮小兔推好木箱，每一步都想一想。", "color": Color("e9e1cc")},
-	"link": {"title": "连连看", "en": "FIND THE CONNECTION", "tag": "图案消除", "time": "约 3 分钟", "desc": "相同图案牵牵手，两次转弯就能连。", "color": Color("e9ecd6")},
-	"spot": {"title": "找不同", "en": "LOOK A LITTLE CLOSER", "tag": "观察发现", "time": "约 2 分钟", "desc": "两幅果园画，找找哪里不一样。", "color": Color("e1ebdb")},
-	"mines": {"title": "扫雷", "en": "SECRET GARDEN", "tag": "数字推理", "time": "约 3 分钟", "desc": "看懂数字的线索，找出所有安全格。", "color": Color("e5ead2")}
+	"bubble": {"title": "泡泡龙", "en": "TIDAL LAB", "tag": "瞄准消除", "time": "约 3 分钟", "desc": "反弹瞄准、拆解桥梁，用有限弹药救出信标。", "color": Color("e3ecd9")},
+	"mole": {"title": "打地鼠", "en": "ORCHARD PATROL", "tag": "眼明手快", "time": "约 1 分钟", "desc": "三轮果园守卫：连击、破盔，记得避开兔子。", "color": Color("e6eacd")},
+	"breakout": {"title": "打砖块", "en": "ORBIT BREAKER", "tag": "弹球挑战", "time": "约 3 分钟", "desc": "八条航道、装甲与爆破，掌控每次落点反弹。", "color": Color("e6e9e0")},
+	"sokoban": {"title": "推箱子", "en": "WAREHOUSE", "tag": "经典解谜", "time": "约 3 分钟", "desc": "规划站位与通道，把每个木箱送入泊位。", "color": Color("e9e1cc")},
+	"link": {"title": "连连看", "en": "ENAMEL GARDEN", "tag": "图案消除", "time": "约 3 分钟", "desc": "珐琅标本，两折寻路，挑战下落与限时连消。", "color": Color("e9ecd6")},
+	"spot": {"title": "找不同", "en": "PAINTED JOURNEYS", "tag": "观察发现", "time": "约 2 分钟", "desc": "漫游茶屋与星夜书房，发现画里的细节变化。", "color": Color("e1ebdb")},
+	"mines": {"title": "扫雷", "en": "COASTAL SURVEY", "tag": "数字推理", "time": "约 3 分钟", "desc": "翻开、插旗、连开，在经典大棋盘中步步推理。", "color": Color("e5ead2")}
 
 }
 
@@ -311,9 +311,13 @@ func open_game(id: String) -> void:
 		"jigsaw": game = JigsawGame.new()
 		"dice": game = DiceGame.new()
 		"tetris": game = TetrisArcadeGame.new()
-		"bubble", "mole", "breakout", "sokoban", "link", "spot", "mines":
-			game = ClassicGame.new()
-			game.game_id = id
+		"bubble": game = preload("res://scripts/games/bubble_arcade_game.gd").new()
+		"mole": game = preload("res://scripts/games/mole_arcade_game.gd").new()
+		"breakout": game = preload("res://scripts/games/breakout_arcade_game.gd").new()
+		"sokoban": game = preload("res://scripts/games/sokoban_arcade_game.gd").new()
+		"link": game = preload("res://scripts/games/link_arcade_game.gd").new()
+		"spot": game = preload("res://scripts/games/spot_arcade_game.gd").new()
+		"mines": game = preload("res://scripts/games/mines_arcade_game.gd").new()
 		_: return
 	game.back_requested.connect(show_home)
 	_replace_screen(game)

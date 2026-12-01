@@ -13,9 +13,10 @@ var won := false
 var rng := RandomNumberGenerator.new()
 
 func start(level: int = 1) -> void:
-	width = 5 if level < 4 else 6
+	width = 9 if level <= 1 else 16
 	height = width
-	mine_count = mini(8, 2 + level)
+	mine_count = 10 if level <= 1 else 40
+	rng.randomize()
 	mines.clear()
 	opened.clear()
 	flags.clear()
@@ -78,3 +79,15 @@ func hint() -> int:
 	for i in range(width * height):
 		if i not in mines and i not in opened and i not in flags: return i
 	return -1
+
+func chord(index: int) -> bool:
+	if ended or index not in opened or count(index) == 0: return false
+	var marked := 0
+	for n in neighbors(index):
+		if n in flags: marked += 1
+	if marked != count(index): return false
+	var changed := false
+	for n in neighbors(index):
+		if ended: break
+		changed = reveal(n) or changed
+	return changed

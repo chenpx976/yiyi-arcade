@@ -1,0 +1,89 @@
+{
+  "encoding": "0 up, 1 right, 2 down, 3 left",
+  "certificates": [
+    {
+      "level": 1,
+      "steps": 1,
+      "pushes": 1,
+      "visited": 1,
+      "path": "1"
+    },
+    {
+      "level": 2,
+      "steps": 9,
+      "pushes": 2,
+      "visited": 2,
+      "path": "033221012"
+    },
+    {
+      "level": 3,
+      "steps": 14,
+      "pushes": 3,
+      "visited": 9,
+      "path": "30010112233230"
+    },
+    {
+      "level": 4,
+      "steps": 19,
+      "pushes": 4,
+      "visited": 18,
+      "path": "0010112231003322321"
+    },
+    {
+      "level": 5,
+      "steps": 18,
+      "pushes": 6,
+      "visited": 22,
+      "path": "333012100103222100"
+    },
+    {
+      "level": 6,
+      "steps": 18,
+      "pushes": 6,
+      "visited": 22,
+      "path": "330030122211032300"
+    },
+    {
+      "level": 7,
+      "steps": 29,
+      "pushes": 7,
+      "visited": 225,
+      "path": "03001133221100211003322102321"
+    },
+    {
+      "level": 8,
+      "steps": 22,
+      "pushes": 8,
+      "visited": 140,
+      "path": "0300301222110323002110"
+    },
+    {
+      "level": 9,
+      "steps": 17,
+      "pushes": 7,
+      "visited": 292,
+      "path": "33000301221132123"
+    },
+    {
+      "level": 10,
+      "steps": 19,
+      "pushes": 6,
+      "visited": 207,
+      "path": "3300022211000232123"
+    },
+    {
+      "level": 11,
+      "steps": 39,
+      "pushes": 8,
+      "visited": 4087,
+      "path": "003021110033322110233001122332123011012"
+    },
+    {
+      "level": 12,
+      "steps": 38,
+      "pushes": 10,
+      "visited": 2431,
+      "path": "03000301222211100010322332011223301012"
+    }
+  ]
+}

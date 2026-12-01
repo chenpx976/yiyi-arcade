@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites id="2026-12-01" name="report_4" tests="9" failures="0" skipped="0" flaky="0" time="0.000">
+	<testsuite id="0" name="test_breakout_redesign" package="tests" timestamp="2026-12-01T02:09:33" hostname="localhost" tests="9" failures="0" errors="0" skipped="0" flaky="0" time="0.433">
+		<testcase name="test_layouts_and_steel_exclusion" classname="test_breakout_redesign" time="0.004">
+		</testcase>
+		<testcase name="test_armor_resolves_once_and_does_not_trap_ball" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_paddle_edge_angle_and_center_return" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_explosion_damage_and_steel_survives" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_power_lifetime_loss_and_restart" classname="test_breakout_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_long_simulation_finite_bounded_speed_and_no_wall_escape" classname="test_breakout_redesign" time="0.293">
+		</testcase>
+		<testcase name="test_clear_ignores_remaining_steel_and_loss_ends_after_three" classname="test_breakout_redesign" time="0.002">
+		</testcase>
+		<testcase name="test_collect_drop_and_expire_power" classname="test_breakout_redesign" time="0.001">
+		</testcase>
+		<testcase name="test_touch_cancel_and_simulated_mouse_do_not_launch" classname="test_breakout_redesign" time="0.104">
+		</testcase>
+	</testsuite>
+</testsuites>

@@ -22,13 +22,23 @@ const IMAGES := {
  "spot": preload("res://assets/classics/v2/cover_spot.jpg"),
  "mines": preload("res://assets/classics/v2/cover_mines.jpg"),
 }
+const REDESIGNED := {
+	"tetris": preload("res://scripts/ui/tetris_arcade_cover.gd"),
+	"bubble": preload("res://scripts/ui/bubble_arcade_cover.gd"),
+	"mole": preload("res://scripts/ui/mole_arcade_cover.gd"),
+	"breakout": preload("res://scripts/ui/breakout_arcade_cover.gd"),
+	"sokoban": preload("res://scripts/ui/sokoban_arcade_cover.gd"),
+	"link": preload("res://scripts/ui/link_arcade_cover.gd"),
+	"spot": preload("res://scripts/ui/spot_arcade_cover.gd"),
+	"mines": preload("res://scripts/ui/mines_arcade_cover.gd"),
+}
 var game_id := "memory"
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_children = CanvasItem.CLIP_CHILDREN_ONLY
-	if game_id == "tetris":
-		var cover := TetrisArcadeCover.new()
+	if REDESIGNED.has(game_id):
+		var cover: Control = REDESIGNED[game_id].new()
 		cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		add_child(cover)
 		resized.connect(queue_redraw)

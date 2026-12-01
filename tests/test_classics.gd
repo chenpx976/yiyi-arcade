@@ -176,12 +176,14 @@ func test_breakout_collision_paddle_and_life_loss() -> void:
 	r.start()
 	r.bricks.assign([Rect2(150, 100, 60, 20)])
 	r.colors.assign([0])
+	r.hp.assign([1])
+	r.kinds.assign([1])
 	r.ball = Vector2(180, 145)
 	r.velocity = Vector2(0, -300)
 	r.flying = true
 	r.step(0.1)
 	assert_bool(r.won).is_true()
-	assert_int(r.score).is_equal(10)
+	assert_int(r.score).is_equal(25)
 	r.start()
 	r.launch()
 	r.ball = Vector2(200, 420)
@@ -201,9 +203,10 @@ func test_mole_no_double_hits_and_expiry_ends_round() -> void:
 	var r := ClassicMoleRules.new()
 	r.start()
 	r.step(5)
-	assert_float(r.remaining).is_equal(30.0)
+	assert_float(r.remaining).is_equal(18.0)
 	r.running = true
-	r.step(0.1)
+	r.step(0.3)
+	r.step(0.15)
 	var index := -1
 	for i in range(9):
 		if r.active[i] > 0: index = i
@@ -227,11 +230,11 @@ func test_spot_exact_differences_unique_hits_and_new_round_reset() -> void:
 		r.start(level)
 		assert_array(r.found).is_empty()
 
-func _game(id: String, dimensions: Vector2i = Vector2i(440, 780)) -> ClassicGame:
+func _game(id: String, dimensions: Vector2i = Vector2i(440, 780)) -> ArcadeGame:
 	var viewport := auto_free(SubViewport.new()) as SubViewport
 	viewport.size = dimensions
 	add_child(viewport)
-	var game := ClassicGame.new()
+	var game: ArcadeGame = MinesArcadeGame.new() if id == "mines" else ClassicGame.new()
 	game.game_id = id
 	game.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport.add_child(game)
@@ -321,14 +324,15 @@ func test_restart_cancels_deferred_result_and_resets_timed_game() -> void:
 	await get_tree().process_frame
 	assert_bool(game.round_over).is_false()
 	assert_bool(game.rules.running).is_false()
-	assert_float(game.rules.remaining).is_equal(30.0)
+	assert_float(game.rules.remaining).is_equal(18.0)
 	assert_bool(get_tree().paused).is_false()
 	for child in game.get_children(): assert_bool(child is GameMenu).is_false()
 
 func test_short_safe_area_grid_targets_and_resize_preserve_state() -> void:
 	for id in ["sokoban", "link", "mines", "spot"]:
 		var game := await _game(id, Vector2i(320, 472))
-		game.level = 8
+		if id == "mines": game.mode = 2
+		else: game.level = 8
 		game.new_round()
 		for _i in range(8): await get_tree().process_frame
 		assert_float(game.controls.get_global_rect().end.y).is_less_equal(472.0)

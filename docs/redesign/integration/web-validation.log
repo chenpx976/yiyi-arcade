@@ -1,0 +1,14 @@
+ROUTE / TOUCH / MENU bubble
+ROUTE / TOUCH / MENU breakout
+ROUTE / TOUCH / MENU sokoban
+ROUTE / TOUCH / MENU link
+ROUTE / TOUCH / MENU spot
+ROUTE / TOUCH / MENU mole
+ROUTE / TOUCH / MENU mines
+DPR / RESIZE 440 780 1
+DPR / RESIZE 320 568 2
+DPR / RESIZE 834 1194 2
+DPR / RESIZE 507 1024 2
+DPR / RESIZE 440 956 3
+OFFLINE RELOAD / SHARE ROUTE PASS
+PASS: seven production routes, native browser touch, menu route exit, five CSS/DPR sizes, rotation fallback, cached offline boot; no runtime console errors
