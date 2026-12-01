@@ -1,13 +1,14 @@
 (() => {
   const notice = document.getElementById('pwa-notice');
   let timer, registration, applying = false;
-  const state = {status: 'idle', message: '联网后可检查新版本。'};
+  const state = {status: 'idle', message: '联网后可检查新版本。', currentVersion: '__RELEASE_TIME__', availableVersion: ''};
   function set(status, message) { Object.assign(state, {status, message}); }
   function inform(text) {
     notice.textContent = text; notice.hidden = false;
     clearTimeout(timer); timer = setTimeout(() => { notice.hidden = true; }, 9000);
   }
   function ready() {
+    registration?.waiting?.postMessage({type: 'YIYI_RELEASE_INFO'});
     set('ready', '新版已下载完成，点击“更新并重启”即可使用。');
     inform('新版已准备好，可在首页右上角设置中更新。');
   }
@@ -38,6 +39,9 @@
     if (applying) window.location.reload();
   });
   navigator.serviceWorker.addEventListener('message', event => {
+    if (event.data?.type === 'YIYI_RELEASE_INFO' && event.source === registration?.waiting) {
+      state.availableVersion = event.data.releasedAt;
+    }
     if (event.data?.type === 'YIYI_UPDATE_BLOCKED') {
       applying = false;
       set('ready', '请先关闭其他游廊标签页或主屏幕窗口，再点“更新并重启”。');

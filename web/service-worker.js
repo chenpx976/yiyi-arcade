@@ -1,5 +1,6 @@
 /* Build tool replaces these values using the complete exported release. */
 const VERSION = '__VERSION__';
+const RELEASED_AT = '__RELEASE_TIME__';
 const ASSETS = __ASSETS__;
 const BASE = new URL('./', self.location.href);
 const PREFIX = `yiyi-arcade:${BASE.pathname}:`;
@@ -14,6 +15,10 @@ self.addEventListener('install', event => {
   ))));
 });
 self.addEventListener('message', event => {
+  if (event.data?.type === 'YIYI_RELEASE_INFO') {
+    event.source?.postMessage({type: 'YIYI_RELEASE_INFO', releasedAt: RELEASED_AT});
+    return;
+  }
   if (event.data?.type !== 'YIYI_APPLY_UPDATE' || !event.source) return;
   event.waitUntil((async () => {
     const windows = await self.clients.matchAll({type: 'window', includeUncontrolled: true});

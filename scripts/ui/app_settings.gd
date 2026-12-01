@@ -2,6 +2,8 @@ class_name AppSettings
 extends Control
 
 signal back_requested
+var version_label: Label
+var available_label: Label
 var status_label: Label
 var check_button: Button
 var update_button: Button
@@ -14,6 +16,11 @@ func _ready() -> void:
 	var heading := ArcadeUI.label("应用更新", 24, ArcadeUI.GREEN)
 	page.add_child(heading)
 	page.add_child(ArcadeUI.wrapped("获取最新游戏、素材和操作体验。", 16))
+	version_label = ArcadeUI.wrapped("当前版本：本地开发版", 16)
+	page.add_child(version_label)
+	available_label = ArcadeUI.wrapped("", 15, ArcadeUI.GREEN)
+	available_label.hide()
+	page.add_child(available_label)
 	status_label = ArcadeUI.wrapped("", 16)
 	status_label.custom_minimum_size.y = 72
 	page.add_child(status_label)
@@ -45,6 +52,10 @@ func refresh() -> void:
 		return
 	var state: Variant = JSON.parse_string(str(JavaScriptBridge.eval("window.YiyiUpdate ? window.YiyiUpdate.state() : '{}'")))
 	if not state is Dictionary: return
+	version_label.text = "当前版本：%s\n北京时间 · 发布时间" % str(state.get("currentVersion", "未知"))
+	var available := str(state.get("availableVersion", ""))
+	available_label.visible = not available.is_empty()
+	available_label.text = "可更新版本：%s" % available
 	var status := str(state.get("status", "idle"))
 	status_label.text = str(state.get("message", "更新功能正在准备，请稍后再试。"))
 	check_button.disabled = status in ["checking", "downloading", "applying", "unsupported"]

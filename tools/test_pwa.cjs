@@ -133,11 +133,24 @@ assert.equal(manifest.orientation, 'portrait');
   registration.waiting = {postMessage: message => messages.push(message)};
   await window.YiyiUpdate.check();
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'ready');
+  const currentVersion = JSON.parse(window.YiyiUpdate.state()).currentVersion;
+  events.message({source: registration.waiting, data: {type: 'YIYI_RELEASE_INFO', releasedAt: '2026-12-01 12:34:56'}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).availableVersion, '2026-12-01 12:34:56');
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).currentVersion, currentVersion);
   events.controllerchange(); assert.equal(reloads, 0);
-  window.YiyiUpdate.apply(); assert.equal(messages[0].type, 'YIYI_APPLY_UPDATE');
+  window.YiyiUpdate.apply(); assert.equal(messages.at(-1).type, 'YIYI_APPLY_UPDATE');
   events.message({data: {type: 'YIYI_UPDATE_BLOCKED'}});
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'ready');
   events.controllerchange(); assert.equal(reloads, 0);
   window.YiyiUpdate.apply(); events.controllerchange(); assert.equal(reloads, 1);
   console.log('PASS: manual check, offline retry, update readiness, explicit reload and other-window protection.');
 })();
+
+{
+  const runtime = fs.readFileSync(root + 'pwa.js', 'utf8');
+  const release = runtime.match(/currentVersion: '([^']+)'/)[1];
+  assert.match(release, /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/);
+  assert.ok(code.includes(`const RELEASED_AT = '${release}'`));
+  assert.ok(!runtime.includes('__RELEASE_TIME__'));
+  console.log('PASS: release timestamp embedded consistently in page and worker.');
+}

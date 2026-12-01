@@ -31,6 +31,15 @@ func run() -> void:
 		var settings: AppSettings = app.screen
 		assert(settings.check_button.get_global_rect().end.x <= dimensions.x)
 		assert(settings.check_button.size.y >= 44)
+		# Preview Web metadata at its longest width without invoking a browser bridge.
+		settings.set_process(false)
+		settings.version_label.text = "当前版本：2026-12-01 23:59:59\n北京时间 · 发布时间"
+		settings.available_label.text = "可更新版本：2026-12-02 00:00:00"
+		settings.available_label.show()
+		settings.status_label.text = "新版已下载完成，点击“更新并重启”即可使用。"
+		settings.check_button.disabled = false
+		settings.update_button.show()
+		await settle()
 		await RenderingServer.frame_post_draw
 		viewport.get_texture().get_image().save_png("/tmp/yiyi-settings-%dx%d.png" % [dimensions.x, dimensions.y])
 		settings.back_requested.emit()
