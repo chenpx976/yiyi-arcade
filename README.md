@@ -23,6 +23,8 @@ Godot 4.7.2 / GDScript 实现的离线小游戏合集。打开 `project.godot`�
 
 ![八款经典游戏原生桌面渲染总览](docs/screenshots/classics/overview.jpg)
 
+俄罗斯方块已开始逐款重做：独立街机界面、马拉松 / 40 行竞速 / 两分钟挑战、暂存与三块预览、长按控制、落地调整、连消与四行奖励，以及硬降和消行动画。其余七款暂保持上一版，详见上方游戏说明。
+
 新增分享路由：`#game=tetris`、`#game=bubble`、`#game=mole`、`#game=breakout`、`#game=sokoban`、`#game=link`、`#game=spot`、`#game=mines`。经典八款目前记录完成成绩，不保存退出后的局中进度；暂停、旋转和窗口尺寸变化保留当前对局。
 
 ## 移动端

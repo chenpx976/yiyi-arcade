@@ -27,6 +27,12 @@ var game_id := "memory"
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+	if game_id == "tetris":
+		var cover := TetrisArcadeCover.new()
+		cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		add_child(cover)
+		resized.connect(queue_redraw)
+		return
 	var picture := TextureRect.new()
 	picture.texture = IMAGES[game_id]
 	picture.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
