@@ -142,6 +142,9 @@ assert.equal(manifest.orientation, 'portrait');
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'error');
   failure = false;
   registration.installing = {};
+  events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 0, totalBytes: 0, phase: 'preparing'}});
+  assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 0);
+  assert.match(JSON.parse(window.YiyiUpdate.state()).message, /校验本地资源/);
   events.message({source: registration.installing, data: {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 50, totalBytes: 100, phase: 'downloading'}});
   assert.equal(JSON.parse(window.YiyiUpdate.state()).progress, 50);
   assert.equal(JSON.parse(window.YiyiUpdate.state()).status, 'downloading');
@@ -182,3 +185,69 @@ assert.equal(manifest.orientation, 'portrait');
   assert.ok(!runtime.includes('__RELEASE_TIME__'));
   console.log('PASS: release timestamp embedded consistently in page and worker.');
 }
+
+// Independent releases: unchanged and legacy entries must cost zero network bytes.
+(async () => {
+  const scope = 'https://example.test/delta/';
+  const prefix = 'yiyi-arcade:/delta/:';
+  const local = new Map();
+  const cacheAPI = {
+    keys: async () => [...local.keys()], delete: async key => local.delete(key),
+    async open(key) {
+      if (!local.has(key)) local.set(key, new Map());
+      const entries = local.get(key);
+      return {match: async url => entries.get(String(url))?.clone(),
+        put: async (url, response) => entries.set(String(url), response.clone())};
+    }
+  };
+  let downloads = [], fail = false;
+  const bodies = {'engine.wasm': 'stable engine', 'game.pck': 'new game', 'icon.png': 'stable icon'};
+  const assets = Object.entries(bodies).map(([path, body]) => ({path, size: Buffer.byteLength(body), integrity: 'sha256-' + crypto.createHash('sha256').update(body).digest('base64')}));
+  const legacy = await cacheAPI.open(prefix + 'legacy');
+  await legacy.put(scope + 'engine.wasm', new Response(bodies['engine.wasm']));
+  await legacy.put(scope + 'icon.png', new Response(bodies['icon.png']));
+  await legacy.put(scope + 'game.pck', new Response('old game'));
+  const unrelated = await cacheAPI.open('other-site');
+  await unrelated.put(scope + 'game.pck', new Response(bodies['game.pck']));
+  function worker(version) {
+    const handlers = {}, events = [];
+    vm.runInNewContext(fs.readFileSync('web/service-worker.js','utf8').replace('__VERSION__',version).replace('__RELEASE_TIME__','2026-12-01 12:00:00').replace('__ASSETS__',JSON.stringify(assets)), {
+      URL, Request, Response, Headers, Uint8Array, btoa, crypto: crypto.webcrypto, caches: cacheAPI,
+      fetch: async request => {const path = new URL(request.url).pathname.split('/').at(-1); downloads.push(path); if(fail) throw Error('offline'); return new Response(bodies[path]);},
+      self: {location: {href: scope+'index.service.worker.js'},addEventListener: (name,fn)=>handlers[name]=fn,
+        clients: {matchAll: async()=>[{url:scope,postMessage: message=>events.push(message)}],claim:async()=>{}},skipWaiting:async()=>{}}
+    });
+    const run = async name => {let work;handlers[name]({waitUntil(p){work=p;}});await work;};
+    return {run,events,handlers};
+  }
+  const first = worker('v2'); await first.run('install');
+  assert.deepEqual(downloads,['game.pck'],'only changed file downloads; unrelated caches excluded');
+  assert.equal(first.events.at(-1).totalBytes,Buffer.byteLength(bodies['game.pck']));
+  assert.equal(first.events.at(-1).reusedBytes,Buffer.byteLength(bodies['engine.wasm']+bodies['icon.png']));
+  assert.equal(await (await legacy.match(scope+'game.pck')).text(),'old game','active cache never mutated');
+  downloads=[]; fail=true;
+  const second=worker('v3'); await second.run('install');
+  assert.deepEqual(downloads,[],'unchanged release can install fully offline');
+  assert.equal(second.events.at(-1).totalBytes,0);
+  await second.run('activate');
+  assert.ok(local.has('other-site')); assert.ok(!local.has(prefix+'legacy'));
+  // Worker restart must retain the actual update size, not the full app size.
+  const restarted=worker('v3'); let work,info;
+  restarted.handlers.message({data:{type:'YIYI_RELEASE_INFO'},source:{postMessage:value=>info=value},waitUntil(p){work=p;}});
+  await work; assert.equal(info.totalBytes,0); assert.ok(info.reusedBytes>0);
+  const active = await cacheAPI.open(prefix+'v3');
+  await active.put(scope+'icon.png',new Response('broken icon'));
+  downloads=[]; fail=false;
+  const repair=worker('v4'); await repair.run('install');
+  assert.deepEqual(downloads,['icon.png'],'corrupt cached bytes re-download');
+  await repair.run('activate');
+  local.get(prefix+'v4').delete(scope+'engine.wasm');
+  downloads=[]; fail=true;
+  await assert.rejects(worker('v5').run('install'),/offline/);
+  assert.ok(local.has(prefix+'v4'),'failed update preserves active cache');
+  assert.equal(await (await (await cacheAPI.open(prefix+'v4')).match(scope+'game.pck')).text(),bodies['game.pck']);
+  downloads=[]; fail=false;
+  await worker('v5').run('install');
+  assert.deepEqual(downloads,['engine.wasm'],'retry reuses verified files in partial candidate');
+  console.log('PASS: incremental downloads, legacy cache migration, zero-byte update, persisted totals, corrupt cache repair, failed update and retry.');
+})();

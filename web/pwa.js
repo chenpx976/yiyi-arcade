@@ -44,15 +44,16 @@
     if (event.data?.type === 'YIYI_UPDATE_PROGRESS' && event.source &&
         event.source === registration?.installing && !['ready', 'applying'].includes(state.status)) {
       const {bytesLoaded, totalBytes, phase} = event.data;
-      if (!Number.isFinite(bytesLoaded) || !Number.isFinite(totalBytes) || totalBytes <= 0) return;
-      Object.assign(state, {bytesLoaded, totalBytes, progress: Math.min(99, Math.floor(bytesLoaded / totalBytes * 100))});
+      if (!Number.isFinite(bytesLoaded) || !Number.isFinite(totalBytes) || totalBytes < 0) return;
+      Object.assign(state, {bytesLoaded, totalBytes, progress: totalBytes > 0 ? Math.min(99, Math.floor(bytesLoaded / totalBytes * 100)) : 0});
       set(phase === 'error' ? 'error' : 'downloading', phase === 'error'
         ? '下载未完成，当前版本仍可使用，请重试。'
+        : phase === 'preparing' ? '正在校验本地资源，只下载有改动的文件…'
         : phase === 'verifying' || phase === 'complete' ? '正在校验并保存资源…' : '正在下载更新，可以继续游玩。');
     }
     if (event.data?.type === 'YIYI_RELEASE_INFO' && event.source === registration?.waiting) {
       state.availableVersion = event.data.releasedAt;
-      if (Number.isFinite(event.data.totalBytes) && event.data.totalBytes > 0) {
+      if (Number.isFinite(event.data.totalBytes) && event.data.totalBytes >= 0) {
         state.totalBytes = event.data.totalBytes; state.bytesLoaded = event.data.totalBytes;
       }
     }

@@ -51,6 +51,7 @@ jobs:
         run: bash tools/build_web.sh
       - name: Verify Web loading flow
         run: |
+          python3 tools/test_web_packs.py
           node tools/test_web_loading.cjs
           node tools/test_pwa.cjs
           node tools/test_share.cjs

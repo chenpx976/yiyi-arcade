@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""Deterministically partition an exported Godot 4.7 PCK, preserving imported bytes.
+Format: Godot core/io/file_access_pack.cpp (V4, unencrypted normal bundles).
+"""
+import hashlib
+import json
+from pathlib import Path
+import re
+import struct
+
+GAMES = ['memory', 'watermelon', 'uno', 'gomoku', 'ludo', '2048', 'reversi', 'tap_match', 'snake', 'jigsaw', 'dice', 'tetris', 'bubble', 'mole', 'breakout', 'sokoban', 'link', 'spot', 'mines']
+
+def read_pack(data):
+    magic, version, major, minor, patch, flags, base, directory = struct.unpack_from('<6I2Q', data)
+    assert (magic, version, major, minor, flags) == (0x43504447, 4, 4, 7, 2), 'Unsupported PCK format; review exporter before upgrading'
+    count, = struct.unpack_from('<I', data, directory)
+    pos = directory + 4
+    entries = {}
+    for _ in range(count):
+        length, = struct.unpack_from('<I', data, pos); pos += 4
+        path = data[pos:pos+length].rstrip(b'\0').decode(); pos += length
+        offset, size, md5, entry_flags = struct.unpack_from('<QQ16sI', data, pos); pos += 36
+        assert entry_flags == 0 and path not in entries
+        content = data[base+offset:base+offset+size]
+        assert len(content) == size and hashlib.md5(content).digest() == md5, path
+        entries[path] = content
+    return entries
+
+def write_pack(entries):
+    data = bytearray(112)
+    directory = bytearray(struct.pack('<I', len(entries)))
+    for path, content in sorted(entries.items()):
+        data.extend(b'\0' * (-len(data) % 16))
+        offset = len(data) - 112
+        data.extend(content)
+        name = path.encode(); name += b'\0' * (-len(name) % 4)
+        directory.extend(struct.pack('<I', len(name)) + name)
+        directory.extend(struct.pack('<QQ16sI', offset, len(content), hashlib.md5(content).digest(), 0))
+    data.extend(b'\0' * (-len(data) % 16))
+    struct.pack_into('<6I2Q', data, 0, 0x43504447, 4, 4, 7, 2, 2, 112, len(data))
+    data.extend(directory)
+    return bytes(data)
+
+def owner(path):
+    # Shared character atlases serve both Memory and Tap Match. Shared chess UI
+    # serves Gomoku/Reversi. These belong to common, never duplicated per game.
+    stem = Path(path).name.split('.')[0]
+    if path.startswith('assets/'):
+        for game in GAMES:
+            if path.startswith(('assets/'+game+'/', 'assets/redesign/'+game+'/')) and game != 'memory':
+                return game
+        if path.startswith('assets/shaders/dice_'): return 'dice'
+        # Home covers are small shared navigation assets; available at startup.
+        return 'common'
+    if path.startswith('scripts/'):
+        aliases = {'fruit_': 'watermelon', 'merge2048_': '2048', 'shake_detector': 'dice'}
+        for prefix, game in aliases.items():
+            if stem.startswith(prefix): return game
+        for game in GAMES:
+            if stem.startswith((game+'_', 'classic_'+game+'_')): return game
+    return 'common'
+
+def partition(entries):
+    origins = {}
+    for path, content in entries.items():
+        if path.endswith(('.import', '.remap')):
+            original = path.rsplit('.', 1)[0]
+            for target in re.findall(r'res://([^"\n]+)', content.decode()):
+                if target in entries:
+                    assert target not in origins or origins[target] == original
+                    origins[target] = original
+    groups = {name: {} for name in ['common'] + GAMES}
+    for path, content in entries.items():
+        assert not path.startswith(('.godot/imported/', '.godot/exported/')) or path in origins, 'Missing import/remap: ' + path
+        original = origins.get(path, path)
+        groups[owner(original)][path] = content
+    assert all(groups.values()), 'Every game must have its own nonempty pack'
+    assert sum(map(len, groups.values())) == len(entries)
+    return groups
+
+def main():
+    catalog = Path('scripts/core/main.gd').read_text().split('var store', 1)[0]
+    assert re.findall(r'^\s*"([^"]+)":', catalog, re.MULTILINE) == GAMES, 'Update pack catalog when adding a game'
+    root = Path('builds/web')
+    entries = read_pack((root/'index.pck').read_bytes())
+    groups = partition(entries)
+    packs = []
+    for name, group in groups.items():
+        path = 'index.pck' if name == 'common' else f'game-{name}.pck'
+        content = write_pack(group)
+        assert read_pack(content) == group
+        (root/path).write_bytes(content)
+        packs.append({'id': name, 'path': path, 'size': len(content), 'sha256': hashlib.sha256(content).hexdigest()})
+    manifest = {'schema': 1, 'engine': '4.7.2', 'packs': packs}
+    (root/'packs.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':'))+'\n')
+    html = (root/'index.html').read_text()
+    html = html.replace('__YIYI_PACKS__', json.dumps(packs[1:], separators=(',', ':')))
+    html = re.sub(r'("index.pck"\s*:\s*)\d+', lambda m: m[1]+str(packs[0]['size']), html)
+    (root/'index.html').write_text(html)
+    print('Split packs: ' + ', '.join(f"{p['id']}={p['size']}" for p in packs))
+
+if __name__ == '__main__': main()

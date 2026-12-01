@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
 const debugURL = process.argv[2] || 'http://127.0.0.1:9237';
 const gameURL = process.argv[3] || 'http://127.0.0.1:8769/web/';
 // Connect only to a disposable Chromium profile; never to a personal browser.
@@ -18,35 +19,65 @@ await send('Runtime.enable'); await send('Page.enable');
 await send('Emulation.setTouchEmulationEnabled',{enabled:true});
 await send('Emulation.setDeviceMetricsOverride',{width:440,height:780,deviceScaleFactor:1,mobile:true});
 await send('Page.navigate',{url:gameURL}); await ready();
-await evaluate('navigator.serviceWorker.ready.then(()=>true)');
+await evaluate(`(async()=>{const reg=await navigator.serviceWorker.ready;await reg.update();
+ while(reg.installing)await new Promise(resolve=>setTimeout(resolve,50));return true;})()`);
 await delay(500);
 await touch(394,54);
 const path='builds/web/index.service.worker.js';
+const assetPath='builds/web/game-bubble.pck';
+const manifestPath='builds/web/packs.json';
+const htmlPath='builds/web/index.html';
 const original=await fs.readFile(path,'utf8');
-try {
- await fs.writeFile(path,original.replace(/const VERSION = '([^']+)'/,`const VERSION = '$1-progress-test-${Date.now()}'`));
- await evaluate('window.__updateProbe = true; window.YiyiUpdate.check()');
+const originalAsset=await fs.readFile(assetPath);
+const originalManifest=await fs.readFile(manifestPath,'utf8');
+const originalHtml=await fs.readFile(htmlPath,'utf8');
+// A harmless trailing marker changes the valid PCK's content hash without gameplay edits.
+const changed=Buffer.concat([originalAsset,Buffer.from(`incremental probe ${Date.now()}`)]);
+const plan=JSON.parse(originalManifest);
+const bubble=plan.packs.find(p=>p.id==='bubble');
+bubble.size=changed.length;bubble.sha256=crypto.createHash('sha256').update(changed).digest('hex');
+const changedManifest=JSON.stringify(plan)+'\n';
+const changedHtml=originalHtml.replace(/const packs = .*;/,'const packs = '+JSON.stringify(plan.packs.slice(1))+';');
+const changedFiles={'game-bubble.pck':changed,'packs.json':Buffer.from(changedManifest),'index.html':Buffer.from(changedHtml)};
+const assets=JSON.parse(original.match(/const ASSETS = (.*);/)[1]);
+for(const [name,bytes] of Object.entries(changedFiles)){
+ const asset=assets.find(a=>a.path===name);asset.size=bytes.length;asset.integrity='sha256-'+crypto.createHash('sha256').update(bytes).digest('base64');
+}
+const modified=original.replace(/const ASSETS = .*;/,'const ASSETS = '+JSON.stringify(assets)+';');
+async function update(suffix,expectedBytes) {
+ await fs.writeFile(path,modified.replace(/const VERSION = '([^']+)'/,`const VERSION = '$1-${suffix}-${Date.now()}'`));
+ await evaluate(`window.__updateProbe = true; window.__transfer = [];
+  if(!window.__captureTransfer){window.__captureTransfer=true;navigator.serviceWorker.addEventListener('message',event=>{
+    if(event.data?.type==='YIYI_UPDATE_PROGRESS')window.__transfer.push(event.data);
+  });} window.YiyiUpdate.check()`);
  const samples=[];
  for(let i=0;i<300;i++) {
   const state=JSON.parse(await evaluate('window.YiyiUpdate.state()')); samples.push(state);
-  if(state.status==='ready') break;
-  if(state.progress>0 && state.progress<100) {
-   const shot=await send('Page.captureScreenshot',{format:'png'});
-   await fs.writeFile('/tmp/yiyi-progress-web.png',Buffer.from(shot.data,'base64'));
-  }
+  if(state.status==='ready' && await evaluate("window.__transfer.some(p=>p.phase==='complete')")) break;
   await delay(50);
  }
  assert.equal(samples.at(-1).status,'ready');
  assert.equal(samples.at(-1).progress,100);
- assert.equal(samples.at(-1).bytesLoaded,samples.at(-1).totalBytes);
  assert.equal(await evaluate('window.__updateProbe'),true,'update must not reload the running page');
- assert.ok(samples.some(s=>s.progress>0&&s.progress<100),'observed real intermediate progress');
- assert.ok(samples.at(-1).totalBytes>100000000);
+ const transfer=await evaluate('window.__transfer');
+ const complete=transfer.findLast(p=>p.phase==='complete');
+ assert.ok(complete,'all files verified and saved');
+ assert.equal(complete.totalBytes,expectedBytes);
+ assert.equal(complete.bytesLoaded,expectedBytes);
+ assert.ok(complete.reusedBytes>100000000,'large engine and game packages reused locally');
+ assert.ok(transfer.some(p=>p.phase==='preparing'),'local cache verification is reported');
+ console.log('REAL INCREMENTAL UPDATE',suffix,JSON.stringify(complete));
+ await fs.writeFile(`/tmp/yiyi-incremental-${suffix}.json`,JSON.stringify({samples,transfer},null,2));
+}
+try {
+ await fs.writeFile(assetPath,changed);
+ await fs.writeFile(manifestPath,changedManifest);
+ await fs.writeFile(htmlPath,changedHtml);
+ await update('one-game',Object.values(changedFiles).reduce((sum,b)=>sum+b.length,0));
+ await update('unchanged',0);
  await delay(600);
- const readyShot=await send('Page.captureScreenshot',{format:'png'});
- await fs.writeFile('/tmp/yiyi-progress-web-ready.png',Buffer.from(readyShot.data,'base64'));
- console.log('REAL WORKER UPDATE:',samples.map(s=>s.progress).filter((v,i,a)=>i===0||a[i-1]!==v));
- await fs.writeFile('/tmp/yiyi-progress-browser.json',JSON.stringify(samples,null,2));
+ const shot=await send('Page.captureScreenshot',{format:'png'});
+ await fs.writeFile('/tmp/yiyi-incremental-ready.png',Buffer.from(shot.data,'base64'));
  assert.deepEqual(errors,[]);
- console.log('PASS actual browser streaming update / verified readiness / no automatic reload');
-} finally { await fs.writeFile(path,original); ws.close(); }
+ console.log('PASS actual browser: changed-file download / zero-byte update / verified readiness / no automatic reload');
+} finally { await fs.writeFile(path,original); await fs.writeFile(assetPath,originalAsset); await fs.writeFile(manifestPath,originalManifest); await fs.writeFile(htmlPath,originalHtml); ws.close(); }

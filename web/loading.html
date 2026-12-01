@@ -63,6 +63,7 @@ $GODOT_HEAD_INCLUDE
  'use strict';
  const config = $GODOT_CONFIG;
  const threads = $GODOT_THREADS_ENABLED;
+ const packs = __YIYI_PACKS__;
  const overlay = document.getElementById('loading');
  const progress = document.getElementById('progress');
  const message = document.getElementById('message');
@@ -93,8 +94,7 @@ $GODOT_HEAD_INCLUDE
     return;
    }
    // pwa.js owns registration and handles offline update failures.
-   const engine = new Engine({...config, serviceWorker: ''});
-   engine.startGame({onProgress(current, total) {
+   const onProgress = (current, total) => {
     if (failed) return;
     if (total > 0 && current >= 0) {
      const value = Math.min(current, total);
@@ -108,7 +108,17 @@ $GODOT_HEAD_INCLUDE
      amount.textContent = '准备中';
      message.textContent = '正在准备游戏';
     }
-   }}).then(() => {
+   };
+   const fileSizes = {...config.fileSizes};
+   for (const pack of packs) fileSizes[pack.path] = pack.size;
+   const engine = new Engine({...config, fileSizes, serviceWorker: '', onProgress});
+   Promise.all([
+    engine.preloadFile('packs.json', '/packs.json'),
+    ...packs.map(pack => engine.preloadFile(pack.path, '/' + pack.path))
+   ]).then(() => engine.startGame({onProgress})).then(() => {
+    if (globalThis.YiyiPackError || !globalThis.YiyiPacksMounted) {
+     throw new Error(globalThis.YiyiPackError || '游戏资源包尚未挂载完成');
+    }
     if (!failed) {
      overlay.remove();
      document.getElementById('canvas').focus();

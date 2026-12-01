@@ -7,8 +7,9 @@ const PREFIX = `yiyi-arcade:${BASE.pathname}:`;
 const CACHE = PREFIX + VERSION;
 const urls = new Set(ASSETS.map(asset => new URL(asset.path, BASE).href));
 
+const PROGRESS_URL = new URL('__update_progress__', BASE).href;
 const progress = {type: 'YIYI_UPDATE_PROGRESS', bytesLoaded: 0,
-  totalBytes: ASSETS.reduce((sum, asset) => sum + asset.size, 0), phase: 'downloading'};
+  totalBytes: 0, reusedBytes: 0, phase: 'preparing'};
 let lastReport = 0;
 async function report(force = false) {
   if (!force && Date.now() - lastReport < 150) return;
@@ -19,13 +20,45 @@ async function report(force = false) {
     if (url.origin === BASE.origin && url.pathname.startsWith(BASE.pathname)) client.postMessage({...progress});
   }
 }
+async function integrityOf(bytes) {
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  return 'sha256-' + btoa(String.fromCharCode(...digest));
+}
+async function reusable(asset, sources) {
+  const url = new URL(asset.path, BASE).href;
+  for (const source of sources) {
+    const response = await source.match(url);
+    if (!response?.ok) continue;
+    // Hash the actual cached body, including caches made by older app versions.
+    // A stale or damaged entry must never be promoted into a new release.
+    const bytes = await response.clone().arrayBuffer();
+    if (bytes.byteLength === asset.size && await integrityOf(bytes) === asset.integrity) return response;
+  }
+  return null;
+}
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     try {
-      progress.bytesLoaded = 0; progress.phase = 'downloading';
+      Object.assign(progress, {bytesLoaded: 0, totalBytes: 0, reusedBytes: 0, phase: 'preparing'});
       const cache = await caches.open(CACHE);
       await report(true);
+      const keys = (await caches.keys()).filter(key => key.startsWith(PREFIX));
+      const sources = await Promise.all([CACHE, ...keys.filter(key => key !== CACHE).reverse()].map(key => caches.open(key)));
+      const downloads = [];
       for (const asset of ASSETS) {
+        const cached = await reusable(asset, sources);
+        if (cached) {
+          await cache.put(new URL(asset.path, BASE).href, cached);
+          progress.reusedBytes += asset.size;
+        } else {
+          downloads.push(asset);
+        }
+        await report();
+      }
+      progress.totalBytes = downloads.reduce((sum, asset) => sum + asset.size, 0);
+      progress.phase = 'downloading';
+      await report(true);
+      for (const asset of downloads) {
         const url = new URL(asset.path, BASE);
         // Read decoded bytes for accurate progress even when HTTP uses compression.
         // Verify before caching; installation cannot succeed with mixed release files.
@@ -46,14 +79,14 @@ self.addEventListener('install', event => {
         progress.phase = 'verifying';
         await report(true);
         if (length !== asset.size) throw new Error('Release size mismatch');
-        const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
-        const integrity = 'sha256-' + btoa(String.fromCharCode(...digest));
+        const integrity = await integrityOf(bytes);
         if (integrity !== asset.integrity) throw new Error('Release integrity mismatch');
         const headers = new Headers(response.headers);
         headers.delete('content-encoding'); headers.set('content-length', String(length));
         await cache.put(url.href, new Response(bytes, {status: response.status, statusText: response.statusText, headers}));
       }
       progress.phase = 'complete';
+      await cache.put(PROGRESS_URL, new Response(JSON.stringify(progress)));
       await report(true);
     } catch (error) {
       progress.phase = 'error';
@@ -67,7 +100,12 @@ self.addEventListener('message', event => {
     event.source?.postMessage({...progress}); return;
   }
   if (event.data?.type === 'YIYI_RELEASE_INFO') {
-    event.source?.postMessage({type: 'YIYI_RELEASE_INFO', releasedAt: RELEASED_AT, totalBytes: progress.totalBytes});
+    event.waitUntil((async () => {
+      const saved = await (await caches.open(CACHE)).match(PROGRESS_URL);
+      const completed = saved ? await saved.json() : progress;
+      event.source?.postMessage({type: 'YIYI_RELEASE_INFO', releasedAt: RELEASED_AT,
+        totalBytes: completed.totalBytes, reusedBytes: completed.reusedBytes});
+    })());
     return;
   }
   if (event.data?.type !== 'YIYI_APPLY_UPDATE' || !event.source) return;
