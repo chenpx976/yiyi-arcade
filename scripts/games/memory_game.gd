@@ -105,7 +105,8 @@ func restart() -> void:
 			score = resume_data.score
 			combo = resume_data.combo
 			best_combo = resume_data.best_combo
-			preview_done = resume_data.get("preview_done", false)
+			# A resumed layout is never revealed again, including interrupted intros.
+			preview_done = true
 			started = elapsed > 0 or moves > 0
 			resume_data = {}
 		# Persist the new layout before dealing/preview, including immediate exits.
@@ -115,8 +116,9 @@ func restart() -> void:
 		cards[i].deal(i * 0.025)
 	intro_tween = create_tween()
 	intro_tween.tween_interval(maxf(0.78, (cards.size() - 1) * 0.025 + 0.4))
+	var round_id := generation
 	intro_tween.tween_callback(func():
-		_begin_round(generation)
+		_begin_round(round_id)
 	)
 
 func _paper(color: Color = Color("fff3d7"), radius: int = 18) -> PanelContainer:
@@ -551,29 +553,41 @@ func start_level(id: int) -> void:
 	resume_data = {}
 	restart()
 
+func opening_preview_seconds() -> float:
+	if campaign_enabled and spec.preview > 0:
+		return float(spec.preview)
+	return 1.8 if pair_count > 10 else 1.2
+
 func _begin_round(round_id: int) -> void:
+	if not _current(round_id): return
 	moves_label.text = "尝试 %02d" % moves
 	score_label.text = "积分  %d" % score
 	progress_label.text = "伙伴 %d / %d" % [matched.size() / 2, pair_count]
 	progress.value = matched.size() / 2.0
 	combo_label.text = "%d 连击！" % combo if combo > 0 else "等待连击"
-	if campaign_enabled and spec.preview > 0 and not preview_done:
-		message.text = "观察伙伴的位置 · %.1f 秒" % spec.preview
+	if not preview_done:
+		message.text = "记住伙伴的位置"
+		_play_sound("flip")
 		for card in cards: card.turn_over(true)
-		var remaining: float = spec.preview
+		# Start the observation interval only once the faces are fully visible.
+		await get_tree().create_timer(0.30, false).timeout
+		if not _current(round_id): return
+		var remaining := opening_preview_seconds()
 		while remaining > 0:
-			message.text = "观察伙伴的位置 · %.1f 秒" % remaining
+			message.text = "记住伙伴的位置 · %.1f 秒" % remaining
 			var tick := minf(0.1, remaining)
 			await get_tree().create_timer(tick, false).timeout
 			if not _current(round_id): return
 			remaining -= tick
+		message.text = "准备好，伙伴要藏起来啦"
+		_play_sound("flip", 0.92)
 		for i in range(cards.size()):
 			if i not in matched: cards[i].turn_over(false)
 		await get_tree().create_timer(0.35, false).timeout
 		if not _current(round_id): return
 	preview_done = true
 	_unlock()
-	if not campaign_enabled: message.text = "轻点卡片，帮森林伙伴找到另一半。"
+	message.text = "开始配对！ · " + _objective() if campaign_enabled else "开始配对！帮伙伴找到另一半。"
 
 func _sealed(index: int) -> bool:
 	return campaign_enabled and index >= 0 and index < deck.size() and spec.seal_after > matched.size() / 2 and deck[index] == MemoryLevels.order_for(spec).back()
@@ -618,32 +632,9 @@ func _campaign_result(won: bool) -> void:
 	if won: journey.record(level_id, stars, moves, elapsed, score)
 	else: journey.clear_round()
 	_play_sound("win" if won else "miss")
-	if won:
-		effects.process_mode = Node.PROCESS_MODE_ALWAYS
-		effects.burst(size * Vector2(0.25, 0.4), 55, true)
-		effects.burst(size * Vector2(0.75, 0.4), 55, true)
-	var title := "★".repeat(stars) + "☆".repeat(3 - stars)
-	var detail := "第 %03d 关 · %s\n%d 次尝试 · %d 秒 · 最高 %d 连击\n" % [level_id, "通关成功" if won else "再试一次", moves, ceili(elapsed), best_combo]
-	detail += MemoryLevels.star_target(spec, 3)
-	if won and level_id % 10 == 0:
-		detail += "\n" + ("恭喜完成全部 100 关！" if level_id == 100 else "下一章节已解锁！")
-	if journey.last_error != OK: detail += "\n保存失败，请检查存储空间。"
-	var menu := GameMenu.result(self, title, detail, restart, back_requested.emit)
+	var menu := preload("res://scripts/ui/memory_result.gd").new()
 	modal = menu
-	menu.modulate.a = 0
-	menu.create_tween().tween_property(menu, "modulate:a", 1.0, 0.3)
-	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	if won and level_id < 100:
-		var next := ArcadeUI.button("下一关  →", func():
-			menu.close()
-			start_level(level_id + 1)
-		, true)
-		col.add_child(next)
-		col.move_child(next, 3)
-	col.add_child(ArcadeUI.button("章节地图 · %d / 300 ★" % journey.total_stars(), func():
-		menu.close()
-		choose_mode()
-	))
+	menu.present(self, won, stars)
 
 func restore_campaign_result() -> void:
 	if round_over and (not is_instance_valid(modal) or modal.is_queued_for_deletion()):

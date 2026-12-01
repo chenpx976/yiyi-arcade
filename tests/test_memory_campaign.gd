@@ -45,7 +45,7 @@ func test_unlock_all_chapters_and_keep_highest_stars_after_reload() -> void:
 	assert_int(restored.total_stars()).is_equal(300)
 	for chapter in range(10): assert_bool(restored.chapter_unlocked(chapter)).is_true()
 
-func _game(id: int = 1) -> MemoryGame:
+func _game(id: int = 1, wait_for_preview: bool = true) -> MemoryGame:
 	var store := MemoryCampaignStore.new()
 	for previous in range(1, id): store.record(previous, 1, 8, 10, 100)
 	var game := MemoryGame.new()
@@ -54,6 +54,10 @@ func _game(id: int = 1) -> MemoryGame:
 	game.size = Vector2(390, 844)
 	add_child(game)
 	await get_tree().create_timer(maxf(0.85, (game.deck.size() - 1) * 0.025 + 0.48)).timeout
+	if wait_for_preview:
+		for _tick in range(120):
+			if not game.locked: break
+			await get_tree().create_timer(0.1).timeout
 	return game
 
 func _pair(game: MemoryGame, kind: int) -> void:
@@ -121,7 +125,7 @@ func test_failed_attempt_does_not_unlock_and_preview_restart_is_safe() -> void:
 	assert_int(game.journey.unlocked_level()).is_equal(31)
 	game.free()
 	_cleanup()
-	game = await _game(4)
+	game = await _game(4, false)
 	assert_bool(game.locked).is_true()
 	game.start_level(1)
 	await get_tree().create_timer(4.0).timeout
@@ -299,3 +303,15 @@ func test_ordered_round_resumes_the_same_monsters_and_target() -> void:
 	await _pair(resumed, order[1])
 	assert_int(resumed.matched.size()).is_equal(4)
 	resumed.free()
+
+func test_resume_interrupted_preview_does_not_reveal_layout_again() -> void:
+	var game := await _game(4, false)
+	var original := game.deck.duplicate()
+	game.free()
+	game = await _game()
+	assert_int(game.level_id).is_equal(4)
+	assert_array(game.deck).is_equal(original)
+	assert_bool(game.preview_done).is_true()
+	assert_bool(game.locked).is_false()
+	for card in game.cards: assert_bool(card.face_up).is_false()
+	game.free()
