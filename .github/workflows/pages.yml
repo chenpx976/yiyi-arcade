@@ -54,6 +54,7 @@ jobs:
           python3 tools/test_web_packs.py
           node tools/test_web_loading.cjs
           node tools/test_pwa.cjs
+          node tools/test_pwa_concurrency.cjs
           node tools/test_share.cjs
       - name: Save downloadable Web build
         uses: actions/upload-artifact@v4

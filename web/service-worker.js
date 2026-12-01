@@ -58,16 +58,17 @@ self.addEventListener('install', event => {
       progress.totalBytes = downloads.reduce((sum, asset) => sum + asset.size, 0);
       progress.phase = 'downloading';
       await report(true);
-      for (const asset of downloads) {
+      const controller = new AbortController();
+      let next = 0, transfersRemaining = downloads.length, failure = null;
+      async function download(asset) {
         const url = new URL(asset.path, BASE);
         // Read decoded bytes for accurate progress even when HTTP uses compression.
         // Verify before caching; installation cannot succeed with mixed release files.
-        const response = await fetch(new Request(url, {cache: 'reload'}));
+        const response = await fetch(new Request(url, {cache: 'reload', signal: controller.signal}));
         if (!response.ok) throw new Error('Download failed');
         const reader = response.body.getReader();
         const bytes = new Uint8Array(asset.size);
         let length = 0;
-        progress.phase = 'downloading';
         while (true) {
           const {done, value} = await reader.read();
           if (done) break;
@@ -76,15 +77,33 @@ self.addEventListener('install', event => {
           progress.bytesLoaded += value.byteLength;
           await report();
         }
-        progress.phase = 'verifying';
+        transfersRemaining--;
+        if (transfersRemaining === 0) progress.phase = 'verifying';
         await report(true);
         if (length !== asset.size) throw new Error('Release size mismatch');
+        if (controller.signal.aborted) throw new Error('Download cancelled');
         const integrity = await integrityOf(bytes);
+        if (controller.signal.aborted) throw new Error('Download cancelled');
         if (integrity !== asset.integrity) throw new Error('Release integrity mismatch');
         const headers = new Headers(response.headers);
         headers.delete('content-encoding'); headers.set('content-length', String(length));
         await cache.put(url.href, new Response(bytes, {status: response.status, statusText: response.statusText, headers}));
       }
+      // Each slot includes streaming, verification and cache writes, bounding both
+      // network concurrency and the number of complete package buffers in memory.
+      async function slot() {
+        while (!failure && next < downloads.length) {
+          const asset = downloads[next++];
+          try { await download(asset); }
+          catch (error) {
+            if (!failure) { failure = error; controller.abort(); }
+          }
+        }
+      }
+      await Promise.all(Array.from({length: Math.min(3, downloads.length)}, slot));
+      // All slots must settle before reporting failure or completion. A late hash
+      // or cache write must never turn a failed installation into a ready release.
+      if (failure) throw failure;
       progress.phase = 'complete';
       await cache.put(PROGRESS_URL, new Response(JSON.stringify(progress)));
       await report(true);

@@ -61,7 +61,7 @@ func test_memory_modes_and_timeout_cancel_pending_resolution() -> void:
 	game.time_limit = 1.0
 	add_child(game)
 	assert_int(game.deck.size()).is_equal(12)
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(game)
 	game.flip(0)
 	var other := game.deck.rfind(game.deck[0])
 	game.flip(other)
@@ -75,7 +75,7 @@ func test_pause_stops_memory_clock_and_resumes() -> void:
 	var game := auto_free(MemoryGame.new()) as MemoryGame
 	game.muted = true
 	add_child(game)
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(game)
 	game.flip(0)
 	game.pause_game()
 	var before_time := game.elapsed
@@ -100,3 +100,11 @@ func test_fruit_landing_and_finished_merge_guard() -> void:
 	board._finish_merge(first, second, board.generation)
 	assert_int(board.fruits.size()).is_equal(2)
 	assert_int(board.score).is_equal(0)
+
+func _wait_memory_ready(game: MemoryGame) -> void:
+	for _tick in range(80):
+		if not game.locked:
+			break
+		await get_tree().create_timer(0.1).timeout
+	assert_bool(game.locked).is_false()
+	assert_bool(game.preview_done).is_true()

@@ -38,7 +38,7 @@ const caches = {
   }
 };
 const handlers = {};
-vm.runInNewContext(code, {URL, Request, Response, Headers, Uint8Array, crypto: crypto.webcrypto, btoa, caches, fetch: network, self: {
+vm.runInNewContext(code, {URL, Request, Response, Headers, Uint8Array, AbortController, crypto: crypto.webcrypto, btoa, caches, fetch: network, self: {
   location: {href: base + 'index.service.worker.js'},
   clients: {claim: async () => {claimed = true;}, matchAll: async () => windows},
   skipWaiting: async () => {skipped = true;},
@@ -212,7 +212,7 @@ assert.equal(manifest.orientation, 'portrait');
   function worker(version) {
     const handlers = {}, events = [];
     vm.runInNewContext(fs.readFileSync('web/service-worker.js','utf8').replace('__VERSION__',version).replace('__RELEASE_TIME__','2026-12-01 12:00:00').replace('__ASSETS__',JSON.stringify(assets)), {
-      URL, Request, Response, Headers, Uint8Array, btoa, crypto: crypto.webcrypto, caches: cacheAPI,
+      URL, Request, Response, Headers, Uint8Array, AbortController, btoa, crypto: crypto.webcrypto, caches: cacheAPI,
       fetch: async request => {const path = new URL(request.url).pathname.split('/').at(-1); downloads.push(path); if(fail) throw Error('offline'); return new Response(bodies[path]);},
       self: {location: {href: scope+'index.service.worker.js'},addEventListener: (name,fn)=>handlers[name]=fn,
         clients: {matchAll: async()=>[{url:scope,postMessage: message=>events.push(message)}],claim:async()=>{}},skipWaiting:async()=>{}}

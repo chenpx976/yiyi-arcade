@@ -46,7 +46,7 @@ func test_resize_keeps_current_memory_round_and_fruit_physics_world() -> void:
 	app.open_game("memory")
 	await _settle()
 	var memory: MemoryGame = app.screen
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(memory)
 	memory.flip(0)
 	var previous_deck := memory.deck.duplicate()
 	app.get_viewport().size = Vector2i(1200, 820)
@@ -212,8 +212,8 @@ func test_safe_area_updates_when_rotating_and_clears_stale_insets() -> void:
 func test_ipad_rotation_and_split_view_keep_all_game_state() -> void:
 	var app := await _make_app(Vector2i(834, 1194))
 	app.open_game("memory")
-	await get_tree().create_timer(0.82).timeout
 	var memory: MemoryGame = app.screen
+	await _wait_memory_ready(memory)
 	memory.flip(0)
 	var deck := memory.deck.duplicate()
 	for dimensions in [Vector2i(1194, 834), Vector2i(507, 834), Vector2i(834, 1194)]:
@@ -271,3 +271,11 @@ func test_primary_play_areas_take_priority_over_controls() -> void:
 		var play_height: float = uno.table_content.get_parent().size.y + uno.hand_row.size.y
 		assert_float(play_height).is_greater(float(dimensions.y) * 0.65)
 		assert_float(uno.draw_button.get_global_rect().end.y).is_less_equal(float(dimensions.y))
+
+func _wait_memory_ready(game: MemoryGame) -> void:
+	for _tick in range(80):
+		if not game.locked:
+			break
+		await get_tree().create_timer(0.1).timeout
+	assert_bool(game.locked).is_false()
+	assert_bool(game.preview_done).is_true()

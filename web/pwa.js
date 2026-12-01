@@ -75,7 +75,7 @@
         if (worker !== observedWorker) return;
         if (worker.state === 'installing') set('downloading', '正在下载离线资源，请保持联网…');
         if (worker.state === 'installed' && navigator.serviceWorker.controller) ready();
-        if (worker.state === 'activated') { set('current', '当前已是最新版本。'); inform('已可离线游玩 · 可以添加到主屏幕'); }
+        if (worker.state === 'activated') { state.progress = 100; state.bytesLoaded = state.totalBytes; set('current', '当前已是最新版本。'); inform('已可离线游玩 · 可以添加到主屏幕'); }
         if (worker.state === 'redundant') set('error', '下载未完成，当前版本仍可使用，请重试。');
       }
       worker.addEventListener('statechange', changed); changed();

@@ -26,13 +26,13 @@ func test_favorites_persist_and_sort_without_duplicates() -> void:
 func test_memory_pairs_win_and_duplicate_click_is_ignored() -> void:
 	var game := auto_free(MemoryGame.new()) as MemoryGame
 	add_child(game)
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(game)
 	game.flip(0)
 	game.flip(0)
 	assert_int(game.opened.size()).is_equal(1)
 	assert_int(game.moves).is_equal(0)
 	game.restart()
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(game)
 	var kinds := {}
 	for value in game.deck: kinds[value] = true
 	for value in kinds:
@@ -54,7 +54,7 @@ func test_memory_pairs_win_and_duplicate_click_is_ignored() -> void:
 func test_memory_restart_during_mismatch_cancels_old_timer() -> void:
 	var game := auto_free(MemoryGame.new()) as MemoryGame
 	add_child(game)
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(game)
 	game.flip(0)
 	for i in range(1, 16):
 		if game.deck[i] != game.deck[0]:
@@ -62,7 +62,7 @@ func test_memory_restart_during_mismatch_cancels_old_timer() -> void:
 			break
 	assert_bool(game.locked).is_true()
 	game.restart()
-	await get_tree().create_timer(0.82).timeout
+	await _wait_memory_ready(game)
 	game.flip(0)
 	await get_tree().create_timer(0.85).timeout
 	assert_array(game.opened).is_equal([0])
@@ -179,3 +179,11 @@ func test_all_screens_open_and_return_home() -> void:
 		app.screen.back_requested.emit()
 		await get_tree().process_frame
 		assert_int(app.home_grid.get_child_count()).is_equal(LibraryStore.IDS.size())
+
+func _wait_memory_ready(game: MemoryGame) -> void:
+	for _tick in range(80):
+		if not game.locked:
+			break
+		await get_tree().create_timer(0.1).timeout
+	assert_bool(game.locked).is_false()
+	assert_bool(game.preview_done).is_true()
