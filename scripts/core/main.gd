@@ -17,8 +17,8 @@ const GAMES := {
 	"mole": {"title": "打地鼠", "en": "ORCHARD PATROL", "tag": "眼明手快", "time": "约 1 分钟", "desc": "三轮果园守卫：连击、破盔，记得避开兔子。", "color": Color("e6eacd")},
 	"breakout": {"title": "打砖块", "en": "ORBIT BREAKER", "tag": "弹球挑战", "time": "约 3 分钟", "desc": "八条航道、装甲与爆破，掌控每次落点反弹。", "color": Color("e6e9e0")},
 	"sokoban": {"title": "推箱子", "en": "WAREHOUSE", "tag": "经典解谜", "time": "约 3 分钟", "desc": "规划站位与通道，把每个木箱送入泊位。", "color": Color("e9e1cc")},
-	"link": {"title": "连连看", "en": "ENAMEL GARDEN", "tag": "图案消除", "time": "约 3 分钟", "desc": "珐琅标本，两折寻路，挑战下落与限时连消。", "color": Color("e9ecd6")},
-	"spot": {"title": "找不同", "en": "PAINTED JOURNEYS", "tag": "观察发现", "time": "约 2 分钟", "desc": "漫游茶屋与星夜书房，发现画里的细节变化。", "color": Color("e1ebdb")},
+	"link": {"title": "连连看", "en": "FOREST FRIENDS", "tag": "图案消除", "time": "约 3 分钟", "desc": "森林伙伴，两折寻路，挑战下落与限时连消。", "color": Color("e9ecd6")},
+	"spot": {"title": "找不同", "en": "PAINTED JOURNEYS", "tag": "观察发现", "time": "约 2 分钟", "desc": "漫游多幅画境，放大比较，收藏你的观察之星。", "color": Color("e1ebdb")},
 	"mines": {"title": "扫雷", "en": "COASTAL SURVEY", "tag": "数字推理", "time": "约 3 分钟", "desc": "翻开、插旗、连开，在经典大棋盘中步步推理。", "color": Color("e5ead2")}
 
 }

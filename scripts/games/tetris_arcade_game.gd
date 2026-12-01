@@ -2,6 +2,10 @@ class_name TetrisArcadeGame
 extends ClassicGame
 
 const MODES := ["马拉松", "40 行竞速", "两分钟挑战"]
+var session = preload("res://scripts/games/tetris_session.gd").new()
+var session_ready := false
+var resumed := false
+var save_clock := 0.0
 var mode := 0
 var elapsed := 0.0
 var ground_clock := 0.0
@@ -27,6 +31,9 @@ var hold_button: Button
 func _ready() -> void:
 	game_id = "tetris"
 	super._ready()
+	resumed = session.restore(self)
+	session_ready = true
+	_refresh()
 	center.resized.connect(_fit_board.call_deferred)
 	side.resized.connect(_fit_board.call_deferred)
 	score_label.resized.connect(_fit_board.call_deferred)
@@ -75,6 +82,8 @@ func new_round() -> void:
 	last_lock = rules.lock_serial
 	last_spawn = rules.spawn_serial
 	_stop_repeat()
+	resumed = false
+	if session_ready: session.checkpoint(self)
 	_refresh()
 
 func _layout() -> void:
@@ -98,11 +107,13 @@ func _start() -> void:
 		pause_game()
 		return
 	running = true
+	resumed = false
 	_effect("READY", MODES[mode], 0.75)
 	_refresh()
 
 func pause_game() -> void:
 	_stop_repeat()
+	session.checkpoint(self)
 	super.pause_game()
 
 func _can_act() -> bool:
@@ -199,6 +210,10 @@ func _process(delta: float) -> void:
 	impact_clock = maxf(0, impact_clock - dt)
 	if running:
 		elapsed += dt
+		save_clock += dt
+		if save_clock >= 2.0:
+			save_clock = 0
+			session.checkpoint(self)
 		if clear_clock > 0:
 			clear_clock = maxf(0, clear_clock - dt)
 		else:
@@ -236,7 +251,7 @@ func _refresh(redraw: bool = true) -> void:
 		score_label.text = effect_title + " · " + effect_detail
 	score_label.add_theme_font_size_override("font_size", 16)
 	status_label.text = ""
-	start_button.text = "暂停" if running else "开始"
+	start_button.text = "暂停" if running else ("继续" if resumed else "开始")
 	hold_button.disabled = rules.hold_used or round_over
 	if redraw: board.queue_redraw()
 
@@ -247,11 +262,12 @@ func _check_end() -> void:
 		rules.ended = true
 	if not rules.ended: return
 	_stop_repeat()
+	session.record(self)
 	finish("挑战完成" if rules.won else "本局结束", "%s · 用时 %s\n%d 行 · 速度等级 %d" % [MODES[mode], time_text(elapsed), rules.lines, speed_level()], rules.score, rules.won)
 
 func show_finish(title: String, detail: String, serial: int) -> void:
 	if serial != round_serial or not round_over or not is_inside_tree(): return
-	GameMenu.result(self, title, detail + "\n得分 %d" % rules.score, new_round, back_requested.emit)
+	GameMenu.result(self, title, detail + "\n得分 %d\n%s" % [rules.score, session.record_text(mode)], new_round, back_requested.emit)
 
 static func time_text(seconds: float) -> String:
 	return "%02d:%02d" % [int(seconds) / 60, int(seconds) % 60]
@@ -260,9 +276,12 @@ func _mode_menu() -> void:
 	_stop_repeat()
 	var menu := GameMenu.open(self, "选择模式", "切换模式会开始新的一局。", new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+	# Mode selection needs only a way back and the three choices.
+	for index in range(col.get_child_count() - 1, 2, -1): col.get_child(index).free()
+	col.add_theme_constant_override("separation", 8)
 	for selected_mode in range(3):
 		var details := ["每 10 行提速，挑战最高分", "用最短时间消除 40 行", "120 秒内争取更多分数"]
-		col.add_child(ArcadeUI.button(MODES[selected_mode] + "\n" + details[selected_mode], func():
+		col.add_child(ArcadeUI.button(MODES[selected_mode] + "\n" + details[selected_mode] + "\n" + session.record_text(selected_mode), func():
 			mode = selected_mode
 			menu.close()
 			new_round()
@@ -284,4 +303,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 
 func _notification(what: int) -> void:
-	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]: _stop_repeat()
+	if what in [NOTIFICATION_WM_WINDOW_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED]:
+		_stop_repeat()
+		if session_ready: session.checkpoint(self)
+
+func _exit_tree() -> void:
+	if session_ready: session.checkpoint(self)

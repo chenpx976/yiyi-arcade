@@ -2,7 +2,7 @@ extends GdUnitTestSuite
 
 func test_chapters_exact_masks_unique_completion() -> void:
 	var rules := ClassicSpotRules.new()
-	for level in range(1, 7):
+	for level in range(1, ClassicSpotRules.CHAPTERS.size() + 1):
 		rules.start(level)
 		assert_int(rules.differences.size()).is_between(3, 6)
 		for index in range(12):

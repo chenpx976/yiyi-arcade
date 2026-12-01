@@ -2,6 +2,8 @@ class_name MoleArcadeBoard
 extends BoardCanvas
 
 var game: ArcadeGame
+var character_theme := true
+var portraits: Array[AtlasTexture] = [MonsterCatalog.portrait(54), MonsterCatalog.portrait(74), MonsterCatalog.portrait(22), MonsterCatalog.portrait(49)]
 var effects: Array[Dictionary] = []
 var clock := 0.0
 const INK := Color("f6e9c5")
@@ -9,6 +11,7 @@ const GOLD := Color("efbd62")
 
 func _ready() -> void:
 	super._ready()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	clip_contents = true
 
 func reset_effects() -> void:
@@ -68,6 +71,10 @@ func _draw() -> void:
 		if r.active[i] > 0:
 			var rise := minf(1,r.ages[i]/0.18) * minf(1,r.active[i]/0.22)
 			character(p,s,r.kinds[i],rise,r.armor[i])
+			if r.ages[i] < 0.18:
+				draw_arc(p, 46*s, PI, TAU, 24, INK, 2, true)
+			elif r.active[i] < 0.55 and r.kinds[i] != 3:
+				draw_arc(p, 46*s, PI, PI + PI*r.active[i]/0.55, 24, GOLD, 3, true)
 		# Foreground soil rim conceals character's base.
 		var rim := PackedVector2Array()
 		for segment in range(25):
@@ -96,10 +103,31 @@ func _draw() -> void:
 	if not r.running and not r.ended:
 		var box := Rect2(20,size.y*0.43,size.x-40,108)
 		draw_style_box(ArcadeUI.style(Color("f2e7ca"),16),box)
-		text_at("本轮完成！" if r.intermission else "守住丰收的果园",box.get_center()-Vector2(0,19),23,Color("23483c"))
-		text_at("点下方按钮进入下一轮" if r.intermission else "露头再点 · 三轮逐步挑战",box.get_center()+Vector2(0,18),15,Color("64715c"))
+		text_at(("本轮 %d 星！" % r.wave_stars()) if r.intermission else ("进度已恢复" if game.resumed else "守住丰收的果园"),box.get_center()-Vector2(0,19),23,Color("23483c"))
+		text_at("点下方按钮进入下一轮" if r.intermission else ("点继续，计时才会开始" if game.resumed else "露头再点 · 三轮逐步挑战"),box.get_center()+Vector2(0,18),15,Color("64715c"))
 
 func character(base: Vector2, s: float, kind: int, rise: float, armor: int) -> void:
+	if not character_theme:
+		_classic_character(base, s, kind, rise, armor)
+		return
+	var portrait := portraits[kind]
+	var fitted := portrait.get_size() * (74 * s / maxf(portrait.get_width(), portrait.get_height()))
+	fitted.y *= maxf(0.08, rise)
+	var top := base - Vector2(0, fitted.y - 3 * s)
+	draw_texture_rect(portrait, Rect2(top - Vector2(fitted.x * 0.5, 0), fitted), false)
+	if kind == 1:
+		var crown := PackedVector2Array()
+		for v in [Vector2(-12, 0), Vector2(-14, -12), Vector2(-5, -7), Vector2(0, -16), Vector2(5, -7), Vector2(14, -12), Vector2(12, 0)]: crown.append(top + v * s * rise)
+		draw_colored_polygon(crown, GOLD)
+	if kind == 2 and armor > 1:
+		ellipse(top + Vector2(0, 9 * s * rise), Vector2(25, 12 * rise) * s, Color("738d8e"))
+		draw_line(top + Vector2(-26, 14 * rise) * s, top + Vector2(26, 14 * rise) * s, Color("e0e9df"), 4 * s, true)
+	if kind == 3:
+		var scarf := base - Vector2(0, fitted.y * 0.17)
+		draw_line(scarf - Vector2(12 * s, 0), scarf + Vector2(12 * s, 0), Color("70a785"), 5 * s, true)
+		draw_line(scarf + Vector2(8, 0) * s, scarf + Vector2(11, 9) * s, Color("70a785"), 4 * s, true)
+
+func _classic_character(base: Vector2, s: float, kind: int, rise: float, armor: int) -> void:
 	var p := base-Vector2(0,29*rise*s)
 	var stretch := Vector2(s,s*maxf(0.08,rise))
 	var fur := Color("ae7952")

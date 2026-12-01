@@ -1,7 +1,7 @@
 class_name MonsterCatalog
 extends RefCounted
 
-# Stable append-only IDs shared by Memory and Tap Match; saved rounds store IDs.
+# Stable append-only IDs shared across games; saved rounds and skins store IDs.
 const NAMES := [
 	"蘑菇仔", "芽芽冻", "小夜翼", "花花猪", "慢慢螺", "咕咕博士", "雪球怪", "橡果精",
 	"枫叶狐", "莓莓兔", "苹果刺", "荷叶蛙", "蜜糖蜂", "枝角鹿", "青壳龟", "星袋狸",

@@ -97,7 +97,12 @@ func _draw() -> void:
 		if open: color = Color("82cbb6").lerp(color, ages.get(i, 0.0))
 		draw_style_box(ArcadeUI.style(color, 7), rect)
 		if not open: draw_line(rect.position + Vector2(7, 3), rect.position + Vector2(rect.size.x - 7, 3), Color("518093"), 2)
+		if rules.ended and i in rules.mines and open:
+			draw_rect(rect.grow(-2), Color("ff554f"), false, 3)
 		var c := rect.get_center()
+		if rules.ended and i in rules.flags and i not in rules.mines:
+			draw_line(rect.position + Vector2(5,5), rect.end - Vector2(5,5), Color("ff554f"), 3)
+			draw_line(Vector2(rect.end.x - 5, rect.position.y + 5), Vector2(rect.position.x + 5, rect.end.y - 5), Color("ff554f"), 3)
 		if i in rules.flags:
 			draw_line(c + Vector2(-5, -13), c + Vector2(-5, 13), Color("f9ead3"), 3)
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-4,-13), c + Vector2(13,-7), c + Vector2(-4,0)]), Color("ffbc69"))

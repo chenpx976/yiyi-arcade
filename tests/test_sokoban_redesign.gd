@@ -14,6 +14,8 @@ func test_every_authored_level_has_replayable_solution() -> void:
 		for digit in result.path:
 			assert_bool(r.move(Rules.DIRS[int(digit)])).is_true()
 		assert_bool(r.won).is_true()
+		assert_int(r.pushes).is_equal(Rules.OPTIMAL_PUSHES[level - 1])
+		assert_int(Rules.rating(level, r.pushes)).is_equal(3)
 		while r.undo(): pass
 		assert_int(r.moves).is_equal(0)
 		assert_int(r.pushes).is_equal(0)
@@ -65,3 +67,19 @@ func test_incremental_hint_yields_and_preserves_live_state() -> void:
 	assert_int(job.cursor).is_equal(1)
 	assert_int(r.moves).is_equal(0)
 	assert_int(r.history.size()).is_equal(0)
+
+func test_teaching_hint_identifies_reachable_stance_and_legal_push() -> void:
+	for level in range(1, 13):
+		var r := Rules.new()
+		r.start(level)
+		var result := r.solve()
+		var lesson := r.teaching_hint(result.path)
+		assert_bool(lesson.is_empty()).is_false()
+		assert_bool(lesson.box in r.boxes).is_true()
+		assert_bool(r.walking_paths(r.player, r.boxes).has(lesson.stand)).is_true()
+		assert_int(r.moves).is_equal(0)
+
+func test_rating_rewards_completion_without_punishing_exploration() -> void:
+	assert_int(Rules.rating(12, 10)).is_equal(3)
+	assert_int(Rules.rating(12, 15)).is_equal(2)
+	assert_int(Rules.rating(12, 16)).is_equal(1)

@@ -3,6 +3,9 @@ extends GdUnitTestSuite
 
 func before_test() -> void:
 	ArcadeProgress.storage_path = "user://test_mines_redesign.cfg"
+	# Input fixtures start a fresh round; persistence is covered by test_mines_polish.
+	preload("res://scripts/rules/mines_session_store.gd").clear(ArcadeProgress.storage_path + ".mines-session")
+	DirAccess.remove_absolute(ArcadeProgress.storage_path + ".mines-session.records")
 
 func after_test() -> void:
 	get_tree().paused = false

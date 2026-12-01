@@ -207,6 +207,10 @@ func test_mole_no_double_hits_and_expiry_ends_round() -> void:
 	r.running = true
 	r.step(0.3)
 	r.step(0.15)
+	# The opening now gives 0.65 seconds to read the board, then a rise window.
+	assert_int(r.active.count(0.0)).is_equal(9)
+	r.step(0.25)
+	r.step(0.2)
 	var index := -1
 	for i in range(9):
 		if r.active[i] > 0: index = i

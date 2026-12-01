@@ -20,6 +20,28 @@ const MAPS := [
 ]
 const TITLES := ["第一份订单", "转身的空间", "先后顺序", "绕到背后", "向外再向内", "留出通道", "三箱协作", "紧凑仓库", "绕柱而行", "共享通道", "四角配送", "中央调度"]
 const LESSONS := ["推入金色泊位，让木箱亮起绿灯。", "站到箱子背后，再决定推的方向。", "不要让一个箱子挡住另一个。", "绕路也是解题的一部分。", "贴墙前，先想好下一步。", "完成一个目标前，看看是否挡路。", "三个箱子，共用一片转身空间。", "目标之间也需要搬运通道。", "柱子把路线分开，先规划站位。", "留住绕柱的路线。", "四个角落，需要四条配送路线。", "先处理里面，再安排外面的箱子。"]
+const OPTIMAL_PUSHES := [1, 2, 3, 4, 6, 6, 7, 8, 7, 6, 8, 10]
+const CHAPTERS := ["站位学徒", "通道能手", "调度大师"]
+
+static func rating(level: int, count: int) -> int:
+	var target: int = OPTIMAL_PUSHES[clampi(level - 1, 0, 11)]
+	return 3 if count <= target else (2 if count <= target + maxi(2, target / 2) else 1)
+
+# Explain the first push of a solver route without executing it on the live board.
+func teaching_hint(path: String) -> Dictionary:
+	var cell := player
+	var steps := 0
+	for digit in path:
+		var direction := DIRS[int(digit)]
+		var next := neighbor(cell, direction)
+		if next in boxes:
+			var target := neighbor(next, direction)
+			var reason := "把箱子送入泊位。" if target in goals else "先调整箱子位置，留出后续路线。"
+			return {"box": next, "stand": cell, "text": ("先走到金圈站位，再推亮框箱子。" if steps > 0 else "你已站好，沿箭头推亮框箱子。") + reason}
+		cell = next
+		steps += 1
+	return {}
+
 const DIRS: Array[Vector2i] = [Vector2i.UP, Vector2i.RIGHT, Vector2i.DOWN, Vector2i.LEFT]
 var width := 6
 var height := 6

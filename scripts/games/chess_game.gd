@@ -1,6 +1,8 @@
 class_name ChessGame
 extends ArcadeGame
 
+const CharacterPicker = preload("res://scripts/ui/monster_picker.gd")
+
 static var settings_path := "user://chess_settings.cfg"
 
 var confirm_moves := true
@@ -15,6 +17,7 @@ var undo_button: Button
 var mode_button: Button
 var locked := false
 var difficulty := 2
+var character_ids: Array[int] = [-1, -1]
 
 func _ready() -> void:
 	game_id = "reversi" if reversi else "gomoku"
@@ -30,6 +33,9 @@ func _ready() -> void:
 func make_board() -> BoardCanvas:
 	var result := ChessBoard.new()
 	result.reversi = reversi
+	for side in range(2):
+		if character_ids[side] >= 0:
+			result.character_textures[side] = MonsterCatalog.portrait(character_ids[side])
 	result.tapped.connect(_tap)
 	result.dragged.connect(_select)
 	return result
@@ -41,6 +47,7 @@ func configure_controls() -> void:
 	add_action("提示一步", _hint)
 	add_menu_action("电脑难度", _difficulty_menu)
 	placement_button = add_menu_action("落子方式", _placement_menu)
+	add_menu_action("自选角色棋子", _character_menu)
 
 func new_round() -> void:
 	super.new_round()
@@ -190,6 +197,10 @@ func _load_placement_mode() -> void:
 		var saved: Variant = config.get_value(game_id, "confirm_moves", confirm_moves)
 		if saved is bool:
 			confirm_moves = saved
+		for side in range(2):
+			var id: Variant = config.get_value(game_id, "character_%d" % side, -1)
+			if id is int and id >= -1 and id < MonsterCatalog.NAMES.size():
+				character_ids[side] = id
 
 func _set_placement_mode(require_confirmation: bool) -> void:
 	confirm_moves = require_confirmation
@@ -214,3 +225,33 @@ func _placement_menu() -> void:
 			_set_placement_mode(require_confirmation)
 			menu.close()
 		))
+
+func _set_character(side: int, id: int) -> void:
+	if side < 0 or side > 1 or id < -1 or id >= MonsterCatalog.NAMES.size(): return
+	character_ids[side] = id
+	board.character_textures[side] = MonsterCatalog.portrait(id) if id >= 0 else null
+	board.cancel_gesture()
+	board.queue_redraw()
+	var config := ConfigFile.new()
+	config.load(settings_path)
+	config.set_value(game_id, "character_%d" % side, id)
+	if config.save(settings_path) != OK:
+		status_label.text = "棋子已更换，但未能保存偏好"
+
+func _character_menu() -> void:
+	var menu := GameMenu.open(self, "自选角色棋子", "双方各选一位伙伴，黑白底座区分阵营。换棋子不重开对局。", new_round, back_requested.emit)
+	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
+	for index in range(col.get_child_count() - 1, 2, -1):
+		col.get_child(index).free()
+	for side in range(2):
+		var id := character_ids[side]
+		var label: String = ("黑棋 · " if side == 0 else "白棋 · ") + (MonsterCatalog.NAMES[id] if id >= 0 else "经典棋子")
+		var button := ArcadeUI.button(label, func():
+			menu.close()
+			CharacterPicker.choose(self, "黑棋伙伴" if side == 0 else "白棋伙伴", character_ids[side], func(chosen: int): _set_character(side, chosen))
+		)
+		if id >= 0:
+			button.icon = MonsterCatalog.portrait(id)
+			button.expand_icon = true
+			button.add_theme_constant_override("icon_max_width", 36)
+		col.add_child(button)

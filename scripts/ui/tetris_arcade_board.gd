@@ -110,27 +110,29 @@ func _draw() -> void:
 				draw_circle(at, 1.5 * (1 - progress), Color("a6edff", 1 - progress))
 	_draw_sidebar(Rect2(area.end.x + 14, area.position.y, 400 - area.end.x - 26, area.size.y))
 	if not game.running and not game.round_over:
-		var banner := Rect2(area.position.x + 12, area.get_center().y - 43, area.size.x - 24, 86)
+		var banner := Rect2(area.position.x + 12, area.get_center().y - 66, area.size.x - 24, 132)
 		panel(banner, Color("152b40f5"), 10, Color("42617e"))
-		text_at("准备好了吗", banner.get_center() - Vector2(0, 14), 23, INK)
-		text_at("点「开始」进入对局", banner.get_center() + Vector2(0, 17), 17, MUTED)
+		text_at("继续这一局" if game.resumed else "填满一行就消除", banner.get_center() - Vector2(0, 38), 22, INK)
+		text_at("盘面已保留 · 点继续" if game.resumed else "左右移动 · 旋转调整", banner.get_center() - Vector2(0, 8), 19, MUTED)
+		text_at("虚线是落点 · 落下放置", banner.get_center() + Vector2(0, 19), 19, MUTED)
+		text_at("目标：40 行" if game.mode == 1 else ("目标：120 秒争高分" if game.mode == 2 else "每 10 行提升速度"), banner.get_center() + Vector2(0, 46), 19, Color("59d7c1"))
 
 func _draw_sidebar(rect: Rect2) -> void:
 	var r: ClassicTetrisRules = game.rules
 	var cx := rect.get_center().x
 	var compact := rect.size.y < 460
-	text_at("NEXT", Vector2(cx, rect.position.y + 12), 16, MUTED)
+	text_at("接下来", Vector2(cx, rect.position.y + 12), 16, MUTED)
 	for i in range(3):
 		var tile := Rect2(rect.position.x, rect.position.y + 32 + i * (44 if compact else 54), rect.size.x, 38 if compact else 46)
 		panel(tile, Color("17273b"), 7)
 		preview(r.upcoming[i], tile.grow(-7))
 	var hold_top := rect.position.y + (170 if compact else 210)
-	text_at("HOLD", Vector2(cx, hold_top), 16, MUTED)
+	text_at("暂存", Vector2(cx, hold_top), 16, MUTED)
 	var hold_rect := Rect2(rect.position.x, hold_top + 17, rect.size.x, 55)
 	panel(hold_rect, Color("17273b"), 7)
 	preview(r.held, hold_rect.grow(-8), r.hold_used)
 	var top := hold_top + 99
-	text_at("LEVEL", Vector2(cx, top), 14, MUTED)
+	text_at("速度", Vector2(cx, top), 14, MUTED)
 	text_at("%02d" % game.speed_level(), Vector2(cx, top + 32), 32, INK)
 	var progress_rect := Rect2(rect.position.x + 6, top + 56, rect.size.x - 12, 4)
 	draw_rect(progress_rect, Color("2b4058"))

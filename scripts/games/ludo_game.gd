@@ -1,6 +1,7 @@
 class_name LudoGame
 extends ArcadeGame
 
+const CharacterStyle = preload("res://scripts/ui/game_character_style.gd")
 const NAMES := ["红方", "黄方", "绿方", "蓝方"]
 var rules := LudoRules.new()
 var ai_enabled := true
@@ -31,6 +32,10 @@ func configure_controls() -> void:
 	side.move_child(roll_button, 1)
 	add_menu_action("切换对战", _mode)
 	add_menu_action("航程模式", _journey_menu)
+	for player in range(4):
+		CharacterStyle.install(self, "side_%d" % player, NAMES[player] + "角色", [17, 74, 16, 86][player], func(id: int):
+			board.character_textures[player] = MonsterCatalog.portrait(id) if id >= 0 else null
+		, "原版小怪物")
 	for i in range(4):
 		piece_buttons.append(add_action("小怪物 %d" % (i + 1), _choose.bind(i)))
 

@@ -11,9 +11,16 @@ const HOTSPOTS := [
 	Rect2(0.557, 0.663, 0.076, 0.080),
 ]
 const NIGHT_HOTSPOTS := [Rect2(0.174, 0.145, 0.205, 0.305), Rect2(0.515, 0.239, 0.135, 0.220), Rect2(0.731, 0.075, 0.064, 0.090), Rect2(0.078, 0.729, 0.132, 0.074), Rect2(0.791, 0.374, 0.057, 0.087), Rect2(0.509, 0.655, 0.137, 0.090)]
+const GREEN_HOTSPOTS := [Rect2(0.072, 0.13, 0.13, 0.21), Rect2(0.39, 0.115, 0.12, 0.09), Rect2(0.749, 0.16, 0.15, 0.13), Rect2(0.088, 0.359, 0.13, 0.164), Rect2(0.60, 0.532, 0.195, 0.112), Rect2(0.481, 0.719, 0.101, 0.158)]
+const SNOW_HOTSPOTS := [Rect2(0.085, 0.192, 0.063, 0.1), Rect2(0.476, 0.15, 0.047, 0.083), Rect2(0.771, 0.051, 0.212, 0.142), Rect2(0.169, 0.51, 0.064, 0.048), Rect2(0.45, 0.522, 0.202, 0.15), Rect2(0.805, 0.295, 0.112, 0.144)]
+const GREEN_NAMES := ["钟针的方向", "水壶的提手", "篮中的水果", "花朵的品种", "手套与园艺铲", "育苗格的幼苗"]
+const SNOW_NAMES := ["灯笼里的火光", "鸟屋的入口", "风向袋的条纹", "旅行箱的提手", "雪橇篮的礼物", "雪人的帽子"]
+const SCENE_TITLES := ["海风茶屋", "星夜书房", "雨后花房", "雪山邮站"]
+const SCENE_SHORT := ["茶屋", "星夜", "花房", "邮站"]
+const SCENE_ORDER := [0, 1, 0, 1, 0, 1, 2, 3, 2, 3]
 const NIGHT_NAMES := ["星图里的行星", "柜门月亮", "星星挂旗", "花盆纹样", "船帆星星", "星形饼干"]
 const NAMES := ["茶壶招牌", "窗上的心", "风中旗帜", "花盆纹样", "帆上的条纹", "盘中柠檬"]
-const CHAPTERS := [[0, 1, 3], [0, 2, 4], [1, 3, 4, 5], [0, 1, 2, 5], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5]]
+const CHAPTERS := [[0, 1, 3], [0, 2, 4], [1, 3, 4, 5], [0, 1, 2, 5], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5], [0, 2, 3, 5], [0, 1, 4, 5], [0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 5]]
 var base: Array[int] = []
 var changed: Array[int] = []
 var differences: Array[int] = []
@@ -66,13 +73,13 @@ func rating() -> int:
 	return maxi(1, 3 - int(misses >= 3) - int(hints_used > 0))
 
 func scene_index() -> int:
-	return (level - 1) % 2
+	return SCENE_ORDER[level - 1]
 
 func scene_title() -> String:
-	return "海风茶屋" if scene_index() == 0 else "星夜书房"
+	return SCENE_TITLES[scene_index()]
 
 func hotspot(index: int) -> Rect2:
-	return HOTSPOTS[index] if scene_index() == 0 else NIGHT_HOTSPOTS[index]
+	return [HOTSPOTS, NIGHT_HOTSPOTS, GREEN_HOTSPOTS, SNOW_HOTSPOTS][scene_index()][index]
 
 func detail_name(index: int) -> String:
-	return NAMES[index] if scene_index() == 0 else NIGHT_NAMES[index]
+	return [NAMES, NIGHT_NAMES, GREEN_NAMES, SNOW_NAMES][scene_index()][index]

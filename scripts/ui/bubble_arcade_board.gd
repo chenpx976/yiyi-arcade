@@ -3,6 +3,8 @@ extends BoardCanvas
 
 const COLORS := [Color.TRANSPARENT, Color("58dbd3"), Color("ffb95d"), Color("e78bb9")]
 var game: ClassicGame
+var character_theme := true
+var portraits: Array[AtlasTexture] = [MonsterCatalog.portrait(16), MonsterCatalog.portrait(17), MonsterCatalog.portrait(9)]
 
 func factor() -> float:
 	return minf(size.x / 400.0, size.y / 480.0)
@@ -15,13 +17,14 @@ func to_world(point: Vector2) -> Vector2:
 
 func _ready() -> void:
 	super._ready()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	clip_contents = true
 	resized.connect(_update_launch)
 	_update_launch.call_deferred()
 
 func _update_launch() -> void:
 	if game == null or game.rules == null: return
-	game.rules.launch = Vector2(200, size.y / factor() - 42)
+	game.rules.launch = ClassicBubbleRules.LAUNCH
 	if not game.rules.flying: game.rules.ball = game.rules.launch
 
 func _draw() -> void:
@@ -87,17 +90,22 @@ func bubble(p: Vector2, color_id: int, radius: float, target: bool, alpha: float
 	draw_circle(p + Vector2(-0.7, -1.3), radius * 0.88, Color(base, alpha), true, -1, true)
 	draw_arc(p, radius - 2, 0.2, 2.5, 24, Color(base.lightened(0.25), alpha * 0.7), 1.4, true)
 	draw_arc(p + Vector2(-1, -1), radius * 0.69, PI * 1.1, PI * 1.65, 18, Color(1, 1, 1, alpha * 0.8), 2, true)
-	# Distinct inner glyphs preserve readability without relying only on color.
-	var ink := Color(base.darkened(0.5), alpha * 0.8)
-	if color_id == 1:
-		draw_arc(p, radius * 0.24, 0, TAU, 18, ink, 1.8, true)
-	elif color_id == 2:
-		var diamond := PackedVector2Array([p + Vector2(0, -5), p + Vector2(5, 0), p + Vector2(0, 5), p + Vector2(-5, 0), p + Vector2(0, -5)])
-		draw_polyline(diamond, ink, 1.7, true)
+	if character_theme:
+		var portrait := portraits[clampi(color_id, 1, 3) - 1]
+		var fitted := portrait.get_size() * (radius * 1.5 / maxf(portrait.get_width(), portrait.get_height()))
+		draw_texture_rect(portrait, Rect2(p - fitted * 0.5, fitted), false, Color(1, 1, 1, alpha))
 	else:
-		draw_line(p + Vector2(-4, 3), p + Vector2(0, -4), ink, 1.7, true)
-		draw_line(p + Vector2(0, -4), p + Vector2(4, 3), ink, 1.7, true)
-		draw_line(p + Vector2(-4, 3), p + Vector2(4, 3), ink, 1.7, true)
+		# Distinct inner glyphs preserve readability without relying only on color.
+		var ink := Color(base.darkened(0.5), alpha * 0.8)
+		if color_id == 1:
+			draw_arc(p, radius * 0.24, 0, TAU, 18, ink, 1.8, true)
+		elif color_id == 2:
+			var diamond := PackedVector2Array([p + Vector2(0, -5), p + Vector2(5, 0), p + Vector2(0, 5), p + Vector2(-5, 0), p + Vector2(0, -5)])
+			draw_polyline(diamond, ink, 1.7, true)
+		else:
+			draw_line(p + Vector2(-4, 3), p + Vector2(0, -4), ink, 1.7, true)
+			draw_line(p + Vector2(0, -4), p + Vector2(4, 3), ink, 1.7, true)
+			draw_line(p + Vector2(-4, 3), p + Vector2(4, 3), ink, 1.7, true)
 	if target:
 		draw_arc(p, radius + 2, 0, TAU, 40, Color(1, 0.85, 0.4, alpha), 2.3, true)
 		draw_circle(p + Vector2(0, -radius - 1), 3, Color(1, 0.94, 0.7, alpha))

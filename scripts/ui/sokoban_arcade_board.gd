@@ -2,15 +2,21 @@ class_name SokobanArcadeBoard
 extends BoardCanvas
 
 var game: ClassicGame
+var character_texture: Texture2D
+
+func _ready() -> void:
+	super._ready()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 const PAPER := Color("d9dfd2")
 const GOLD := Color("efbd65")
 const TEAL := Color("61c6ac")
 
 func geometry() -> Rect2:
 	var r: RefCounted = game.rules
-	var tile := minf((size.x - 24) / r.width, (size.y - 100) / r.height)
+	var compact := size.y < 380
+	var tile := minf((size.x - 24) / r.width, (size.y - (76 if compact else 100)) / r.height)
 	var extent := Vector2(r.width, r.height) * tile
-	return Rect2(Vector2((size.x - extent.x) / 2, (size.y - extent.y) / 2 + 10), extent)
+	return Rect2(Vector2((size.x - extent.x) / 2, (size.y - extent.y) / 2 + (6 if compact else 10)), extent)
 
 func index_at(point: Vector2) -> int:
 	var rect := geometry()
@@ -39,7 +45,7 @@ func _draw() -> void:
 		for y in range(18, int(size.y), 24): draw_circle(Vector2(x, y), 0.7, Color("2a444a"))
 	text_at("WAREHOUSE  /  %02d" % game.level, Vector2(size.x / 2, 26), 14, GOLD)
 	var chapter := "入门 · 站位与顺序" if game.level <= 4 else ("进阶 · 留出通道" if game.level <= 8 else "挑战 · 多箱调度")
-	text_at(chapter, Vector2(size.x / 2, 49), 14, Color("9eb4b4"))
+	if size.y >= 380: text_at(chapter, Vector2(size.x / 2, 49), 14, Color("9eb4b4"))
 	slab(Rect2(rect.position + Vector2(-5, -5 + 9 * scale), rect.size + Vector2(10, 10)), Color("0c2028"), 10)
 	for cell in range(r.width * r.height):
 		var c := cell_center(cell)
@@ -66,6 +72,11 @@ func _draw() -> void:
 		var c := cell_center(cell)
 		if game.motion > 0 and i < game.old_boxes.size(): c = cell_center(game.old_boxes[i]).lerp(c, eased)
 		crate(c, tile, cell in r.goals, cell in r.dead_squares)
+	if not game.teaching.is_empty():
+		var stand := cell_center(game.teaching.stand)
+		draw_arc(stand, tile * 0.32, 0, TAU, 32, GOLD, maxf(2, scale * 2), true)
+		var focus := Rect2(cell_center(game.teaching.box) - Vector2.ONE * tile * 0.44, Vector2.ONE * tile * 0.88)
+		draw_rect(focus, Color("fff0b2"), false, maxf(2, scale * 2))
 	var person := cell_center(r.player)
 	if game.motion > 0: person = cell_center(game.old_player).lerp(person, eased)
 	worker(person, tile, sin(progress * PI) if game.motion > 0 else 0)
@@ -101,6 +112,11 @@ func crate(c: Vector2, tile: float, docked: bool, dead: bool) -> void:
 		text_at("!", c + Vector2(12, -12) * s, maxi(9, int(10 * s)), Color.WHITE)
 
 func worker(c: Vector2, tile: float, bob: float) -> void:
+	if character_texture != null:
+		draw_circle(c + Vector2(0, tile * 0.22), tile * 0.29, Color(0.08, 0.18, 0.2, 0.2))
+		var fitted := character_texture.get_size() * (tile * 0.78 / maxf(character_texture.get_width(), character_texture.get_height()))
+		draw_texture_rect(character_texture, Rect2(c - fitted * 0.5 - Vector2(0, bob * tile * 0.04), fitted), false)
+		return
 	var s := tile / 50.0
 	draw_set_transform(c, 0, Vector2(s, s))
 	draw_ellipse_shadow()

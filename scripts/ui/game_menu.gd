@@ -37,10 +37,13 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 		menu.close()
 		restart.call()
 	))
-	col.add_child(ArcadeUI.button("结束本局，返回列表", func():
+	col.add_child(ArcadeUI.button("返回游戏列表", func():
 		menu.close()
 		leave.call()
 	))
+	# Read-only records/help panels may intentionally omit destructive actions.
+	col.get_child(3).visible = restart.is_valid()
+	col.get_child(4).visible = leave.is_valid()
 	if OS.has_feature("web"):
 		col.add_child(ArcadeUI.button("分享这个游戏", func(): JavaScriptBridge.eval("window.YiyiShare.open()")))
 	menu.owns_pause = true

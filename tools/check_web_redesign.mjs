@@ -18,7 +18,7 @@ await send('Runtime.enable');await send('Page.enable');await send('Network.enabl
 await send('Emulation.setTouchEmulationEnabled',{enabled:true});
 await send('Emulation.setDeviceMetricsOverride',{width:440,height:956,deviceScaleFactor:2,mobile:true});
 await send('Page.navigate',{url:new URL('#game=bubble',gameURL).href});await ready();await delay(1500);
-for(const game of ['bubble','breakout','sokoban','link','spot','mole','mines']){
+for(const game of ['tetris','bubble','breakout','sokoban','link','spot','mole','mines']){
  await evaluate(`location.hash='game=${game}'`);await delay(1000);
  assert.equal(await evaluate('window.YiyiShare.getGame()'),game);
  await touch(34,28);
@@ -51,6 +51,6 @@ assert.equal(await evaluate('window.YiyiShare.getGame()'),'mines');
 assert.ok(await evaluate('!!navigator.serviceWorker.controller'));
 console.log('OFFLINE RELOAD / SHARE ROUTE PASS');
 assert.deepEqual(errors,[]);
-console.log('PASS: seven production routes, native browser touch, menu route exit, five CSS/DPR sizes, rotation fallback, cached offline boot; no runtime console errors');
+console.log('PASS: eight production routes, native browser touch, menu route exit, five CSS/DPR sizes, rotation fallback, cached offline boot; no runtime console errors');
 await send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1});
 ws.close();

@@ -7,6 +7,7 @@ const PLANE_ATLAS: Texture2D = preload("res://assets/ludo/forest-monsters-atlas.
 const TILE_ATLAS: Texture2D = preload("res://assets/ludo/forest-tiles-atlas.png")
 const DICE_ATLAS: Texture2D = preload("res://assets/ludo/dice-atlas.png")
 var dice_textures: Array[AtlasTexture] = []
+var character_textures: Array[Texture2D] = [null, null, null, null]
 var plane_textures: Array[AtlasTexture] = []
 var tile_textures: Array[AtlasTexture] = []
 const AIRPORTS := ["珊瑚机场", "暖阳机场", "薄荷机场", "晴空机场"]
@@ -90,7 +91,7 @@ func animate_move(player: int, piece: int, before: int, path: Array[int]) -> voi
 	arrival = 0
 	return_progress = 0 if not captured.is_empty() else 1
 	var target: int = path.back()
-	move_text = "冒险完成！" if target == 57 else ("冒险出发！" if before < 0 else (["蘑菇头槌！", "小猪冲撞！", "黏液弹击！", "蓝菇旋击！"][player] if not captured.is_empty() else ("专属航线 · 飞跃！" if path.size() > 1 and abs(path[-1] - path[-2]) > 4 else ("同色跳跃！" if path.size() > 1 and abs(path[-1] - path[-2]) > 1 else "航点抵达"))))
+	move_text = "冒险完成！" if target == 57 else ("冒险出发！" if before < 0 else (("伙伴冲刺！" if character_textures[player] != null else ["蘑菇头槌！", "小猪冲撞！", "黏液弹击！", "蓝菇旋击！"][player]) if not captured.is_empty() else ("专属航线 · 飞跃！" if path.size() > 1 and abs(path[-1] - path[-2]) > 4 else ("同色跳跃！" if path.size() > 1 and abs(path[-1] - path[-2]) > 1 else "航点抵达"))))
 
 func _process(delta: float) -> void:
 	age += delta
@@ -198,7 +199,14 @@ func _draw_plane(pos: Vector2, player: int, piece: int, radius: float, rotation:
 	draw_set_transform(pos + Vector2(0, radius * 0.85), 0, Vector2(1, 0.3))
 	draw_circle(Vector2.ZERO, radius * 0.80, Color(0.15, 0.21, 0.18, alpha * 0.20))
 	draw_set_transform(pos, tilt, stretch)
-	draw_texture_rect(plane_textures[player], rect, false, Color(1, 0.65 if hurt else 1.0, 0.65 if hurt else 1.0, alpha))
+	var portrait := character_textures[player]
+	if portrait != null:
+		var fitted := portrait.get_size() * (radius * 2.05 / maxf(portrait.get_width(), portrait.get_height()))
+		# Shared portraits are tightly cropped; original atlas cells include padding.
+		draw_circle(Vector2(0, radius * 0.5), radius * 0.82, Color(COLORS[player], alpha * 0.7), true, -1, true)
+		draw_texture_rect(portrait, Rect2(-fitted * 0.5, fitted), false, Color(1, 0.65 if hurt else 1.0, 0.65 if hurt else 1.0, alpha))
+	else:
+		draw_texture_rect(plane_textures[player], rect, false, Color(1, 0.65 if hurt else 1.0, 0.65 if hurt else 1.0, alpha))
 	draw_set_transform(Vector2.ZERO)
 	var badge := pos + Vector2(radius * 0.95, radius * 0.95)
 	draw_circle(badge, radius * 0.49, Color(COLORS[player], alpha))

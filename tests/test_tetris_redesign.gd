@@ -3,6 +3,8 @@ extends GdUnitTestSuite
 
 func before_test() -> void:
 	ArcadeProgress.storage_path = "user://test_tetris_redesign.cfg"
+	for suffix in ["", ".bak", ".tmp"]:
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_tetris_redesign_tetris.cfg" + suffix))
 func after_test() -> void:
 	get_tree().paused = false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_tetris_redesign.cfg"))
@@ -149,3 +151,62 @@ func test_pause_cancels_repeat_and_preserves_timer_and_position() -> void:
 	assert_float(game.elapsed).is_equal(elapsed)
 	for child in game.get_children():
 		if child is GameMenu: child.close()
+
+func test_frozen_resume_preserves_piece_queue_random_stream_and_lock_delay() -> void:
+	var game := await _game()
+	game.mode = 2
+	game._start()
+	game._hold()
+	game._drop()
+	game.elapsed = 37.25
+	game.fall_clock = 0.31
+	game.ground_clock = 0.2
+	game.lock_resets = 4
+	game.session.checkpoint(game)
+	var state: Dictionary = game.session.snapshot(game)
+	var restored := await _game()
+	assert_bool(restored.resumed).is_true()
+	assert_bool(restored.running).is_false()
+	assert_dict(restored.session.snapshot(restored)).is_equal(state)
+	for i in range(20):
+		assert_int(restored.rules._take()).is_equal(game.rules._take())
+
+func test_session_rejects_corruption_and_keeps_mode_records_separate() -> void:
+	var game := await _game()
+	var data: Dictionary = game.session.snapshot(game)
+	assert_bool(game.session.valid(data)).is_true()
+	data.cells[0] = 99
+	assert_bool(game.session.valid(data)).is_false()
+	data = game.session.snapshot(game)
+	data.piece[1] = data.piece[0]
+	assert_bool(game.session.valid(data)).is_false()
+	game.rules.score = 450
+	game.session.record(game)
+	game.mode = 2
+	game.rules.score = 100
+	game.session.record(game)
+	assert_int(game.session.best_score(0)).is_equal(450)
+	assert_int(game.session.best_score(2)).is_equal(100)
+	game.mode = 1
+	game.rules.won = true
+	game.elapsed = 132.5
+	game.session.record(game)
+	game.elapsed = 150
+	game.session.record(game)
+	assert_float(game.session.best_time()).is_equal(132.5)
+
+func test_invalid_primary_recovers_valid_backup_without_poisoning_it() -> void:
+	var game := await _game()
+	game.rules.score = 75
+	game.session.checkpoint(game)
+	game.session.checkpoint(game)
+	var corrupt := ConfigFile.new()
+	corrupt.set_value("session", "round", {"cells": [99]})
+	corrupt.save(game.session.path)
+	var store = preload("res://scripts/games/tetris_session.gd").new()
+	assert_bool(store.restore(game)).is_true()
+	assert_int(game.rules.score).is_equal(75)
+	store.checkpoint(game)
+	var backup := ConfigFile.new()
+	assert_int(backup.load(store.path + ".bak")).is_equal(OK)
+	assert_bool(store.valid_config(backup)).is_true()

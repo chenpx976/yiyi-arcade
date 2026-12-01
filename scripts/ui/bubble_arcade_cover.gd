@@ -1,7 +1,9 @@
 class_name BubbleArcadeCover
 extends Control
 const Board = preload("res://scripts/ui/bubble_arcade_board.gd")
+var portraits: Array[AtlasTexture] = [MonsterCatalog.portrait(16), MonsterCatalog.portrait(17), MonsterCatalog.portrait(9)]
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(queue_redraw)
 func _draw() -> void:
@@ -18,6 +20,7 @@ func _draw() -> void:
 			draw_circle(p, 21, c.darkened(0.35), true, -1, true)
 			draw_circle(p + Vector2(0, -1), 18, c, true, -1, true)
 			draw_arc(p, 14, 3.5, 5.1, 16, Color("f4faf4"), 2, true)
+			portrait_at(p, (col / 2 + row / 2) % 3, 31)
 			if row == 3: draw_arc(p, 24, 0, TAU, 40, Color("f4ce7b"), 2, true)
 	var path := PackedVector2Array([Vector2(200, 354), Vector2(25, 270), Vector2(130, 203)])
 	for i in range(1, path.size()):
@@ -26,4 +29,10 @@ func _draw() -> void:
 	draw_arc(Vector2(200, 354), 31, PI, TAU, 40, Color("c0d9d8"), 2, true)
 	draw_circle(Vector2(200, 354), 20, Board.COLORS[1], true, -1, true)
 	draw_arc(Vector2(200, 354), 14, 3.5, 5.1, 16, Color.WHITE, 2, true)
+	portrait_at(Vector2(200, 354), 0, 30)
 	draw_set_transform(Vector2.ZERO)
+
+func portrait_at(p: Vector2, kind: int, edge: float) -> void:
+	var portrait := portraits[kind]
+	var fitted := portrait.get_size() * (edge / maxf(portrait.get_width(), portrait.get_height()))
+	draw_texture_rect(portrait, Rect2(p - fitted * 0.5, fitted), false)

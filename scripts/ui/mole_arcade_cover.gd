@@ -2,6 +2,7 @@ class_name MoleArcadeCover
 extends "res://scripts/ui/mole_arcade_board.gd"
 
 func _ready() -> void:
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(queue_redraw)
 

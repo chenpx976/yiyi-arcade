@@ -11,6 +11,11 @@ var preview_flips: Array[int] = []
 var last_move := -1
 var animated: Array[int] = []
 var animation := 1.0
+var character_textures: Array[Texture2D] = [null, null]
+
+func _ready() -> void:
+	super._ready()
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
 func animate(indices: Array[int]) -> void:
 	animated = indices.duplicate()
@@ -76,7 +81,10 @@ func _draw() -> void:
 		_draw_stone(pos, radius, cells[index], width)
 		if index == last_move:
 			var marker := Color("eeeeee") if cells[index] == 1 else Color("444444")
-			draw_rect(Rect2(pos - Vector2.ONE * radius * 0.16, Vector2.ONE * radius * 0.32), marker, false, 1.2)
+			if character_textures[cells[index] - 1] != null:
+				draw_arc(pos, radius + 1, 0, TAU, 32, Color("b34c24"), 2, true)
+			else:
+				draw_rect(Rect2(pos - Vector2.ONE * radius * 0.16, Vector2.ONE * radius * 0.32), marker, false, 1.2)
 		if index in preview_flips:
 			draw_arc(pos, radius + 2, 0, TAU, 32, Color("f4c66a"), 2, true)
 		if index in winning:
@@ -96,4 +104,8 @@ func _draw_stone(pos: Vector2, radius: float, player: int, width: float = 1.0) -
 	draw_circle(Vector2.ZERO, radius, Color("090909") if player == 1 else Color("a6a6a6"))
 	draw_circle(Vector2.ZERO, maxf(1.0, radius - 1.0), Color("202020") if player == 1 else Color("fafafa"))
 	draw_arc(Vector2.ZERO, radius * 0.72, PI * 1.12, PI * 1.65, 16, Color("494949") if player == 1 else Color.WHITE, 1.2, true)
+	var portrait := character_textures[player - 1]
+	if portrait != null:
+		var fitted := portrait.get_size() * (radius * 1.65 / maxf(portrait.get_width(), portrait.get_height()))
+		draw_texture_rect(portrait, Rect2(-fitted * 0.5, fitted), false)
 	draw_set_transform(Vector2.ZERO)

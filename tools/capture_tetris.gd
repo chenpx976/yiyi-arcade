@@ -24,6 +24,8 @@ func run() -> void:
 	for dimensions in [Vector2i(440, 956), Vector2i(440, 780), Vector2i(320, 568), Vector2i(320, 472), Vector2i(834, 1194)]:
 		viewport.size = dimensions
 		await settle()
+		for suffix in ["", ".bak", ".tmp"]:
+			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://capture_tetris_redesign_tetris.cfg" + suffix))
 		app.open_game("tetris")
 		await settle()
 		var game: TetrisArcadeGame = app.screen
@@ -87,6 +89,40 @@ func run() -> void:
 		for child in game.get_children():
 			if child is GameMenu: child.close()
 		await settle()
+	var current: TetrisArcadeGame = app.screen
+	current.new_round()
+	current._start()
+	current._hold()
+	current._direction(Vector2i.RIGHT)
+	current.elapsed = 42.5
+	current.set_process(false)
+	var saved: Dictionary = current.session.snapshot(current)
+	press(current.get_node("NavigationSurface/NavigationBar/NavigateBack"), true)
+	press(current.get_node("NavigationSurface/NavigationBar/NavigateBack"), false)
+	await settle()
+	app.open_game("tetris")
+	await settle()
+	current = app.screen
+	if not current.resumed or current.running or current.session.snapshot(current) != saved: failures.append("return/resume changed round")
+	await save(viewport, "resumed")
+	press(current.start_button, true)
+	press(current.start_button, false)
+	if not current.running: failures.append("resume tap did not start")
+	current.new_round()
+	current.rules.cells.fill(0)
+	for y in range(2, 20):
+		for x in range(9): current.rules.cells[y * 10 + x] = (x + y) % 7 + 1
+	current.rules.kind = 1
+	current.rules.piece.assign(ClassicTetrisRules.SHAPES[1])
+	current.rules.origin = Vector2i(3, 0)
+	current._refresh()
+	await save(viewport, "dense")
+	press(current.controls.get_child(7), true)
+	press(current.controls.get_child(7), false)
+	await create_timer(0.6).timeout
+	await settle()
+	if not current.round_over: failures.append("top-out did not finish")
+	await save(viewport, "topout")
 	print("TETRIS RENDER/INPUT: ", "PASS" if failures.is_empty() else failures)
 	viewport.queue_free()
 	await process_frame
