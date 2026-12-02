@@ -17,11 +17,12 @@ $GODOT_HEAD_INCLUDE
 #rotate-device{position:fixed;inset:0;z-index:50;background:var(--paper);display:grid;place-content:center;text-align:center;padding:24px;gap:16px}#rotate-device[hidden]{display:none}#rotate-device strong{font-size:24px}#rotate-device p{font-size:17px;color:var(--muted);margin:0}.phone-outline{width:48px;height:76px;border:3px solid var(--green);border-radius:12px;margin:0 auto}
 #game-share{border:1px solid #dce3d8;border-radius:24px;padding:24px;width:calc(100% - 32px);max-width:420px;background:var(--paper);color:var(--ink)}#game-share::backdrop{background:#17382dcc}#game-share h2{font-size:23px;margin:0 0 12px}#game-share p{font-size:14px;line-height:1.6}#share-url{width:100%;font:inherit;font-size:14px;padding:12px;border:1px solid #ccd7cd;border-radius:10px;background:white;color:var(--ink)}.share-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.share-actions button{flex:1;white-space:nowrap}#share-close{background:#e6ece4;color:var(--ink)}#share-status{min-height:23px;color:var(--green)}
 html[lang="en"] h1{letter-spacing:0;font-size:30px}html[lang="en"] .brand,html[lang="en"] footer{letter-spacing:0}
+.transfer-details{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;font-size:11px;color:var(--muted);line-height:1.7;margin-top:10px;font-variant-numeric:tabular-nums}#rotate-device{overflow:auto;align-content:center}#rotation-download{width:min(100%,440px);margin:0 auto}#rotation-download[hidden],#rotation-retry[hidden]{display:none}#rotation-download p{font-size:13px;line-height:1.5;margin:8px 0}#rotate-device .transfer-details{text-align:left}#rotation-message{line-height:1.5;max-width:560px}@media(max-height:430px){#rotate-device{align-content:start;gap:10px;padding:16px max(24px,env(safe-area-inset-right)) 16px max(24px,env(safe-area-inset-left))}.phone-outline{width:30px;height:44px;border-radius:8px}#rotate-device strong{font-size:20px}#rotation-message{font-size:14px}}
 </style>
 </head>
 <body>
 <div id="safe-area" aria-hidden="true"></div>
-<div id="rotate-device" role="status" hidden><div class="phone-outline" aria-hidden="true"></div><strong data-i18n="竖起来，继续玩">竖起来，继续玩</strong><p data-i18n="游戏已暂停，请将设备转回竖屏。">游戏已暂停，请将设备转回竖屏。</p></div>
+<div id="rotate-device" role="status" hidden><div class="phone-outline" aria-hidden="true"></div><strong id="rotation-title" data-i18n="竖起来，继续玩">竖起来，继续玩</strong><p id="rotation-message">游戏已暂停，请将设备转回竖屏。</p><div id="rotation-download" hidden><p id="rotation-phase"></p><progress id="rotation-progress" aria-label="游戏资源下载进度" data-i18n-aria="游戏资源下载进度"></progress><p id="rotation-amount"></p><div class="transfer-details"><span id="rotation-speed"></span><span id="rotation-packages"></span></div></div><button id="rotation-retry" type="button" hidden data-i18n="重新加载">重新加载</button></div>
 <script src="portrait.js" defer></script>
 <script src="wake-lock.js" defer></script>
 <canvas id="canvas" tabindex="0" aria-label="一一游廊游戏画面" data-i18n-aria="一一游廊游戏画面" data-i18n="你的浏览器暂不支持游戏画布，请尝试更新浏览器。">你的浏览器暂不支持游戏画布，请尝试更新浏览器。</canvas>
@@ -45,6 +46,7 @@ html[lang="en"] h1{letter-spacing:0;font-size:30px}html[lang="en"] .brand,html[l
 <p class="subtitle" data-i18n="把日常放一放，来游廊里，轻轻松松玩一局。">把日常放一放，来游廊里，轻轻松松玩一局。</p>
 <div class="loading-row"><span id="message" role="status" aria-live="polite" data-i18n="正在打开游廊">正在打开游廊</span><span id="amount" aria-hidden="true" data-i18n="连接中">连接中</span></div>
 <progress id="progress" aria-label="游戏资源下载进度" data-i18n-aria="游戏资源下载进度"></progress>
+<div class="transfer-details"><span id="speed"></span><span id="packages"></span></div>
 <p id="hint" class="hint" data-i18n="首次打开需要一点时间，好玩值得等一小会儿。">首次打开需要一点时间，好玩值得等一小会儿。</p>
 <div id="slow" hidden><p class="hint" data-i18n="等待时间较长。你可以继续等待，或检查网络后重新加载；已保存的进度不会被清除。">等待时间较长。你可以继续等待，或检查网络后重新加载；已保存的进度不会被清除。</p><button id="slow-retry" type="button" data-i18n="重新加载">重新加载</button></div>
 <div id="error" role="alert" hidden><p id="error-message"></p><button id="retry" type="button" data-i18n="重新加载">重新加载</button><details><summary data-i18n="查看详细信息">查看详细信息</summary><pre id="error-detail"></pre></details></div>
@@ -59,6 +61,7 @@ html[lang="en"] h1{letter-spacing:0;font-size:30px}html[lang="en"] .brand,html[l
 <div class="share-actions"><button id="share-native" data-i18n="系统分享">系统分享</button><button id="share-copy" data-i18n="复制链接">复制链接</button><button id="share-close" data-i18n="关闭">关闭</button></div>
 </dialog>
 <script src="share.js"></script>
+<script src="packs.js"></script>
 <script src="pwa.js" defer></script>
 <noscript>开启浏览器 JavaScript 后，就能进入一一游廊。<br>Enable JavaScript to play Yiyi Arcade.</noscript>
 <script>
@@ -68,30 +71,67 @@ html[lang="en"] h1{letter-spacing:0;font-size:30px}html[lang="en"] .brand,html[l
  const config = $GODOT_CONFIG;
  const threads = $GODOT_THREADS_ENABLED;
  const packs = __YIYI_PACKS__;
+ const manifest = __YIYI_MANIFEST__;
  const overlay = document.getElementById('loading');
  const progress = document.getElementById('progress');
  const message = document.getElementById('message');
  const amount = document.getElementById('amount');
- let failed = false;
- let finished = false;
- let lastChange = Date.now();
- let lastBytes = -1;
- let phase = '连接游戏服务';
- let phaseStarted = Date.now();
+ const hint = document.getElementById('hint');
+ const speed = document.getElementById('speed');
+ const packages = document.getElementById('packages');
+ const transfer = {phase: 'connecting', bytesLoaded: 0, totalBytes: 0, totalPackages: packs.length + 1, remainingPackages: packs.length + 1};
+ let failed = false, finished = false, lastChange = Date.now(), phaseStarted = Date.now(), lastByteAt = 0;
+ let phaseText = '连接游戏服务', failureText = '';
+ let samples = [{time: Date.now(), bytes: 0}];
+ function bytesPerSecond() {
+  if (transfer.phase !== 'downloading' || Date.now() - lastByteAt >= 2000 || samples.length < 2) return 0;
+  const first = samples[0], last = samples[samples.length - 1];
+  return last.time > first.time ? Math.max(0, (last.bytes - first.bytes) * 1000 / (last.time - first.time)) : 0;
+ }
+ window.YiyiLoading = {state: () => ({...transfer, bytesPerSecond: bytesPerSecond(), message: t(failureText || phaseText)})};
+ function publish() { window.dispatchEvent(new Event('yiyi-loading-progress')); }
+ function render() {
+  if (failed || finished) return;
+  message.textContent = t(phaseText);
+  const rate = bytesPerSecond();
+  speed.textContent = t('下载速度：{speed}', {speed: rate >= 1048576 ? (rate / 1048576).toFixed(1) + ' MB/s' : (rate / 1024).toFixed(0) + ' KB/s'});
+  packages.textContent = t('资源包：剩余 {remaining} / 共 {total} 个', {remaining: transfer.remainingPackages, total: transfer.totalPackages});
+  if (transfer.phase === 'downloading') {
+   const mb = (transfer.bytesLoaded / 1048576).toFixed(1);
+   if (transfer.totalBytes > 0) {
+    progress.max = transfer.totalBytes;
+    progress.value = Math.min(transfer.bytesLoaded, transfer.totalBytes);
+    amount.textContent = Math.min(99, Math.floor(progress.value / transfer.totalBytes * 100)) + '%';
+    hint.textContent = t('已下载 {mb} / {total} MB', {mb, total: (transfer.totalBytes / 1048576).toFixed(1)});
+   } else {
+    progress.removeAttribute('value');
+    amount.textContent = t('已下载 {mb} MB', {mb});
+    hint.textContent = t('正在下载游戏资源');
+   }
+  } else {
+   progress.removeAttribute('value');
+   amount.textContent = transfer.phase === 'connecting' ? t('已等待 {seconds} 秒', {seconds: Math.floor((Date.now() - phaseStarted) / 1000)}) : t('资源下载完成');
+   hint.textContent = t(transfer.phase === 'connecting' ? '首次打开需要一点时间，好玩值得等一小会儿。' : '正在初始化运行环境，首次打开可能较慢。');
+  }
+  publish();
+ }
  const timer = setInterval(() => {
   if (failed || finished) return;
-  const seconds = Math.floor((Date.now() - phaseStarted) / 1000);
-  if (phase !== '下载游戏资源') amount.textContent = t('已等待 {seconds} 秒', {seconds});
+  render();
   document.getElementById('slow').hidden = Date.now() - lastChange < 20000;
  }, 1000);
- function setPhase(next) {
-  phase = next;
+ window.addEventListener('yiyi-locale-changed', render);
+ function setPhase(phase, text) {
+  transfer.phase = phase;
+  phaseText = text;
   phaseStarted = lastChange = Date.now();
-  message.textContent = t(next);
+  render();
  }
  function fail(error, explanation) {
-  if (failed) return;
+  if (failed || finished) return;
   failed = true;
+  transfer.phase = 'error';
+  failureText = explanation || '资源暂时没有加载成功，请检查网络后再试一次。';
   clearInterval(timer);
   document.getElementById('slow').hidden = true;
   console.error(error);
@@ -99,12 +139,14 @@ html[lang="en"] h1{letter-spacing:0;font-size:30px}html[lang="en"] .brand,html[l
   amount.textContent = '';
   progress.hidden = true;
   progress.style.display = 'none';
-  document.getElementById('hint').hidden = true;
-  document.getElementById('error-message').textContent = t(explanation || '资源暂时没有加载成功，请检查网络后再试一次。');
+  hint.hidden = true;
+  speed.hidden = true;
+  document.getElementById('error-message').textContent = t(failureText);
   const detail = error instanceof Error ? error.message : String(error);
   const prefix = '游戏资源包无法打开：';
   document.getElementById('error-detail').textContent = detail.startsWith(prefix) ? t(prefix) + detail.slice(prefix.length) : t(detail);
   document.getElementById('error').hidden = false;
+  publish();
  }
  document.getElementById('retry').addEventListener('click', () => location.reload());
  document.getElementById('slow-retry').addEventListener('click', () => location.reload());
@@ -118,60 +160,58 @@ html[lang="en"] h1{letter-spacing:0;font-size:30px}html[lang="en"] .brand,html[l
     fail(missing.join('\n'), '当前浏览器暂不支持运行游戏，请尝试更新浏览器，或使用支持 WebGL 2 的浏览器打开。');
     return;
    }
-   // pwa.js owns registration and handles offline update failures.
    const onProgress = (current, total) => {
-    if (failed || finished) return;
-    if (current !== lastBytes) { lastBytes = current; lastChange = Date.now(); }
-    const mb = (current / 1048576).toFixed(1);
-    if (total > 0 && current >= 0) {
-     const value = Math.min(current, total);
-     progress.max = total;
-     progress.value = value;
-     amount.textContent = Math.floor(value / total * 100) + '%';
-     document.getElementById('hint').textContent = t('已下载 {mb} / {total} MB', {mb, total: (total / 1048576).toFixed(1)});
-     if (value === total) {
-      setPhase('正在初始化游戏');
-      progress.removeAttribute('value');
-      amount.textContent = t('资源下载完成');
-      document.getElementById('hint').textContent = t('正在初始化运行环境，首次打开可能较慢。');
-     } else message.textContent = t('正在下载游戏资源');
-    } else {
-     progress.removeAttribute('value');
-     amount.textContent = t('已下载 {mb} MB', {mb});
-     message.textContent = t('正在下载游戏资源');
-    }
+    if (failed || finished || transfer.phase !== 'downloading') return;
+    const now = Date.now();
+    if (current < transfer.bytesLoaded) samples = [{time: now, bytes: current}];
+    if (current > transfer.bytesLoaded) lastByteAt = now;
+    if (current !== transfer.bytesLoaded) lastChange = now;
+    transfer.bytesLoaded = Math.max(0, current);
+    transfer.totalBytes = Math.max(0, total);
+    samples.push({time: now, bytes: transfer.bytesLoaded});
+    while (samples.length > 1 && samples[1].time <= now - 2000) samples.shift();
+    render();
    };
-   const fileSizes = {...config.fileSizes, 'packs.json': __YIYI_MANIFEST_SIZE__};
-   for (const pack of packs) fileSizes[pack.path] = pack.size;
-   const engine = new Engine({...config, fileSizes, serviceWorker: '', onProgress});
-   setPhase('下载游戏资源');
+   const fileSizes = {...config.fileSizes};
+   let wasmLoaded = 0;
+   const engine = new Engine({...config, fileSizes, serviceWorker: '', onProgress: current => {
+    wasmLoaded = current;
+    updateBootProgress();
+   }});
+   function updateBootProgress() {
+    const state = window.YiyiPacks.state('memory');
+    transfer.remainingPackages = state.remainingPackages;
+    onProgress(wasmLoaded + state.bytesLoaded, (fileSizes[`${config.executable}.wasm`] || 0) + state.totalBytes);
+   }
+   setPhase('downloading', '正在下载游戏资源');
    const mainPack = config.mainPack || `${config.executable}.pck`;
-   // init enables the engine's progress pump. Start it alongside all downloads,
-   // then call start only after every pack is available for the autoload to mount.
-   Promise.all([
-    engine.init(config.executable),
-    engine.preloadFile(mainPack, mainPack),
-    engine.preloadFile('packs.json', '/packs.json'),
-    ...packs.map(pack => engine.preloadFile(pack.path, '/' + pack.path))
-   ]).then(() => {
-    if (failed) return;
-    setPhase('正在打开游戏大厅');
+   window.YiyiPacks.configure(manifest, engine).then(async () => {
+    window.addEventListener('yiyi-packs-progress', updateBootProgress);
+    const runtimeReady = engine.init(config.executable);
+    await Promise.all([runtimeReady, window.YiyiPacks.boot(runtimeReady)]);
+    engine.copyToFS('/packs.json', new TextEncoder().encode(JSON.stringify(manifest)).buffer);
+    transfer.bytesLoaded = Math.max(transfer.bytesLoaded, transfer.totalBytes);
+    setPhase('initializing', '正在初始化游戏');
     return engine.start({args: ['--main-pack', mainPack, ...(config.args || [])]});
    }).then(() => {
     if (failed) return;
     if (globalThis.YiyiPackError || !globalThis.YiyiPacksMounted) {
      throw new Error(globalThis.YiyiPackError || '游戏资源包尚未挂载完成');
     }
-    if (!failed) {
-     finished = true;
-     clearInterval(timer);
-     overlay.remove();
-     document.getElementById('canvas').focus();
-     globalThis.YiyiShare?.refreshTitle();
-    }
+    finished = true;
+    transfer.phase = 'ready';
+    transfer.bytesLoaded = Math.max(transfer.bytesLoaded, transfer.totalBytes);
+    clearInterval(timer);
+    overlay.remove();
+    publish();
+    document.getElementById('canvas').focus();
+    globalThis.YiyiShare?.refreshTitle();
+    window.removeEventListener("yiyi-packs-progress", updateBootProgress);
+    window.YiyiPacks.startBackground();
    }).catch(fail);
   } catch (error) { fail(error); }
  };
+ render();
  document.body.appendChild(script);
 })();
 </script>

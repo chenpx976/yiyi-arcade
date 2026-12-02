@@ -23,6 +23,13 @@ const GAME_FIELDS := {
 	"uno": "selected_wild ai_wait",
 }
 
+static func identity(game: Control) -> String:
+	var id: String = game.get_meta("session_id", "")
+	if not id.is_empty(): return id
+	var script: Script = game.get_script()
+	if script == null: return ""
+	return script.resource_path.get_file().trim_suffix(".gd").trim_suffix("_game").trim_suffix("_arcade")
+
 static func path(id: String) -> String:
 	return ArcadeProgress.storage_path.get_basename() + "_session_" + id + ".cfg"
 
@@ -248,7 +255,7 @@ const DIE_PHYSICS_FIELDS := "rolling age still_time impact_wait floor_hits wall_
 static func capture_physics(game: Control, id: String) -> Dictionary:
 	var record := {"version": VERSION, "id": id, "state": "in_progress", "bodies": []}
 	if id == "watermelon":
-		var board: FruitBoard = game.board
+		var board: Control = game.board
 		record.state = "completed" if board.ended else "in_progress"
 		record.board = fields(board, FRUIT_FIELDS)
 		for fruit in board.fruits:
@@ -259,10 +266,11 @@ static func capture_physics(game: Control, id: String) -> Dictionary:
 		# deterministic replacement that their callback will make, without moving bodies.
 		for pair in board.pending_merges:
 			if pair[2] != board.generation: continue
+			var radii: Array = load("res://scripts/ui/fruit_art.gd").RADII
 			var level: int = pair[0].level + 1
 			var position: Vector2 = (pair[0].position + pair[1].position) * 0.5
-			position.x = clampf(position.x, FruitArt.RADII[level], FruitBoard.WIDTH - FruitArt.RADII[level])
-			position.y = minf(position.y, FruitBoard.HEIGHT - FruitArt.RADII[level])
+			position.x = clampf(position.x, radii[level], board.WIDTH - radii[level])
+			position.y = minf(position.y, board.HEIGHT - radii[level])
 			record.bodies.append({"level": level, "transform": Transform2D(0, position), "linear_velocity": Vector2.ZERO, "angular_velocity": 0.0, "sleeping": false, "age": 0.0, "overflow_time": 0.0})
 			record.board.score += (level + 1) * (level + 1)
 			record.board.chain = record.board.chain + 1 if record.board.chain_time > 0 else 1
@@ -287,7 +295,7 @@ static func restore_physics(game: Control, id: String, record: Variant) -> bool:
 		game.board.reset()
 		assign_fields(game.board, record.board)
 		for fruit in record.bodies:
-			var body: FruitBody = game.board.spawn(fruit.level, fruit.transform.origin)
+			var body: RigidBody2D = game.board.spawn(fruit.level, fruit.transform.origin)
 			assign_fields(body, fruit)
 		game.board.score_changed.emit(game.board.score)
 		game.board.preview_changed.emit(game.board.current, game.board.next)

@@ -85,7 +85,14 @@
       set('ready', '请先关闭其他游廊标签页或主屏幕窗口，再点“更新并重启”。');
     }
   });
-  navigator.serviceWorker.register('index.service.worker.js', {updateViaCache: 'none'}).then(reg => {
+  async function startRegistration() {
+    const existing = await navigator.serviceWorker.getRegistration();
+    if (!existing?.active && window.YiyiPacks && !window.YiyiPacks.complete()) {
+      await new Promise(resolve => window.addEventListener('yiyi-packs-complete', resolve, {once: true}));
+    }
+    return navigator.serviceWorker.register('index.service.worker.js', {updateViaCache: 'none'});
+  }
+  startRegistration().then(reg => {
     registration = reg;
     if (reg.waiting) ready();
     else if (reg.active) inform('已可离线游玩');

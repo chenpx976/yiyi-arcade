@@ -52,3 +52,17 @@ added = partition(changed)
 assert all(write_pack(added[n]) == data for n, data in original.items())
 assert len(added) == len(groups) + 1
 print(f'PASS: {len(groups)} deterministic packs, size budgets, hashes, disjoint resources, code/image change isolation, stable pack identities on resource addition')
+
+assert manifest['schema'] == 2
+assert manifest['games']['memory'] == manifest['boot']
+assert set(manifest['boot']) < set(original), 'Optional resources must not gate startup'
+for dependencies in manifest['games'].values():
+    assert set(manifest['boot']) <= set(dependencies) <= set(original)
+for name, files in groups.items():
+    for path, content in files.items():
+        if path.endswith(('.import', '.remap')):
+            import re
+            for target in re.findall(r'res://([^"\n]+)', content.decode()):
+                if target in merged:
+                    assert target in files, f'{path} and generated {target} must mount together'
+print('PASS: boot/game dependency closure and indivisible import descriptors')

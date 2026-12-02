@@ -150,12 +150,12 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		_back()
 
 func saved_summary() -> String:
-	if game is MemoryGame:
+	if GameSessions.identity(game) == "memory":
 		return LocaleText.text("第 %d 关 · %d 步 · %d 分") % [game.level_id, game.moves, game.score]
-	if game is UnoGame:
-		return LocaleText.text("%s难度 · 手牌 %d 张") % [LocaleText.text(UnoRules.DIFFICULTY_NAMES[game.rules.difficulty]), game.rules.hands[0].size()]
-	if game is WatermelonGame: return LocaleText.text("得分 %d") % game.board.score
-	if game is DiceGame: return LocaleText.text("%d 颗骰子 · 最近 %d 次记录") % [game.count, game.history.size()]
+	if GameSessions.identity(game) == "uno":
+		return LocaleText.text("%s难度 · 手牌 %d 张") % [LocaleText.text(game.rules.DIFFICULTY_NAMES[game.rules.difficulty]), game.rules.hands[0].size()]
+	if GameSessions.identity(game) == "watermelon": return LocaleText.text("得分 %d") % game.board.score
+	if GameSessions.identity(game) == "dice": return LocaleText.text("%d 颗骰子 · 最近 %d 次记录") % [game.count, game.history.size()]
 	if game is ArcadeGame: return game.score_label.text
 	return LocaleText.text("继续上次游戏")
 
@@ -181,9 +181,9 @@ static func _fit_buttons(node: Node) -> void:
 
 func _build_options() -> void:
 	match game_id:
-		"uno": choice(options, pending, "uno_difficulty", LocaleText.text("电脑难度"), UnoRules.DIFFICULTY_NAMES, [0,1,2], game.rules.difficulty)
+		"uno": choice(options, pending, "uno_difficulty", LocaleText.text("电脑难度"), game.rules.DIFFICULTY_NAMES, [0,1,2], game.rules.difficulty)
 		"memory":
-			choice(options, pending, "difficulty", LocaleText.text("观察难度"), MemoryGame.DIFFICULTIES, [0,1,2], game.difficulty)
+			choice(options, pending, "difficulty", LocaleText.text("观察难度"), game.DIFFICULTIES, [0,1,2], game.difficulty)
 		"mole":
 			choice(options, pending, "mole_difficulty", LocaleText.text("守卫难度"), [LocaleText.text("简单"), LocaleText.text("普通"), LocaleText.text("困难")], [0,1,2], game.rules.difficulty)
 		"snake":
@@ -197,8 +197,8 @@ func _build_options() -> void:
 			choice(options, pending, "express", LocaleText.text("航程"), [LocaleText.text("经典 · 4 架抵达"), LocaleText.text("极速 · 2 架抵达")], [false,true], game.express)
 		"jigsaw": choice(options, pending, "dimension", LocaleText.text("拼图块数"), [LocaleText.text("9 片"), LocaleText.text("16 片"), LocaleText.text("25 片")], [3,4,5], game.dimension)
 		"dice": choice(options, pending, "count", LocaleText.text("骰子数量"), [LocaleText.text("1 颗"), LocaleText.text("2 颗"), LocaleText.text("3 颗")], [1,2,3], game.count)
-		"tetris": choice(options, pending, "mode", LocaleText.text("挑战模式"), TetrisArcadeGame.MODES, [0,1,2], game.mode)
-		"link": choice(options, pending, "mode", LocaleText.text("花园玩法"), LinkArcadeGame.MODES, [0,1,2], game.mode)
+		"tetris": choice(options, pending, "mode", LocaleText.text("挑战模式"), game.MODES, [0,1,2], game.mode)
+		"link": choice(options, pending, "mode", LocaleText.text("花园玩法"), game.MODES, [0,1,2], game.mode)
 		"mines": choice(options, pending, "mode", LocaleText.text("勘探区域"), [LocaleText.text("初级 · 9 × 9"), LocaleText.text("中级 · 16 × 16")], [1,2], game.mode)
 		"tap_match", "bubble", "breakout", "sokoban", "spot":
 			var total: int = {"tap_match":4,"bubble":8,"breakout":8,"sokoban":12,"spot":10}[game_id]
@@ -224,7 +224,7 @@ static func start_new_game(game: Control, pending: Dictionary) -> void:
 		if key == "wrap": game.rules.wrap_edges = pending[key]
 		elif key == "uno_difficulty" or key == "mole_difficulty": game.rules.difficulty = pending[key]
 		else: game.set(key, pending[key])
-	if game is MemoryGame: game.journey.set_preview_difficulty(game.difficulty)
+	if GameSessions.identity(game) == "memory": game.journey.set_preview_difficulty(game.difficulty)
 	if game is ArcadeGame: game.new_round()
 	else: game.restart()
 
@@ -249,7 +249,7 @@ static func choice(parent: VBoxContainer, pending: Dictionary, key: String, titl
 
 static func has_saved_round(game: Control, id: String) -> bool:
 	if game is ArcadeGame and game.round_over: return false
-	if game is MemoryGame and game.matched.size() == game.deck.size(): return false
+	if GameSessions.identity(game) == "memory" and game.matched.size() == game.deck.size(): return false
 	if game.get_meta("session_restored", false) or game.get_meta("native_restored", false): return true
 	match id:
 		"memory": return not game.journey.saved_round().is_empty() or game.started or game.moves > 0 or game.elapsed > 0

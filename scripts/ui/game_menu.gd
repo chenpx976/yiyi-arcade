@@ -16,9 +16,9 @@ static func palette(game: Control) -> Array[Color]:
 		colors.assign(game.get_meta("scene_palette"))
 		return colors
 	var id := str(game.get("game_id")) if game is ArcadeGame else ""
-	if game is UnoGame: id = "uno"
-	if game is MemoryGame: id = "memory"
-	if game is WatermelonGame: id = "watermelon"
+	if GameSessions.identity(game) == "uno": id = "uno"
+	if GameSessions.identity(game) == "memory": id = "memory"
+	if GameSessions.identity(game) == "watermelon": id = "watermelon"
 	match id:
 		"tetris", "breakout": return [Color("324e77"), Color("edf3fc"), Color("162b48")]
 		"sokoban": return [Color("906634"), Color("faf1df"), Color("453522")]

@@ -119,3 +119,15 @@ func test_long_menu_touch_drag_scrolls_without_activating_buttons() -> void:
 	assert_bool(menu.is_queued_for_deletion()).is_false()
 	assert_str(app.current_game_id).is_equal("ludo")
 	assert_bool(get_tree().paused).is_true()
+
+func test_home_without_script_supports_rotation_and_shared_route() -> void:
+	assert_bool(app.screen is ScrollContainer).is_true()
+	assert_str(GameSessions.identity(app.screen)).is_empty()
+	app.set_rotation_blocked(true)
+	assert_bool(get_tree().paused).is_true()
+	app.set_rotation_blocked(false)
+	assert_bool(get_tree().paused).is_false()
+	app.apply_game_route("memory")
+	await settle()
+	assert_bool(app.screen is GamePreparation).is_true()
+	assert_str(app.current_game_id).is_equal("memory")

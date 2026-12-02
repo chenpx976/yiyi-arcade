@@ -106,11 +106,12 @@ function get(path, mode = 'same-origin') {
 
 assert.equal(manifest.orientation, 'portrait');
 {
-  const events = {}, overlay = {hidden: true};
+  const events = {}, overlay = {hidden: true}, fields = new Map();
+  const field = id => {if (!fields.has(id)) fields.set(id, {dataset: {}, addEventListener() {}, removeAttribute() {}}); return fields.get(id);};
   const viewport = {innerWidth: 390, innerHeight: 844, addEventListener: (name, fn) => events[name] = fn};
   vm.runInNewContext(fs.readFileSync('web/portrait.js', 'utf8'), {
     navigator: {maxTouchPoints: 5}, window: viewport, screen: {},
-    document: {getElementById: () => overlay, addEventListener() {}}
+    document: {getElementById: id => id === 'rotate-device' ? overlay : field(id), addEventListener() {}}, setInterval() {}, location: {reload() {}}
   });
   assert.ok(overlay.hidden);
   viewport.innerWidth = 844; viewport.innerHeight = 390; events.resize();

@@ -69,7 +69,7 @@ func apply_chrome(game: Control) -> void:
 		for label in surface.find_children("*", "Label", true, false): label.add_theme_color_override("font_color", ink)
 		for button in surface.find_children("*", "Button", true, false):
 			style_button(button)
-	if game is DiceGame:
+	if GameSessions.identity(game) == "dice":
 		game.count_choices[0].get_parent().hide()
 		game._layout.call_deferred()
 	if game is ArcadeGame:
@@ -79,11 +79,11 @@ func apply_chrome(game: Control) -> void:
 		game.status_label.add_theme_color_override("font_color", ink.lerp(ground, 0.22))
 		game.best_label.add_theme_color_override("font_color", ink.lerp(ground, 0.22))
 		for button in game.side.find_children("*", "Button", true, false): style_button(button)
-	elif game is UnoGame:
+	elif GameSessions.identity(game) == "uno":
 		for button in [game.draw_button,game.pass_button,game.uno_button,game.hand_previous,game.hand_next]: style_button(button)
 		if is_instance_valid(game.setup_panel):
 			for button in game.setup_panel.find_children("*", "Button", true, false): style_button(button)
-	elif game is WatermelonGame:
+	elif GameSessions.identity(game) == "watermelon":
 		game.board.set_meta("immersive_scene", true)
 		game.board.queue_redraw()
 		# The next fruit and score sit above the same vessel, without a white card.
@@ -97,7 +97,7 @@ func _draw() -> void:
 	# Paint through safe-area gutters; interactive controls remain inset.
 	draw_rect(Rect2(-global_position, get_viewport_rect().size), ground)
 	if game_id == "ludo":
-		var texture := preload("res://assets/ludo/forest-background.png")
+		var texture := load("res://assets/ludo/forest-background.png") as Texture2D
 		var frame := Rect2(-global_position, get_viewport_rect().size)
 		draw_texture_rect(texture, frame, false)
 	var detail := Color(accent, 0.035)

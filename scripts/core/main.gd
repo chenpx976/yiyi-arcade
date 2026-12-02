@@ -111,7 +111,7 @@ func set_rotation_blocked(blocked: bool) -> void:
 	if blocked and not get_tree().paused:
 		if screen is ArcadeGame:
 			screen.board.cancel_gesture()
-		elif screen is WatermelonGame:
+		elif GameSessions.identity(screen) == "watermelon":
 			screen.board.active_touch = -1
 			screen.board.pointer_down = false
 		rotation_owns_pause = true
@@ -309,6 +309,18 @@ func _adapt_home_card(card: Control, compact: bool) -> void:
 func enter_game(id: String) -> void:
 	if not GAMES.has(id): return
 	_remember_library_position(id)
+	if OS.has_feature("web") and not get_node("/root/WebPacks").available(id):
+		var download := preload("res://scripts/ui/game_download.gd").new()
+		download.game_id = id
+		download.details = GAMES[id]
+		download.back_requested.connect(show_home)
+		download.ready_requested.connect(func():
+			if screen == download and not download.is_queued_for_deletion(): enter_game(id)
+		)
+		current_game_id = id
+		_sync_web_route()
+		_replace_screen(download)
+		return
 	var preparation := GamePreparation.new()
 	preparation.game = _create_game(id, true)
 	preparation.game_id = id
@@ -349,30 +361,32 @@ func open_game(id: String, launch: bool = false) -> void:
 
 func _create_game(id: String, pending: bool) -> Control:
 	var game: Control
-	match id:
-		"memory":
-			game = preload("res://scripts/games/memory_game.gd").new()
-			game.campaign_enabled = true
-		"watermelon": game = preload("res://scripts/games/watermelon_game.gd").new()
-		"uno": game = preload("res://scripts/games/uno_game.gd").new()
-		"gomoku", "reversi":
-			game = ChessGame.new()
-			game.reversi = id == "reversi"
-		"ludo": game = LudoGame.new()
-		"2048": game = Merge2048Game.new()
-		"tap_match": game = TapMatchGame.new()
-		"snake": game = SnakeGame.new()
-		"jigsaw": game = JigsawGame.new()
-		"dice": game = DiceGame.new()
-		"tetris": game = TetrisArcadeGame.new()
-		"bubble": game = preload("res://scripts/games/bubble_arcade_game.gd").new()
-		"mole": game = preload("res://scripts/games/mole_arcade_game.gd").new()
-		"breakout": game = preload("res://scripts/games/breakout_arcade_game.gd").new()
-		"sokoban": game = preload("res://scripts/games/sokoban_arcade_game.gd").new()
-		"link": game = preload("res://scripts/games/link_arcade_game.gd").new()
-		"spot": game = preload("res://scripts/games/spot_arcade_game.gd").new()
-		"mines": game = preload("res://scripts/games/mines_arcade_game.gd").new()
-		_: return null
+	var scripts := {
+		"memory": "res://scripts/games/memory_game.gd",
+		"watermelon": "res://scripts/games/watermelon_game.gd",
+		"uno": "res://scripts/games/uno_game.gd",
+		"gomoku": "res://scripts/games/chess_game.gd",
+		"reversi": "res://scripts/games/chess_game.gd",
+		"ludo": "res://scripts/games/ludo_game.gd",
+		"2048": "res://scripts/games/merge2048_game.gd",
+		"tap_match": "res://scripts/games/tap_match_game.gd",
+		"snake": "res://scripts/games/snake_game.gd",
+		"jigsaw": "res://scripts/games/jigsaw_game.gd",
+		"dice": "res://scripts/games/dice_game.gd",
+		"tetris": "res://scripts/games/tetris_arcade_game.gd",
+		"bubble": "res://scripts/games/bubble_arcade_game.gd",
+		"mole": "res://scripts/games/mole_arcade_game.gd",
+		"breakout": "res://scripts/games/breakout_arcade_game.gd",
+		"sokoban": "res://scripts/games/sokoban_arcade_game.gd",
+		"link": "res://scripts/games/link_arcade_game.gd",
+		"spot": "res://scripts/games/spot_arcade_game.gd",
+		"mines": "res://scripts/games/mines_arcade_game.gd",
+	}
+	if not scripts.has(id): return null
+	game = load(scripts[id]).new()
+	if id == "memory": game.campaign_enabled = true
+	if id in ["gomoku", "reversi"]: game.reversi = id == "reversi"
+	game.set_meta("session_id", id)
 	game.set_meta("session_entry_pending", pending)
 	return game
 
@@ -387,7 +401,7 @@ func apply_game_route(id: String) -> void:
 	# Browser navigation can leave a paused game; deferred menu deletion must not
 	# change pause ownership in the new screen.
 	if is_instance_valid(screen):
-		if screen is MemoryGame and screen.campaign_enabled:
+		if GameSessions.identity(screen) == "memory" and screen.campaign_enabled:
 			screen._save_round()
 		for child in screen.get_children():
 			if child is GameMenu: child.owns_pause = false

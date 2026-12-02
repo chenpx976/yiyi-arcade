@@ -21,6 +21,7 @@ const releasedAt = new Intl.DateTimeFormat('sv-SE', {
   hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
 }).format(new Date());
 fs.writeFileSync(`${dir}/pwa.js`, fs.readFileSync('web/pwa.js', 'utf8').replace('__RELEASE_TIME__', releasedAt));
+fs.copyFileSync('web/packs.js', `${dir}/packs.js`);
 fs.copyFileSync('web/portrait.js', `${dir}/portrait.js`);
 fs.copyFileSync('web/wake-lock.js', `${dir}/wake-lock.js`);
 fs.copyFileSync('web/locale.js', `${dir}/locale.js`);

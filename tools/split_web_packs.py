@@ -89,17 +89,52 @@ def partition(entries):
     # An import descriptor and all of its generated files are indivisible.
     sizes = {}
     for path, content in entries.items():
-        original = origins.get(path, path)
+        original = origins.get(path, path.rsplit('.', 1)[0] if path.endswith(('.import', '.remap')) else path)
         sizes[original] = sizes.get(original, 0) + len(content)
     groups = {name: {} for name in ['common'] + GAMES}
     for path, content in entries.items():
         assert not path.startswith(('.godot/imported/', '.godot/exported/')) or path in origins, 'Missing import/remap: ' + path
-        original = origins.get(path, path)
+        original = origins.get(path, path.rsplit('.', 1)[0] if path.endswith(('.import', '.remap')) else path)
         name = resource_pack(original, sizes[original]) if original.startswith('assets/') else owner(original)
         groups.setdefault(name, {})[path] = content
     assert all(groups.values()), 'Every game must have its own nonempty pack'
     assert sum(map(len, groups.values())) == len(entries)
     return {name: groups[name] for name in ['common'] + GAMES + sorted(set(groups) - {'common', *GAMES})}
+
+def loading_groups(groups):
+    code = [name for name, files in groups.items() if not any(path.startswith('assets/') for path in files)]
+    resource_groups = {}
+    for name, files in groups.items():
+        for path in files:
+            resource_groups[path.removesuffix('.import')] = name
+    sources = {str(path): path.read_text() for path in Path('scripts').rglob('*.gd')}
+    classes = {}
+    for path, source in sources.items():
+        match = re.search(r'^class_name (\w+)', source, re.MULTILINE)
+        if match: classes[match[1]] = path
+    def resources(roots, eager_only=False):
+        seen, found, todo = set(), set(), list(roots)
+        while todo:
+            path = todo.pop()
+            if path in seen or path not in sources: continue
+            seen.add(path)
+            source = sources[path]
+            asset_pattern = r'preload\("res://(assets/[^"\n]+)' if eager_only else r'res://(assets/[^"\n]+)'
+            for asset in re.findall(asset_pattern, source):
+                if asset in resource_groups: found.add(resource_groups[asset])
+            todo += re.findall(r'(?:preload\(|extends\s+)"res://([^"\n]+)', source)
+            identifiers = re.sub(r'"[^"\n]*"|#[^\n]*', '', source)
+            todo += [classes[token] for token in set(re.findall(r'\b[A-Z]\w*\b', identifiers)) if token in classes]
+        return found
+    common = {name for name, files in groups.items() if any(path.startswith('assets/') and owner(path.removesuffix('.import')) == 'common' for path in files)}
+    boot = set(code) | common | resources(['scripts/core/main.gd', 'scripts/core/web_packs.gd', 'scripts/games/memory_game.gd'], eager_only=True)
+    games = {}
+    for game in GAMES:
+        owned = {name for name, files in groups.items() if any(path.startswith('assets/') and owner(path.removesuffix('.import')) == game for path in files)}
+        roots = [path for path in sources if owner(path) == game]
+        if game in ['gomoku', 'reversi']: roots += ['scripts/games/chess_game.gd']
+        games[game] = [name for name in groups if name in boot | owned | resources(roots)]
+    return [name for name in groups if name in boot], games
 
 def main():
     catalog = Path('scripts/core/main.gd').read_text().split('var store', 1)[0]
@@ -119,10 +154,12 @@ def main():
 
         (root/path).write_bytes(content)
         packs.append({'id': name, 'path': path, 'size': len(content), 'sha256': hashlib.sha256(content).hexdigest()})
-    manifest = {'schema': 1, 'engine': '4.7.2', 'packs': packs}
+    boot, games = loading_groups(groups)
+    manifest = {'schema': 2, 'engine': '4.7.2', 'packs': packs, 'boot': boot, 'games': games}
     (root/'packs.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':'))+'\n')
     html = (root/'index.html').read_text()
-    html = html.replace('__YIYI_PACKS__', json.dumps(packs[1:], separators=(',', ':')))
+    html = html.replace('__YIYI_PACKS__', json.dumps([pack for pack in packs[1:] if pack['id'] in boot], separators=(',', ':')))
+    html = html.replace('__YIYI_MANIFEST__', json.dumps(manifest, separators=(',', ':')))
     html = html.replace('__YIYI_MANIFEST_SIZE__', str((root/'packs.json').stat().st_size))
     html = re.sub(r'("index.pck"\s*:\s*)\d+', lambda m: m[1]+str(packs[0]['size']), html)
     (root/'index.html').write_text(html)

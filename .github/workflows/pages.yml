@@ -55,6 +55,7 @@ jobs:
         run: |
           python3 tools/test_web_packs.py
           node tools/test_web_loading.cjs
+          node tools/test_progressive_loading.cjs
           node tools/test_web_locale.cjs
           node tools/test_pwa.cjs
           node tools/test_pwa_concurrency.cjs

@@ -3637,3 +3637,18 @@ msgstr "Match the color or number to play a card. Action cards can change the tu
 
 msgid "得分 %d"
 msgstr "Score %d"
+
+msgid "正在准备这款游戏…"
+msgstr "Preparing this game…"
+
+msgid "下载会在后台继续，也可以返回先玩其他游戏。"
+msgstr "Downloads continue in the background. You can go back and play another game."
+
+msgid "重试下载"
+msgstr "Retry download"
+
+msgid "下载暂时中断，请重试。"
+msgstr "Download interrupted. Please try again."
+
+msgid "%.1f / %.1f MB · %.0f KB/s · 剩余 %d 个资源包"
+msgstr "%.1f / %.1f MB · %.0f KB/s · %d packages left"

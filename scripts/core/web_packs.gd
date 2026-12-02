@@ -1,23 +1,20 @@
 extends Node
 
-const REQUIRED_PACKS := ["common", "memory", "watermelon", "uno", "gomoku", "ludo", "2048", "reversi", "tap_match", "snake", "jigsaw", "dice", "tetris", "bubble", "mole", "breakout", "sokoban", "link", "spot", "mines"]
+var manifest: Dictionary = {}
+var mounted := {"common": true}
+var elapsed := 0.0
 
-# Mount every installed game before the main scene (and its preloads) is parsed.
-# This is a startup step, never an on-demand game download.
 func _init() -> void:
-	if not OS.has_feature("web"):
-		return
-	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string("/packs.json"))
-	if not manifest is Dictionary or manifest.get("schema") != 1:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not OS.has_feature("web"): return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("/packs.json"))
+	if not parsed is Dictionary or parsed.get("schema") != 2:
 		_fail("游戏资源清单无效，请重新打开游廊。")
 		return
-	var packs: Variant = manifest.get("packs", [])
-	if not packs is Array or packs.size() < REQUIRED_PACKS.size():
-		_fail("游戏资源包不完整，请重新打开游廊。")
-		return
-	var ids := {}
+	manifest = parsed
 	var paths := {}
-	for pack in packs:
+	var ids := {}
+	for pack in manifest.get("packs", []):
 		if not pack is Dictionary:
 			_fail("游戏资源清单无效，请重新打开游廊。")
 			return
@@ -28,17 +25,50 @@ func _init() -> void:
 			return
 		ids[id] = true
 		paths[path] = true
-	for id in REQUIRED_PACKS:
+	for id in manifest.get("boot", []):
 		if not ids.has(id):
 			_fail("游戏资源包不完整，请重新打开游廊。")
 			return
-	for pack in packs:
-		if pack.get("id") == "common":
-			continue
-		if not ProjectSettings.load_resource_pack("/" + str(pack.get("path", "")), false):
-			_fail("游戏资源包无法打开：" + str(pack.get("id", "")))
+	JavaScriptBridge.eval("window.YiyiPacks.mounted('common')")
+	_mount_downloaded()
+	for id in manifest.boot:
+		if not mounted.has(id):
+			_fail("游戏资源包无法打开：" + str(id))
 			return
 	JavaScriptBridge.eval("window.YiyiPacksMounted = true")
+
+func _process(delta: float) -> void:
+	if not OS.has_feature("web"): return
+	elapsed += delta
+	if elapsed >= 0.2:
+		elapsed = 0.0
+		_mount_downloaded()
+
+func _mount_downloaded() -> void:
+	for pack in manifest.get("packs", []):
+		if mounted.has(pack.id): continue
+		var path: String = "/" + str(pack.path)
+		if not FileAccess.file_exists(path) or not bool(JavaScriptBridge.eval("window.YiyiPacks.downloaded(" + JSON.stringify(pack.id) + ")")): continue
+		if ProjectSettings.load_resource_pack(path, false):
+			mounted[pack.id] = true
+			JavaScriptBridge.eval("window.YiyiPacks.mounted(" + JSON.stringify(pack.id) + ")")
+		else:
+			JavaScriptBridge.eval("window.YiyiPacks.mountFailed(" + JSON.stringify(pack.id) + ")")
+
+func available(id: String) -> bool:
+	if not OS.has_feature("web"): return true
+	if not manifest.get("games", {}).has(id): return false
+	for dependency in manifest.games[id]:
+		if not mounted.has(dependency): return false
+	return true
+
+func request(id: String) -> void:
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("window.YiyiPacks.request(" + JSON.stringify(id) + ")")
+
+func progress(id: String) -> Dictionary:
+	var value: Variant = JSON.parse_string(str(JavaScriptBridge.eval("JSON.stringify(window.YiyiPacks.state(" + JSON.stringify(id) + "))")))
+	return value if value is Dictionary else {}
 
 func _fail(message: String) -> void:
 	push_error(message)
