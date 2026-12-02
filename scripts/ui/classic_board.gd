@@ -137,13 +137,13 @@ func _tetris() -> void:
 	for p in r.piece:
 		ceramic(Rect2(start + Vector2(r.origin + p) * unit + Vector2.ONE, Vector2.ONE * (unit - 2)), COLORS[r.kind])
 	box(Rect2(side_x - 42, 28, 84, 32), Color("173a49e8"), 12)
-	text_at("下一块", Vector2(side_x, 47), 18, Color("f7e6b9"))
+	text_at(LocaleText.text("下一块"), Vector2(side_x, 47), 18, Color("f7e6b9"))
 	for p in ClassicTetrisRules.SHAPES[r.next_kind]:
 		ceramic(Rect2(Vector2(side_x - 36, 84) + Vector2(p) * 18, Vector2(16, 16)), COLORS[r.next_kind])
 	icon(4, Rect2(side_x - 40, logical_size().y * 0.44, 80, 80))
-	text_at("填满一行", Vector2(side_x, logical_size().y * 0.75), 16, Color("e9e3cc"))
-	text_at("就能消除", Vector2(side_x, logical_size().y * 0.75 + 25), 16, Color("e9e3cc"))
-	if not game.running: text_at("点开始", Vector2(side_x, logical_size().y - 40), 18, Color("f7e6b9"))
+	text_at(LocaleText.text("填满一行"), Vector2(side_x, logical_size().y * 0.75), 16, Color("e9e3cc"))
+	text_at(LocaleText.text("就能消除"), Vector2(side_x, logical_size().y * 0.75 + 25), 16, Color("e9e3cc"))
+	if not game.running: text_at(LocaleText.text("点开始"), Vector2(side_x, logical_size().y - 40), 18, Color("f7e6b9"))
 
 func _orb(at: Vector2, kind: int, radius: float = 19) -> void:
 	draw_circle(at + Vector2(0, 2), radius, COLORS[kind - 1].darkened(0.3))
@@ -177,7 +177,7 @@ func _bubble() -> void:
 			if j % 2 == 0: draw_circle(physics_point(at), 2.0, Color("7f9b88"))
 	_orb(physics_point(r.ball), r.current)
 	_orb(physics_point(Vector2(342, 440)), r.upcoming, 15)
-	text_at("下一颗", physics_point(Vector2(341, 407)), 16, ArcadeUI.MUTED)
+	text_at(LocaleText.text("下一颗"), physics_point(Vector2(341, 407)), 16, ArcadeUI.MUTED)
 	draw_arc(physics_point(ClassicBubbleRules.LAUNCH), 29, PI, TAU, 24, Color("8ca784"), 5, true)
 
 func _mole() -> void:
@@ -196,7 +196,7 @@ func _mole() -> void:
 			box(Rect2(bar.position, Vector2(bar.size.x * r.active[i] / r.lifetime, 4)), Color("f5d77b"), 2)
 	if not r.running and not r.ended:
 		box(Rect2(90, 8, 220, 32), Color("fff8e8e8"), 16)
-		text_at("准备好，再开始", Vector2(200, 24), 16, ArcadeUI.GREEN)
+		text_at(LocaleText.text("准备好，再开始"), Vector2(200, 24), 16, ArcadeUI.GREEN)
 
 func _breakout() -> void:
 	var r: ClassicBreakoutRules = game.rules
@@ -213,7 +213,7 @@ func _breakout() -> void:
 	prop(10, Rect2(ball_position - Vector2(8, 8), Vector2(16, 16)), Color("ffe5a4"))
 	if not r.flying:
 		box(Rect2(60, physics_point(Vector2(0, 330)).y - 21, 280, 42), Color("163d4ce0"), 21)
-		text_at("左右移动 · 点发球", physics_point(Vector2(200, 330)), 20, Color("f6e4b7"))
+		text_at(LocaleText.text("左右移动 · 点发球"), physics_point(Vector2(200, 330)), 20, Color("f6e4b7"))
 
 func _sokoban() -> void:
 	var r: ClassicSokobanRules = game.rules

@@ -41,7 +41,7 @@ func _ready() -> void:
 	center.draw.connect(func():
 		if has_meta("scene_palette"): return
 		center.draw_style_box(ArcadeUI.style(Color("101c2c"), 20), Rect2(Vector2.ZERO, center.size)))
-	instructions = "填满横行即可消除。长按左右连续移动；旋转允许贴墙与贴地修正。落地后有 0.45 秒调整时间，每块最多重置 15 次。\n\n暂存每块可用一次，右侧预览接下来三块。慢落每格 1 分，落下每格 2 分；一次消除 1 / 2 / 3 / 4 行得 100 / 300 / 500 / 800 分，随速度等级倍增，连续消行和连续四行另有加分。\n\n屏幕按钮支持长按；键盘方向键移动、上键旋转、空格落下、C 暂存。手势：左右滑动移动，上滑旋转，下滑落下。"
+	instructions = LocaleText.text("填满横行即可消除。长按左右连续移动；旋转允许贴墙与贴地修正。落地后有 0.45 秒调整时间，每块最多重置 15 次。\n\n暂存每块可用一次，右侧预览接下来三块。慢落每格 1 分，落下每格 2 分；一次消除 1 / 2 / 3 / 4 行得 100 / 300 / 500 / 800 分，随速度等级倍增，连续消行和连续四行另有加分。\n\n屏幕按钮支持长按；键盘方向键移动、上键旋转、空格落下、C 暂存。手势：左右滑动移动，上滑旋转，下滑落下。")
 
 func make_board() -> BoardCanvas:
 	var result := TetrisArcadeBoard.new()
@@ -51,18 +51,18 @@ func make_board() -> BoardCanvas:
 
 func configure_controls() -> void:
 	controls.columns = 4
-	for item in [["←", Vector2i.LEFT], ["慢落", Vector2i.DOWN], ["→", Vector2i.RIGHT]]:
+	for item in [["←", Vector2i.LEFT], [LocaleText.text("慢落"), Vector2i.DOWN], ["→", Vector2i.RIGHT]]:
 		var button := add_action(item[0], func(): pass)
 		button.button_down.connect(_begin_repeat.bind(item[1], button))
 		button.button_up.connect(_stop_repeat)
 		button.mouse_exited.connect(func():
 			if repeat_button == button: _stop_repeat()
 		)
-	add_action("旋转 ↻", _rotate, true)
-	hold_button = add_action("暂存", _hold)
-	start_button = add_action("开始", _start)
-	add_menu_action("挑战模式", _mode_menu)
-	add_action("落下 ↓", _drop, true)
+	add_action(LocaleText.text("旋转 ↻"), _rotate, true)
+	hold_button = add_action(LocaleText.text("暂存"), _hold)
+	start_button = add_action(LocaleText.text("开始"), _start)
+	add_menu_action(LocaleText.text("挑战模式"), _mode_menu)
+	add_action(LocaleText.text("落下 ↓"), _drop, true)
 	for button in controls.get_children():
 		button.custom_minimum_size.y = 48
 		button.add_theme_font_size_override("font_size", 16)
@@ -110,7 +110,7 @@ func _start() -> void:
 		return
 	running = true
 	resumed = false
-	_effect("READY", MODES[mode], 0.75)
+	_effect("READY", LocaleText.text(MODES[mode]), 0.75)
 	_refresh()
 
 func pause_game() -> void:
@@ -190,8 +190,8 @@ func _after_lock() -> void:
 	impact_clock = 0.16
 	if rules.last_clear > 0:
 		clear_clock = 0.38
-		var titles := ["", "单行消除", "双行消除", "三行消除", "四行全消"]
-		_effect(titles[rules.last_clear], "+%d%s" % [rules.last_bonus, " · 连消 %d" % rules.combo if rules.combo > 0 else ""], 1.15)
+		var titles := ["", LocaleText.text("单行消除"), LocaleText.text("双行消除"), LocaleText.text("三行消除"), LocaleText.text("四行全消")]
+		_effect(titles[rules.last_clear], "+%d%s" % [rules.last_bonus, LocaleText.text(" · 连消 %d") % rules.combo if rules.combo > 0 else ""], 1.15)
 		sound("match", minf(1.4, 1.0 + rules.combo * 0.06))
 	else:
 		sound("flip", 0.75)
@@ -248,12 +248,12 @@ func _process(delta: float) -> void:
 
 func _refresh(redraw: bool = true) -> void:
 	if not is_instance_valid(score_label): return
-	score_label.text = "%s · %d 分 · %d 行" % [MODES[mode], rules.score, rules.lines]
+	score_label.text = LocaleText.text("%s · %d 分 · %d 行") % [LocaleText.text(MODES[mode]), rules.score, rules.lines]
 	if effect_clock > 0 and effect_title != "READY":
 		score_label.text = effect_title + " · " + effect_detail
 	score_label.add_theme_font_size_override("font_size", 16)
 	status_label.text = ""
-	start_button.text = "暂停" if running else ("继续" if resumed else "开始")
+	start_button.text = LocaleText.text("暂停") if running else (LocaleText.text("继续") if resumed else LocaleText.text("开始"))
 	hold_button.disabled = rules.hold_used or round_over
 	if has_meta("scene_palette"): start_button.visible = not running and not round_over
 	if redraw: board.queue_redraw()
@@ -266,25 +266,25 @@ func _check_end() -> void:
 	if not rules.ended: return
 	_stop_repeat()
 	session.record(self)
-	finish("挑战完成" if rules.won else "本局结束", "%s · 用时 %s\n%d 行 · 速度等级 %d" % [MODES[mode], time_text(elapsed), rules.lines, speed_level()], rules.score, rules.won)
+	finish(LocaleText.text("挑战完成") if rules.won else LocaleText.text("本局结束"), LocaleText.text("%s · 用时 %s\n%d 行 · 速度等级 %d") % [LocaleText.text(MODES[mode]), time_text(elapsed), rules.lines, speed_level()], rules.score, rules.won)
 
 func show_finish(title: String, detail: String, serial: int) -> void:
 	if serial != round_serial or not round_over or not is_inside_tree(): return
-	GameMenu.result(self, title, detail + "\n得分 %d\n%s" % [rules.score, session.record_text(mode)], new_round, back_requested.emit)
+	GameMenu.result(self, title, detail + LocaleText.text("\n得分 %d\n%s") % [rules.score, session.record_text(mode)], new_round, back_requested.emit)
 
 static func time_text(seconds: float) -> String:
 	return "%02d:%02d" % [int(seconds) / 60, int(seconds) % 60]
 
 func _mode_menu() -> void:
 	_stop_repeat()
-	var menu := GameMenu.open(self, "选择模式", "切换模式会开始新的一局。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("选择模式"), LocaleText.text("切换模式会开始新的一局。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	# Mode selection needs only a way back and the three choices.
 	for index in range(col.get_child_count() - 1, 2, -1): col.get_child(index).free()
 	col.add_theme_constant_override("separation", 8)
 	for selected_mode in range(3):
-		var details := ["每 10 行提速，挑战最高分", "用最短时间消除 40 行", "120 秒内争取更多分数"]
-		col.add_child(ArcadeUI.button(MODES[selected_mode] + "\n" + details[selected_mode] + "\n" + session.record_text(selected_mode), func():
+		var details := [LocaleText.text("每 10 行提速，挑战最高分"), LocaleText.text("用最短时间消除 40 行"), LocaleText.text("120 秒内争取更多分数")]
+		col.add_child(ArcadeUI.button(LocaleText.text(MODES[selected_mode]) + "\n" + details[selected_mode] + "\n" + session.record_text(selected_mode), func():
 			mode = selected_mode
 			menu.close()
 			new_round()
@@ -317,7 +317,7 @@ func install_scene_actions() -> void:
 	# The actual held-piece well is the touch target, including keyboard focus.
 	hold_button.reparent(board)
 	hold_button.text = ""
-	hold_button.accessibility_name = "暂存方块"
+	hold_button.accessibility_name = LocaleText.text("暂存方块")
 	hold_button.set_meta("scene_hotspot", true)
 	for state in ["normal", "hover", "pressed", "disabled"]:
 		hold_button.add_theme_stylebox_override(state, StyleBoxEmpty.new())
@@ -327,7 +327,7 @@ func install_scene_actions() -> void:
 	start_button.custom_minimum_size = Vector2(100,44)
 	# Five frequent controls become a four-key row and a full-width hard drop.
 	for button in controls.get_children():
-		if button is Button and button.text == "落下 ↓": button.reparent(side)
+		if button is Button and button.text == LocaleText.text("落下 ↓"): button.reparent(side)
 	board.resized.connect(_fit_scene_actions.call_deferred)
 	_fit_scene_actions.call_deferred()
 	_refresh()

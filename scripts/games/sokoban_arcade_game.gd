@@ -33,11 +33,12 @@ func _ready() -> void:
 	game_id = "sokoban"
 	if save_path.is_empty(): save_path = ArcadeProgress.storage_path.get_basename() + "_sokoban_v2.cfg"
 	_load_journal()
+	set_meta("native_restored", journal.has_section("session"))
 	level = clampi(int(journal.get_value("session", "level", 1)), 1, ClassicSokobanRules.MAPS.size())
 	var saved_route: String = journal.get_value("session", "route", "")
 	var saved_completed: bool = journal.get_value("session", "completed", false)
 	super._ready()
-	instructions = "把每个木箱推入金色泊位，所有箱子亮起绿灯即可完成。箱子只能推、不能拉，一次只能推一个。\n\n滑动棋盘、点相邻格、方向按钮或方向键移动。撤销不限次数；提示只标出下一步，不代替你操作。红色角标表示已确认的死锁，撤销即可挽回。\n\n12 个固定关卡由浅入深。后四关加入绕柱路线和四箱调度。每关记录最少推箱次数；同次数时比较步数。Z 撤销，H 提示。"
+	instructions = LocaleText.text("把每个木箱推入金色泊位，所有箱子亮起绿灯即可完成。箱子只能推、不能拉，一次只能推一个。\n\n滑动棋盘、点相邻格、方向按钮或方向键移动。撤销不限次数；提示只标出下一步，不代替你操作。红色角标表示已确认的死锁，撤销即可挽回。\n\n12 个固定关卡由浅入深。后四关加入绕柱路线和四箱调度。每关记录最少推箱次数；同次数时比较步数。Z 撤销，H 提示。")
 	for digit in saved_route:
 		if digit not in "0123" or not rules.move(ClassicSokobanRules.DIRS[int(digit)]): break
 		route += digit
@@ -53,7 +54,7 @@ func _ready() -> void:
 		if has_meta("scene_palette"): return
 		center.draw_style_box(ArcadeUI.style(Color("182f36"), 22), Rect2(Vector2.ZERO, center.size)))
 	center.resized.connect(_fit_board.call_deferred)
-	orientation_label = ArcadeUI.label("请转回竖屏 · 对局已暂停", 22, Color.WHITE)
+	orientation_label = ArcadeUI.label(LocaleText.text("请转回竖屏 · 对局已暂停"), 22, Color.WHITE)
 	orientation_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	orientation_label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	orientation_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -70,19 +71,19 @@ func make_board() -> BoardCanvas:
 	return result
 
 func configure_controls() -> void:
-	CharacterStyle.install(self, "worker", "搬运伙伴", 8, func(id: int):
+	CharacterStyle.install(self, "worker", LocaleText.text("搬运伙伴"), 8, func(id: int):
 		board.character_texture = MonsterCatalog.portrait(id) if id >= 0 else null
-	, "原版搬运工")
+	, LocaleText.text("原版搬运工"))
 	controls.columns = 4
-	undo_button = add_action("撤销", _undo)
+	undo_button = add_action(LocaleText.text("撤销"), _undo)
 	add_action("↑", _direction.bind(Vector2i.UP), true)
-	hint_button = add_action("提示", _hint)
-	add_action("重玩", new_round)
+	hint_button = add_action(LocaleText.text("提示"), _hint)
+	add_action(LocaleText.text("重玩"), new_round)
 	add_action("←", _direction.bind(Vector2i.LEFT), true)
 	add_action("↓", _direction.bind(Vector2i.DOWN), true)
 	add_action("→", _direction.bind(Vector2i.RIGHT), true)
-	next_button = add_action("关卡", _level_menu)
-	add_menu_action("配送手册 · 选择关卡", _level_menu)
+	next_button = add_action(LocaleText.text("关卡"), _level_menu)
+	add_menu_action(LocaleText.text("配送手册 · 选择关卡"), _level_menu)
 	for button in controls.get_children():
 		button.custom_minimum_size = Vector2(44, 48)
 		button.add_theme_font_size_override("font_size", 16)
@@ -151,7 +152,7 @@ func _direction(direction: Vector2i) -> void:
 			teaching_path = ""
 		hint_job = {}
 		sound("flip", 0.8 if old_boxes != rules.boxes else 1.1)
-		feedback = "此处箱子无法送达，请撤销。" if rules.deadlocked() else teaching.get("text", "")
+		feedback = LocaleText.text("此处箱子无法送达，请撤销。") if rules.deadlocked() else teaching.get("text", "")
 		_save()
 	_refresh()
 
@@ -173,7 +174,7 @@ func _undo() -> void:
 		teaching = {}
 		teaching_path = ""
 		hint_job = {}
-		feedback = "已撤销一步。"
+		feedback = LocaleText.text("已撤销一步。")
 		_save()
 		_refresh()
 
@@ -186,7 +187,7 @@ func _hint() -> void:
 	hint_serial = round_serial
 	hint_moves = rules.moves
 	hint_job = hint_worker.begin_solve()
-	feedback = "正在规划路线…"
+	feedback = LocaleText.text("正在规划路线…")
 	_refresh()
 
 func _process(delta: float) -> void:
@@ -202,9 +203,9 @@ func _process(delta: float) -> void:
 				hint_direction = ClassicSokobanRules.DIRS[int(result.path[0])]
 				teaching_path = result.path
 				teaching = rules.teaching_hint(result.path)
-				feedback = teaching.get("text", "沿金色箭头走一步。")
-			elif result.status == "impossible": feedback = "当前局面无解，撤销后再试。"
-			else: feedback = "搜索尚未完成；可先撤销最近的推箱。"
+				feedback = teaching.get("text", LocaleText.text("沿金色箭头走一步。"))
+			elif result.status == "impossible": feedback = LocaleText.text("当前局面无解，撤销后再试。")
+			else: feedback = LocaleText.text("搜索尚未完成；可先撤销最近的推箱。")
 		_refresh()
 	_animate(delta)
 
@@ -215,6 +216,7 @@ func _animate(delta: float) -> void:
 		if motion == 0 and rules.won: _complete()
 
 func _complete() -> void:
+	if get_meta("session_entry_pending", false): return
 	round_over = true
 	if not completion_recorded:
 		completion_recorded = true
@@ -238,13 +240,13 @@ func _refresh(_redraw: bool = true) -> void:
 	var occupied := 0
 	for box in rules.boxes:
 		if box in rules.goals: occupied += 1
-	score_label.text = "%02d  %s   ·   %d / %d" % [level, ClassicSokobanRules.TITLES[level - 1], occupied, rules.goals.size()]
-	status_label.text = "%d 步 · %d 推   %s" % [rules.moves, rules.pushes, "全部送达！" if rules.won else feedback]
-	if feedback.is_empty() and not rules.won: status_label.text = "%d 步 · %d 推   %s" % [rules.moves, rules.pushes, ClassicSokobanRules.LESSONS[level - 1]]
-	if save_error != OK: status_label.text += " · 保存失败，请检查存储空间"
+	score_label.text = "%02d  %s   ·   %d / %d" % [level, LocaleText.text(ClassicSokobanRules.TITLES[level - 1]), occupied, rules.goals.size()]
+	status_label.text = LocaleText.text("%d 步 · %d 推   %s") % [rules.moves, rules.pushes, LocaleText.text("全部送达！") if rules.won else feedback]
+	if feedback.is_empty() and not rules.won: status_label.text = LocaleText.text("%d 步 · %d 推   %s") % [rules.moves, rules.pushes, LocaleText.text(ClassicSokobanRules.LESSONS[level - 1])]
+	if save_error != OK: status_label.text += LocaleText.text(" · 保存失败，请检查存储空间")
 	undo_button.disabled = rules.history.is_empty()
 	hint_button.disabled = rules.won or not hint_job.is_empty()
-	next_button.text = "下一关" if rules.won and level < ClassicSokobanRules.MAPS.size() else "关卡"
+	next_button.text = LocaleText.text("下一关") if rules.won and level < ClassicSokobanRules.MAPS.size() else LocaleText.text("关卡")
 	board.queue_redraw()
 
 func _close_reward() -> void:
@@ -257,14 +259,15 @@ func _advance() -> void:
 	new_round()
 
 func _show_reward() -> void:
+	if get_meta("session_entry_pending", false): return
 	if is_instance_valid(reward): return
 	var stars := ClassicSokobanRules.rating(level, rules.pushes)
-	var title := "第一份订单，送达！" if level == 1 else "配送完成！"
-	if level % 4 == 0: title = ClassicSokobanRules.CHAPTERS[(level - 1) / 4] + " · 阶段挑战完成"
+	var title := LocaleText.text("第一份订单，送达！") if level == 1 else LocaleText.text("配送完成！")
+	if level % 4 == 0: title = LocaleText.text(ClassicSokobanRules.CHAPTERS[(level - 1) / 4]) + LocaleText.text(" · 阶段挑战完成")
 	var detail := "★".repeat(stars) + "☆".repeat(3 - stars)
-	detail += "\n%d 推 · %d 步  |  %s" % [rules.pushes, rules.moves, "刷新个人最佳" if record_improved else "稳稳送达"]
-	detail += "\n三星 %d 推 · 二星 %d 推内\n撤销与提示不扣星。" % [ClassicSokobanRules.OPTIMAL_PUSHES[level - 1], ClassicSokobanRules.OPTIMAL_PUSHES[level - 1] + maxi(2, ClassicSokobanRules.OPTIMAL_PUSHES[level - 1] / 2)]
-	detail += "\n" + ("下一站 · " + ClassicSokobanRules.TITLES[level] + "\n" + ClassicSokobanRules.LESSONS[level] if level < 12 else "最后一站送达！去手册收集更多配送之星。")
+	detail += LocaleText.text("\n%d 推 · %d 步  |  %s") % [rules.pushes, rules.moves, LocaleText.text("刷新个人最佳") if record_improved else LocaleText.text("稳稳送达")]
+	detail += LocaleText.text("\n三星 %d 推 · 二星 %d 推内\n撤销与提示不扣星。") % [ClassicSokobanRules.OPTIMAL_PUSHES[level - 1], ClassicSokobanRules.OPTIMAL_PUSHES[level - 1] + maxi(2, ClassicSokobanRules.OPTIMAL_PUSHES[level - 1] / 2)]
+	detail += "\n" + (LocaleText.text("下一站 · ") + LocaleText.text(ClassicSokobanRules.TITLES[level]) + "\n" + LocaleText.text(ClassicSokobanRules.LESSONS[level]) if level < 12 else LocaleText.text("最后一站送达！去手册收集更多配送之星。"))
 	reward = GameMenu.result(self, title, detail, _advance if level < 12 else _browse_levels, back_requested.emit)
 	var col := reward.get_child(1).get_child(0).get_child(0).get_child(0)
 	var badge := ArcadeUI.label("★".repeat(stars) + "☆".repeat(3 - stars), 42, Color("b58234"))
@@ -272,11 +275,11 @@ func _show_reward() -> void:
 	col.add_child(badge)
 	col.move_child(badge, 1)
 	col.get_child(2).text = detail.substr(detail.find("\n") + 1)
-	col.get_child(4).text = "下一关 →" if level < 12 else "查看配送手册"
+	col.get_child(4).text = LocaleText.text("下一关 →") if level < 12 else LocaleText.text("查看配送手册")
 	ArcadeUI.paint_button(col.get_child(4), Color("267e69"))
-	col.add_child(ArcadeUI.button("撤销最后一步", _undo))
-	col.add_child(ArcadeUI.button("重玩这一关", new_round))
-	col.add_child(ArcadeUI.button("配送手册", func():
+	col.add_child(ArcadeUI.button(LocaleText.text("撤销最后一步"), _undo))
+	col.add_child(ArcadeUI.button(LocaleText.text("重玩这一关"), new_round))
+	col.add_child(ArcadeUI.button(LocaleText.text("配送手册"), func():
 		_close_reward()
 		_browse_levels()
 	))
@@ -300,20 +303,20 @@ func _browse_levels() -> void:
 	var completed := 0
 	for id in range(1, 13):
 		if int(journal.get_value("level_%d" % id, "pushes", 0)) > 0: completed += 1
-	var menu := GameMenu.open(self, "配送手册 · %d / 12 完成" % completed, "★ 送达全部箱子  ·  ★★★ 最少推数\n撤销、提示不扣星；随时自由选关。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("配送手册 · %d / 12 完成") % completed, LocaleText.text("★ 送达全部箱子  ·  ★★★ 最少推数\n撤销、提示不扣星；随时自由选关。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.get_child(0).text = "配送手册 · %d / 12 完成" % completed
-	col.get_child(2).text = "回到当前棋盘"
+	col.get_child(0).text = LocaleText.text("配送手册 · %d / 12 完成") % completed
+	col.get_child(2).text = LocaleText.text("回到当前棋盘")
 	col.get_child(2).custom_minimum_size.y = 44
 	col.get_child(3).hide()
 	var leave := col.get_child(4)
 	col.add_theme_constant_override("separation", 8)
 	for chosen in range(1, 13):
 		if (chosen - 1) % 4 == 0:
-			col.add_child(ArcadeUI.label(ClassicSokobanRules.CHAPTERS[(chosen - 1) / 4], 20, ArcadeUI.GREEN))
+			col.add_child(ArcadeUI.label(LocaleText.text(ClassicSokobanRules.CHAPTERS[(chosen - 1) / 4]), 20, ArcadeUI.GREEN))
 		var record: int = journal.get_value("level_%d" % chosen, "pushes", 0)
-		var rating := "未完成" if record == 0 else "★".repeat(ClassicSokobanRules.rating(chosen, record)) + " · %d 推" % record
-		var button := ArcadeUI.button("%02d %s · %s\n目标 %d 推%s" % [chosen, ClassicSokobanRules.TITLES[chosen - 1], rating, ClassicSokobanRules.OPTIMAL_PUSHES[chosen - 1], " · 当前" if chosen == level else ""], func():
+		var rating := LocaleText.text("未完成") if record == 0 else "★".repeat(ClassicSokobanRules.rating(chosen, record)) + LocaleText.text(" · %d 推") % record
+		var button := ArcadeUI.button(LocaleText.text("%02d %s · %s\n目标 %d 推%s") % [chosen, LocaleText.text(ClassicSokobanRules.TITLES[chosen - 1]), rating, ClassicSokobanRules.OPTIMAL_PUSHES[chosen - 1], LocaleText.text(" · 当前") if chosen == level else ""], func():
 			menu.close()
 			level = chosen
 			new_round()
@@ -349,6 +352,7 @@ func _load_journal() -> void:
 	journal = ConfigFile.new()
 
 func _save() -> void:
+	if get_meta("session_entry_pending", false): return
 	journal.set_value("session", "level", level)
 	journal.set_value("session", "route", route)
 	journal.set_value("session", "completed", completion_recorded)

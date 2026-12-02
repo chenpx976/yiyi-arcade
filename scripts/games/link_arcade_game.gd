@@ -30,7 +30,7 @@ var hints: Array[int] = []
 var removed: Array[int] = []
 var removed_kind := 0
 var route: Array[Vector2i] = []
-var message := "寻找相同的森林伙伴"
+var message := LocaleText.text("寻找相同的森林伙伴")
 var message_clock := 0.0
 var begun := false
 var pending_settle := false
@@ -43,8 +43,8 @@ var hint_button: Button
 
 func _ready() -> void:
 	game_id = "link"
-	game_title = "连连看 · 森林伙伴"
-	instructions = "点选两个相同角色，用最多两次转弯的空路径连接。路径可以绕到棋盘外侧。\n\n静谧花园没有时限；潮汐模式每次消除后角色向下滑落；90 秒挑战清空后自动续盘。满庭、回廊、双岛三种布局轮换，后期增加图案种类。\n\n4 秒内连续消除可累积连消，最高 8 层；基础 100 分，每层连消再加 25 分，每次转弯加 20 分。提示与手动洗牌会中断连消，无解自动洗牌不扣分。"
+	game_title = LocaleText.text("连连看 · 森林伙伴")
+	instructions = LocaleText.text("点选两个相同角色，用最多两次转弯的空路径连接。路径可以绕到棋盘外侧。\n\n静谧花园没有时限；潮汐模式每次消除后角色向下滑落；90 秒挑战清空后自动续盘。满庭、回廊、双岛三种布局轮换，后期增加图案种类。\n\n4 秒内连续消除可累积连消，最高 8 层；基础 100 分，每层连消再加 25 分，每次转弯加 20 分。提示与手动洗牌会中断连消，无解自动洗牌不扣分。")
 	session = Store.new()
 	var saved: Dictionary = session.data.get("round", {})
 	var stored_records: Variant = session.data.get("records", {})
@@ -54,7 +54,9 @@ func _ready() -> void:
 	if saved_mode is int: mode = clampi(saved_mode, 0, 2)
 	if saved_level is int: level = clampi(saved_level, 1, 1000000)
 	super._ready()
-	if not saved.is_empty(): _restore(saved)
+	if not saved.is_empty():
+		_restore(saved)
+		set_meta("native_restored", true)
 	restoring = false
 	_save_session()
 	back_requested.connect(_save_session)
@@ -74,9 +76,9 @@ func _show_resume_notice() -> void:
 	resume_overlay.add_child(panel)
 	var col := ArcadeUI.column(12)
 	panel.add_child(col)
-	col.add_child(ArcadeUI.label("上次花园已恢复", 20, ArcadeUI.GREEN))
-	col.add_child(ArcadeUI.wrapped("计时与连消已停住\n准备好后继续，或直接返回列表", 14))
-	var button := ArcadeUI.button("继续游戏", _dismiss_resume, true)
+	col.add_child(ArcadeUI.label(LocaleText.text("上次花园已恢复"), 20, ArcadeUI.GREEN))
+	col.add_child(ArcadeUI.wrapped(LocaleText.text("计时与连消已停住\n准备好后继续，或直接返回列表"), 14))
+	var button := ArcadeUI.button(LocaleText.text("继续游戏"), _dismiss_resume, true)
 	button.name = "LinkResumeButton"
 	col.add_child(button)
 	resume_fit = func():
@@ -103,9 +105,9 @@ func make_board() -> BoardCanvas:
 
 func configure_controls() -> void:
 	controls.columns = 2
-	hint_button = add_action("寻路提示", _hint, true)
-	add_action("重新排列", _shuffle)
-	add_menu_action("玩法与布局", _mode_menu)
+	hint_button = add_action(LocaleText.text("寻路提示"), _hint, true)
+	add_action(LocaleText.text("重新排列"), _shuffle)
+	add_menu_action(LocaleText.text("玩法与布局"), _mode_menu)
 
 func new_round() -> void:
 	_dismiss_resume()
@@ -137,7 +139,7 @@ func _load_board() -> void:
 	pending_settle = false
 	fall_clock = 0
 	fall_origins.clear()
-	message = ["同角色相连 · 路径最多转两次弯", "消除后向下落 · 每次重新观察", "首次点牌开始计时 · 90秒冲3000分"][mode]
+	message = [LocaleText.text("同角色相连 · 路径最多转两次弯"), LocaleText.text("消除后向下落 · 每次重新观察"), LocaleText.text("首次点牌开始计时 · 90秒冲3000分")][mode]
 	message_clock = 6
 	if is_instance_valid(board): board.cancel_gesture()
 	_refresh()
@@ -180,14 +182,14 @@ func _tap(at: Vector2) -> void:
 			if route[j] - route[j - 1] != route[j + 1] - route[j]: turns += 1
 		var bonus := 100 + (combo - 1) * 25 + turns * 20
 		score += bonus
-		message = "%d 连消  +%d" % [combo, bonus]
+		message = LocaleText.text("%d 连消  +%d") % [combo, bonus]
 		message_clock = 2
 		effect_clock = 0.52
 		pending_settle = true
 		hints.clear()
 		sound("match", 0.95 + combo * 0.055)
 	elif previous >= 0 and previous != index:
-		message = "要找相同的伙伴，再试一对" if rules.cells[previous] != rules.cells[index] else "路径被挡住了，试试绕外侧"
+		message = LocaleText.text("要找相同的伙伴，再试一对") if rules.cells[previous] != rules.cells[index] else LocaleText.text("路径被挡住了，试试绕外侧")
 		message_clock = 2
 		sound("flip", 0.8)
 	_save_session()
@@ -200,7 +202,7 @@ func _hint() -> void:
 	hint_clock = 3
 	combo = 0
 	combo_clock = 0
-	message = "金色描边的两个角色可以相连"
+	message = LocaleText.text("金色描边的两个角色可以相连")
 	message_clock = 3
 	_save_session()
 	_refresh()
@@ -212,7 +214,7 @@ func _shuffle() -> void:
 	hints.clear()
 	combo = 0
 	combo_clock = 0
-	message = "重新排列完成 · 数量保持不变"
+	message = LocaleText.text("重新排列完成 · 数量保持不变")
 	message_clock = 3
 	_save_session()
 	_refresh()
@@ -246,7 +248,7 @@ func _process(delta: float) -> void:
 		rules.settle()
 		if rules.rescues > old_rescues:
 			fall_clock = 0
-			message = "发现死局，已自动重新排列"
+			message = LocaleText.text("发现死局，已自动重新排列")
 			message_clock = 3
 		if rules.won:
 			if mode == 2:
@@ -262,7 +264,7 @@ func _process(delta: float) -> void:
 
 func _refresh() -> void:
 	if not is_instance_valid(score_label): return
-	score_label.text = "%s · %d 分%s" % [MODES[mode], score, " · %ds" % maxi(0, ceili(90 - elapsed)) if mode == 2 else ""]
+	score_label.text = LocaleText.text("%s · %d 分%s") % [LocaleText.text(MODES[mode]), score, " · %ds" % maxi(0, ceili(90 - elapsed)) if mode == 2 else ""]
 	score_label.add_theme_font_size_override("font_size", 16)
 	hint_button.disabled = pending_settle or round_over
 	board.queue_redraw()
@@ -274,37 +276,37 @@ func show_finish(title: String, detail: String, serial: int) -> void:
 		new_round()
 	, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.get_child(3).text = "下一庭" if mode != 2 else "再挑战一次"
+	col.get_child(3).text = LocaleText.text("下一庭") if mode != 2 else LocaleText.text("再挑战一次")
 	ArcadeUI.paint_button(col.get_child(3), Color("327773"))
-	col.get_child(4).text = "返回游戏列表"
-	var medal := ArcadeUI.label("花园徽章 · " + chapter_name() if mode != 2 else "90 秒 · 连消奖章", 22, Color("a77a2a"))
+	col.get_child(4).text = LocaleText.text("返回游戏列表")
+	var medal := ArcadeUI.label(LocaleText.text("花园徽章 · ") + chapter_name() if mode != 2 else LocaleText.text("90 秒 · 连消奖章"), 22, Color("a77a2a"))
 	medal.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(medal)
 	col.move_child(medal, 1)
 
 func _mode_menu() -> void:
-	var menu := GameMenu.open(self, "玩法与布局", "选择玩法从第一庭开始；布局依次轮换。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("玩法与布局"), LocaleText.text("选择玩法从第一庭开始；布局依次轮换。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for m in range(3):
-		col.add_child(ArcadeUI.button(MODES[m] + [" · 从容清空", " · 观察下落", " · 限时冲分"][m], func():
+		col.add_child(ArcadeUI.button(LocaleText.text(MODES[m]) + [LocaleText.text(" · 从容清空"), LocaleText.text(" · 观察下落"), LocaleText.text(" · 限时冲分")][m], func():
 			mode = m
 			level = 1
 			menu.close()
 			new_round()
 		))
 	for l in range(3):
-		col.add_child(ArcadeUI.button("布局 · " + LAYOUTS[l], func():
+		col.add_child(ArcadeUI.button(LocaleText.text("布局 · ") + LocaleText.text(LAYOUTS[l]), func():
 			level = l + 1
 			menu.close()
 			new_round()
 		))
 
 func chapter_name() -> String:
-	return ["林口寻路", "回廊探索", "繁花挑战"][mini(2, (level - 1) / 3)]
+	return [LocaleText.text("林口寻路"), LocaleText.text("回廊探索"), LocaleText.text("繁花挑战")][mini(2, (level - 1) / 3)]
 
 func goal_text() -> String:
-	if mode == 2: return "目标 3000 分 · 清空自动续庭"
-	return "清空全部 · 二星≤3次帮助 · 三星零帮助"
+	if mode == 2: return LocaleText.text("目标 3000 分 · 清空自动续庭")
+	return LocaleText.text("清空全部 · 二星≤3次帮助 · 三星零帮助")
 
 func _complete() -> void:
 	var stars := (3 if score >= 3000 else (2 if score >= 1500 else 1)) if mode == 2 else (3 if helps == 0 else (2 if helps <= 3 else 1))
@@ -312,14 +314,15 @@ func _complete() -> void:
 	var previous: Variant = records.get(key, 0)
 	var best: int = previous if previous is int else 0
 	records[key] = maxi(best, stars)
-	var detail := "%s · 第 %d 庭\n%s\n%d 分 · %d 秒 · 最高 %d 连消\n帮助 %d 次 · 自动救援 %d 次" % [MODES[mode], level, "★".repeat(stars) + "☆".repeat(3 - stars), score, ceili(elapsed), best_combo, helps, rules.rescues]
-	detail += "\n" + ("已清空 %d 庭 · 二星1500 / 三星3000分" % cleared if mode == 2 else "一星：清空 · 二星：帮助≤3次\n三星：零帮助清空（不限时）")
-	detail += "\n本模式本庭最佳 %d 星" % records[key]
-	if mode != 2: detail += "\n下一庭：%s · %d种伙伴" % [LAYOUTS[level % 3], mini(12, 6 + level)]
-	finish("连消挑战完成" if mode == 2 else "花园已点亮", detail, score, true)
+	var detail := LocaleText.text("%s · 第 %d 庭\n%s\n%d 分 · %d 秒 · 最高 %d 连消\n帮助 %d 次 · 自动救援 %d 次") % [LocaleText.text(MODES[mode]), level, "★".repeat(stars) + "☆".repeat(3 - stars), score, ceili(elapsed), best_combo, helps, rules.rescues]
+	detail += "\n" + (LocaleText.text("已清空 %d 庭 · 二星1500 / 三星3000分") % cleared if mode == 2 else LocaleText.text("一星：清空 · 二星：帮助≤3次\n三星：零帮助清空（不限时）"))
+	detail += LocaleText.text("\n本模式本庭最佳 %d 星") % records[key]
+	if mode != 2: detail += LocaleText.text("\n下一庭：%s · %d种伙伴") % [LocaleText.text(LAYOUTS[level % 3]), mini(12, 6 + level)]
+	finish(LocaleText.text("连消挑战完成") if mode == 2 else LocaleText.text("花园已点亮"), detail, score, true)
 	_save_session()
 
 func _save_session() -> void:
+	if get_meta("session_entry_pending", false): return
 	if restoring or session == null: return
 	records["last_mode"] = mode
 	records["next_level"] = level + (1 if round_over and mode != 2 else 0)
@@ -331,7 +334,7 @@ func _save_session() -> void:
 			"pairs_total": pairs_total, "cleared": cleared, "combo": combo, "combo_clock": combo_clock}
 	session.write(snapshot, records)
 	if session.last_error != OK:
-		message = "进度未保存，请检查存储空间"
+		message = LocaleText.text("进度未保存，请检查存储空间")
 		message_clock = 5
 
 func _restore(saved: Dictionary) -> void:
@@ -357,7 +360,7 @@ func _restore(saved: Dictionary) -> void:
 	combo = saved.get("combo", 0)
 	combo_clock = saved.get("combo_clock", 0.0)
 	pending_settle = saved.pending or rules.won
-	message = "已续接上次花园 · 角色与位置保持不变"
+	message = LocaleText.text("已续接上次花园 · 角色与位置保持不变")
 	message_clock = 4
 	_refresh()
 
@@ -366,7 +369,7 @@ func pause_game() -> void:
 	super.pause_game()
 	for child in get_children():
 		if child is GameMenu and is_instance_valid(child.leave_button):
-			child.leave_button.text = "保存并返回列表"
+			child.leave_button.text = LocaleText.text("保存并返回列表")
 
 func _exit_tree() -> void:
 	_save_session()

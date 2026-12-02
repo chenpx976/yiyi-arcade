@@ -62,17 +62,17 @@ func _fit_content() -> void:
 
 func organize(rules: String) -> void:
 	content.get_child(1).hide()
-	var help := ArcadeUI.button("玩法说明  +", func(): pass)
+	var help := ArcadeUI.button(LocaleText.text("玩法说明  +"), func(): pass)
 	help.toggle_mode = true
 	help.toggled.connect(func(expanded: bool):
 		content.get_child(1).visible = expanded
-		help.text = "收起说明  −" if expanded else "玩法说明  +"
+		help.text = LocaleText.text("收起说明  −") if expanded else LocaleText.text("玩法说明  +")
 	)
 	content.add_child(help)
 	content.move_child(help, 5)
 	content.get_child(1).text = rules
 	_arrange_actions.call_deferred()
-	content.get_child(0).text = content.get_child(0).text.replace(" · 已暂停", " · 更多")
+	content.get_child(0).text = content.get_child(0).text.replace(LocaleText.text(" · 已暂停"), LocaleText.text(" · 更多"))
 
 
 func _arrange_actions() -> void:
@@ -102,7 +102,7 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 	menu.add_child(shade)
 	var scroll := preload("res://scripts/ui/menu_scroll.gd").new()
 	scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_top = 64
+	scroll.offset_top = 12
 	scroll.offset_bottom = -12
 	scroll.scroll_deadzone = 12
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -119,19 +119,23 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 	menu.content = col
 	col.child_entered_tree.connect(func(_child: Node): menu._fit_content.call_deferred())
 	panel.add_child(col)
-	var heading := ArcadeUI.label(title + " · 已暂停", 20)
+	var heading := ArcadeUI.label(title + LocaleText.text(" · 已暂停"), 20)
 	heading.add_theme_color_override("font_color", menu.ink)
 	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.custom_minimum_size.y = 100
+	heading.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(heading)
 	col.add_child(ArcadeUI.wrapped(rules, 14))
-	col.add_child(ArcadeUI.button("继续游戏", menu.close, true))
+	col.add_child(ArcadeUI.button(LocaleText.text("继续游戏"), menu.close, true))
 	ArcadeUI.paint_button(col.get_child(2), menu.accent)
-	col.add_child(ArcadeUI.button("重新开局", func():
+	col.add_child(ArcadeUI.button(LocaleText.text("重新开局"), func():
+		if menu.is_queued_for_deletion(): return
 		menu.close()
 		restart.call()
 	))
-	col.add_child(ArcadeUI.button("返回游戏列表", func():
+	col.add_child(ArcadeUI.button(LocaleText.text("返回游戏列表"), func():
+		if menu.is_queued_for_deletion(): return
 		menu.close()
 		leave.call()
 	))
@@ -140,7 +144,8 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 	col.get_child(4).visible = leave.is_valid()
 	menu.leave_button = col.get_child(4)
 	if OS.has_feature("web"):
-		col.add_child(ArcadeUI.button("分享这个游戏", func(): JavaScriptBridge.eval("window.YiyiShare.open()")))
+		col.add_child(ArcadeUI.button(LocaleText.text("分享这个游戏"), func(): JavaScriptBridge.eval("window.YiyiShare.open()")))
+	menu.add_to_group("game_menus")
 	menu.add_dismiss()
 	menu.owns_pause = not menu.get_tree().paused
 	menu.get_tree().paused = true
@@ -148,41 +153,60 @@ static func open(game: Control, title: String, rules: String, restart: Callable,
 
 func add_dismiss() -> void:
 	var menu := self
-	var dismiss := ArcadeUI.button("返回游戏  ×", func():
+	var dismiss := ArcadeUI.button(LocaleText.text("返回游戏  ×"), func():
+		if menu.is_queued_for_deletion(): return
 		if menu.close_action.is_valid(): menu.close_action.call()
 		else: menu.close()
 	)
 	dismiss.name = "DismissMenu"
-	dismiss.set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
-	dismiss.offset_left = -156
-	dismiss.offset_right = -16
-	dismiss.offset_top = 8
-	dismiss.offset_bottom = 52
+	dismiss.custom_minimum_size.x = 120
+	var place := func():
+		if is_instance_valid(content) and is_instance_valid(dismiss):
+			dismiss.position = content.global_position - global_position
+			dismiss.size = Vector2(minf(180, content.size.x), 44)
+	content.item_rect_changed.connect(place)
+	place.call_deferred()
 	dismiss.custom_minimum_size.y = 44
 	ArcadeUI.paint_button(dismiss, menu.paper, menu.ink)
 	if button_art_family != "": preload("res://scripts/ui/game_button_art.gd").apply(dismiss, button_art_family)
 	menu.add_child(dismiss)
 
 func close() -> void:
-	if owns_pause:
-		get_tree().paused = false
-		owns_pause = false
+	if is_queued_for_deletion(): return
+	_release_pause()
+	hide()
 	queue_free()
 
+func _release_pause() -> void:
+	if not owns_pause or not get_tree(): return
+	owns_pause = false
+	for candidate in get_tree().get_nodes_in_group("game_menus"):
+		if candidate != self and not candidate.is_queued_for_deletion():
+			candidate.owns_pause = true
+			return
+	get_tree().paused = false
+
 func _exit_tree() -> void:
-	if owns_pause and get_tree():
-		get_tree().paused = false
+	_release_pause()
 
 static func result(game: Control, title: String, detail: String, restart: Callable, leave: Callable) -> GameMenu:
 	var menu := open(game, title, detail, restart, leave)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	col.get_child(0).text = title
 	col.get_child(2).hide()
-	col.get_child(3).text = "再来一局"
+	col.get_child(3).text = LocaleText.text("再来一局")
 	return menu
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
+		var menus := get_tree().get_nodes_in_group("game_menus").filter(func(item: Node): return not item.is_queued_for_deletion())
+		if menus.is_empty() or menus.back() != self: return
 		get_viewport().set_input_as_handled()
 		if close_action.is_valid(): close_action.call()
 		else: close()
+
+func _process(_delta: float) -> void:
+	var dismiss := get_node_or_null("DismissMenu") as Control
+	if is_instance_valid(dismiss) and is_instance_valid(content):
+		dismiss.position = content.global_position - global_position
+		dismiss.visible = content.global_position.y >= global_position.y + 10

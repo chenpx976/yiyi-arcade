@@ -14,7 +14,7 @@ var phase := "aim"
 var phase_clock := 0.0
 var impact_color := 1
 var seen_serial := 0
-var last_message := "拖动瞄准 · 松手发射"
+var last_message := LocaleText.text("拖动瞄准 · 松手发射")
 var swap_button: Button
 
 func _ready() -> void:
@@ -23,14 +23,16 @@ func _ready() -> void:
 	super._ready()
 	booting = false
 	if journey.restore(rules):
+		set_meta("native_restored", true)
+		if rules.flying: phase = "flight"
 		level = rules.level
-		last_message = "已恢复 · 继续这次航行"
+		last_message = LocaleText.text("已恢复 · 继续这次航行")
 		if rules.ended:
 			round_over = true
 			show_finish.call_deferred("", "", round_serial)
-	else: journey.snapshot(rules)
+	elif not get_meta("session_entry_pending", false): journey.snapshot(rules)
 	_refresh()
-	instructions = "拖动瞄准，松手发射；点按也可发射。虚线显示真实反弹路线，空心圈标记吸附位置。\n\n同色泡泡对应同一种伙伴，三个及以上同色相连消除，失去顶部连接的泡泡会掉落。金环是救援信标，消除或掉落都能救出。每关弹药有限；交换当前与下一颗不消耗弹药。\n\n前两关清空泡泡，之后交替挑战清空与救援。所有关卡可在更多菜单中选择。拖到发射器下方松手可取消。"
+	instructions = LocaleText.text("拖动瞄准，松手发射；点按也可发射。虚线显示真实反弹路线，空心圈标记吸附位置。\n\n同色泡泡对应同一种伙伴，三个及以上同色相连消除，失去顶部连接的泡泡会掉落。金环是救援信标，消除或掉落都能救出。每关弹药有限；交换当前与下一颗不消耗弹药。\n\n前两关清空泡泡，之后交替挑战清空与救援。所有关卡可在更多菜单中选择。拖到发射器下方松手可取消。")
 	center.resized.connect(_fit_board.call_deferred)
 	side.resized.connect(_fit_board.call_deferred)
 	_install_scene()
@@ -50,16 +52,16 @@ func configure_controls() -> void:
 	lesson = ArcadeUI.wrapped("", 14)
 	page.add_child(lesson)
 	page.move_child(lesson, 2)
-	route_button = add_action("航线", _level_menu)
-	swap_button = add_action("交换弹药", _swap, true)
-	add_menu_action("潮汐航线 · 选择关卡", _level_menu)
-	add_menu_action("观察一个同色连接点", _preview_connection)
+	route_button = add_action(LocaleText.text("航线"), _level_menu)
+	swap_button = add_action(LocaleText.text("交换弹药"), _swap, true)
+	add_menu_action(LocaleText.text("潮汐航线 · 选择关卡"), _level_menu)
+	add_menu_action(LocaleText.text("观察一个同色连接点"), _preview_connection)
 
 func new_round() -> void:
 	phase = "aim"
 	phase_clock = 0
 	seen_serial = 0
-	last_message = "拖动瞄准 · 松手发射"
+	last_message = LocaleText.text("拖动瞄准 · 松手发射")
 	if rules != null: rules.campaign = true
 	super.new_round()
 	if is_instance_valid(board): board.cancel_gesture()
@@ -78,7 +80,7 @@ func _install_scene() -> void:
 		if child != swap_button: child.hide()
 	controls.columns = 1
 	swap_button.text = ""
-	swap_button.accessibility_name = "交换当前与下一颗泡泡"
+	swap_button.accessibility_name = LocaleText.text("交换当前与下一颗泡泡")
 	swap_button.custom_minimum_size = Vector2(60, 60)
 	for state in ["normal", "hover", "pressed", "disabled", "focus"]:
 		var style := StyleBoxFlat.new()
@@ -166,23 +168,23 @@ func _process(delta: float) -> void:
 					sound("match", 1.0 + minf(0.4, rules.last_pop.size() * 0.025))
 				elif phase == "pop" and not rules.last_drop.is_empty():
 					phase = "fall"
-					last_message = "连锁掉落 %d 颗！" % rules.last_drop.size()
+					last_message = LocaleText.text("连锁掉落 %d 颗！") % rules.last_drop.size()
 				else:
 					phase = "aim"
-					if rules.last_drop.is_empty(): last_message = "漂亮！继续寻找连接点" if not rules.last_pop.is_empty() else "试试交换颜色或借墙反弹"
+					if rules.last_drop.is_empty(): last_message = LocaleText.text("漂亮！继续寻找连接点") if not rules.last_pop.is_empty() else LocaleText.text("试试交换颜色或借墙反弹")
 					_check_end()
 					journey.snapshot(rules)
 	_refresh()
 
 func _refresh(_redraw: bool = true) -> void:
 	if not is_instance_valid(score_label): return
-	var objective := "清空 %d 颗" % (rules.cells.size() - rules.cells.count(0))
-	if rules.target_total > 0: objective = "信标 %d / %d" % [rules.rescued, rules.target_total]
-	score_label.text = "%s  ·  %02d\n%s" % [rules.LEVELS[level - 1][0].split(" · ")[0], level, objective]
+	var objective := LocaleText.text("清空 %d 颗") % (rules.cells.size() - rules.cells.count(0))
+	if rules.target_total > 0: objective = LocaleText.text("信标 %d / %d") % [rules.rescued, rules.target_total]
+	score_label.text = "%s  ·  %02d\n%s" % [LocaleText.text(rules.LEVELS[level - 1][0]).split(" · ")[0], level, objective]
 	score_label.add_theme_font_size_override("font_size", 16)
 	status_label.text = ""
-	if is_instance_valid(lesson): lesson.text = rules.LEVELS[level - 1][1] + (" · 三颗相连就消除" if level == 1 else "")
-	if is_instance_valid(route_button): route_button.text = "航线  ★ %d/24" % journey.total()
+	if is_instance_valid(lesson): lesson.text = LocaleText.text(rules.LEVELS[level - 1][1]) + (LocaleText.text(" · 三颗相连就消除") if level == 1 else "")
+	if is_instance_valid(route_button): route_button.text = LocaleText.text("航线  ★ %d/24") % journey.total()
 	if is_instance_valid(swap_button): swap_button.disabled = phase != "aim" or round_over
 	board.queue_redraw()
 	center.queue_redraw()
@@ -192,30 +194,31 @@ func _check_end() -> void:
 	var stars := 1 + int(rules.shots_left >= 2) + int(rules.shots_left >= 4)
 	if rules.won: journey.record(level, stars, rules.shots_used)
 	journey.snapshot(rules)
-	finish("航线完成" if rules.won else "再调整一次航向", "", rules.score, rules.won)
+	finish(LocaleText.text("航线完成") if rules.won else LocaleText.text("再调整一次航向"), "", rules.score, rules.won)
 
 func show_finish(_title: String, _detail: String, serial: int) -> void:
+	if get_meta("session_entry_pending", false): return
 	if not is_inside_tree() or serial != round_serial or not round_over: return
 	var stars := 1 + int(rules.shots_left >= 2) + int(rules.shots_left >= 4)
 	var danger := false
 	for index in range(72, 88): danger = danger or rules.cells[index] > 0
-	var title := "★".repeat(stars) + "☆".repeat(3 - stars) if rules.won else "弹药用尽" if rules.shots_left == 0 else "触及警戒线" if danger else "发射通道已堵住"
-	var detail: String = rules.LEVELS[level - 1][0] + "\n"
+	var title := "★".repeat(stars) + "☆".repeat(3 - stars) if rules.won else LocaleText.text("弹药用尽") if rules.shots_left == 0 else LocaleText.text("触及警戒线") if danger else LocaleText.text("发射通道已堵住")
+	var detail: String = LocaleText.text(rules.LEVELS[level - 1][0]) + "\n"
 	if rules.won:
-		detail += "用了 %d 发 · 最少 %d 发\n收集 %d / 24 颗航线星\n" % [rules.shots_used, journey.data.records.get(str(level), {}).get("shots", rules.shots_used), journey.total()]
-		detail += "保留 4 发获三星，保留 2 发获二星。"
+		detail += LocaleText.text("用了 %d 发 · 最少 %d 发\n收集 %d / 24 颗航线星\n") % [rules.shots_used, journey.data.records.get(str(level), {}).get("shots", rules.shots_used), journey.total()]
+		detail += LocaleText.text("保留 4 发获三星，保留 2 发获二星。")
 	else:
-		detail += ("还差 %d 颗信标。" % rules.targets.size() if rules.target_total > 0 else "还剩 %d 颗泡泡。" % (88 - rules.cells.count(0)))
-		detail += "\n先交换到连接点的颜色，再沿虚线瞄准。消除上方支点，可让整串掉落。"
+		detail += (LocaleText.text("还差 %d 颗信标。") % rules.targets.size() if rules.target_total > 0 else LocaleText.text("还剩 %d 颗泡泡。") % (88 - rules.cells.count(0)))
+		detail += LocaleText.text("\n先交换到连接点的颜色，再沿虚线瞄准。消除上方支点，可让整串掉落。")
 	var menu := GameMenu.result(self, title, detail, new_round, back_requested.emit)
 	_skin_menu.call_deferred(menu)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	col.get_child(0).add_theme_font_size_override("font_size", 30 if rules.won else 24)
 	col.get_child(0).add_theme_color_override("font_color", Color("a87925") if rules.won else ArcadeUI.GREEN)
-	col.get_child(3).text = "再试本关 · 挑战更少发" if rules.won else "重试本关"
-	col.get_child(4).text = "返回游廊"
+	col.get_child(3).text = LocaleText.text("再试本关 · 挑战更少发") if rules.won else LocaleText.text("重试本关")
+	col.get_child(4).text = LocaleText.text("返回游廊")
 	if rules.won:
-		var next := ArcadeUI.button("下一站 →" if level < 8 else "终站完成 · 查看记录", func():
+		var next := ArcadeUI.button(LocaleText.text("下一站 →") if level < 8 else LocaleText.text("终站完成 · 查看记录"), func():
 			menu.close()
 			if level < 8:
 				level += 1
@@ -226,17 +229,17 @@ func show_finish(_title: String, _detail: String, serial: int) -> void:
 		col.move_child(next, 2)
 
 func _level_menu() -> void:
-	var menu := GameMenu.open(self, "潮汐航线 · ★ %d/24" % journey.total(), "同色连接 → 切断支点 → 信标救援 → 侧墙反弹。\n每关保留 4 发获三星，2 发获二星；重试不会降低记录。切换关卡会替换当前续局。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("潮汐航线 · ★ %d/24") % journey.total(), LocaleText.text("同色连接 → 切断支点 → 信标救援 → 侧墙反弹。\n每关保留 4 发获三星，2 发获二星；重试不会降低记录。切换关卡会替换当前续局。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	_skin_menu.call_deferred(menu)
-	col.get_child(0).text = "潮汐航线 · ★ %d/24" % journey.total()
+	col.get_child(0).text = LocaleText.text("潮汐航线 · ★ %d/24") % journey.total()
 	if round_over:
-		col.get_child(2).text = "返回结果"
+		col.get_child(2).text = LocaleText.text("返回结果")
 		col.get_child(2).pressed.connect(func(): show_finish.call_deferred("", "", round_serial))
 	for chosen in range(1, 9):
 		var stars: int = journey.stars(chosen)
 		var record: Dictionary = journey.data.records.get(str(chosen), {})
-		col.add_child(ArcadeUI.button("%02d %s\n%s%s" % [chosen, rules.LEVELS[chosen - 1][0], "★".repeat(stars) + "☆".repeat(3 - stars), " · %d发" % record.shots if not record.is_empty() else ""], func():
+		col.add_child(ArcadeUI.button("%02d %s\n%s%s" % [chosen, LocaleText.text(rules.LEVELS[chosen - 1][0]), "★".repeat(stars) + "☆".repeat(3 - stars), LocaleText.text(" · %d发") % record.shots if not record.is_empty() else ""], func():
 			level = chosen
 			menu.close()
 			new_round()
@@ -261,7 +264,7 @@ func _preview_connection() -> void:
 		if value > best:
 			best = value
 			aim_point = target
-	last_message = "沿虚线试一发 · 同色连接会掉落" if best > 0 else "试试交换弹药，再找连接点"
+	last_message = LocaleText.text("沿虚线试一发 · 同色连接会掉落") if best > 0 else LocaleText.text("试试交换弹药，再找连接点")
 	board.queue_redraw()
 
 func _draw() -> void:

@@ -46,13 +46,23 @@ static func valid_round(raw: Variant) -> bool:
 		seen.append(target)
 	if raw.rescued < 0 or raw.rescued + raw.targets.size() != Rules.LEVELS[raw.level - 1][4].size(): return false
 	if not raw.get("ended") is bool or not raw.get("won") is bool: return false
+	if raw.has("flight") and not raw.flight is Dictionary: return false
 	var complete: bool = raw.cells.count(0) == 88 or (not Rules.LEVELS[raw.level - 1][4].is_empty() and raw.targets.is_empty())
-	if raw.won != complete or (raw.won and not raw.ended) or (raw.shots_left == 0 and not raw.ended): return false
+	if raw.won != complete or (raw.won and not raw.ended) or (raw.shots_left == 0 and not raw.ended and not raw.get("flight", {}).get("flying", false)): return false
+	if raw.has("flight"):
+		var flight: Variant = raw.flight
+		if not flight is Dictionary or not flight.get("flying") is bool or not flight.get("ball") is Vector2 or not flight.get("velocity") is Vector2 or not flight.get("shot_path") is PackedVector2Array: return false
+		if not flight.ball.is_finite() or not flight.velocity.is_finite(): return false
+		if not flight.get("path_segment") is int or not flight.get("planned_slot") is int or not flight.get("bank_count") is int: return false
+		if flight.shot_path.size() > 14 or flight.path_segment < 0 or flight.planned_slot < -1 or flight.planned_slot >= 88: return false
+		if flight.flying and (flight.shot_path.size() < 2 or flight.path_segment < 1 or flight.path_segment >= flight.shot_path.size()): return false
+		for point in flight.shot_path:
+			if not point.is_finite(): return false
 	return true
 
 func snapshot(r: RefCounted) -> void:
-	if r.flying: return
 	data.round = {"level": r.level, "cells": r.cells.duplicate(), "targets": r.targets.duplicate(), "current": r.current, "upcoming": r.upcoming, "shots_left": r.shots_left, "shots_used": r.shots_used, "score": r.score, "rescued": r.rescued, "rng": r.rng.state, "ended": r.ended, "won": r.won}
+	data.round.flight = {"flying": r.flying, "ball": r.ball, "velocity": r.velocity, "shot_path": r.shot_path, "path_segment": r.path_segment, "planned_slot": r.planned_slot, "bank_count": r.bank_count}
 	save()
 
 func restore(r: RefCounted) -> bool:
@@ -63,6 +73,8 @@ func restore(r: RefCounted) -> bool:
 	r.targets.assign(s.targets)
 	for key in ["current", "upcoming", "shots_left", "shots_used", "score", "rescued", "ended", "won"]: r.set(key, s[key])
 	r.rng.state = s.rng
+	if s.has("flight"):
+		for key in ["flying", "ball", "velocity", "shot_path", "path_segment", "planned_slot", "bank_count"]: r.set(key, s.flight[key])
 	return true
 
 func record(id: int, stars: int, shots: int) -> void:

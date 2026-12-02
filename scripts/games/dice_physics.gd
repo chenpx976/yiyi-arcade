@@ -195,7 +195,7 @@ func _physics_process(delta: float) -> void:
 		body.linear_damp = lerpf(0.12, 1.6, braking)
 		body.angular_damp = lerpf(0.18, 3.2, braking)
 		if body.position.y < -1 or absf(body.position.x) > 3.5 or absf(body.position.z) > 5.2:
-			_end_invalid("骰子飞出了骰盘，请重新投掷。")
+			_end_invalid(LocaleText.text("骰子飞出了骰盘，请重新投掷。"))
 			return
 		if body.linear_velocity.length() > 0.045 or body.angular_velocity.length() > 0.08 or body.get_contact_count() == 0:
 			stable = false
@@ -203,12 +203,12 @@ func _physics_process(delta: float) -> void:
 	still_time = still_time + delta if stable and age > 0.5 else 0.0
 	if still_time >= 0.32:
 		if 0 in faces:
-			_end_invalid("骰子斜卡着，点数不明确，请重新投掷。")
+			_end_invalid(LocaleText.text("骰子斜卡着，点数不明确，请重新投掷。"))
 		else:
 			rolling = false
 			settled.emit(faces)
 	elif age >= 20:
-		_end_invalid("骰子尚未稳定，这次不计点数，请重新投掷。")
+		_end_invalid(LocaleText.text("骰子尚未稳定，这次不计点数，请重新投掷。"))
 
 func _end_invalid(reason: String) -> void:
 	rolling = false

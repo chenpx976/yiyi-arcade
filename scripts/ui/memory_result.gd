@@ -60,7 +60,7 @@ func present(game: MemoryGame, won: bool, stars: int) -> void:
 	fit.call()
 	var col := ArcadeUI.column(8)
 	panel.add_child(col)
-	col.add_child(_text("第 %03d 关  /  %s" % [game.level_id, MemoryLevels.CHAPTER_NAMES[game.spec.chapter]], 14, Color("917651")))
+	col.add_child(_text(LocaleText.text("第 %03d 关  /  %s") % [game.level_id, LocaleText.text(MemoryLevels.CHAPTER_NAMES[game.spec.chapter])], 14, Color("917651")))
 	var star_row := ArcadeUI.row(4)
 	star_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	col.add_child(star_row)
@@ -72,30 +72,30 @@ func present(game: MemoryGame, won: bool, stars: int) -> void:
 		star.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		star_row.add_child(star)
 		reward_stars.append(star)
-	var headline := "伙伴集结！" if won else "再试一次，就差一点！"
-	if won and stars == 3: headline = "完美配对！"
-	if won and game.level_id % 10 == 0: headline = "百关全通！" if game.level_id == 100 else "章节完成！"
+	var headline := LocaleText.text("伙伴集结！") if won else LocaleText.text("再试一次，就差一点！")
+	if won and stars == 3: headline = LocaleText.text("完美配对！")
+	if won and game.level_id % 10 == 0: headline = LocaleText.text("百关全通！") if game.level_id == 100 else LocaleText.text("章节完成！")
 	col.add_child(_text(headline, 28 if won else 22, INK))
-	var subtitle := "所有伙伴都找到彼此啦" if won else "记住伙伴的位置，下次一定行"
-	if won and game.level_id % 10 == 0: subtitle = "100 关的记忆冒险，全部完成！" if game.level_id == 100 else "新的森林篇章已解锁"
+	var subtitle := LocaleText.text("所有伙伴都找到彼此啦") if won else LocaleText.text("记住伙伴的位置，下次一定行")
+	if won and game.level_id % 10 == 0: subtitle = LocaleText.text("100 关的记忆冒险，全部完成！") if game.level_id == 100 else LocaleText.text("新的森林篇章已解锁")
 	col.add_child(_text(subtitle, 14, Color("917651")))
-	var score_label := _text("0 分", 34, Color("51805b"))
+	var score_label := _text(LocaleText.text("0 分"), 34, Color("51805b"))
 	col.add_child(score_label)
 	var stats_panel := ArcadeUI.panel(Color("f3e8cb"), 16)
 	col.add_child(stats_panel)
 	var stats := ArcadeUI.row(6)
 	stats_panel.add_child(stats)
-	for item in [[str(game.moves), "尝试次数"], ["%d 秒" % ceili(game.elapsed), "通关用时" if won else "本局用时"], [str(game.best_combo), "最高连击"]]:
+	for item in [[str(game.moves), LocaleText.text("尝试次数")], [LocaleText.text("%d 秒") % ceili(game.elapsed), LocaleText.text("通关用时") if won else LocaleText.text("本局用时")], [str(game.best_combo), LocaleText.text("最高连击")]]:
 		var stat := ArcadeUI.column(0)
 		stat.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		stat.add_child(_text(item[0], 20, INK))
 		stat.add_child(_text(item[1], 14, Color("917651")))
 		stats.add_child(stat)
-	var hint := "三星达成 · 这份记忆闪闪发光" if stars == 3 else MemoryLevels.star_target(game.spec, 3)
+	var hint := LocaleText.text("三星达成 · 这份记忆闪闪发光") if stars == 3 else MemoryLevels.star_target(game.spec, 3)
 	col.add_child(_text(hint, 14, Color("917651")))
 	if game.journey.last_error != OK:
-		col.add_child(_text("保存失败，请检查存储空间。", 14, Color("b34f36")))
-	var primary := ArcadeUI.button("下一关  →" if won and game.level_id < 100 else ("再玩一次" if won else "再挑战一次"), func():
+		col.add_child(_text(LocaleText.text("保存失败，请检查存储空间。"), 14, Color("b34f36")))
+	var primary := ArcadeUI.button(LocaleText.text("下一关  →") if won and game.level_id < 100 else (LocaleText.text("再玩一次") if won else LocaleText.text("再挑战一次")), func():
 		close()
 		if won and game.level_id < 100: game.start_level(game.level_id + 1)
 		else: game.restart()
@@ -106,19 +106,19 @@ func present(game: MemoryGame, won: bool, stars: int) -> void:
 	var actions := ArcadeUI.row(8)
 	col.add_child(actions)
 	if won and game.level_id < 100:
-		var retry := ArcadeUI.button("再挑战", func():
+		var retry := ArcadeUI.button(LocaleText.text("再挑战"), func():
 			close()
 			game.restart()
 		)
 		retry.custom_minimum_size.y = 44
 		actions.add_child(ArcadeUI.expand(retry))
-	var map := ArcadeUI.button("章节地图", func():
+	var map := ArcadeUI.button(LocaleText.text("章节地图"), func():
 		close()
 		game.choose_mode()
 	)
 	map.custom_minimum_size.y = 44
 	actions.add_child(ArcadeUI.expand(map))
-	var leave := ArcadeUI.button("返回游戏列表", func():
+	var leave := ArcadeUI.button(LocaleText.text("返回游戏列表"), func():
 		close()
 		game.back_requested.emit()
 	)
@@ -153,7 +153,7 @@ func _animate(panel: Control, score_label: Label, score: int, won: bool) -> void
 	tween.parallel().tween_property(panel, "modulate:a", 1.0, 0.2)
 	# Score and stars arrive together, while the actions stay usable.
 	var count_up := score_label.create_tween()
-	count_up.tween_method(func(value: int): score_label.text = "%d 分" % value, 0, score, 0.55)
+	count_up.tween_method(func(value: int): score_label.text = LocaleText.text("%d 分") % value, 0, score, 0.55)
 	for star in reward_stars:
 		star.pivot_offset = star.size * 0.5
 		star.scale = Vector2.ONE * 0.65

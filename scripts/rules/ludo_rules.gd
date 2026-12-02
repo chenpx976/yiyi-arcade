@@ -7,7 +7,7 @@ var finish_goal := 4
 var turn := 0
 var die := 0
 var winner := -1
-var status := "掷出 6 点，让飞机起飞。"
+var status := LocaleText.text("掷出 6 点，让飞机起飞。")
 var last_path: Array[int] = []
 var last_player := 0
 var last_piece := -1
@@ -21,13 +21,13 @@ func start() -> void:
 	winner = -1
 	last_piece = -1
 	last_path.clear()
-	status = "红方先行，掷出 %s 点起飞。" % ("5 或 6" if launch_min == 5 else "6")
+	status = LocaleText.text("红方先行，掷出 %s 点起飞。") % (LocaleText.text("5 或 6") if launch_min == 5 else "6")
 
 func roll(value: int = 0) -> bool:
 	if die != 0 or winner != -1:
 		return false
 	die = rng.randi_range(1, 6) if value == 0 else clampi(value, 1, 6)
-	status = "掷出 %d 点，选择一架飞机。" % die
+	status = LocaleText.text("掷出 %d 点，选择一架飞机。") % die
 	return true
 
 func legal_pieces() -> Array[int]:
@@ -93,7 +93,7 @@ func play(piece: int) -> bool:
 				if other >= 0 and other < 52 and track_index(opponent, other) == track_index(player, target):
 					planes[opponent][i] = -1
 					captured += 1
-	status = "飞机抵达终点！" if target == 57 else ("撞回 %d 架飞机！" % captured if captured > 0 else ("同色跳跃 / 飞跃！" if before >= 0 and target > before + die else "飞机前进。"))
+	status = LocaleText.text("飞机抵达终点！") if target == 57 else (LocaleText.text("撞回 %d 架飞机！") % captured if captured > 0 else (LocaleText.text("同色跳跃 / 飞跃！") if before >= 0 and target > before + die else LocaleText.text("飞机前进。")))
 	if planes[player].count(57) >= finish_goal:
 		winner = player
 	var bonus := die == 6
@@ -101,7 +101,7 @@ func play(piece: int) -> bool:
 	if not bonus:
 		turn = (turn + 1) % 4
 	else:
-		status += " 6 点奖励，再掷一次。"
+		status += LocaleText.text(" 6 点奖励，再掷一次。")
 	return true
 
 func pass_turn() -> bool:
@@ -109,7 +109,7 @@ func pass_turn() -> bool:
 		return false
 	die = 0
 	turn = (turn + 1) % 4
-	status = "没有可移动的飞机，轮到下一方。"
+	status = LocaleText.text("没有可移动的飞机，轮到下一方。")
 	return true
 
 func best_piece() -> int:

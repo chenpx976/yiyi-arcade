@@ -110,7 +110,7 @@ static func clear(node: Node) -> void:
 
 static func heading(parent: Node, title: String, subtitle: String, back: Callable, restart: Callable) -> void:
 	var bar := row(8)
-	bar.add_child(button("‹ 返回", back))
+	bar.add_child(button(LocaleText.text("‹ 返回"), back))
 	var titles := column(3)
 	var title_label := label(title, 22)
 	title_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -118,7 +118,7 @@ static func heading(parent: Node, title: String, subtitle: String, back: Callabl
 	var sub := wrapped(subtitle, 13)
 	titles.add_child(sub)
 	bar.add_child(expand(titles))
-	bar.add_child(button("Ⅱ 菜单", restart))
+	bar.add_child(button(LocaleText.text("Ⅱ 菜单"), restart))
 	parent.add_child(bar)
 	bar.resized.connect(func(): sub.visible = bar.size.x >= 700)
 	sub.visible = parent.get_viewport().get_visible_rect().size.x >= 760
@@ -169,7 +169,7 @@ static func navigation_bar(title: String, back: Callable, action: Callable, acti
 	var bar := row(12)
 	bar.name = "NavigationBar"
 	bar.custom_minimum_size.y = 44
-	var leading := navigation_button("back", "返回游戏列表", back)
+	var leading := navigation_button("back", LocaleText.text("返回游戏列表"), back)
 	leading.name = "NavigateBack"
 	bar.add_child(leading)
 	var caption := label(title, 18)
@@ -178,7 +178,7 @@ static func navigation_bar(title: String, back: Callable, action: Callable, acti
 	caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	caption.clip_text = true
 	bar.add_child(expand(caption))
-	var trailing := navigation_button(action_symbol, "更多操作", action)
+	var trailing := navigation_button(action_symbol, LocaleText.text("更多操作"), action)
 	trailing.name = "MoreActions"
 	bar.add_child(trailing)
 	return bar

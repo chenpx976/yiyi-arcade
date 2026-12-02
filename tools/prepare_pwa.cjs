@@ -23,6 +23,7 @@ const releasedAt = new Intl.DateTimeFormat('sv-SE', {
 fs.writeFileSync(`${dir}/pwa.js`, fs.readFileSync('web/pwa.js', 'utf8').replace('__RELEASE_TIME__', releasedAt));
 fs.copyFileSync('web/portrait.js', `${dir}/portrait.js`);
 fs.copyFileSync('web/wake-lock.js', `${dir}/wake-lock.js`);
+fs.copyFileSync('web/locale.js', `${dir}/locale.js`);
 fs.copyFileSync('web/share.js', `${dir}/share.js`);
 const assets = fs.readdirSync(dir).filter(name =>
   !name.startsWith('.') && name !== 'index.service.worker.js' && fs.statSync(`${dir}/${name}`).isFile()

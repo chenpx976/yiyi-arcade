@@ -4,6 +4,11 @@ extends GdUnitTestSuite
 func before() -> void:
 	ArcadeProgress.storage_path = "user://test_rotation_playthrough.cfg"
 
+func before_test() -> void:
+	for file in DirAccess.get_files_at("user://"):
+		if file.begins_with("test_rotation_playthrough_session_"):
+			DirAccess.remove_absolute("user://" + file)
+
 func after() -> void:
 	get_tree().paused = false
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))

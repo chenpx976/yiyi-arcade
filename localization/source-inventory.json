@@ -1,0 +1,3884 @@
+{
+  "已恢复对局": [
+    "scripts/core/game_sessions.gd:214"
+  ],
+  "记忆大挑战": [
+    "scripts/core/main.gd:4",
+    "scripts/games/memory_game.gd:180",
+    "scripts/games/memory_game.gd:566"
+  ],
+  "记忆力": [
+    "scripts/core/main.gd:4"
+  ],
+  "约 2 分钟": [
+    "scripts/core/main.gd:4",
+    "scripts/core/main.gd:12",
+    "scripts/core/main.gd:21"
+  ],
+  "走进森林记忆屋，寻找成双的小伙伴。": [
+    "scripts/core/main.gd:4"
+  ],
+  "合成大西瓜": [
+    "scripts/core/main.gd:5",
+    "scripts/games/watermelon_game.gd:23",
+    "scripts/games/watermelon_game.gd:120"
+  ],
+  "轻松合成": [
+    "scripts/core/main.gd:5"
+  ],
+  "约 5 分钟": [
+    "scripts/core/main.gd:5",
+    "scripts/core/main.gd:6",
+    "scripts/core/main.gd:7",
+    "scripts/core/main.gd:9"
+  ],
+  "碰一碰，长大一点。下一个是西瓜！": [
+    "scripts/core/main.gd:5"
+  ],
+  "卡牌对战": [
+    "scripts/core/main.gd:6"
+  ],
+  "颜色相遇，欢乐出牌，抢先清空手牌。": [
+    "scripts/core/main.gd:6"
+  ],
+  "五子棋": [
+    "scripts/core/main.gd:7",
+    "scripts/games/chess_game.gd:24"
+  ],
+  "策略对弈": [
+    "scripts/core/main.gd:7"
+  ],
+  "黑白落子，连成属于你的五子线。": [
+    "scripts/core/main.gd:7"
+  ],
+  "飞行棋": [
+    "scripts/core/main.gd:8"
+  ],
+  "四色竞速": [
+    "scripts/core/main.gd:8"
+  ],
+  "约 15 分钟": [
+    "scripts/core/main.gd:8"
+  ],
+  "掷骰起飞，让四架飞机平安抵达。": [
+    "scripts/core/main.gd:8"
+  ],
+  "数字合成": [
+    "scripts/core/main.gd:9"
+  ],
+  "滑动、相遇，向更大的数字前进。": [
+    "scripts/core/main.gd:9"
+  ],
+  "翻转棋": [
+    "scripts/core/main.gd:10",
+    "scripts/games/chess_game.gd:24"
+  ],
+  "策略翻转": [
+    "scripts/core/main.gd:10"
+  ],
+  "约 8 分钟": [
+    "scripts/core/main.gd:10"
+  ],
+  "黑白之间，下一步就能翻转局面。": [
+    "scripts/core/main.gd:10"
+  ],
+  "叠层三消": [
+    "scripts/core/main.gd:11"
+  ],
+  "约 3 分钟": [
+    "scripts/core/main.gd:11",
+    "scripts/core/main.gd:16",
+    "scripts/core/main.gd:18",
+    "scripts/core/main.gd:19",
+    "scripts/core/main.gd:20",
+    "scripts/core/main.gd:22"
+  ],
+  "三个相同伙伴，刚刚好一起消除。": [
+    "scripts/core/main.gd:11"
+  ],
+  "贪吃蛇": [
+    "scripts/core/main.gd:12",
+    "scripts/games/snake_game.gd:12"
+  ],
+  "反应挑战": [
+    "scripts/core/main.gd:12"
+  ],
+  "吃一口果子，再长大一点点。": [
+    "scripts/core/main.gd:12"
+  ],
+  "森林拼图": [
+    "scripts/core/main.gd:13",
+    "scripts/games/jigsaw_game.gd:15"
+  ],
+  "图片拼合": [
+    "scripts/core/main.gd:13"
+  ],
+  "约 4 分钟": [
+    "scripts/core/main.gd:13"
+  ],
+  "一片一片，把森林风景拼回来。": [
+    "scripts/core/main.gd:13"
+  ],
+  "摇骰子": [
+    "scripts/core/main.gd:14",
+    "scripts/games/dice_game.gd:24"
+  ],
+  "轻松互动": [
+    "scripts/core/main.gd:14"
+  ],
+  "随手一摇": [
+    "scripts/core/main.gd:14"
+  ],
+  "点一下，或晃一晃，让骰子决定这一刻。": [
+    "scripts/core/main.gd:14"
+  ],
+  "俄罗斯方块": [
+    "scripts/core/main.gd:15",
+    "scripts/games/classic_game.gd:5"
+  ],
+  "街机挑战": [
+    "scripts/core/main.gd:15"
+  ],
+  "2 分钟起": [
+    "scripts/core/main.gd:15"
+  ],
+  "暂存、连消、四行全消。三种模式，挑战你的最佳表现。": [
+    "scripts/core/main.gd:15"
+  ],
+  "泡泡龙": [
+    "scripts/core/main.gd:16",
+    "scripts/games/classic_game.gd:6"
+  ],
+  "瞄准消除": [
+    "scripts/core/main.gd:16"
+  ],
+  "反弹瞄准、拆解桥梁，用有限弹药救出信标。": [
+    "scripts/core/main.gd:16"
+  ],
+  "打地鼠": [
+    "scripts/core/main.gd:17",
+    "scripts/games/classic_game.gd:7"
+  ],
+  "眼明手快": [
+    "scripts/core/main.gd:17"
+  ],
+  "约 1 分钟": [
+    "scripts/core/main.gd:17"
+  ],
+  "三轮果园守卫：连击、破盔，记得避开兔子。": [
+    "scripts/core/main.gd:17"
+  ],
+  "打砖块": [
+    "scripts/core/main.gd:18",
+    "scripts/games/breakout_arcade_game.gd:22",
+    "scripts/games/classic_game.gd:8"
+  ],
+  "弹球挑战": [
+    "scripts/core/main.gd:18"
+  ],
+  "八条航道、装甲与爆破，掌控每次落点反弹。": [
+    "scripts/core/main.gd:18"
+  ],
+  "推箱子": [
+    "scripts/core/main.gd:19",
+    "scripts/games/classic_game.gd:9"
+  ],
+  "经典解谜": [
+    "scripts/core/main.gd:19"
+  ],
+  "规划站位与通道，把每个木箱送入泊位。": [
+    "scripts/core/main.gd:19"
+  ],
+  "连连看": [
+    "scripts/core/main.gd:20",
+    "scripts/games/classic_game.gd:10"
+  ],
+  "图案消除": [
+    "scripts/core/main.gd:20"
+  ],
+  "森林伙伴，两折寻路，挑战下落与限时连消。": [
+    "scripts/core/main.gd:20"
+  ],
+  "找不同": [
+    "scripts/core/main.gd:21",
+    "scripts/games/classic_game.gd:11"
+  ],
+  "观察发现": [
+    "scripts/core/main.gd:21"
+  ],
+  "漫游多幅画境，放大比较，收藏你的观察之星。": [
+    "scripts/core/main.gd:21"
+  ],
+  "扫雷": [
+    "scripts/core/main.gd:22",
+    "scripts/games/classic_game.gd:12"
+  ],
+  "数字推理": [
+    "scripts/core/main.gd:22"
+  ],
+  "翻开、插旗、连开，在经典大棋盘中步步推理。": [
+    "scripts/core/main.gd:22"
+  ],
+  "一一游廊": [
+    "scripts/core/main.gd:155"
+  ],
+  "挑一款，开心一会儿。": [
+    "scripts/core/main.gd:156"
+  ],
+  "随心玩": [
+    "scripts/core/main.gd:158"
+  ],
+  "设置": [
+    "scripts/core/main.gd:163",
+    "scripts/ui/app_settings.gd:25"
+  ],
+  "我的收藏 · %d": [
+    "scripts/core/main.gd:179"
+  ],
+  "全部游戏 · %d": [
+    "scripts/core/main.gd:179"
+  ],
+  "还没有收藏。点击「全部游戏」，用卡片上的爱心留下喜欢的游戏。": [
+    "scripts/core/main.gd:201"
+  ],
+  "慢慢玩，开心就好。": [
+    "scripts/core/main.gd:203"
+  ],
+  "%d 款小游戏  ·  无需登录  ·  离线畅玩": [
+    "scripts/core/main.gd:206"
+  ],
+  "收藏暂时无法保存到本机，本次打开期间仍然有效。": [
+    "scripts/core/main.gd:209"
+  ],
+  "开始": [
+    "scripts/core/main.gd:280",
+    "scripts/games/classic_game.gd:60",
+    "scripts/games/classic_game.gd:101",
+    "scripts/games/snake_game.gd:27",
+    "scripts/games/snake_game.gd:45",
+    "scripts/games/snake_game.gd:83",
+    "scripts/games/tetris_arcade_game.gd:63",
+    "scripts/games/tetris_arcade_game.gd:256"
+  ],
+  "取消收藏": [
+    "scripts/core/main.gd:287"
+  ],
+  "收藏游戏": [
+    "scripts/core/main.gd:287"
+  ],
+  "游戏资源清单无效，请重新打开游廊。": [
+    "scripts/core/web_packs.gd:12",
+    "scripts/core/web_packs.gd:22",
+    "scripts/core/web_packs.gd:27"
+  ],
+  "游戏资源包不完整，请重新打开游廊。": [
+    "scripts/core/web_packs.gd:16",
+    "scripts/core/web_packs.gd:33"
+  ],
+  "游戏资源包无法打开：": [
+    "scripts/core/web_packs.gd:39"
+  ],
+  "晨光林口": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "蘑菇小径": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "露珠花园": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "金叶阶梯": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "伙伴邮局": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "古树封印": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "星光回廊": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "月下溪谷": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "四季试炼": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "森林毕业季": [
+    "scripts/data/memory_levels.gd:6"
+  ],
+  "认识伙伴，学会观察。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "先看一眼，再记住位置。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "记住全部伙伴，稳稳地找齐。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "每次翻牌都值得认真选择。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "按名单寻找，练习有序记忆。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "先找到伙伴，再解开封印。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "试着连续配对，让星光相连。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "少量限时关，穿插轻松休息。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "复习学过的本领，迎接组合挑战。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "从容完成最终考验，留下你的记忆之星。": [
+    "scripts/data/memory_levels.gd:7"
+  ],
+  "晨光预览": [
+    "scripts/data/memory_levels.gd:43"
+  ],
+  "伙伴名单": [
+    "scripts/data/memory_levels.gd:44"
+  ],
+  "金叶封印": [
+    "scripts/data/memory_levels.gd:45"
+  ],
+  "步步珍惜": [
+    "scripts/data/memory_levels.gd:46"
+  ],
+  "月光计时": [
+    "scripts/data/memory_levels.gd:47"
+  ],
+  "星光连击": [
+    "scripts/data/memory_levels.gd:48"
+  ],
+  "花圃小憩": [
+    "scripts/data/memory_levels.gd:49"
+  ],
+  "伙伴集结": [
+    "scripts/data/memory_levels.gd:50"
+  ],
+  "章节小结": [
+    "scripts/data/memory_levels.gd:50"
+  ],
+  "森林毕业考": [
+    "scripts/data/memory_levels.gd:60"
+  ],
+  "★ 找齐全部伙伴": [
+    "scripts/data/memory_levels.gd:109"
+  ],
+  "%d 次尝试内": [
+    "scripts/data/memory_levels.gd:111"
+  ],
+  "%d 秒内": [
+    "scripts/data/memory_levels.gd:113"
+  ],
+  "最高 %d 连击": [
+    "scripts/data/memory_levels.gd:115"
+  ],
+  "从 %d 种伙伴中选出 %d 种 · %d 张牌，每种角色恰好两张。重开会更换伙伴和位置，续玩保留原局。": [
+    "scripts/data/memory_levels.gd:124"
+  ],
+  "开局卡片逐张转一圈，留意伙伴的位置。预览不计时；尚未翻牌时重新进场会重播，开始翻牌后续玩不重复展示。": [
+    "scripts/data/memory_levels.gd:125"
+  ],
+  "按提示名单依次配对；顺序不符也计一次尝试。": [
+    "scripts/data/memory_levels.gd:126"
+  ],
+  "先找到 %d 对伙伴，金叶封印卡才会解锁。": [
+    "scripts/data/memory_levels.gd:127"
+  ],
+  "最多 %d 次尝试，失败可重新挑战。": [
+    "scripts/data/memory_levels.gd:128"
+  ],
+  "第一次翻牌起计时，限时 %d 秒。": [
+    "scripts/data/memory_levels.gd:129"
+  ],
+  "蘑菇仔": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "芽芽冻": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "小夜翼": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "花花猪": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "慢慢螺": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "咕咕博士": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "雪球怪": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "橡果精": [
+    "scripts/data/monster_catalog.gd:6"
+  ],
+  "枫叶狐": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "莓莓兔": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "苹果刺": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "荷叶蛙": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "蜜糖蜂": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "枝角鹿": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "青壳龟": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "星袋狸": [
+    "scripts/data/monster_catalog.gd:7"
+  ],
+  "绿水灵": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "花蘑菇": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "漂漂猪": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "木妖": [
+    "scripts/data/monster_catalog.gd:8",
+    "scripts/data/monster_catalog.gd:26",
+    "scripts/data/monster_catalog.gd:28",
+    "scripts/data/monster_catalog.gd:28",
+    "scripts/data/monster_catalog.gd:28"
+  ],
+  "章鱼怪": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "蓝水灵": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "石头人": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "火野猪": [
+    "scripts/data/monster_catalog.gd:8"
+  ],
+  "蜗牛": [
+    "scripts/data/monster_catalog.gd:9",
+    "scripts/data/monster_catalog.gd:24",
+    "scripts/data/monster_catalog.gd:27",
+    "scripts/data/monster_catalog.gd:27",
+    "scripts/data/monster_catalog.gd:27"
+  ],
+  "蓝蜗牛": [
+    "scripts/data/monster_catalog.gd:9"
+  ],
+  "红蜗牛": [
+    "scripts/data/monster_catalog.gd:9"
+  ],
+  "绿蘑菇": [
+    "scripts/data/monster_catalog.gd:9"
+  ],
+  "蓝蘑菇": [
+    "scripts/data/monster_catalog.gd:9"
+  ],
+  "刺蘑菇": [
+    "scripts/data/monster_catalog.gd:9"
+  ],
+  "小蘑菇孢子": [
+    "scripts/data/monster_catalog.gd:9"
+  ],
+  "蝙蝠": [
+    "scripts/data/monster_catalog.gd:9",
+    "scripts/data/monster_catalog.gd:24",
+    "scripts/data/monster_catalog.gd:27"
+  ],
+  "斧木妖": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "树叶木妖": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "黑斧木妖": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "野猪": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "钢甲猪": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "青蛇": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "鳄鱼": [
+    "scripts/data/monster_catalog.gd:10",
+    "scripts/data/monster_catalog.gd:28",
+    "scripts/data/monster_catalog.gd:28"
+  ],
+  "黑鳄鱼": [
+    "scripts/data/monster_catalog.gd:10"
+  ],
+  "泡泡鱼": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "花花鱼": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "海马": [
+    "scripts/data/monster_catalog.gd:11",
+    "scripts/data/monster_catalog.gd:29"
+  ],
+  "小虾": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "小螃蟹": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "刺鲀": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "潜水企鹅": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "冰海豹": [
+    "scripts/data/monster_catalog.gd:11"
+  ],
+  "褐兔": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "白兔": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "小仙人掌": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "仙人掌": [
+    "scripts/data/monster_catalog.gd:12",
+    "scripts/data/monster_catalog.gd:30",
+    "scripts/data/monster_catalog.gd:30",
+    "scripts/data/monster_catalog.gd:30"
+  ],
+  "仙人掌爸爸": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "沙漠狐獴": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "沙鼠": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "小蝎子": [
+    "scripts/data/monster_catalog.gd:12"
+  ],
+  "玩具白鼠": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "玩具黑鼠": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "玩具蜘蛛": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "绿玩具蜘蛛": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "积木石人": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "积木石人王": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "玩具机器人": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "机器人队长": [
+    "scripts/data/monster_catalog.gd:13"
+  ],
+  "星光精灵": [
+    "scripts/data/monster_catalog.gd:14"
+  ],
+  "月光精灵": [
+    "scripts/data/monster_catalog.gd:14"
+  ],
+  "日光精灵": [
+    "scripts/data/monster_catalog.gd:14"
+  ],
+  "小石球": [
+    "scripts/data/monster_catalog.gd:14"
+  ],
+  "石球": [
+    "scripts/data/monster_catalog.gd:14",
+    "scripts/data/monster_catalog.gd:32",
+    "scripts/data/monster_catalog.gd:32",
+    "scripts/data/monster_catalog.gd:32",
+    "scripts/data/monster_catalog.gd:32"
+  ],
+  "火石球": [
+    "scripts/data/monster_catalog.gd:14"
+  ],
+  "冰石球": [
+    "scripts/data/monster_catalog.gd:14"
+  ],
+  "食人花": [
+    "scripts/data/monster_catalog.gd:14",
+    "scripts/data/monster_catalog.gd:32",
+    "scripts/data/monster_catalog.gd:33"
+  ],
+  "黑食人花": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "小火狮": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "小黄狮": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "小蓝狮": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "火狮": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "黄狮": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "蓝狮": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "黑暗独角兽": [
+    "scripts/data/monster_catalog.gd:15"
+  ],
+  "小雪人": [
+    "scripts/data/monster_catalog.gd:16"
+  ],
+  "黑小雪人": [
+    "scripts/data/monster_catalog.gd:16"
+  ],
+  "幼雪人": [
+    "scripts/data/monster_catalog.gd:16"
+  ],
+  "黑幼雪人": [
+    "scripts/data/monster_catalog.gd:16"
+  ],
+  "雪人": [
+    "scripts/data/monster_catalog.gd:16",
+    "scripts/data/monster_catalog.gd:24",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:35",
+    "scripts/data/monster_catalog.gd:35"
+  ],
+  "黑雪人": [
+    "scripts/data/monster_catalog.gd:16"
+  ],
+  "企鹅": [
+    "scripts/data/monster_catalog.gd:16",
+    "scripts/data/monster_catalog.gd:29",
+    "scripts/data/monster_catalog.gd:34",
+    "scripts/data/monster_catalog.gd:34"
+  ],
+  "黑企鹅": [
+    "scripts/data/monster_catalog.gd:16"
+  ],
+  "灰狼": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "白狼": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "雪人企鹅": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "黑雪人企鹅": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "火狸": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "云狐": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "三尾狐": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "月兔": [
+    "scripts/data/monster_catalog.gd:17"
+  ],
+  "褐色玩具熊": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "粉色玩具熊": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "玩具熊猫": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "玩具木马": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "时间幽灵": [
+    "scripts/data/monster_catalog.gd:18",
+    "scripts/data/monster_catalog.gd:36",
+    "scripts/data/monster_catalog.gd:36",
+    "scripts/data/monster_catalog.gd:36"
+  ],
+  "时间幽灵队长": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "时间幽灵王": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "积木机器人": [
+    "scripts/data/monster_catalog.gd:18"
+  ],
+  "蘑菇": [
+    "scripts/data/monster_catalog.gd:24",
+    "scripts/data/monster_catalog.gd:26",
+    "scripts/data/monster_catalog.gd:27",
+    "scripts/data/monster_catalog.gd:27",
+    "scripts/data/monster_catalog.gd:27",
+    "scripts/data/monster_catalog.gd:27"
+  ],
+  "水灵": [
+    "scripts/data/monster_catalog.gd:24",
+    "scripts/data/monster_catalog.gd:26",
+    "scripts/data/monster_catalog.gd:26"
+  ],
+  "猪": [
+    "scripts/data/monster_catalog.gd:24",
+    "scripts/data/monster_catalog.gd:26",
+    "scripts/data/monster_catalog.gd:26",
+    "scripts/data/monster_catalog.gd:28",
+    "scripts/data/monster_catalog.gd:28"
+  ],
+  "猫头鹰": [
+    "scripts/data/monster_catalog.gd:24"
+  ],
+  "橡果": [
+    "scripts/data/monster_catalog.gd:24"
+  ],
+  "狐狸": [
+    "scripts/data/monster_catalog.gd:25",
+    "scripts/data/monster_catalog.gd:35",
+    "scripts/data/monster_catalog.gd:35"
+  ],
+  "兔子": [
+    "scripts/data/monster_catalog.gd:25",
+    "scripts/data/monster_catalog.gd:30",
+    "scripts/data/monster_catalog.gd:30",
+    "scripts/data/monster_catalog.gd:35"
+  ],
+  "刺猬": [
+    "scripts/data/monster_catalog.gd:25"
+  ],
+  "青蛙": [
+    "scripts/data/monster_catalog.gd:25"
+  ],
+  "蜜蜂": [
+    "scripts/data/monster_catalog.gd:25"
+  ],
+  "鹿": [
+    "scripts/data/monster_catalog.gd:25"
+  ],
+  "乌龟": [
+    "scripts/data/monster_catalog.gd:25"
+  ],
+  "狸": [
+    "scripts/data/monster_catalog.gd:25",
+    "scripts/data/monster_catalog.gd:35"
+  ],
+  "章鱼": [
+    "scripts/data/monster_catalog.gd:26"
+  ],
+  "石人": [
+    "scripts/data/monster_catalog.gd:26",
+    "scripts/data/monster_catalog.gd:31",
+    "scripts/data/monster_catalog.gd:31"
+  ],
+  "蛇": [
+    "scripts/data/monster_catalog.gd:28"
+  ],
+  "鱼": [
+    "scripts/data/monster_catalog.gd:29",
+    "scripts/data/monster_catalog.gd:29"
+  ],
+  "虾": [
+    "scripts/data/monster_catalog.gd:29"
+  ],
+  "螃蟹": [
+    "scripts/data/monster_catalog.gd:29"
+  ],
+  "河豚": [
+    "scripts/data/monster_catalog.gd:29"
+  ],
+  "海豹": [
+    "scripts/data/monster_catalog.gd:29"
+  ],
+  "狐獴": [
+    "scripts/data/monster_catalog.gd:30"
+  ],
+  "老鼠": [
+    "scripts/data/monster_catalog.gd:30",
+    "scripts/data/monster_catalog.gd:31",
+    "scripts/data/monster_catalog.gd:31"
+  ],
+  "蝎子": [
+    "scripts/data/monster_catalog.gd:30"
+  ],
+  "蜘蛛": [
+    "scripts/data/monster_catalog.gd:31",
+    "scripts/data/monster_catalog.gd:31"
+  ],
+  "机器人": [
+    "scripts/data/monster_catalog.gd:31",
+    "scripts/data/monster_catalog.gd:31",
+    "scripts/data/monster_catalog.gd:36"
+  ],
+  "精灵": [
+    "scripts/data/monster_catalog.gd:32",
+    "scripts/data/monster_catalog.gd:32",
+    "scripts/data/monster_catalog.gd:32"
+  ],
+  "狮子": [
+    "scripts/data/monster_catalog.gd:33",
+    "scripts/data/monster_catalog.gd:33",
+    "scripts/data/monster_catalog.gd:33",
+    "scripts/data/monster_catalog.gd:33",
+    "scripts/data/monster_catalog.gd:33",
+    "scripts/data/monster_catalog.gd:33"
+  ],
+  "独角兽": [
+    "scripts/data/monster_catalog.gd:33"
+  ],
+  "狼": [
+    "scripts/data/monster_catalog.gd:35",
+    "scripts/data/monster_catalog.gd:35"
+  ],
+  "熊": [
+    "scripts/data/monster_catalog.gd:36",
+    "scripts/data/monster_catalog.gd:36"
+  ],
+  "熊猫": [
+    "scripts/data/monster_catalog.gd:36"
+  ],
+  "马": [
+    "scripts/data/monster_catalog.gd:36"
+  ],
+  "拖动球拍 · 点发球": [
+    "scripts/games/breakout_arcade_game.gd:15",
+    "scripts/ui/breakout_arcade_board.gd:75"
+  ],
+  "已恢复进度 · 点继续后球才会动": [
+    "scripts/games/breakout_arcade_game.gd:30"
+  ],
+  "左右拖动球场控制球拍；击球靠近两端时反弹更斜，中心更直。点发球或轻点球场发球。方向键或长按左右也可控制。\n\n装甲砖需击中两次；带星芒的爆破砖会伤及相邻砖；钢墙不可消除，也不计入过关。连续击砖提高分数，回到球拍后连击重置。\n\n每破坏七块砖掉落一个道具：加宽14秒、慢球12秒、护盾挡一次失球。共八个独立布局，每局三球。失球后慢球5秒；剩余不超过三砖且8秒未击中时，可免费收球瞄准一次。通关保留三球/两球/一球分别获得三星/二星/一星。自动保存进度，续玩需点继续。右上角可暂停、重开或选关。": [
+    "scripts/games/breakout_arcade_game.gd:34"
+  ],
+  "发球": [
+    "scripts/games/breakout_arcade_game.gd:54",
+    "scripts/games/breakout_arcade_game.gd:149",
+    "scripts/games/classic_game.gd:74",
+    "scripts/games/classic_game.gd:101",
+    "scripts/games/classic_game.gd:335"
+  ],
+  "收球瞄准": [
+    "scripts/games/breakout_arcade_game.gd:56"
+  ],
+  "选择航道 · 8 关": [
+    "scripts/games/breakout_arcade_game.gd:59"
+  ],
+  "还有 %d 球 · 慢球护航5秒": [
+    "scripts/games/breakout_arcade_game.gd:137"
+  ],
+  "加宽球拍 · 14 秒": [
+    "scripts/games/breakout_arcade_game.gd:141"
+  ],
+  "慢球 · 12 秒": [
+    "scripts/games/breakout_arcade_game.gd:141"
+  ],
+  "护盾就绪 · 抵挡一次": [
+    "scripts/games/breakout_arcade_game.gd:141"
+  ],
+  "%02d  %s    %d 分": [
+    "scripts/games/breakout_arcade_game.gd:147"
+  ],
+  "继续": [
+    "scripts/games/breakout_arcade_game.gd:149",
+    "scripts/games/mines_arcade_game.gd:43",
+    "scripts/games/tetris_arcade_game.gd:256"
+  ],
+  "暂停": [
+    "scripts/games/breakout_arcade_game.gd:149",
+    "scripts/games/classic_game.gd:151",
+    "scripts/games/mole_arcade_game.gd:129",
+    "scripts/games/snake_game.gd:56",
+    "scripts/games/snake_game.gd:83",
+    "scripts/games/tetris_arcade_game.gd:256"
+  ],
+  "再试一次": [
+    "scripts/games/breakout_arcade_game.gd:160"
+  ],
+  "%s\n击碎 %d 块 · %d 分\n本关最佳 %d 分\n%s": [
+    "scripts/games/breakout_arcade_game.gd:161"
+  ],
+  "三球通关，完美航行！": [
+    "scripts/games/breakout_arcade_game.gd:161",
+    "scripts/games/breakout_arcade_game.gd:217"
+  ],
+  "保留三球通关得三星 · 两球得二星": [
+    "scripts/games/breakout_arcade_game.gd:161"
+  ],
+  "航道清空": [
+    "scripts/games/breakout_arcade_game.gd:162"
+  ],
+  "本次航行结束": [
+    "scripts/games/breakout_arcade_game.gd:162"
+  ],
+  "选择航道": [
+    "scripts/games/breakout_arcade_game.gd:193"
+  ],
+  "通关得星 · 保留三球得三星 · 进度自动保存": [
+    "scripts/games/breakout_arcade_game.gd:193"
+  ],
+  "下一航道": [
+    "scripts/games/breakout_arcade_game.gd:210"
+  ],
+  "重新挑战": [
+    "scripts/games/breakout_arcade_game.gd:210"
+  ],
+  "返回列表 · 成绩已保存": [
+    "scripts/games/breakout_arcade_game.gd:211"
+  ],
+  "返回列表 · 本次保存失败": [
+    "scripts/games/breakout_arcade_game.gd:211"
+  ],
+  "再接一球，再进一步": [
+    "scripts/games/breakout_arcade_game.gd:212"
+  ],
+  "%d 分   ·   击碎 %d 块\n本关最佳 %d 分   ·   已获 %d 星\n%s": [
+    "scripts/games/breakout_arcade_game.gd:217"
+  ],
+  "下次目标：保留三球通关，点亮三星": [
+    "scripts/games/breakout_arcade_game.gd:217"
+  ],
+  "再练本关": [
+    "scripts/games/breakout_arcade_game.gd:220"
+  ],
+  "移动球拍调整虚线 · 点发球": [
+    "scripts/games/breakout_arcade_game.gd:228"
+  ],
+  "拖动瞄准 · 松手发射": [
+    "scripts/games/bubble_arcade_game.gd:17",
+    "scripts/games/bubble_arcade_game.gd:64"
+  ],
+  "已恢复 · 继续这次航行": [
+    "scripts/games/bubble_arcade_game.gd:29"
+  ],
+  "拖动瞄准，松手发射；点按也可发射。虚线显示真实反弹路线，空心圈标记吸附位置。\n\n同色泡泡对应同一种伙伴，三个及以上同色相连消除，失去顶部连接的泡泡会掉落。金环是救援信标，消除或掉落都能救出。每关弹药有限；交换当前与下一颗不消耗弹药。\n\n前两关清空泡泡，之后交替挑战清空与救援。所有关卡可在更多菜单中选择。拖到发射器下方松手可取消。": [
+    "scripts/games/bubble_arcade_game.gd:35"
+  ],
+  "航线": [
+    "scripts/games/bubble_arcade_game.gd:55"
+  ],
+  "交换弹药": [
+    "scripts/games/bubble_arcade_game.gd:56"
+  ],
+  "潮汐航线 · 选择关卡": [
+    "scripts/games/bubble_arcade_game.gd:57"
+  ],
+  "观察一个同色连接点": [
+    "scripts/games/bubble_arcade_game.gd:58"
+  ],
+  "交换当前与下一颗泡泡": [
+    "scripts/games/bubble_arcade_game.gd:83"
+  ],
+  "连锁掉落 %d 颗！": [
+    "scripts/games/bubble_arcade_game.gd:171"
+  ],
+  "漂亮！继续寻找连接点": [
+    "scripts/games/bubble_arcade_game.gd:174"
+  ],
+  "试试交换颜色或借墙反弹": [
+    "scripts/games/bubble_arcade_game.gd:174"
+  ],
+  "清空 %d 颗": [
+    "scripts/games/bubble_arcade_game.gd:181"
+  ],
+  "信标 %d / %d": [
+    "scripts/games/bubble_arcade_game.gd:182"
+  ],
+  " · 三颗相连就消除": [
+    "scripts/games/bubble_arcade_game.gd:186"
+  ],
+  "航线  ★ %d/24": [
+    "scripts/games/bubble_arcade_game.gd:187"
+  ],
+  "航线完成": [
+    "scripts/games/bubble_arcade_game.gd:197"
+  ],
+  "再调整一次航向": [
+    "scripts/games/bubble_arcade_game.gd:197"
+  ],
+  "弹药用尽": [
+    "scripts/games/bubble_arcade_game.gd:205"
+  ],
+  "触及警戒线": [
+    "scripts/games/bubble_arcade_game.gd:205"
+  ],
+  "发射通道已堵住": [
+    "scripts/games/bubble_arcade_game.gd:205"
+  ],
+  "用了 %d 发 · 最少 %d 发\n收集 %d / 24 颗航线星\n": [
+    "scripts/games/bubble_arcade_game.gd:208"
+  ],
+  "保留 4 发获三星，保留 2 发获二星。": [
+    "scripts/games/bubble_arcade_game.gd:209"
+  ],
+  "还差 %d 颗信标。": [
+    "scripts/games/bubble_arcade_game.gd:211"
+  ],
+  "还剩 %d 颗泡泡。": [
+    "scripts/games/bubble_arcade_game.gd:211"
+  ],
+  "\n先交换到连接点的颜色，再沿虚线瞄准。消除上方支点，可让整串掉落。": [
+    "scripts/games/bubble_arcade_game.gd:212"
+  ],
+  "再试本关 · 挑战更少发": [
+    "scripts/games/bubble_arcade_game.gd:218"
+  ],
+  "重试本关": [
+    "scripts/games/bubble_arcade_game.gd:218"
+  ],
+  "返回游廊": [
+    "scripts/games/bubble_arcade_game.gd:219"
+  ],
+  "下一站 →": [
+    "scripts/games/bubble_arcade_game.gd:221"
+  ],
+  "终站完成 · 查看记录": [
+    "scripts/games/bubble_arcade_game.gd:221"
+  ],
+  "潮汐航线 · ★ %d/24": [
+    "scripts/games/bubble_arcade_game.gd:232",
+    "scripts/games/bubble_arcade_game.gd:235"
+  ],
+  "同色连接 → 切断支点 → 信标救援 → 侧墙反弹。\n每关保留 4 发获三星，2 发获二星；重试不会降低记录。切换关卡会替换当前续局。": [
+    "scripts/games/bubble_arcade_game.gd:232"
+  ],
+  "返回结果": [
+    "scripts/games/bubble_arcade_game.gd:237"
+  ],
+  " · %d发": [
+    "scripts/games/bubble_arcade_game.gd:242"
+  ],
+  "沿虚线试一发 · 同色连接会掉落": [
+    "scripts/games/bubble_arcade_game.gd:267"
+  ],
+  "试试交换弹药，再找连接点": [
+    "scripts/games/bubble_arcade_game.gd:267"
+  ],
+  "TURN THE TIDE / 黑白之间，步步有趣": [
+    "scripts/games/chess_game.gd:25"
+  ],
+  "FIVE IN A ROW / 落子有声，连成一线": [
+    "scripts/games/chess_game.gd:25"
+  ],
+  "黑棋先行。落子必须在任意方向夹住对方棋子，夹住的全部翻转。无合法位置会自动让行；双方都无法落子时，棋子多的一方获胜。圆点标出可落子处。": [
+    "scripts/games/chess_game.gd:26"
+  ],
+  "15 × 15 自由五子棋，黑棋先行。横、竖或斜向连续至少五子即胜；不设禁手。": [
+    "scripts/games/chess_game.gd:26"
+  ],
+  "\n点击落子：轻点即下；确认落子：先预览，再点同一位置或按确认落子。拖动只定位，不落子。可在菜单切换落子方式。": [
+    "scripts/games/chess_game.gd:27"
+  ],
+  "\n可切换电脑对战或双人同屏。悔棋会回到你上一次落子之前；已结算的棋局不能悔棋。": [
+    "scripts/games/chess_game.gd:28"
+  ],
+  "确认落子": [
+    "scripts/games/chess_game.gd:44",
+    "scripts/games/chess_game.gd:147",
+    "scripts/games/chess_game.gd:149"
+  ],
+  "悔棋": [
+    "scripts/games/chess_game.gd:45"
+  ],
+  "电脑对战": [
+    "scripts/games/chess_game.gd:46",
+    "scripts/games/chess_game.gd:151",
+    "scripts/games/chess_game.gd:173"
+  ],
+  "提示一步": [
+    "scripts/games/chess_game.gd:47"
+  ],
+  "电脑难度": [
+    "scripts/games/chess_game.gd:48",
+    "scripts/games/chess_game.gd:183",
+    "scripts/ui/game_entry.gd:184",
+    "scripts/ui/game_entry.gd:194"
+  ],
+  "落子方式": [
+    "scripts/games/chess_game.gd:49",
+    "scripts/games/chess_game.gd:218"
+  ],
+  "自选角色棋子": [
+    "scripts/games/chess_game.gd:50",
+    "scripts/games/chess_game.gd:242"
+  ],
+  "这里无法夹住对方棋子，请选择圆点位置。": [
+    "scripts/games/chess_game.gd:67",
+    "scripts/games/chess_game.gd:81"
+  ],
+  "双方平局": [
+    "scripts/games/chess_game.gd:111"
+  ],
+  "黑棋获胜": [
+    "scripts/games/chess_game.gd:111"
+  ],
+  "白棋获胜": [
+    "scripts/games/chess_game.gd:111"
+  ],
+  "黑棋 %d · 白棋 %d": [
+    "scripts/games/chess_game.gd:112"
+  ],
+  "共落下 %d 子，五子连线完成！": [
+    "scripts/games/chess_game.gd:112"
+  ],
+  "黑 %d  /  白 %d": [
+    "scripts/games/chess_game.gd:133"
+  ],
+  "第 %d 手": [
+    "scripts/games/chess_game.gd:133"
+  ],
+  "白棋正在思考…": [
+    "scripts/games/chess_game.gd:134"
+  ],
+  "黑棋回合": [
+    "scripts/games/chess_game.gd:134"
+  ],
+  "白棋回合": [
+    "scripts/games/chess_game.gd:134"
+  ],
+  " · 对方无棋可下，自动让行": [
+    "scripts/games/chess_game.gd:136"
+  ],
+  "%s · 再点此处或按确认落子": [
+    "scripts/games/chess_game.gd:140"
+  ],
+  "%s · 将翻转 %d 子 · 再点确认": [
+    "scripts/games/chess_game.gd:142"
+  ],
+  "点选预览，再点同一位置落子": [
+    "scripts/games/chess_game.gd:144"
+  ],
+  "轻点落子 · 拖动只预览": [
+    "scripts/games/chess_game.gd:144"
+  ],
+  "可落 %d 处 · ": [
+    "scripts/games/chess_game.gd:146"
+  ],
+  "落子方式：": [
+    "scripts/games/chess_game.gd:149"
+  ],
+  "点击落子": [
+    "scripts/games/chess_game.gd:149"
+  ],
+  "双人同屏": [
+    "scripts/games/chess_game.gd:151",
+    "scripts/games/chess_game.gd:173",
+    "scripts/ui/game_entry.gd:193"
+  ],
+  "建议位置已预览 · 点棋子或按确认落子": [
+    "scripts/games/chess_game.gd:168"
+  ],
+  "切换对战": [
+    "scripts/games/chess_game.gd:171",
+    "scripts/games/ludo_game.gd:34"
+  ],
+  "切换会重新开局。电脑执白，双人模式双方轮流在同一台设备落子。": [
+    "scripts/games/chess_game.gd:171"
+  ],
+  "切换到": [
+    "scripts/games/chess_game.gd:173",
+    "scripts/games/ludo_game.gd:174",
+    "scripts/games/snake_game.gd:111"
+  ],
+  "入门便于练习；标准兼顾攻防；挑战会进一步推演。选择后重新开局。": [
+    "scripts/games/chess_game.gd:183"
+  ],
+  "入门": [
+    "scripts/games/chess_game.gd:186",
+    "scripts/ui/game_entry.gd:194"
+  ],
+  "标准": [
+    "scripts/games/chess_game.gd:186",
+    "scripts/games/snake_game.gd:94",
+    "scripts/ui/game_entry.gd:190",
+    "scripts/ui/game_entry.gd:194"
+  ],
+  "挑战": [
+    "scripts/games/chess_game.gd:186",
+    "scripts/ui/game_entry.gd:194"
+  ],
+  "落子方式已切换，但未能保存偏好": [
+    "scripts/games/chess_game.gd:215"
+  ],
+  "切换不重开棋局，分别记住五子棋和翻转棋的选择。": [
+    "scripts/games/chess_game.gd:218"
+  ],
+  "确认落子 · 预览后再点确认": [
+    "scripts/games/chess_game.gd:221"
+  ],
+  "点击落子 · 轻点直接下": [
+    "scripts/games/chess_game.gd:221"
+  ],
+  "当前 · ": [
+    "scripts/games/chess_game.gd:223",
+    "scripts/games/uno_game.gd:198"
+  ],
+  "棋子已更换，但未能保存偏好": [
+    "scripts/games/chess_game.gd:239"
+  ],
+  "双方各选一位伙伴，黑白底座区分阵营。换棋子不重开对局。": [
+    "scripts/games/chess_game.gd:242"
+  ],
+  "黑棋 · ": [
+    "scripts/games/chess_game.gd:248"
+  ],
+  "白棋 · ": [
+    "scripts/games/chess_game.gd:248"
+  ],
+  "经典棋子": [
+    "scripts/games/chess_game.gd:248",
+    "scripts/ui/monster_picker.gd:7"
+  ],
+  "黑棋伙伴": [
+    "scripts/games/chess_game.gd:251"
+  ],
+  "白棋伙伴": [
+    "scripts/games/chess_game.gd:251"
+  ],
+  "左右移动，旋转方块；填满一行就会消除。": [
+    "scripts/games/classic_game.gd:5"
+  ],
+  "用左右按钮移动，点旋转调整形状，点落下立即放置。虚线轮廓是落点，下一个方块显示在右侧。填满横行即可消除，堆到顶端结束。先点开始，暂停和旋转设备都不会丢失对局。": [
+    "scripts/games/classic_game.gd:5"
+  ],
+  "瞄准同色泡泡，三个相连就消除。": [
+    "scripts/games/classic_game.gd:6"
+  ],
+  "点击棋盘向该方向发射；也可拖动瞄准，松手发射。三个及以上同色相连消除，失去顶部连接的泡泡也会掉落。可以借两侧墙反弹。连续五次没有消除会增加两排，碰到警戒线结束。右下角可交换下一颗。": [
+    "scripts/games/classic_game.gd:6"
+  ],
+  "等地鼠冒头再点它，30 秒抓住 15 只！": [
+    "scripts/games/classic_game.gd:7"
+  ],
+  "先点开始，再点冒出洞口的地鼠。每只基础 10 分，连续命中有奖励。漏掉或点空会重置连击，但不会扣分。30 秒为一局，抓住 15 只即可过关。暂停时计时也暂停。": [
+    "scripts/games/classic_game.gd:7"
+  ],
+  "左右拖动挡板，接住球，把砖块打光。": [
+    "scripts/games/classic_game.gd:8"
+  ],
+  "点发球开始；在棋盘任意位置左右拖动控制底部挡板，也可使用左右按钮。球碰到砖块会消除，挡板不同位置会改变反弹方向。每局三颗球，漏接后需要重新发球。清空所有砖块过关。": [
+    "scripts/games/classic_game.gd:8"
+  ],
+  "把所有木箱推到圆形标记上。": [
+    "scripts/games/classic_game.gd:9"
+  ],
+  "滑动、方向键或方向按钮移动小兔。木箱只能推，不能拉，也不能同时推两个箱子。把每个箱子推到圆形目标上过关。可以无限撤销；提示会指出下一步。如果箱子被推到死角，请先撤销。八个精选关卡由浅入深。": [
+    "scripts/games/classic_game.gd:9"
+  ],
+  "点两个相同图案，连线最多拐两次弯。": [
+    "scripts/games/classic_game.gd:10"
+  ],
+  "依次点击两个相同图案。如果能用不穿过其他图案、最多转两次弯的线连接，就会消除。连线可以经过棋盘外围。消完过关；没有可消组合时自动洗牌，也可随时使用提示或洗牌。没有时间限制。": [
+    "scripts/games/classic_game.gd:10"
+  ],
+  "比较上下两幅图，点出不一样的地方。": [
+    "scripts/games/classic_game.gd:11"
+  ],
+  "上下两幅果园图有几处不同。点任意一幅图中的不同物体即可圈出，两幅图会同时标记。已找到的不会重复计数，点错不扣分。找齐全部不同就过关，可以使用提示。": [
+    "scripts/games/classic_game.gd:11"
+  ],
+  "数字表示周围八格里藏了几颗雷。": [
+    "scripts/games/classic_game.gd:12"
+  ],
+  "点击翻开格子；数字表示周围八格的雷数。第一次点击及周围格子一定安全，空白区域会自动展开。切换标记模式，再点格子插旗或取消旗帜。翻开所有安全格即获胜，踩雷结束。提示会直接指出一个安全格；旗帜不是通关条件。": [
+    "scripts/games/classic_game.gd:12"
+  ],
+  "旋转": [
+    "scripts/games/classic_game.gd:58"
+  ],
+  "慢落": [
+    "scripts/games/classic_game.gd:61",
+    "scripts/games/tetris_arcade_game.gd:54"
+  ],
+  "落下": [
+    "scripts/games/classic_game.gd:62"
+  ],
+  "撤销": [
+    "scripts/games/classic_game.gd:65",
+    "scripts/games/sokoban_arcade_game.gd:78"
+  ],
+  "提示": [
+    "scripts/games/classic_game.gd:67",
+    "scripts/games/classic_game.gd:79",
+    "scripts/games/classic_game.gd:81",
+    "scripts/games/sokoban_arcade_game.gd:80",
+    "scripts/games/spot_arcade_game.gd:54"
+  ],
+  "开始 · 30 秒": [
+    "scripts/games/classic_game.gd:76"
+  ],
+  "交换泡泡": [
+    "scripts/games/classic_game.gd:77"
+  ],
+  "洗牌": [
+    "scripts/games/classic_game.gd:80"
+  ],
+  "模式：翻开": [
+    "scripts/games/classic_game.gd:83",
+    "scripts/games/classic_game.gd:102",
+    "scripts/games/classic_game.gd:267",
+    "scripts/games/classic_game.gd:280"
+  ],
+  "安全提示": [
+    "scripts/games/classic_game.gd:84"
+  ],
+  "选择关卡 / 难度": [
+    "scripts/games/classic_game.gd:85"
+  ],
+  "箱子进了角落，点「撤销」再试试。": [
+    "scripts/games/classic_game.gd:169"
+  ],
+  "没有可连接的组合，已自动洗牌。": [
+    "scripts/games/classic_game.gd:217"
+  ],
+  "仔细比较上下两幅图，不着急。": [
+    "scripts/games/classic_game.gd:222"
+  ],
+  "已重新排列，图案数量不变。": [
+    "scripts/games/classic_game.gd:261"
+  ],
+  "模式：插旗": [
+    "scripts/games/classic_game.gd:267"
+  ],
+  "金色圈中的格子是安全的。": [
+    "scripts/games/classic_game.gd:281"
+  ],
+  "朝金色圈移动一步。": [
+    "scripts/games/classic_game.gd:286"
+  ],
+  "这个位置暂时无解，请撤销或重新开始。": [
+    "scripts/games/classic_game.gd:287"
+  ],
+  "%d 分 · 消除 %d 行": [
+    "scripts/games/classic_game.gd:330"
+  ],
+  "%d 分 · 再 %d 次未消除加行": [
+    "scripts/games/classic_game.gd:331"
+  ],
+  "%d 秒 · %d / 15 只 · 连击 %d": [
+    "scripts/games/classic_game.gd:332"
+  ],
+  "%d 分 · 余球 %d · 剩余 %d 块": [
+    "scripts/games/classic_game.gd:334"
+  ],
+  "飞行中": [
+    "scripts/games/classic_game.gd:335"
+  ],
+  "%d 步 · %d 个箱子": [
+    "scripts/games/classic_game.gd:337"
+  ],
+  "剩余 %d 对": [
+    "scripts/games/classic_game.gd:338"
+  ],
+  "已找到 %d / %d 处": [
+    "scripts/games/classic_game.gd:339"
+  ],
+  "旗帜 %d / %d · 安全格 %d / %d": [
+    "scripts/games/classic_game.gd:340"
+  ],
+  "第 %d 关 · %s": [
+    "scripts/games/classic_game.gd:341"
+  ],
+  "插旗模式：点格子标记；再点一次取消。": [
+    "scripts/games/classic_game.gd:343"
+  ],
+  "完成啦！": [
+    "scripts/games/classic_game.gd:355"
+  ],
+  "再试一次吧": [
+    "scripts/games/classic_game.gd:355"
+  ],
+  "每次尝试，都会更熟练一点。": [
+    "scripts/games/classic_game.gd:355"
+  ],
+  "下一关": [
+    "scripts/games/classic_game.gd:365",
+    "scripts/games/sokoban_arcade_game.gd:249"
+  ],
+  "再来一局": [
+    "scripts/games/classic_game.gd:365",
+    "scripts/ui/game_menu.gd:197"
+  ],
+  "重玩这一关": [
+    "scripts/games/classic_game.gd:366",
+    "scripts/games/sokoban_arcade_game.gd:281"
+  ],
+  "选择关卡": [
+    "scripts/games/classic_game.gd:372",
+    "scripts/games/tap_match_game.gd:115"
+  ],
+  "选择后重新开局。先从第一关慢慢熟悉。": [
+    "scripts/games/classic_game.gd:372"
+  ],
+  "第 %d 关%s": [
+    "scripts/games/classic_game.gd:375"
+  ],
+  " · 当前": [
+    "scripts/games/classic_game.gd:375",
+    "scripts/games/sokoban_arcade_game.gd:319",
+    "scripts/ui/monster_picker.gd:13"
+  ],
+  "轻触骰盘或“掷出好运”即可投掷，可选择 1–3 颗骰子。骰子在骰盘内真实滚动、碰撞和弹跳，稳定后按朝上的那一面计点。\n手机、iPad 可通过来回晃动触发；摇动结束后先保持静止，再进行下一次。普通转屏不算摇骰子，动画中重复点按或摇晃不会重复投掷。\n设备不提供传感器时仍可点按。最近五次结果仅保留在本次游玩中。": [
+    "scripts/games/dice_game.gd:25"
+  ],
+  "%d 颗": [
+    "scripts/games/dice_game.gd:48"
+  ],
+  "掷出好运": [
+    "scripts/games/dice_game.gd:53",
+    "scripts/games/dice_game.gd:149"
+  ],
+  "骰子数量": [
+    "scripts/games/dice_game.gd:55",
+    "scripts/games/dice_game.gd:221",
+    "scripts/ui/game_entry.gd:199"
+  ],
+  "最近五次结果": [
+    "scripts/games/dice_game.gd:56",
+    "scripts/games/dice_game.gd:206"
+  ],
+  "摇晃触发：开": [
+    "scripts/games/dice_game.gd:57"
+  ],
+  "骰子：%d 颗": [
+    "scripts/games/dice_game.gd:134"
+  ],
+  " 颗": [
+    "scripts/games/dice_game.gd:143",
+    "scripts/games/dice_game.gd:223"
+  ],
+  "正在投掷…": [
+    "scripts/games/dice_game.gd:149"
+  ],
+  "再掷一次": [
+    "scripts/games/dice_game.gd:149"
+  ],
+  "摇晃触发：": [
+    "scripts/games/dice_game.gd:150"
+  ],
+  "开": [
+    "scripts/games/dice_game.gd:150",
+    "scripts/games/memory_game.gd:588",
+    "scripts/ui/arcade_game.gd:160"
+  ],
+  "关": [
+    "scripts/games/dice_game.gd:150",
+    "scripts/games/memory_game.gd:588",
+    "scripts/ui/arcade_game.gd:160"
+  ],
+  "掌心骰局": [
+    "scripts/games/dice_game.gd:151",
+    "scripts/games/dice_game.gd:158"
+  ],
+  "轻触骰盘即可投掷 · 也可以来回摇晃": [
+    "scripts/games/dice_game.gd:152"
+  ],
+  "轻触骰盘，让好运落定": [
+    "scripts/games/dice_game.gd:152"
+  ],
+  "已落定 · ": [
+    "scripts/games/dice_game.gd:154"
+  ],
+  "最近记录\n": [
+    "scripts/games/dice_game.gd:155"
+  ],
+  "真实物理投掷 · 朝上一面计点": [
+    "scripts/games/dice_game.gd:155"
+  ],
+  "等待骰子落定": [
+    "scripts/games/dice_game.gd:159"
+  ],
+  "还没有投掷记录": [
+    "scripts/games/dice_game.gd:206"
+  ],
+  "最近一次在最上方\n\n": [
+    "scripts/games/dice_game.gd:206"
+  ],
+  "停稳后可调整数量；下次投掷使用新的数量。": [
+    "scripts/games/dice_game.gd:221"
+  ],
+  "骰子飞出了骰盘，请重新投掷。": [
+    "scripts/games/dice_physics.gd:198"
+  ],
+  "骰子斜卡着，点数不明确，请重新投掷。": [
+    "scripts/games/dice_physics.gd:206"
+  ],
+  "骰子尚未稳定，这次不计点数，请重新投掷。": [
+    "scripts/games/dice_physics.gd:211"
+  ],
+  "PIECE BY PIECE / 交换碎片，拼回风景": [
+    "scripts/games/jigsaw_game.gd:16"
+  ],
+  "拖一片到另一片上，松手交换位置；也可以先点一片，再点另一片。拼对的碎片会亮起绿勾并锁定。\n原图随时可看，不限时间、不扣分。「帮我一片」会把选中的碎片归位；没选碎片时自动选择一片。\n提供 9、16、25 片难度，切换难度会重新开始。": [
+    "scripts/games/jigsaw_game.gd:17"
+  ],
+  "看看原图": [
+    "scripts/games/jigsaw_game.gd:29",
+    "scripts/games/jigsaw_game.gd:107"
+  ],
+  "帮我一片": [
+    "scripts/games/jigsaw_game.gd:30"
+  ],
+  "选择难度": [
+    "scripts/games/jigsaw_game.gd:31"
+  ],
+  "森林小屋 · %d/%d 片归位 · %d 步": [
+    "scripts/games/jigsaw_game.gd:103"
+  ],
+  "选中一片，再点另一片交换位置": [
+    "scripts/games/jigsaw_game.gd:104"
+  ],
+  "慢慢观察，拼回完整的森林风景。": [
+    "scripts/games/jigsaw_game.gd:104"
+  ],
+  "留意屋顶、树干和小路的位置。": [
+    "scripts/games/jigsaw_game.gd:105"
+  ],
+  "回到拼图": [
+    "scripts/games/jigsaw_game.gd:107"
+  ],
+  "选一个节奏": [
+    "scripts/games/jigsaw_game.gd:125"
+  ],
+  "切换后重新开始。先从 9 片找找感觉吧。": [
+    "scripts/games/jigsaw_game.gd:125"
+  ],
+  "9 片 · 轻松入门": [
+    "scripts/games/jigsaw_game.gd:128"
+  ],
+  "16 片 · 仔细观察": [
+    "scripts/games/jigsaw_game.gd:128"
+  ],
+  "25 片 · 慢慢挑战": [
+    "scripts/games/jigsaw_game.gd:128"
+  ],
+  "森林风景，拼好了！": [
+    "scripts/games/jigsaw_game.gd:140"
+  ],
+  "%d 片 · %d 次交换 · 用时 %d 秒\n再试一个难度，发现更多细节吧。": [
+    "scripts/games/jigsaw_game.gd:140"
+  ],
+  "静谧花园": [
+    "scripts/games/link_arcade_game.gd:7"
+  ],
+  "潮汐下落": [
+    "scripts/games/link_arcade_game.gd:7"
+  ],
+  "90 秒连消": [
+    "scripts/games/link_arcade_game.gd:7"
+  ],
+  "满庭": [
+    "scripts/games/link_arcade_game.gd:8"
+  ],
+  "回廊": [
+    "scripts/games/link_arcade_game.gd:8",
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "双岛": [
+    "scripts/games/link_arcade_game.gd:8"
+  ],
+  "寻找相同的森林伙伴": [
+    "scripts/games/link_arcade_game.gd:33"
+  ],
+  "连连看 · 森林伙伴": [
+    "scripts/games/link_arcade_game.gd:46"
+  ],
+  "点选两个相同角色，用最多两次转弯的空路径连接。路径可以绕到棋盘外侧。\n\n静谧花园没有时限；潮汐模式每次消除后角色向下滑落；90 秒挑战清空后自动续盘。满庭、回廊、双岛三种布局轮换，后期增加图案种类。\n\n4 秒内连续消除可累积连消，最高 8 层；基础 100 分，每层连消再加 25 分，每次转弯加 20 分。提示与手动洗牌会中断连消，无解自动洗牌不扣分。": [
+    "scripts/games/link_arcade_game.gd:47"
+  ],
+  "上次花园已恢复": [
+    "scripts/games/link_arcade_game.gd:79"
+  ],
+  "计时与连消已停住\n准备好后继续，或直接返回列表": [
+    "scripts/games/link_arcade_game.gd:80"
+  ],
+  "继续游戏": [
+    "scripts/games/link_arcade_game.gd:81",
+    "scripts/ui/game_menu.gd:130"
+  ],
+  "寻路提示": [
+    "scripts/games/link_arcade_game.gd:108"
+  ],
+  "重新排列": [
+    "scripts/games/link_arcade_game.gd:109"
+  ],
+  "玩法与布局": [
+    "scripts/games/link_arcade_game.gd:110",
+    "scripts/games/link_arcade_game.gd:288"
+  ],
+  "同角色相连 · 路径最多转两次弯": [
+    "scripts/games/link_arcade_game.gd:142"
+  ],
+  "消除后向下落 · 每次重新观察": [
+    "scripts/games/link_arcade_game.gd:142"
+  ],
+  "首次点牌开始计时 · 90秒冲3000分": [
+    "scripts/games/link_arcade_game.gd:142"
+  ],
+  "%d 连消  +%d": [
+    "scripts/games/link_arcade_game.gd:185"
+  ],
+  "要找相同的伙伴，再试一对": [
+    "scripts/games/link_arcade_game.gd:192"
+  ],
+  "路径被挡住了，试试绕外侧": [
+    "scripts/games/link_arcade_game.gd:192"
+  ],
+  "金色描边的两个角色可以相连": [
+    "scripts/games/link_arcade_game.gd:205"
+  ],
+  "重新排列完成 · 数量保持不变": [
+    "scripts/games/link_arcade_game.gd:217"
+  ],
+  "发现死局，已自动重新排列": [
+    "scripts/games/link_arcade_game.gd:251"
+  ],
+  "%s · %d 分%s": [
+    "scripts/games/link_arcade_game.gd:267"
+  ],
+  "下一庭": [
+    "scripts/games/link_arcade_game.gd:279"
+  ],
+  "再挑战一次": [
+    "scripts/games/link_arcade_game.gd:279",
+    "scripts/ui/memory_result.gd:98"
+  ],
+  "返回游戏列表": [
+    "scripts/games/link_arcade_game.gd:281",
+    "scripts/games/memory_game.gd:535",
+    "scripts/games/uno_game.gd:438",
+    "scripts/ui/app_settings.gd:80",
+    "scripts/ui/game_entry.gd:48",
+    "scripts/ui/game_menu.gd:137",
+    "scripts/ui/memory_result.gd:121",
+    "scripts/ui/spot_journal_menu.gd:72",
+    "scripts/ui/ui.gd:172"
+  ],
+  "花园徽章 · ": [
+    "scripts/games/link_arcade_game.gd:282"
+  ],
+  "90 秒 · 连消奖章": [
+    "scripts/games/link_arcade_game.gd:282"
+  ],
+  "选择玩法从第一庭开始；布局依次轮换。": [
+    "scripts/games/link_arcade_game.gd:288"
+  ],
+  " · 从容清空": [
+    "scripts/games/link_arcade_game.gd:291"
+  ],
+  " · 观察下落": [
+    "scripts/games/link_arcade_game.gd:291"
+  ],
+  " · 限时冲分": [
+    "scripts/games/link_arcade_game.gd:291"
+  ],
+  "布局 · ": [
+    "scripts/games/link_arcade_game.gd:298"
+  ],
+  "林口寻路": [
+    "scripts/games/link_arcade_game.gd:305"
+  ],
+  "回廊探索": [
+    "scripts/games/link_arcade_game.gd:305"
+  ],
+  "繁花挑战": [
+    "scripts/games/link_arcade_game.gd:305"
+  ],
+  "目标 3000 分 · 清空自动续庭": [
+    "scripts/games/link_arcade_game.gd:308"
+  ],
+  "清空全部 · 二星≤3次帮助 · 三星零帮助": [
+    "scripts/games/link_arcade_game.gd:309"
+  ],
+  "%s · 第 %d 庭\n%s\n%d 分 · %d 秒 · 最高 %d 连消\n帮助 %d 次 · 自动救援 %d 次": [
+    "scripts/games/link_arcade_game.gd:317"
+  ],
+  "已清空 %d 庭 · 二星1500 / 三星3000分": [
+    "scripts/games/link_arcade_game.gd:318"
+  ],
+  "一星：清空 · 二星：帮助≤3次\n三星：零帮助清空（不限时）": [
+    "scripts/games/link_arcade_game.gd:318"
+  ],
+  "\n本模式本庭最佳 %d 星": [
+    "scripts/games/link_arcade_game.gd:319"
+  ],
+  "\n下一庭：%s · %d种伙伴": [
+    "scripts/games/link_arcade_game.gd:320"
+  ],
+  "连消挑战完成": [
+    "scripts/games/link_arcade_game.gd:321"
+  ],
+  "花园已点亮": [
+    "scripts/games/link_arcade_game.gd:321"
+  ],
+  "进度未保存，请检查存储空间": [
+    "scripts/games/link_arcade_game.gd:337"
+  ],
+  "已续接上次花园 · 角色与位置保持不变": [
+    "scripts/games/link_arcade_game.gd:363"
+  ],
+  "保存并返回列表": [
+    "scripts/games/link_arcade_game.gd:372"
+  ],
+  "红方": [
+    "scripts/games/ludo_game.gd:5"
+  ],
+  "黄方": [
+    "scripts/games/ludo_game.gd:5"
+  ],
+  "绿方": [
+    "scripts/games/ludo_game.gd:5"
+  ],
+  "蓝方": [
+    "scripts/games/ludo_game.gd:5"
+  ],
+  "枫林冒险飞行棋": [
+    "scripts/games/ludo_game.gd:19"
+  ],
+  "READY FOR TAKEOFF / 四色航线，一起出发": [
+    "scripts/games/ludo_game.gd:20"
+  ],
+  "四方各 4 只小怪物，掷 6 出发并奖励再掷一次。点击中央骰子或掷骰按钮开始。点击棋盘上的小怪物预览落点，再次点击确认；也可直接按编号移动。抵达同色航点可跳 4 格，专属飞跃点可跨越 12 格。落到对方小怪物的位置会把它送回基地，己方可叠放。\n绕外圈一周后进入同色终点航道，超出终点则反弹；4 只全部抵达即获胜。无棋可走自动换人。菜单提供极速航班：5 或 6 点可出发，先抵达 2 只即胜；经典航程为 6 点出发、4 只抵达。两种模式分开记录成绩。采用本合集休闲规则：没有连续三次 6 惩罚，飞跃只检查落点。": [
+    "scripts/games/ludo_game.gd:21"
+  ],
+  "掷骰子": [
+    "scripts/games/ludo_game.gd:31",
+    "scripts/games/ludo_game.gd:154"
+  ],
+  "航程模式": [
+    "scripts/games/ludo_game.gd:35"
+  ],
+  "%s角色": [
+    "scripts/games/ludo_game.gd:37"
+  ],
+  "原版小怪物": [
+    "scripts/games/ludo_game.gd:39"
+  ],
+  "小怪物 %d": [
+    "scripts/games/ludo_game.gd:41"
+  ],
+  "掷骰中…": [
+    "scripts/games/ludo_game.gd:86"
+  ],
+  "%s航程完成！": [
+    "scripts/games/ludo_game.gd:142"
+  ],
+  "%d 只小怪物平安到达，航程圆满完成。": [
+    "scripts/games/ludo_game.gd:142"
+  ],
+  "%s · 抵达 %d / %d": [
+    "scripts/games/ludo_game.gd:151"
+  ],
+  "架飞机": [
+    "scripts/games/ludo_game.gd:153"
+  ],
+  "只小怪物": [
+    "scripts/games/ludo_game.gd:153"
+  ],
+  "起飞": [
+    "scripts/games/ludo_game.gd:153"
+  ],
+  "出发": [
+    "scripts/games/ludo_game.gd:153"
+  ],
+  "骰子 · %d": [
+    "scripts/games/ludo_game.gd:154"
+  ],
+  "%s行动中": [
+    "scripts/games/ludo_game.gd:157"
+  ],
+  "%d 点 · 选择下方编号前进": [
+    "scripts/games/ludo_game.gd:159"
+  ],
+  "%d 号 · %s": [
+    "scripts/games/ludo_game.gd:168"
+  ],
+  "基地": [
+    "scripts/games/ludo_game.gd:168"
+  ],
+  "抵达": [
+    "scripts/games/ludo_game.gd:168"
+  ],
+  "前进": [
+    "scripts/games/ludo_game.gd:168"
+  ],
+  "选择对战": [
+    "scripts/games/ludo_game.gd:172"
+  ],
+  "切换会重开。单人模式由你执红，其他三方为电脑；四人同屏依次轮流操作。": [
+    "scripts/games/ludo_game.gd:172"
+  ],
+  "四人同屏": [
+    "scripts/games/ludo_game.gd:174",
+    "scripts/ui/game_entry.gd:196"
+  ],
+  "单人对战": [
+    "scripts/games/ludo_game.gd:174"
+  ],
+  "直达终点": [
+    "scripts/games/ludo_game.gd:194"
+  ],
+  "进入安全航道": [
+    "scripts/games/ludo_game.gd:194"
+  ],
+  "金圈为预计落点": [
+    "scripts/games/ludo_game.gd:194"
+  ],
+  "可撞回 %d 只小怪物": [
+    "scripts/games/ludo_game.gd:204"
+  ],
+  "%d 号：%s · 再点一次小怪物确认": [
+    "scripts/games/ludo_game.gd:205"
+  ],
+  "选择航程": [
+    "scripts/games/ludo_game.gd:209"
+  ],
+  "经典：6 点出发，4 只抵达获胜。极速：5 或 6 点出发，先抵达 2 只获胜。两种模式均只有 6 点奖励再掷；选择后重新开局。": [
+    "scripts/games/ludo_game.gd:209"
+  ],
+  "极速航班 · 2 只抵达": [
+    "scripts/games/ludo_game.gd:212"
+  ],
+  "经典航程 · 4 只抵达": [
+    "scripts/games/ludo_game.gd:212"
+  ],
+  " · 已找到": [
+    "scripts/games/memory_card.gd:124"
+  ],
+  "简单": [
+    "scripts/games/memory_game.gd:14",
+    "scripts/games/uno_rules.gd:7",
+    "scripts/rules/classic_mole_rules.gd:5",
+    "scripts/ui/game_entry.gd:188"
+  ],
+  "普通": [
+    "scripts/games/memory_game.gd:14",
+    "scripts/rules/classic_mole_rules.gd:6",
+    "scripts/ui/game_entry.gd:188"
+  ],
+  "困难": [
+    "scripts/games/memory_game.gd:14",
+    "scripts/games/uno_rules.gd:7",
+    "scripts/rules/classic_mole_rules.gd:7",
+    "scripts/ui/game_entry.gd:188"
+  ],
+  " · 关卡": [
+    "scripts/games/memory_game.gd:184"
+  ],
+  "尝试 00": [
+    "scripts/games/memory_game.gd:193"
+  ],
+  "用时 00:00": [
+    "scripts/games/memory_game.gd:194"
+  ],
+  "伙伴 0 / %d": [
+    "scripts/games/memory_game.gd:195"
+  ],
+  "翻开第 %d 张伙伴卡": [
+    "scripts/games/memory_game.gd:233"
+  ],
+  "森林伙伴集结令": [
+    "scripts/games/memory_game.gd:250"
+  ],
+  "找到 %d 对伙伴，点亮记忆之星。连续配对可以获得额外积分！": [
+    "scripts/games/memory_game.gd:251"
+  ],
+  "积分  0": [
+    "scripts/games/memory_game.gd:255"
+  ],
+  "等待连击": [
+    "scripts/games/memory_game.gd:257",
+    "scripts/games/memory_game.gd:634"
+  ],
+  "正在发牌…小伙伴们准备出发！": [
+    "scripts/games/memory_game.gd:274"
+  ],
+  "剩余": [
+    "scripts/games/memory_game.gd:363"
+  ],
+  "用时": [
+    "scripts/games/memory_game.gd:363",
+    "scripts/ui/tetris_arcade_board.gd:144"
+  ],
+  "尝试 %02d": [
+    "scripts/games/memory_game.gd:395",
+    "scripts/games/memory_game.gd:630"
+  ],
+  "%d 连击！": [
+    "scripts/games/memory_game.gd:406",
+    "scripts/games/memory_game.gd:634"
+  ],
+  "配对成功！": [
+    "scripts/games/memory_game.gd:406"
+  ],
+  "伙伴 %d / %d": [
+    "scripts/games/memory_game.gd:407",
+    "scripts/games/memory_game.gd:632"
+  ],
+  "积分  %d": [
+    "scripts/games/memory_game.gd:412",
+    "scripts/games/memory_game.gd:631"
+  ],
+  "连击重置": [
+    "scripts/games/memory_game.gd:420"
+  ],
+  "记住位置，继续找下一对": [
+    "scripts/games/memory_game.gd:423"
+  ],
+  "全部找到啦！森林伙伴集结成功！": [
+    "scripts/games/memory_game.gd:430"
+  ],
+  "配对成功 +%d": [
+    "scripts/games/memory_game.gd:470"
+  ],
+  "%d 连击！ +%d": [
+    "scripts/games/memory_game.gd:470"
+  ],
+  "帮伙伴找到另一半。": [
+    "scripts/games/memory_game.gd:478"
+  ],
+  "伙伴集结！": [
+    "scripts/games/memory_game.gd:524",
+    "scripts/ui/memory_result.gd:75"
+  ],
+  "时间到啦": [
+    "scripts/games/memory_game.gd:524"
+  ],
+  "%d 次尝试 · %d 秒 · 最高 %d 连击": [
+    "scripts/games/memory_game.gd:527"
+  ],
+  "本模式最高 %d 分 · 最少 %d 次": [
+    "scripts/games/memory_game.gd:530"
+  ],
+  "再闯一次  ↗": [
+    "scripts/games/memory_game.gd:534"
+  ],
+  "%d 分": [
+    "scripts/games/memory_game.gd:547",
+    "scripts/ui/memory_result.gd:156"
+  ],
+  "限时挑战": [
+    "scripts/games/memory_game.gd:553"
+  ],
+  "轻松入门": [
+    "scripts/games/memory_game.gd:553"
+  ],
+  "经典森林": [
+    "scripts/games/memory_game.gd:553"
+  ],
+  "第 %03d 关": [
+    "scripts/games/memory_game.gd:558",
+    "scripts/ui/memory_journey_menu.gd:115"
+  ],
+  "章节地图": [
+    "scripts/games/memory_game.gd:561",
+    "scripts/ui/memory_result.gd:115"
+  ],
+  "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：": [
+    "scripts/games/memory_game.gd:566"
+  ],
+  "\n暂停期间计时与翻牌动画都会停止。": [
+    "scripts/games/memory_game.gd:566"
+  ],
+  "观察难度 · 当前选择从下一局或重新开局生效": [
+    "scripts/games/memory_game.gd:571"
+  ],
+  "音效：": [
+    "scripts/games/memory_game.gd:588",
+    "scripts/ui/arcade_game.gd:160"
+  ],
+  "选择冒险": [
+    "scripts/games/memory_game.gd:601"
+  ],
+  "切换模式会开始新一局。经典模式不计时；挑战模式从第一次翻牌开始倒计时。": [
+    "scripts/games/memory_game.gd:601"
+  ],
+  "轻松入门 · 6 对": [
+    "scripts/games/memory_game.gd:603"
+  ],
+  "经典森林 · 8 对": [
+    "scripts/games/memory_game.gd:603"
+  ],
+  "限时挑战 · 8 对 / 60 秒": [
+    "scripts/games/memory_game.gd:603"
+  ],
+  "记住伙伴的位置": [
+    "scripts/games/memory_game.gd:636"
+  ],
+  "开始配对！ · ": [
+    "scripts/games/memory_game.gd:642"
+  ],
+  "开始配对！帮伙伴找到另一半。": [
+    "scripts/games/memory_game.gd:642"
+  ],
+  "三星 ≤ %d 次": [
+    "scripts/games/memory_game.gd:668"
+  ],
+  "下一对：": [
+    "scripts/games/memory_game.gd:671"
+  ],
+  "再找 %d 对解封": [
+    "scripts/games/memory_game.gd:677"
+  ],
+  " · %d 连击": [
+    "scripts/games/memory_game.gd:679"
+  ],
+  " · 剩余 %d 次": [
+    "scripts/games/memory_game.gd:680"
+  ],
+  "进度保存失败，请检查设备存储空间。": [
+    "scripts/games/memory_game.gd:690"
+  ],
+  "SMALL MOVES, BIG NUMBERS / 一步一步，合到 2048": [
+    "scripts/games/merge2048_game.gd:13"
+  ],
+  "滑动棋盘或按方向键，让所有数字向同一方向移动。相同数字碰撞后合并，每个方块一回合只能合并一次。有效移动后随机出现 2 或 4。\n合出 2048 后可继续挑战；没有空位且不能合并时结束。可以撤销上一步，旋转设备不会重开。": [
+    "scripts/games/merge2048_game.gd:14"
+  ],
+  "撤销一步": [
+    "scripts/games/merge2048_game.gd:24"
+  ],
+  "结算本局": [
+    "scripts/games/merge2048_game.gd:25"
+  ],
+  "这个方向移不动，试试另一个方向。": [
+    "scripts/games/merge2048_game.gd:44"
+  ],
+  "2048 达成！继续向 4096 挑战吧。": [
+    "scripts/games/merge2048_game.gd:51"
+  ],
+  "棋盘装满啦": [
+    "scripts/games/merge2048_game.gd:62"
+  ],
+  "得分 %d · 最大方块 %d": [
+    "scripts/games/merge2048_game.gd:62"
+  ],
+  "得分 %d · 最大 %d": [
+    "scripts/games/merge2048_game.gd:73"
+  ],
+  "滑动棋盘合并数字，试着把大数字留在角落。": [
+    "scripts/games/merge2048_game.gd:74"
+  ],
+  "无路可走：撤销一步补救，或结算本局。": [
+    "scripts/games/merge2048_game.gd:76"
+  ],
+  "空间紧张，先观察哪一行还能合并。": [
+    "scripts/games/merge2048_game.gd:78"
+  ],
+  "点任意格开始 · 首击周围九格安全": [
+    "scripts/games/mines_arcade_game.gd:12",
+    "scripts/games/mines_arcade_game.gd:100"
+  ],
+  "扫雷 · 海岸勘探": [
+    "scripts/games/mines_arcade_game.gd:24"
+  ],
+  "数字表示周围八格的雷数。点按翻开，长按 0.45 秒或右键插旗；也可使用底部插旗模式。\n\n点已翻开的数字：旗数匹配时连开，错误旗帜可能触雷。首击及周围八格安全。拖动平移棋盘，＋／− 调整格子大小。\n\n辅助直接揭示一个安全格，明确标记辅助局，不计最佳成绩。": [
+    "scripts/games/mines_arcade_game.gd:25"
+  ],
+  "原局已恢复 · 点继续开始计时": [
+    "scripts/games/mines_arcade_game.gd:44"
+  ],
+  "翻开": [
+    "scripts/games/mines_arcade_game.gd:70",
+    "scripts/games/mines_arcade_game.gd:75",
+    "scripts/games/mines_arcade_game.gd:102",
+    "scripts/games/mines_arcade_game.gd:226"
+  ],
+  "插旗": [
+    "scripts/games/mines_arcade_game.gd:75",
+    "scripts/games/mines_arcade_game.gd:226"
+  ],
+  "初级 · 9×9 / 10 雷": [
+    "scripts/games/mines_arcade_game.gd:80"
+  ],
+  "中级 · 16×16 / 40 雷": [
+    "scripts/games/mines_arcade_game.gd:81"
+  ],
+  "揭示安全格（辅助）": [
+    "scripts/games/mines_arcade_game.gd:82"
+  ],
+  "数字与旗帜练习": [
+    "scripts/games/mines_arcade_game.gd:83"
+  ],
+  "分难度记录": [
+    "scripts/games/mines_arcade_game.gd:84"
+  ],
+  "已插旗：现在点旁边数字 1，观察连开": [
+    "scripts/games/mines_arcade_game.gd:138"
+  ],
+  "旗帜是你的判断，不代表已验证有雷": [
+    "scripts/games/mines_arcade_game.gd:138"
+  ],
+  "数字 = 周围八格雷数 · 长按标旗": [
+    "scripts/games/mines_arcade_game.gd:145",
+    "scripts/games/mines_arcade_game.gd:227"
+  ],
+  "旗数相等不等于位置正确：错误旗帜使连开触雷。": [
+    "scripts/games/mines_arcade_game.gd:147"
+  ],
+  "这格藏着雷。数字只说明周围雷数，不能保证未翻格安全。": [
+    "scripts/games/mines_arcade_game.gd:147"
+  ],
+  "勘探完成": [
+    "scripts/games/mines_arcade_game.gd:173"
+  ],
+  "触雷了": [
+    "scripts/games/mines_arcade_game.gd:173"
+  ],
+  "%s · 用时 %02d:%02d%s": [
+    "scripts/games/mines_arcade_game.gd:173"
+  ],
+  "初级": [
+    "scripts/games/mines_arcade_game.gd:173",
+    "scripts/games/mines_arcade_game.gd:203"
+  ],
+  "中级": [
+    "scripts/games/mines_arcade_game.gd:173",
+    "scripts/games/mines_arcade_game.gd:203"
+  ],
+  "\n辅助局 · 不计最佳成绩": [
+    "scripts/games/mines_arcade_game.gd:173"
+  ],
+  "%d 雷待标记  ·  %02d:%02d": [
+    "scripts/games/mines_arcade_game.gd:184"
+  ],
+  " · 辅助局": [
+    "scripts/games/mines_arcade_game.gd:185"
+  ],
+  "\n安全格 %d / %d": [
+    "scripts/games/mines_arcade_game.gd:193"
+  ],
+  "\n复盘：红框为触雷格，叉号为错误旗帜。": [
+    "scripts/games/mines_arcade_game.gd:194"
+  ],
+  "查看原局复盘": [
+    "scripts/games/mines_arcade_game.gd:197"
+  ],
+  "纯净经典局最快用时（辅助与练习不计入）": [
+    "scripts/games/mines_arcade_game.gd:200"
+  ],
+  "暂无": [
+    "scripts/games/mines_arcade_game.gd:203"
+  ],
+  "%.1f 秒": [
+    "scripts/games/mines_arcade_game.gd:203"
+  ],
+  "勘探记录": [
+    "scripts/games/mines_arcade_game.gd:204"
+  ],
+  "练习：左上角有雷。长按左上格插旗，再点数字 1 连开": [
+    "scripts/games/mines_arcade_game.gd:218"
+  ],
+  "打地鼠 · 果园守卫": [
+    "scripts/games/mole_arcade_game.gd:19"
+  ],
+  "三轮果园守卫，每轮18秒。完成目标数量后进入下一轮；第三轮达标即获胜。\n\n等伙伴露头再点：普通目标10分，戴金冠的目标30分。连续每5只提升倍率，最高4倍。漏掉目标或点空会断连。第三轮出现头盔目标，需要点两次。\n\n第二轮起，带长耳朵和绿色围巾的是兔子，请放过它！误点扣25分并断连。暂停、转屏和调整窗口不会消耗时间。": [
+    "scripts/games/mole_arcade_game.gd:20"
+  ],
+  "守卫手册与个人纪录": [
+    "scripts/games/mole_arcade_game.gd:39"
+  ],
+  "开始守卫": [
+    "scripts/games/mole_arcade_game.gd:41",
+    "scripts/games/mole_arcade_game.gd:129"
+  ],
+  "果园守住了！": [
+    "scripts/games/mole_arcade_game.gd:109"
+  ],
+  "再练一轮？": [
+    "scripts/games/mole_arcade_game.gd:109"
+  ],
+  "得分 %d · 最长连击 %d\n第 %d 轮命中 %d / %d · %d 星\n逐轮最佳 %d / %d / %d 星": [
+    "scripts/games/mole_arcade_game.gd:109"
+  ],
+  "%04d 分   ·   连击 %d   ·   第 %d / 3 轮": [
+    "scripts/games/mole_arcade_game.gd:127"
+  ],
+  "下一轮 · %s": [
+    "scripts/games/mole_arcade_game.gd:129"
+  ],
+  "小心兔子": [
+    "scripts/games/mole_arcade_game.gd:129"
+  ],
+  "头盔需点两次": [
+    "scripts/games/mole_arcade_game.gd:129"
+  ],
+  "继续守卫 · 已恢复": [
+    "scripts/games/mole_arcade_game.gd:129"
+  ],
+  "守卫成长记录": [
+    "scripts/games/mole_arcade_game.gd:146"
+  ],
+  "第一轮：认准金冠，练习连击\n第二轮：保护绿围巾兔子\n第三轮：敲掉头盔，再点一次\n\n每轮达标得一星；不误击兔子再得一星；\n无误击且超额命中3只获得三星。\n\n逐轮最佳：%d / %d / %d 星\n最长连击：%d": [
+    "scripts/games/mole_arcade_game.gd:146"
+  ],
+  "ONE MORE BITE / 吃一口，再长大一点": [
+    "scripts/games/snake_game.gd:13"
+  ],
+  "滑动棋盘、轻点方向按钮或使用方向键控制小蛇。吃到果子得 10 分并长一节；撞墙或碰到自己即结束。不能直接掉头，可提前排队两次转向。\n按开始后才会移动，暂停会冻结小蛇。越吃越快；切换速度会重新开局。": [
+    "scripts/games/snake_game.gd:14"
+  ],
+  "选择速度": [
+    "scripts/games/snake_game.gd:34",
+    "scripts/games/snake_game.gd:92"
+  ],
+  "切换边界规则": [
+    "scripts/games/snake_game.gd:35"
+  ],
+  "轻扫转向，吃果子，别碰到自己。": [
+    "scripts/games/snake_game.gd:57"
+  ],
+  "整片果园都是你的！": [
+    "scripts/games/snake_game.gd:78"
+  ],
+  "小蛇休息一下": [
+    "scripts/games/snake_game.gd:78"
+  ],
+  "得分 %d · 长度 %d\n提前转弯，给自己留出回旋空间。": [
+    "scripts/games/snake_game.gd:78"
+  ],
+  "%s · %d 分 · 长度 %d": [
+    "scripts/games/snake_game.gd:84"
+  ],
+  "穿墙": [
+    "scripts/games/snake_game.gd:84"
+  ],
+  "经典": [
+    "scripts/games/snake_game.gd:84"
+  ],
+  "滑动即可出发；提前连续转向可以排队。": [
+    "scripts/games/snake_game.gd:86"
+  ],
+  "%.1f 格 / 秒 · 已排队 %d 次转向": [
+    "scripts/games/snake_game.gd:88"
+  ],
+  "选择后重新开始。每吃到一颗果子，小蛇会稍微加快。": [
+    "scripts/games/snake_game.gd:92"
+  ],
+  "悠闲": [
+    "scripts/games/snake_game.gd:94",
+    "scripts/ui/game_entry.gd:190"
+  ],
+  "敏捷": [
+    "scripts/games/snake_game.gd:94",
+    "scripts/ui/game_entry.gd:190"
+  ],
+  "边界规则": [
+    "scripts/games/snake_game.gd:109"
+  ],
+  "经典模式撞墙结束；穿墙模式从另一侧出现，仍要避开身体。两种模式分别记录成绩，切换后重新开局。": [
+    "scripts/games/snake_game.gd:109"
+  ],
+  "经典模式": [
+    "scripts/games/snake_game.gd:111"
+  ],
+  "穿墙模式": [
+    "scripts/games/snake_game.gd:111"
+  ],
+  "把每个木箱推入金色泊位，所有箱子亮起绿灯即可完成。箱子只能推、不能拉，一次只能推一个。\n\n滑动棋盘、点相邻格、方向按钮或方向键移动。撤销不限次数；提示只标出下一步，不代替你操作。红色角标表示已确认的死锁，撤销即可挽回。\n\n12 个固定关卡由浅入深。后四关加入绕柱路线和四箱调度。每关记录最少推箱次数；同次数时比较步数。Z 撤销，H 提示。": [
+    "scripts/games/sokoban_arcade_game.gd:41"
+  ],
+  "请转回竖屏 · 对局已暂停": [
+    "scripts/games/sokoban_arcade_game.gd:57",
+    "scripts/games/spot_arcade_game.gd:193"
+  ],
+  "搬运伙伴": [
+    "scripts/games/sokoban_arcade_game.gd:74"
+  ],
+  "原版搬运工": [
+    "scripts/games/sokoban_arcade_game.gd:76"
+  ],
+  "重玩": [
+    "scripts/games/sokoban_arcade_game.gd:81"
+  ],
+  "关卡": [
+    "scripts/games/sokoban_arcade_game.gd:85",
+    "scripts/games/sokoban_arcade_game.gd:249"
+  ],
+  "配送手册 · 选择关卡": [
+    "scripts/games/sokoban_arcade_game.gd:86"
+  ],
+  "此处箱子无法送达，请撤销。": [
+    "scripts/games/sokoban_arcade_game.gd:155"
+  ],
+  "已撤销一步。": [
+    "scripts/games/sokoban_arcade_game.gd:177"
+  ],
+  "正在规划路线…": [
+    "scripts/games/sokoban_arcade_game.gd:190"
+  ],
+  "沿金色箭头走一步。": [
+    "scripts/games/sokoban_arcade_game.gd:206"
+  ],
+  "当前局面无解，撤销后再试。": [
+    "scripts/games/sokoban_arcade_game.gd:207"
+  ],
+  "搜索尚未完成；可先撤销最近的推箱。": [
+    "scripts/games/sokoban_arcade_game.gd:208"
+  ],
+  "%d 步 · %d 推   %s": [
+    "scripts/games/sokoban_arcade_game.gd:244",
+    "scripts/games/sokoban_arcade_game.gd:245"
+  ],
+  "全部送达！": [
+    "scripts/games/sokoban_arcade_game.gd:244"
+  ],
+  " · 保存失败，请检查存储空间": [
+    "scripts/games/sokoban_arcade_game.gd:246"
+  ],
+  "第一份订单，送达！": [
+    "scripts/games/sokoban_arcade_game.gd:265"
+  ],
+  "配送完成！": [
+    "scripts/games/sokoban_arcade_game.gd:265"
+  ],
+  " · 阶段挑战完成": [
+    "scripts/games/sokoban_arcade_game.gd:266"
+  ],
+  "\n%d 推 · %d 步  |  %s": [
+    "scripts/games/sokoban_arcade_game.gd:268"
+  ],
+  "刷新个人最佳": [
+    "scripts/games/sokoban_arcade_game.gd:268"
+  ],
+  "稳稳送达": [
+    "scripts/games/sokoban_arcade_game.gd:268"
+  ],
+  "\n三星 %d 推 · 二星 %d 推内\n撤销与提示不扣星。": [
+    "scripts/games/sokoban_arcade_game.gd:269"
+  ],
+  "下一站 · ": [
+    "scripts/games/sokoban_arcade_game.gd:270"
+  ],
+  "最后一站送达！去手册收集更多配送之星。": [
+    "scripts/games/sokoban_arcade_game.gd:270"
+  ],
+  "下一关 →": [
+    "scripts/games/sokoban_arcade_game.gd:278"
+  ],
+  "查看配送手册": [
+    "scripts/games/sokoban_arcade_game.gd:278"
+  ],
+  "撤销最后一步": [
+    "scripts/games/sokoban_arcade_game.gd:280"
+  ],
+  "配送手册": [
+    "scripts/games/sokoban_arcade_game.gd:282"
+  ],
+  "配送手册 · %d / 12 完成": [
+    "scripts/games/sokoban_arcade_game.gd:306",
+    "scripts/games/sokoban_arcade_game.gd:308"
+  ],
+  "★ 送达全部箱子  ·  ★★★ 最少推数\n撤销、提示不扣星；随时自由选关。": [
+    "scripts/games/sokoban_arcade_game.gd:306"
+  ],
+  "回到当前棋盘": [
+    "scripts/games/sokoban_arcade_game.gd:309"
+  ],
+  "未完成": [
+    "scripts/games/sokoban_arcade_game.gd:318"
+  ],
+  " · %d 推": [
+    "scripts/games/sokoban_arcade_game.gd:318"
+  ],
+  "%02d %s · %s\n目标 %d 推%s": [
+    "scripts/games/sokoban_arcade_game.gd:319"
+  ],
+  "在任意一幅图中点出不同": [
+    "scripts/games/spot_arcade_game.gd:10",
+    "scripts/games/spot_arcade_game.gd:78",
+    "scripts/games/spot_arcade_game.gd:186"
+  ],
+  "找不同 · 画中漫游": [
+    "scripts/games/spot_arcade_game.gd:26"
+  ],
+  "比较 A 与 B，点击任意一幅中的变化。四处画境共十轮，从 3 处递进到 6 处，变化都属于场景物件。\n\n三星需要不使用提示且点错不超过 2 次；用时不影响星级。每轮最佳星级保存在画页收藏中。提示只圈出范围，不替你完成；重复点击已找到物件不会处罚。\n\n小屏可点「放大」同步查看双图，上下左右拖动比较同一区域。拖动、取消和多指不会误点。没有倒计时，随时暂停。": [
+    "scripts/games/spot_arcade_game.gd:27"
+  ],
+  "观察完成 · ": [
+    "scripts/games/spot_arcade_game.gd:40",
+    "scripts/games/spot_arcade_game.gd:130"
+  ],
+  "放大": [
+    "scripts/games/spot_arcade_game.gd:55",
+    "scripts/games/spot_arcade_game.gd:196"
+  ],
+  "画册": [
+    "scripts/games/spot_arcade_game.gd:56",
+    "scripts/games/spot_arcade_game.gd:197"
+  ],
+  "画页收藏": [
+    "scripts/games/spot_arcade_game.gd:57",
+    "scripts/ui/spot_journal_menu.gd:33"
+  ],
+  "返回第 1 轮": [
+    "scripts/games/spot_arcade_game.gd:58"
+  ],
+  "这里已经找到啦": [
+    "scripts/games/spot_arcade_game.gd:117"
+  ],
+  "发现了 · ": [
+    "scripts/games/spot_arcade_game.gd:122"
+  ],
+  "这一处相同，慢慢观察就好": [
+    "scripts/games/spot_arcade_game.gd:137"
+  ],
+  "看看金色圆圈里的细节": [
+    "scripts/games/spot_arcade_game.gd:149"
+  ],
+  "%s  %02d / 10     已找到 %d / %d": [
+    "scripts/games/spot_arcade_game.gd:191"
+  ],
+  "双图": [
+    "scripts/games/spot_arcade_game.gd:196"
+  ],
+  "查看奖励": [
+    "scripts/games/spot_arcade_game.gd:197"
+  ],
+  "保存失败，请检查存储空间": [
+    "scripts/games/spot_arcade_game.gd:215"
+  ],
+  "THREE LITTLE FRIENDS / 三个伙伴，刚刚好": [
+    "scripts/games/tap_match_game.gd:13"
+  ],
+  "每局从 104 种伙伴中挑选不同造型的角色。点击未被上层覆盖的伙伴，放入底部 7 格槽。三个相同伙伴会自动消除；槽满则失败，清空棋盘即过关。\n每局有 3 次撤销、2 次洗牌。洗牌保留槽中伙伴和剩余数量，优先补齐槽内已有的一对；若 6 格全不相同，必须先撤销。共四关：30 张入门、54 张进阶、限量道具挑战、90 张大师关。槽满时若还有撤销次数，可以补救。": [
+    "scripts/games/tap_match_game.gd:14"
+  ],
+  "撤销 ×3": [
+    "scripts/games/tap_match_game.gd:24"
+  ],
+  "洗牌 ×2": [
+    "scripts/games/tap_match_game.gd:25"
+  ],
+  "切换关卡": [
+    "scripts/games/tap_match_game.gd:26"
+  ],
+  "提示一张": [
+    "scripts/games/tap_match_game.gd:27"
+  ],
+  "先移走覆盖在上面的伙伴。": [
+    "scripts/games/tap_match_game.gd:45"
+  ],
+  "第 %d 关 · 剩 %d 张 · %d 分": [
+    "scripts/games/tap_match_game.gd:66"
+  ],
+  "槽位 %d / 7 · %s": [
+    "scripts/games/tap_match_game.gd:67"
+  ],
+  "只剩一个空位，仔细选择！": [
+    "scripts/games/tap_match_game.gd:67"
+  ],
+  "三个相同就消除。": [
+    "scripts/games/tap_match_game.gd:67"
+  ],
+  "撤销 ×%d": [
+    "scripts/games/tap_match_game.gd:68"
+  ],
+  "洗牌 ×%d": [
+    "scripts/games/tap_match_game.gd:70"
+  ],
+  "6 格图案都不同，先撤销一步，再洗牌。": [
+    "scripts/games/tap_match_game.gd:87"
+  ],
+  "本局洗牌次数已用完。": [
+    "scripts/games/tap_match_game.gd:87"
+  ],
+  "当前没有安全的一步，请先撤销或洗牌。": [
+    "scripts/games/tap_match_game.gd:112"
+  ],
+  "优先选择金框伙伴，试着凑成三个。": [
+    "scripts/games/tap_match_game.gd:112"
+  ],
+  "切换会重新开局。第 1–2 关学习配对；第 3 关减少道具；第 4 关挑战 90 张叠层。": [
+    "scripts/games/tap_match_game.gd:115"
+  ],
+  "第 %d 关": [
+    "scripts/games/tap_match_game.gd:118"
+  ],
+  "伙伴全部集结！": [
+    "scripts/games/tap_match_game.gd:125"
+  ],
+  "槽位装满啦": [
+    "scripts/games/tap_match_game.gd:125"
+  ],
+  "第 %d 关 · %d 分": [
+    "scripts/games/tap_match_game.gd:125"
+  ],
+  "还有一次转机": [
+    "scripts/games/tap_match_game.gd:128"
+  ],
+  "槽位已满，可以消耗一次撤销回到上一步。": [
+    "scripts/games/tap_match_game.gd:128"
+  ],
+  "结束并结算": [
+    "scripts/games/tap_match_game.gd:130"
+  ],
+  "撤销补救 ×%d": [
+    "scripts/games/tap_match_game.gd:131"
+  ],
+  "挑战第 %d 关": [
+    "scripts/games/tap_match_game.gd:144"
+  ],
+  "马拉松": [
+    "scripts/games/tetris_arcade_game.gd:4"
+  ],
+  "40 行竞速": [
+    "scripts/games/tetris_arcade_game.gd:4"
+  ],
+  "两分钟挑战": [
+    "scripts/games/tetris_arcade_game.gd:4"
+  ],
+  "填满横行即可消除。长按左右连续移动；旋转允许贴墙与贴地修正。落地后有 0.45 秒调整时间，每块最多重置 15 次。\n\n暂存每块可用一次，右侧预览接下来三块。慢落每格 1 分，落下每格 2 分；一次消除 1 / 2 / 3 / 4 行得 100 / 300 / 500 / 800 分，随速度等级倍增，连续消行和连续四行另有加分。\n\n屏幕按钮支持长按；键盘方向键移动、上键旋转、空格落下、C 暂存。手势：左右滑动移动，上滑旋转，下滑落下。": [
+    "scripts/games/tetris_arcade_game.gd:44"
+  ],
+  "旋转 ↻": [
+    "scripts/games/tetris_arcade_game.gd:61"
+  ],
+  "暂存": [
+    "scripts/games/tetris_arcade_game.gd:62",
+    "scripts/ui/tetris_arcade_board.gd:131"
+  ],
+  "挑战模式": [
+    "scripts/games/tetris_arcade_game.gd:64",
+    "scripts/ui/game_entry.gd:200"
+  ],
+  "落下 ↓": [
+    "scripts/games/tetris_arcade_game.gd:65",
+    "scripts/games/tetris_arcade_game.gd:330"
+  ],
+  "单行消除": [
+    "scripts/games/tetris_arcade_game.gd:193"
+  ],
+  "双行消除": [
+    "scripts/games/tetris_arcade_game.gd:193"
+  ],
+  "三行消除": [
+    "scripts/games/tetris_arcade_game.gd:193"
+  ],
+  "四行全消": [
+    "scripts/games/tetris_arcade_game.gd:193"
+  ],
+  " · 连消 %d": [
+    "scripts/games/tetris_arcade_game.gd:194"
+  ],
+  "%s · %d 分 · %d 行": [
+    "scripts/games/tetris_arcade_game.gd:251"
+  ],
+  "挑战完成": [
+    "scripts/games/tetris_arcade_game.gd:269"
+  ],
+  "本局结束": [
+    "scripts/games/tetris_arcade_game.gd:269",
+    "scripts/games/uno_game.gd:221"
+  ],
+  "%s · 用时 %s\n%d 行 · 速度等级 %d": [
+    "scripts/games/tetris_arcade_game.gd:269"
+  ],
+  "\n得分 %d\n%s": [
+    "scripts/games/tetris_arcade_game.gd:273"
+  ],
+  "选择模式": [
+    "scripts/games/tetris_arcade_game.gd:280"
+  ],
+  "切换模式会开始新的一局。": [
+    "scripts/games/tetris_arcade_game.gd:280"
+  ],
+  "每 10 行提速，挑战最高分": [
+    "scripts/games/tetris_arcade_game.gd:286"
+  ],
+  "用最短时间消除 40 行": [
+    "scripts/games/tetris_arcade_game.gd:286"
+  ],
+  "120 秒内争取更多分数": [
+    "scripts/games/tetris_arcade_game.gd:286"
+  ],
+  "暂存方块": [
+    "scripts/games/tetris_arcade_game.gd:320"
+  ],
+  "最快 ": [
+    "scripts/games/tetris_session.gd:92"
+  ],
+  "完成 40 行，留下首个竞速纪录": [
+    "scripts/games/tetris_session.gd:92"
+  ],
+  "本模式最佳 %d 分": [
+    "scripts/games/tetris_session.gd:93"
+  ],
+  "上一组": [
+    "scripts/games/uno_game.gd:56",
+    "scripts/games/uno_game.gd:133",
+    "scripts/games/uno_game.gd:135"
+  ],
+  "下一组": [
+    "scripts/games/uno_game.gd:57",
+    "scripts/games/uno_game.gd:134",
+    "scripts/games/uno_game.gd:136"
+  ],
+  "抽一张牌": [
+    "scripts/games/uno_game.gd:69"
+  ],
+  "保留并跳过": [
+    "scripts/games/uno_game.gd:70",
+    "scripts/games/uno_game.gd:259"
+  ],
+  "抽牌": [
+    "scripts/games/uno_game.gd:160"
+  ],
+  "抽牌 · %d": [
+    "scripts/games/uno_game.gd:167"
+  ],
+  "当前牌": [
+    "scripts/games/uno_game.gd:185"
+  ],
+  "顺时针 →": [
+    "scripts/games/uno_game.gd:200"
+  ],
+  "← 逆时针": [
+    "scripts/games/uno_game.gd:200"
+  ],
+  "选择你想要的颜色": [
+    "scripts/games/uno_game.gd:226"
+  ],
+  "你的回合  ·  %d 张手牌": [
+    "scripts/games/uno_game.gd:228"
+  ],
+  "%s 正在思考…": [
+    "scripts/games/uno_game.gd:228"
+  ],
+  "你的手牌 · %d 张可出 · 点牌出牌": [
+    "scripts/games/uno_game.gd:233"
+  ],
+  "暂无可出牌 · 点下方抽一张": [
+    "scripts/games/uno_game.gd:233"
+  ],
+  " · 点击出牌": [
+    "scripts/games/uno_game.gd:246"
+  ],
+  " · 当前不可出": [
+    "scripts/games/uno_game.gd:246"
+  ],
+  "%d/%d 组 · 共 %d 张": [
+    "scripts/games/uno_game.gd:253"
+  ],
+  "取消换色": [
+    "scripts/games/uno_game.gd:259"
+  ],
+  "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。": [
+    "scripts/games/uno_game.gd:321"
+  ],
+  "你赢啦！": [
+    "scripts/games/uno_game.gd:330"
+  ],
+  "本局平局": [
+    "scripts/games/uno_game.gd:330"
+  ],
+  "%s获胜": [
+    "scripts/games/uno_game.gd:330"
+  ],
+  "本局赢家获得 %d 分\n来自其他玩家剩余手牌的点数。\n你的战绩：%d 胜 / %d 局 · 最高 %d 分": [
+    "scripts/games/uno_game.gd:330"
+  ],
+  "反转": [
+    "scripts/games/uno_game.gd:343",
+    "scripts/games/uno_rules.gd:204",
+    "scripts/ui/uno_card.gd:66"
+  ],
+  "跳过": [
+    "scripts/games/uno_game.gd:343",
+    "scripts/games/uno_rules.gd:203",
+    "scripts/ui/uno_card.gd:66"
+  ],
+  "%s · %d 张%s": [
+    "scripts/games/uno_game.gd:368"
+  ],
+  " · 出牌中": [
+    "scripts/games/uno_game.gd:368"
+  ],
+  "%d 张": [
+    "scripts/games/uno_game.gd:373"
+  ],
+  "出牌中": [
+    "scripts/games/uno_game.gd:383"
+  ],
+  "等待": [
+    "scripts/games/uno_game.gd:383"
+  ],
+  "UNO · 四人牌局": [
+    "scripts/games/uno_game.gd:421"
+  ],
+  "你 + 3 位电脑玩家，每人 7 张牌。": [
+    "scripts/games/uno_game.gd:424"
+  ],
+  "选择对手难度": [
+    "scripts/games/uno_game.gd:425"
+  ],
+  "开始四人对局": [
+    "scripts/games/uno_game.gd:435"
+  ],
+  " · 默认": [
+    "scripts/games/uno_game.gd:445"
+  ],
+  "轻松练习：电脑随机选择可出的牌。": [
+    "scripts/games/uno_game.gd:448"
+  ],
+  "均衡挑战：电脑整理颜色，合理保留万能牌。": [
+    "scripts/games/uno_game.gd:448"
+  ],
+  "策略挑战：电脑观察剩余牌数，用功能牌拦截对手。": [
+    "scripts/games/uno_game.gd:448"
+  ],
+  "你": [
+    "scripts/games/uno_rules.gd:4"
+  ],
+  "小橘": [
+    "scripts/games/uno_rules.gd:4"
+  ],
+  "小绿": [
+    "scripts/games/uno_rules.gd:4"
+  ],
+  "小蓝": [
+    "scripts/games/uno_rules.gd:4"
+  ],
+  "中等": [
+    "scripts/games/uno_rules.gd:7"
+  ],
+  "红色": [
+    "scripts/games/uno_rules.gd:10"
+  ],
+  "黄色": [
+    "scripts/games/uno_rules.gd:10"
+  ],
+  "绿色": [
+    "scripts/games/uno_rules.gd:10"
+  ],
+  "蓝色": [
+    "scripts/games/uno_rules.gd:10"
+  ],
+  "轮到你了，选择同色或同数字的牌。": [
+    "scripts/games/uno_rules.gd:19",
+    "scripts/games/uno_rules.gd:53"
+  ],
+  "%s 打出 %s": [
+    "scripts/games/uno_rules.gd:79"
+  ],
+  "，选择": [
+    "scripts/games/uno_rules.gd:81"
+  ],
+  "，%s 罚抽 %d 张并跳过": [
+    "scripts/games/uno_rules.gd:91"
+  ],
+  "你赢啦！手牌全部出完了。": [
+    "scripts/games/uno_rules.gd:95"
+  ],
+  "%s 先出完了手牌，再来一局吧！": [
+    "scripts/games/uno_rules.gd:95"
+  ],
+  " · 快喊 UNO！": [
+    "scripts/games/uno_rules.gd:99"
+  ],
+  "%s 抽到了可出的牌，可以打出或跳过。": [
+    "scripts/games/uno_rules.gd:114"
+  ],
+  "%s 抽了一张牌，本轮跳过。": [
+    "scripts/games/uno_rules.gd:116"
+  ],
+  "牌堆暂时为空，本轮跳过。": [
+    "scripts/games/uno_rules.gd:119"
+  ],
+  "没有可用的牌了，本局平局。": [
+    "scripts/games/uno_rules.gd:122"
+  ],
+  "%s 保留了抽到的牌。": [
+    "scripts/games/uno_rules.gd:128"
+  ],
+  "四色": [
+    "scripts/games/uno_rules.gd:197"
+  ],
+  "万能换色": [
+    "scripts/games/uno_rules.gd:205"
+  ],
+  "你喊出了 UNO！": [
+    "scripts/games/uno_rules.gd:211"
+  ],
+  "UNO 已准备，打出倒数第二张牌吧。": [
+    "scripts/games/uno_rules.gd:215"
+  ],
+  "%s 忘记喊 UNO，被抓到！罚抽两张。": [
+    "scripts/games/uno_rules.gd:226"
+  ],
+  "让快乐，越变越大。": [
+    "scripts/games/watermelon_game.gd:35"
+  ],
+  "得分  0": [
+    "scripts/games/watermelon_game.gd:41"
+  ],
+  "合成路线\n樱桃 → 草莓 → 葡萄 → 橘子\n→ 柿子 → 苹果 → 梨 → 桃子\n→ 蜜瓜 → 甜瓜 → 大西瓜": [
+    "scripts/games/watermelon_game.gd:49"
+  ],
+  "历史最高 %d": [
+    "scripts/games/watermelon_game.gd:51",
+    "scripts/games/watermelon_game.gd:126"
+  ],
+  "安全 · 松手投放": [
+    "scripts/games/watermelon_game.gd:53",
+    "scripts/games/watermelon_game.gd:71"
+  ],
+  "按住瞄准，松手投放": [
+    "scripts/games/watermelon_game.gd:60",
+    "scripts/games/watermelon_game.gd:114"
+  ],
+  "得分  %d": [
+    "scripts/games/watermelon_game.gd:62"
+  ],
+  "下一颗 · ": [
+    "scripts/games/watermelon_game.gd:65",
+    "scripts/games/watermelon_game.gd:68"
+  ],
+  "危险！%.1f 秒后满溢": [
+    "scripts/games/watermelon_game.gd:71"
+  ],
+  "%s 诞生！+%d 分%s": [
+    "scripts/games/watermelon_game.gd:75"
+  ],
+  " · %d 连锁": [
+    "scripts/games/watermelon_game.gd:75"
+  ],
+  "大西瓜诞生啦！你可以继续合成，挑战更高分。": [
+    "scripts/games/watermelon_game.gd:80"
+  ],
+  "合成路线\n樱桃 · 草莓 · 葡萄 · 橘子 · 柿子 · 苹果\n梨 · 桃子 · 蜜瓜 · 甜瓜 · 大西瓜": [
+    "scripts/games/watermelon_game.gd:103"
+  ],
+  "历史最高 %d 分\n": [
+    "scripts/games/watermelon_game.gd:120"
+  ],
+  "按住拖动，松手投放。空心圆表示当前水果的预计落点，实际会受滚动和碰撞影响。\n相同水果碰撞后升级，连续合成会显示连锁。新水果有落下宽限时间；越过虚线持续 1.6 秒才会结束，及时合成可以解除危险。\n大西瓜诞生后仍可继续挑战高分。": [
+    "scripts/games/watermelon_game.gd:120"
+  ],
+  "果篮装满啦": [
+    "scripts/games/watermelon_game.gd:133"
+  ],
+  "本局得分 %d\n历史最高 %d\n保持果篮平整，为大水果留出空间。": [
+    "scripts/games/watermelon_game.gd:133"
+  ],
+  "初光航道": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "双翼": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "钻石核心": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "爆破花园": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "城门": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "星环": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "终点阵列": [
+    "scripts/rules/classic_breakout_rules.gd:5"
+  ],
+  "清空普通砖 · 球拍两端改变方向": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "装甲有两格 · 击中两次才会碎": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "瞄准橙色爆破砖 · 一击带走邻砖": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "钢墙不可消除 · 从两侧绕过去": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "串起爆破 · 用球拍接住道具": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "利用两翼空隙 · 打进城门内部": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "变换击球位置 · 打破循环路线": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "组合全部技巧 · 清空终点阵列": [
+    "scripts/rules/classic_breakout_rules.gd:40"
+  ],
+  "初潮 · 同色桥": [
+    "scripts/rules/classic_bubble_rules.gd:11"
+  ],
+  "清空泡泡，试着切断同色桥梁": [
+    "scripts/rules/classic_bubble_rules.gd:11"
+  ],
+  "珊瑚 · 双翼": [
+    "scripts/rules/classic_bubble_rules.gd:12"
+  ],
+  "清空双翼，优先消除上方连接": [
+    "scripts/rules/classic_bubble_rules.gd:12"
+  ],
+  "信标 · 救援": [
+    "scripts/rules/classic_bubble_rules.gd:13"
+  ],
+  "让两颗金环信标消除或掉落": [
+    "scripts/rules/classic_bubble_rules.gd:13"
+  ],
+  "回声 · 侧廊": [
+    "scripts/rules/classic_bubble_rules.gd:14"
+  ],
+  "利用侧墙，从两侧拆开拱门": [
+    "scripts/rules/classic_bubble_rules.gd:14"
+  ],
+  "海峡 · 三座桥": [
+    "scripts/rules/classic_bubble_rules.gd:15"
+  ],
+  "救出三颗信标，留意下一颗颜色": [
+    "scripts/rules/classic_bubble_rules.gd:15"
+  ],
+  "深蓝 · 错层": [
+    "scripts/rules/classic_bubble_rules.gd:16"
+  ],
+  "清空阶梯，保留侧面的反弹通道": [
+    "scripts/rules/classic_bubble_rules.gd:16"
+  ],
+  "潮汐 · 悬岛": [
+    "scripts/rules/classic_bubble_rules.gd:17"
+  ],
+  "找出连接点，救出四颗信标": [
+    "scripts/rules/classic_bubble_rules.gd:17"
+  ],
+  "极光 · 核心": [
+    "scripts/rules/classic_bubble_rules.gd:18"
+  ],
+  "解开层叠拱桥，救出核心信标": [
+    "scripts/rules/classic_bubble_rules.gd:18"
+  ],
+  "先翻开一格，观察周围数字": [
+    "scripts/rules/classic_mines_rules.gd:97"
+  ],
+  "空白格周围没有雷，已自动展开": [
+    "scripts/rules/classic_mines_rules.gd:102"
+  ],
+  "数字 %d：周围需 %d 面旗，现有 %d 面；位置仍需你判断": [
+    "scripts/rules/classic_mines_rules.gd:104"
+  ],
+  "旗数匹配，连开周围未标旗格；旗错仍会触雷": [
+    "scripts/rules/classic_mines_rules.gd:105"
+  ],
+  "第一份订单": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "转身的空间": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "先后顺序": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "绕到背后": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "向外再向内": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "留出通道": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "三箱协作": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "紧凑仓库": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "绕柱而行": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "共享通道": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "四角配送": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "中央调度": [
+    "scripts/rules/classic_sokoban_rules.gd:21"
+  ],
+  "推入金色泊位，让木箱亮起绿灯。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "站到箱子背后，再决定推的方向。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "不要让一个箱子挡住另一个。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "绕路也是解题的一部分。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "贴墙前，先想好下一步。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "完成一个目标前，看看是否挡路。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "三个箱子，共用一片转身空间。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "目标之间也需要搬运通道。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "柱子把路线分开，先规划站位。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "留住绕柱的路线。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "四个角落，需要四条配送路线。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "先处理里面，再安排外面的箱子。": [
+    "scripts/rules/classic_sokoban_rules.gd:22"
+  ],
+  "站位学徒": [
+    "scripts/rules/classic_sokoban_rules.gd:24"
+  ],
+  "通道能手": [
+    "scripts/rules/classic_sokoban_rules.gd:24"
+  ],
+  "调度大师": [
+    "scripts/rules/classic_sokoban_rules.gd:24"
+  ],
+  "把箱子送入泊位。": [
+    "scripts/rules/classic_sokoban_rules.gd:39"
+  ],
+  "先调整箱子位置，留出后续路线。": [
+    "scripts/rules/classic_sokoban_rules.gd:39"
+  ],
+  "先走到金圈站位，再推亮框箱子。": [
+    "scripts/rules/classic_sokoban_rules.gd:40"
+  ],
+  "你已站好，沿箭头推亮框箱子。": [
+    "scripts/rules/classic_sokoban_rules.gd:40"
+  ],
+  "钟针的方向": [
+    "scripts/rules/classic_spot_rules.gd:16"
+  ],
+  "水壶的提手": [
+    "scripts/rules/classic_spot_rules.gd:16"
+  ],
+  "篮中的水果": [
+    "scripts/rules/classic_spot_rules.gd:16"
+  ],
+  "花朵的品种": [
+    "scripts/rules/classic_spot_rules.gd:16"
+  ],
+  "手套与园艺铲": [
+    "scripts/rules/classic_spot_rules.gd:16"
+  ],
+  "育苗格的幼苗": [
+    "scripts/rules/classic_spot_rules.gd:16"
+  ],
+  "灯笼里的火光": [
+    "scripts/rules/classic_spot_rules.gd:17"
+  ],
+  "鸟屋的入口": [
+    "scripts/rules/classic_spot_rules.gd:17"
+  ],
+  "风向袋的条纹": [
+    "scripts/rules/classic_spot_rules.gd:17"
+  ],
+  "旅行箱的提手": [
+    "scripts/rules/classic_spot_rules.gd:17"
+  ],
+  "雪橇篮的礼物": [
+    "scripts/rules/classic_spot_rules.gd:17"
+  ],
+  "雪人的帽子": [
+    "scripts/rules/classic_spot_rules.gd:17"
+  ],
+  "海风茶屋": [
+    "scripts/rules/classic_spot_rules.gd:18"
+  ],
+  "星夜书房": [
+    "scripts/rules/classic_spot_rules.gd:18"
+  ],
+  "雨后花房": [
+    "scripts/rules/classic_spot_rules.gd:18"
+  ],
+  "雪山邮站": [
+    "scripts/rules/classic_spot_rules.gd:18"
+  ],
+  "茶屋": [
+    "scripts/rules/classic_spot_rules.gd:19"
+  ],
+  "星夜": [
+    "scripts/rules/classic_spot_rules.gd:19"
+  ],
+  "花房": [
+    "scripts/rules/classic_spot_rules.gd:19"
+  ],
+  "邮站": [
+    "scripts/rules/classic_spot_rules.gd:19"
+  ],
+  "星图里的行星": [
+    "scripts/rules/classic_spot_rules.gd:21"
+  ],
+  "柜门月亮": [
+    "scripts/rules/classic_spot_rules.gd:21"
+  ],
+  "星星挂旗": [
+    "scripts/rules/classic_spot_rules.gd:21"
+  ],
+  "花盆纹样": [
+    "scripts/rules/classic_spot_rules.gd:21",
+    "scripts/rules/classic_spot_rules.gd:22"
+  ],
+  "船帆星星": [
+    "scripts/rules/classic_spot_rules.gd:21"
+  ],
+  "星形饼干": [
+    "scripts/rules/classic_spot_rules.gd:21"
+  ],
+  "茶壶招牌": [
+    "scripts/rules/classic_spot_rules.gd:22"
+  ],
+  "窗上的心": [
+    "scripts/rules/classic_spot_rules.gd:22"
+  ],
+  "风中旗帜": [
+    "scripts/rules/classic_spot_rules.gd:22"
+  ],
+  "帆上的条纹": [
+    "scripts/rules/classic_spot_rules.gd:22"
+  ],
+  "盘中柠檬": [
+    "scripts/rules/classic_spot_rules.gd:22"
+  ],
+  "掷出 6 点，让飞机起飞。": [
+    "scripts/rules/ludo_rules.gd:10"
+  ],
+  "红方先行，掷出 %s 点起飞。": [
+    "scripts/rules/ludo_rules.gd:24"
+  ],
+  "5 或 6": [
+    "scripts/rules/ludo_rules.gd:24"
+  ],
+  "掷出 %d 点，选择一架飞机。": [
+    "scripts/rules/ludo_rules.gd:30"
+  ],
+  "飞机抵达终点！": [
+    "scripts/rules/ludo_rules.gd:96"
+  ],
+  "撞回 %d 架飞机！": [
+    "scripts/rules/ludo_rules.gd:96"
+  ],
+  "同色跳跃 / 飞跃！": [
+    "scripts/rules/ludo_rules.gd:96"
+  ],
+  "飞机前进。": [
+    "scripts/rules/ludo_rules.gd:96"
+  ],
+  " 6 点奖励，再掷一次。": [
+    "scripts/rules/ludo_rules.gd:104"
+  ],
+  "没有可移动的飞机，轮到下一方。": [
+    "scripts/rules/ludo_rules.gd:112"
+  ],
+  "语言": [
+    "scripts/ui/app_settings.gd:27"
+  ],
+  "选择语言后立即生效，并保存在此设备上。": [
+    "scripts/ui/app_settings.gd:28"
+  ],
+  "中文": [
+    "scripts/ui/app_settings.gd:32"
+  ],
+  "应用更新": [
+    "scripts/ui/app_settings.gd:42"
+  ],
+  "获取最新游戏、素材和操作体验。": [
+    "scripts/ui/app_settings.gd:44"
+  ],
+  "当前版本：本地开发版": [
+    "scripts/ui/app_settings.gd:45"
+  ],
+  "检查更新": [
+    "scripts/ui/app_settings.gd:69",
+    "scripts/ui/app_settings.gd:107"
+  ],
+  "更新并重启": [
+    "scripts/ui/app_settings.gd:74"
+  ],
+  "更新会重新打开游廊，保留此设备上的进度和收藏。下载期间可以继续使用当前版本。": [
+    "scripts/ui/app_settings.gd:79"
+  ],
+  "当前为本地应用。网页和主屏幕安装版可在这里检查更新。": [
+    "scripts/ui/app_settings.gd:93"
+  ],
+  "当前版本：%s\n北京时间 · 发布时间": [
+    "scripts/ui/app_settings.gd:100"
+  ],
+  "未知": [
+    "scripts/ui/app_settings.gd:100"
+  ],
+  "可更新版本：%s": [
+    "scripts/ui/app_settings.gd:103"
+  ],
+  "更新功能正在准备，请稍后再试。": [
+    "scripts/ui/app_settings.gd:105"
+  ],
+  "正在检查…": [
+    "scripts/ui/app_settings.gd:107"
+  ],
+  "\n下载速度：": [
+    "scripts/ui/app_settings.gd:122"
+  ],
+  "\n资源包：剩余 %d / 共 %d 个": [
+    "scripts/ui/app_settings.gd:125"
+  ],
+  "最佳 %d · 已完成 %d 局": [
+    "scripts/ui/arcade_game.gd:101"
+  ],
+  "\n最佳成绩 %d · 共完成 %d 局": [
+    "scripts/ui/arcade_game.gd:178"
+  ],
+  "余 %02d 砖": [
+    "scripts/ui/breakout_arcade_board.gd:25"
+  ],
+  "宽": [
+    "scripts/ui/breakout_arcade_board.gd:51"
+  ],
+  "慢": [
+    "scripts/ui/breakout_arcade_board.gd:51"
+  ],
+  "盾": [
+    "scripts/ui/breakout_arcade_board.gd:51"
+  ],
+  "进度已保存 · 点继续": [
+    "scripts/ui/breakout_arcade_board.gd:75"
+  ],
+  "%d 连击": [
+    "scripts/ui/breakout_arcade_board.gd:77"
+  ],
+  "加宽 %ds": [
+    "scripts/ui/breakout_arcade_board.gd:78"
+  ],
+  "  慢球 %ds": [
+    "scripts/ui/breakout_arcade_board.gd:79"
+  ],
+  "在这里左右拖动 · 手指不挡球": [
+    "scripts/ui/breakout_arcade_board.gd:81"
+  ],
+  "⇄ 交换": [
+    "scripts/ui/bubble_arcade_board.gd:84"
+  ],
+  "剩余发射": [
+    "scripts/ui/bubble_arcade_board.gd:86"
+  ],
+  "松手取消": [
+    "scripts/ui/bubble_arcade_board.gd:87"
+  ],
+  "下一块": [
+    "scripts/ui/classic_board.gd:140"
+  ],
+  "填满一行": [
+    "scripts/ui/classic_board.gd:144"
+  ],
+  "就能消除": [
+    "scripts/ui/classic_board.gd:145"
+  ],
+  "点开始": [
+    "scripts/ui/classic_board.gd:146"
+  ],
+  "下一颗": [
+    "scripts/ui/classic_board.gd:180"
+  ],
+  "准备好，再开始": [
+    "scripts/ui/classic_board.gd:199"
+  ],
+  "左右移动 · 点发球": [
+    "scripts/ui/classic_board.gd:216"
+  ],
+  "轻触骰盘，掷出好运": [
+    "scripts/ui/dice_result_panel.gd:22"
+  ],
+  "骰子滚动中": [
+    "scripts/ui/dice_result_panel.gd:22"
+  ],
+  "选择 1–3 颗 · 点数落定后揭晓": [
+    "scripts/ui/dice_result_panel.gd:23"
+  ],
+  "真实碰撞，等待完全停稳": [
+    "scripts/ui/dice_result_panel.gd:23"
+  ],
+  "停稳后显示真实点数": [
+    "scripts/ui/dice_result_panel.gd:24"
+  ],
+  "本次点数": [
+    "scripts/ui/dice_result_panel.gd:40"
+  ],
+  "合计  %d": [
+    "scripts/ui/dice_result_panel.gd:41"
+  ],
+  "樱桃": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "草莓": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "葡萄": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "橘子": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "柿子": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "苹果": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "梨": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "桃子": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "蜜瓜": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "甜瓜": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "大西瓜": [
+    "scripts/ui/fruit_art.gd:6"
+  ],
+  "外观已切换，但未能保存偏好": [
+    "scripts/ui/game_character_style.gd:20"
+  ],
+  "角色主题": [
+    "scripts/ui/game_character_style.gd:39",
+    "scripts/ui/game_character_style.gd:40"
+  ],
+  "更换外观不重开对局，玩法与操作保持不变。": [
+    "scripts/ui/game_character_style.gd:40"
+  ],
+  "森林伙伴": [
+    "scripts/ui/game_character_style.gd:44"
+  ],
+  "经典图案": [
+    "scripts/ui/game_character_style.gd:44"
+  ],
+  "上次的游戏": [
+    "scripts/ui/game_entry.gd:81"
+  ],
+  "配置新一局  +": [
+    "scripts/ui/game_entry.gd:85",
+    "scripts/ui/game_entry.gd:125"
+  ],
+  "开始新局会替换当前续局，历史成绩保留。": [
+    "scripts/ui/game_entry.gd:93"
+  ],
+  "玩法说明  +": [
+    "scripts/ui/game_entry.gd:98",
+    "scripts/ui/game_entry.gd:102",
+    "scripts/ui/game_menu.gd:65",
+    "scripts/ui/game_menu.gd:69"
+  ],
+  "收起说明  −": [
+    "scripts/ui/game_entry.gd:102",
+    "scripts/ui/game_menu.gd:69"
+  ],
+  "取消新局设置": [
+    "scripts/ui/game_entry.gd:125"
+  ],
+  "开始新一局": [
+    "scripts/ui/game_entry.gd:131"
+  ],
+  "开始游戏": [
+    "scripts/ui/game_entry.gd:131"
+  ],
+  "继续上次游戏": [
+    "scripts/ui/game_entry.gd:131",
+    "scripts/ui/game_entry.gd:160"
+  ],
+  "第 %d 关 · %d 步 · %d 分": [
+    "scripts/ui/game_entry.gd:154"
+  ],
+  "%s难度 · 手牌 %d 张": [
+    "scripts/ui/game_entry.gd:156"
+  ],
+  "得分 %d": [
+    "scripts/ui/game_entry.gd:157"
+  ],
+  "%d 颗骰子 · 最近 %d 次记录": [
+    "scripts/ui/game_entry.gd:158"
+  ],
+  "翻开卡片，找出相同的小伙伴。观察后记住位置，配齐所有卡片即可过关。": [
+    "scripts/ui/game_entry.gd:164"
+  ],
+  "按住拖动瞄准，松手投放。相同水果碰撞后合成更大的水果，留意顶部的危险线。": [
+    "scripts/ui/game_entry.gd:165"
+  ],
+  "打出相同颜色或数字的牌，功能牌可以改变回合。剩一张牌时记得喊 UNO，先出完手牌获胜。": [
+    "scripts/ui/game_entry.gd:166"
+  ],
+  "观察难度": [
+    "scripts/ui/game_entry.gd:186"
+  ],
+  "守卫难度": [
+    "scripts/ui/game_entry.gd:188"
+  ],
+  "移动速度": [
+    "scripts/ui/game_entry.gd:190"
+  ],
+  "边界": [
+    "scripts/ui/game_entry.gd:191"
+  ],
+  "经典撞墙": [
+    "scripts/ui/game_entry.gd:191"
+  ],
+  "穿墙环绕": [
+    "scripts/ui/game_entry.gd:191"
+  ],
+  "对手": [
+    "scripts/ui/game_entry.gd:193",
+    "scripts/ui/game_entry.gd:196"
+  ],
+  "电脑": [
+    "scripts/ui/game_entry.gd:193"
+  ],
+  "单人 + 电脑": [
+    "scripts/ui/game_entry.gd:196"
+  ],
+  "航程": [
+    "scripts/ui/game_entry.gd:197"
+  ],
+  "经典 · 4 架抵达": [
+    "scripts/ui/game_entry.gd:197"
+  ],
+  "极速 · 2 架抵达": [
+    "scripts/ui/game_entry.gd:197"
+  ],
+  "拼图块数": [
+    "scripts/ui/game_entry.gd:198"
+  ],
+  "9 片": [
+    "scripts/ui/game_entry.gd:198"
+  ],
+  "16 片": [
+    "scripts/ui/game_entry.gd:198"
+  ],
+  "25 片": [
+    "scripts/ui/game_entry.gd:198"
+  ],
+  "1 颗": [
+    "scripts/ui/game_entry.gd:199"
+  ],
+  "2 颗": [
+    "scripts/ui/game_entry.gd:199"
+  ],
+  "3 颗": [
+    "scripts/ui/game_entry.gd:199"
+  ],
+  "花园玩法": [
+    "scripts/ui/game_entry.gd:201"
+  ],
+  "勘探区域": [
+    "scripts/ui/game_entry.gd:202"
+  ],
+  "初级 · 9 × 9": [
+    "scripts/ui/game_entry.gd:202"
+  ],
+  "中级 · 16 × 16": [
+    "scripts/ui/game_entry.gd:202"
+  ],
+  "起始关卡": [
+    "scripts/ui/game_entry.gd:205"
+  ],
+  " · 已暂停": [
+    "scripts/ui/game_menu.gd:75",
+    "scripts/ui/game_menu.gd:122"
+  ],
+  " · 更多": [
+    "scripts/ui/game_menu.gd:75"
+  ],
+  "重新开局": [
+    "scripts/ui/game_menu.gd:132"
+  ],
+  "分享这个游戏": [
+    "scripts/ui/game_menu.gd:147"
+  ],
+  "返回游戏  ×": [
+    "scripts/ui/game_menu.gd:156"
+  ],
+  "拼回这幅风景": [
+    "scripts/ui/jigsaw_board.gd:71"
+  ],
+  "点左图放大参考": [
+    "scripts/ui/jigsaw_board.gd:72"
+  ],
+  "原图参考 · 再点按钮回到拼图": [
+    "scripts/ui/jigsaw_board.gd:102"
+  ],
+  "拖动交换 · 也可以点选两片": [
+    "scripts/ui/jigsaw_board.gd:102"
+  ],
+  "风景完整了，真漂亮！": [
+    "scripts/ui/jigsaw_board.gd:103"
+  ],
+  "拼对了！这片已经锁定": [
+    "scripts/ui/jigsaw_board.gd:104"
+  ],
+  "第 %d 庭 · %s · %d/%d 对": [
+    "scripts/ui/link_arcade_board.gd:31"
+  ],
+  "珊瑚机场": [
+    "scripts/ui/ludo_board.gd:13"
+  ],
+  "暖阳机场": [
+    "scripts/ui/ludo_board.gd:13"
+  ],
+  "薄荷机场": [
+    "scripts/ui/ludo_board.gd:13"
+  ],
+  "晴空机场": [
+    "scripts/ui/ludo_board.gd:13"
+  ],
+  "冒险完成！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "冒险出发！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "伙伴冲刺！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "蘑菇头槌！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "小猪冲撞！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "黏液弹击！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "蓝菇旋击！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "专属航线 · 飞跃！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "同色跳跃！": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "航点抵达": [
+    "scripts/ui/ludo_board.gd:94"
+  ],
+  "森林旅程": [
+    "scripts/ui/memory_journey_menu.gd:29"
+  ],
+  "关闭章节地图": [
+    "scripts/ui/memory_journey_menu.gd:37"
+  ],
+  "已收集 %d / 300 颗星 · 100 关森林旅程": [
+    "scripts/ui/memory_journey_menu.gd:44"
+  ],
+  "已解锁": [
+    "scripts/ui/memory_journey_menu.gd:57"
+  ],
+  "通关上一章后解锁": [
+    "scripts/ui/memory_journey_menu.gd:57"
+  ],
+  "  ·  %d 种 / %d 张": [
+    "scripts/ui/memory_journey_menu.gd:67"
+  ],
+  "完成第 %d 关即可解锁本章。": [
+    "scripts/ui/memory_journey_menu.gd:70"
+  ],
+  "尚未解锁": [
+    "scripts/ui/memory_journey_menu.gd:104"
+  ],
+  "返回章节": [
+    "scripts/ui/memory_journey_menu.gd:122"
+  ],
+  "开始挑战": [
+    "scripts/ui/memory_journey_menu.gd:123"
+  ],
+  "第 %03d 关  /  %s": [
+    "scripts/ui/memory_result.gd:63"
+  ],
+  "再试一次，就差一点！": [
+    "scripts/ui/memory_result.gd:75"
+  ],
+  "完美配对！": [
+    "scripts/ui/memory_result.gd:76"
+  ],
+  "百关全通！": [
+    "scripts/ui/memory_result.gd:77"
+  ],
+  "章节完成！": [
+    "scripts/ui/memory_result.gd:77"
+  ],
+  "所有伙伴都找到彼此啦": [
+    "scripts/ui/memory_result.gd:79"
+  ],
+  "记住伙伴的位置，下次一定行": [
+    "scripts/ui/memory_result.gd:79"
+  ],
+  "100 关的记忆冒险，全部完成！": [
+    "scripts/ui/memory_result.gd:80"
+  ],
+  "新的森林篇章已解锁": [
+    "scripts/ui/memory_result.gd:80"
+  ],
+  "0 分": [
+    "scripts/ui/memory_result.gd:82"
+  ],
+  "尝试次数": [
+    "scripts/ui/memory_result.gd:88"
+  ],
+  "%d 秒": [
+    "scripts/ui/memory_result.gd:88"
+  ],
+  "通关用时": [
+    "scripts/ui/memory_result.gd:88"
+  ],
+  "本局用时": [
+    "scripts/ui/memory_result.gd:88"
+  ],
+  "最高连击": [
+    "scripts/ui/memory_result.gd:88"
+  ],
+  "三星达成 · 这份记忆闪闪发光": [
+    "scripts/ui/memory_result.gd:94"
+  ],
+  "保存失败，请检查存储空间。": [
+    "scripts/ui/memory_result.gd:97",
+    "scripts/ui/spot_journal_menu.gd:47"
+  ],
+  "下一关  →": [
+    "scripts/ui/memory_result.gd:98"
+  ],
+  "再玩一次": [
+    "scripts/ui/memory_result.gd:98"
+  ],
+  "再挑战": [
+    "scripts/ui/memory_result.gd:109"
+  ],
+  "目标  %d / %d": [
+    "scripts/ui/mole_arcade_board.gd:76"
+  ],
+  "%02d 秒": [
+    "scripts/ui/mole_arcade_board.gd:77"
+  ],
+  "再点一次": [
+    "scripts/ui/mole_arcade_board.gd:113"
+  ],
+  "兔子 −25": [
+    "scripts/ui/mole_arcade_board.gd:113"
+  ],
+  "点空了": [
+    "scripts/ui/mole_arcade_board.gd:113"
+  ],
+  "金色加分 · 连续命中提升倍率": [
+    "scripts/ui/mole_arcade_board.gd:118"
+  ],
+  "长耳绿围巾是兔子 · 请放过它": [
+    "scripts/ui/mole_arcade_board.gd:119"
+  ],
+  "头盔点两次 · 小心兔子": [
+    "scripts/ui/mole_arcade_board.gd:120"
+  ],
+  "本轮 %d 星！": [
+    "scripts/ui/mole_arcade_board.gd:125"
+  ],
+  "进度已恢复": [
+    "scripts/ui/mole_arcade_board.gd:125"
+  ],
+  "守住丰收的果园": [
+    "scripts/ui/mole_arcade_board.gd:125"
+  ],
+  "点下方按钮进入下一轮": [
+    "scripts/ui/mole_arcade_board.gd:126"
+  ],
+  "点继续，计时才会开始": [
+    "scripts/ui/mole_arcade_board.gd:126"
+  ],
+  "露头再点 · 三轮逐步挑战": [
+    "scripts/ui/mole_arcade_board.gd:126"
+  ],
+  "选择即应用 · 不重开当前对局": [
+    "scripts/ui/monster_picker.gd:8"
+  ],
+  "上一页": [
+    "scripts/ui/monster_picker.gd:25"
+  ],
+  "下一页": [
+    "scripts/ui/monster_picker.gd:29"
+  ],
+  "返回游戏": [
+    "scripts/ui/monster_picker.gd:81"
+  ],
+  "准备好，再出发": [
+    "scripts/ui/snake_board.gd:40"
+  ],
+  "入门 · 站位与顺序": [
+    "scripts/ui/sokoban_arcade_board.gd:48"
+  ],
+  "进阶 · 留出通道": [
+    "scripts/ui/sokoban_arcade_board.gd:48"
+  ],
+  "挑战 · 多箱调度": [
+    "scripts/ui/sokoban_arcade_board.gd:48"
+  ],
+  "✓  配送完成 · 下一站？": [
+    "scripts/ui/sokoban_arcade_board.gd:92"
+  ],
+  "滑动移动  ·  点相邻格也可以": [
+    "scripts/ui/sokoban_arcade_board.gd:94"
+  ],
+  "推箱子 · 配送手册": [
+    "scripts/ui/sokoban_arcade_cover.gd:30"
+  ],
+  "B · 同步比较": [
+    "scripts/ui/spot_arcade_board.gd:140"
+  ],
+  "A · 拖动画面": [
+    "scripts/ui/spot_arcade_board.gd:140"
+  ],
+  "B · 寻找变化": [
+    "scripts/ui/spot_arcade_board.gd:140"
+  ],
+  "收下一页风景": [
+    "scripts/ui/spot_journal_menu.gd:33"
+  ],
+  "找到 %d 处 · 点错 %d 次 · 提示 %d 次": [
+    "scripts/ui/spot_journal_menu.gd:43"
+  ],
+  "三星：不用提示，点错不超过 2 次。\n每轮保留最高星级，用时不影响评价。": [
+    "scripts/ui/spot_journal_menu.gd:44"
+  ],
+  "四处画境 · 十轮观察\n已收藏 %d / 30 颗星": [
+    "scripts/ui/spot_journal_menu.gd:45"
+  ],
+  "下一轮 →": [
+    "scripts/ui/spot_journal_menu.gd:49"
+  ],
+  "重游第一轮": [
+    "scripts/ui/spot_journal_menu.gd:49"
+  ],
+  "待探索": [
+    "scripts/ui/spot_journal_menu.gd:63"
+  ],
+  "欣赏双图": [
+    "scripts/ui/spot_journal_menu.gd:71"
+  ],
+  "继续当前画页": [
+    "scripts/ui/spot_journal_menu.gd:71"
+  ],
+  "+100  三消！": [
+    "scripts/ui/tap_match_board.gd:63"
+  ],
+  "继续这一局": [
+    "scripts/ui/tetris_arcade_board.gd:116"
+  ],
+  "填满一行就消除": [
+    "scripts/ui/tetris_arcade_board.gd:116"
+  ],
+  "盘面已保留 · 点继续": [
+    "scripts/ui/tetris_arcade_board.gd:117"
+  ],
+  "左右移动 · 旋转调整": [
+    "scripts/ui/tetris_arcade_board.gd:117"
+  ],
+  "虚线是落点 · 落下放置": [
+    "scripts/ui/tetris_arcade_board.gd:118"
+  ],
+  "目标：40 行": [
+    "scripts/ui/tetris_arcade_board.gd:119"
+  ],
+  "目标：120 秒争高分": [
+    "scripts/ui/tetris_arcade_board.gd:119"
+  ],
+  "每 10 行提升速度": [
+    "scripts/ui/tetris_arcade_board.gd:119"
+  ],
+  "接下来": [
+    "scripts/ui/tetris_arcade_board.gd:125"
+  ],
+  "速度": [
+    "scripts/ui/tetris_arcade_board.gd:136"
+  ],
+  "%d / 10 行": [
+    "scripts/ui/tetris_arcade_board.gd:142"
+  ],
+  "剩余时间": [
+    "scripts/ui/tetris_arcade_board.gd:144"
+  ],
+  "‹ 返回": [
+    "scripts/ui/ui.gd:113"
+  ],
+  "Ⅱ 菜单": [
+    "scripts/ui/ui.gd:121"
+  ],
+  "更多操作": [
+    "scripts/ui/ui.gd:181"
+  ],
+  "转": [
+    "scripts/ui/uno_card.gd:44"
+  ],
+  "停": [
+    "scripts/ui/uno_card.gd:44"
+  ],
+  "色": [
+    "scripts/ui/uno_card.gd:44"
+  ],
+  "换色": [
+    "scripts/ui/uno_card.gd:66"
+  ],
+  "抽 ": [
+    "scripts/ui/uno_card.gd:66"
+  ],
+  " 张": [
+    "scripts/ui/uno_card.gd:66"
+  ]
+}

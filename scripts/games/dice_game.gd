@@ -21,8 +21,8 @@ var count_choices: Array[Button] = []
 
 func _ready() -> void:
 	game_id = "dice"
-	game_title = "摇骰子"
-	instructions = "轻触骰盘或“掷出好运”即可投掷，可选择 1–3 颗骰子。骰子在骰盘内真实滚动、碰撞和弹跳，稳定后按朝上的那一面计点。\n手机、iPad 可通过来回晃动触发；摇动结束后先保持静止，再进行下一次。普通转屏不算摇骰子，动画中重复点按或摇晃不会重复投掷。\n设备不提供传感器时仍可点按。最近五次结果仅保留在本次游玩中。"
+	game_title = LocaleText.text("摇骰子")
+	instructions = LocaleText.text("轻触骰盘或“掷出好运”即可投掷，可选择 1–3 颗骰子。骰子在骰盘内真实滚动、碰撞和弹跳，稳定后按朝上的那一面计点。\n手机、iPad 可通过来回晃动触发；摇动结束后先保持静止，再进行下一次。普通转屏不算摇骰子，动画中重复点按或摇晃不会重复投掷。\n设备不提供传感器时仍可点按。最近五次结果仅保留在本次游玩中。")
 	super._ready()
 
 func make_board() -> BoardCanvas:
@@ -45,16 +45,16 @@ func configure_controls() -> void:
 	side.add_child(choices)
 	side.move_child(choices, 2)
 	for amount in range(1, 4):
-		var choice := ArcadeUI.button("%d 颗" % amount, _set_count.bind(amount))
+		var choice := ArcadeUI.button(LocaleText.text("%d 颗") % amount, _set_count.bind(amount))
 		choice.custom_minimum_size.y = 44
 		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		choices.add_child(choice)
 		count_choices.append(choice)
-	roll_button = add_action("掷出好运", roll, true)
+	roll_button = add_action(LocaleText.text("掷出好运"), roll, true)
 	roll_button.custom_minimum_size.y = 54
-	count_button = add_menu_action("骰子数量", _count_menu)
-	add_menu_action("最近五次结果", _show_history)
-	motion_button = add_menu_action("摇晃触发：开", _toggle_motion)
+	count_button = add_menu_action(LocaleText.text("骰子数量"), _count_menu)
+	add_menu_action(LocaleText.text("最近五次结果"), _show_history)
+	motion_button = add_menu_action(LocaleText.text("摇晃触发：开"), _toggle_motion)
 
 func new_round() -> void:
 	super.new_round()
@@ -131,7 +131,7 @@ func _refresh() -> void:
 	board.queue_redraw()
 	roll_button.disabled = rolling
 	count_button.disabled = rolling
-	count_button.text = "骰子：%d 颗" % count
+	count_button.text = LocaleText.text("骰子：%d 颗") % count
 	for i in range(count_choices.size()):
 		var choice := count_choices[i]
 		choice.disabled = rolling
@@ -140,23 +140,23 @@ func _refresh() -> void:
 	if has_node("GameAtmosphere"):
 		for i in range(count_choices.size()):
 			var choice := count_choices[i]
-			choice.text = ("● " if i + 1 == count else "") + str(i+1) + " 颗"
+			choice.text = ("● " if i + 1 == count else "") + str(i+1) + LocaleText.text(" 颗")
 			get_node("GameAtmosphere").style_button(choice)
 	result_panel.values = values.duplicate()
 	result_panel.confirmed = has_result
 	result_panel.rolling = rolling
 	result_panel.queue_redraw()
-	roll_button.text = "正在投掷…" if rolling else ("再掷一次" if has_result else "掷出好运")
-	motion_button.text = "摇晃触发：" + ("开" if motion_enabled else "关")
-	score_label.text = "掌心骰局"
-	status_label.text = "轻触骰盘即可投掷 · 也可以来回摇晃" if motion_seen and motion_enabled else "轻触骰盘，让好运落定"
+	roll_button.text = LocaleText.text("正在投掷…") if rolling else (LocaleText.text("再掷一次") if has_result else LocaleText.text("掷出好运"))
+	motion_button.text = LocaleText.text("摇晃触发：") + (LocaleText.text("开") if motion_enabled else LocaleText.text("关"))
+	score_label.text = LocaleText.text("掌心骰局")
+	status_label.text = LocaleText.text("轻触骰盘即可投掷 · 也可以来回摇晃") if motion_seen and motion_enabled else LocaleText.text("轻触骰盘，让好运落定")
 	if has_result and not history.is_empty():
-		status_label.text = "已落定 · " + history[0]
-	best_label.text = "最近记录\n" + "  ·  ".join(history) if not history.is_empty() else "真实物理投掷 · 朝上一面计点"
+		status_label.text = LocaleText.text("已落定 · ") + history[0]
+	best_label.text = LocaleText.text("最近记录\n") + "  ·  ".join(history) if not history.is_empty() else LocaleText.text("真实物理投掷 · 朝上一面计点")
 	best_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	if rolling:
-		score_label.text = "掌心骰局"
-		status_label.text = "等待骰子落定"
+		score_label.text = LocaleText.text("掌心骰局")
+		status_label.text = LocaleText.text("等待骰子落定")
 
 func _change_count() -> void:
 	_set_count(count % 3 + 1)
@@ -203,7 +203,7 @@ func _notification(what: int) -> void:
 
 func _show_history() -> void:
 	detector.reset()
-	GameMenu.open(self, "最近五次结果", "还没有投掷记录" if history.is_empty() else "最近一次在最上方\n\n" + "\n".join(history), new_round, back_requested.emit)
+	GameMenu.open(self, LocaleText.text("最近五次结果"), LocaleText.text("还没有投掷记录") if history.is_empty() else LocaleText.text("最近一次在最上方\n\n") + "\n".join(history), new_round, back_requested.emit)
 
 func _impact_sound(strength: float) -> void:
 	if muted:
@@ -218,9 +218,9 @@ func sound(kind: String = "flip", pitch: float = 1.0) -> void:
 	super.sound(kind, pitch)
 
 func _count_menu() -> void:
-	var menu := GameMenu.open(self, "骰子数量", "停稳后可调整数量；下次投掷使用新的数量。", Callable(), back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("骰子数量"), LocaleText.text("停稳后可调整数量；下次投掷使用新的数量。"), Callable(), back_requested.emit)
 	for amount in range(1,4):
-		var choice := ArcadeUI.button(("● " if amount == count else "") + str(amount) + " 颗", func():
+		var choice := ArcadeUI.button(("● " if amount == count else "") + str(amount) + LocaleText.text(" 颗"), func():
 			menu.close()
 			_set_count(amount)
 		)

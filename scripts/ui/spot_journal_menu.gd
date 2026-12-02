@@ -30,7 +30,7 @@ func present(owner_game: SpotArcadeGame, result: bool) -> void:
 	fit.call()
 	var col := ArcadeUI.column(8)
 	panel.add_child(col)
-	col.add_child(ArcadeUI.label("画页收藏" if not result else "收下一页风景", 24, Color("345f57")))
+	col.add_child(ArcadeUI.label(LocaleText.text("画页收藏") if not result else LocaleText.text("收下一页风景"), 24, Color("345f57")))
 	var picture := TextureRect.new()
 	picture.texture = SpotArcadeBoard.BASES[game.rules.scene_index()]
 	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -40,13 +40,13 @@ func present(owner_game: SpotArcadeGame, result: bool) -> void:
 	col.add_child(picture)
 	if result:
 		col.add_child(ArcadeUI.label("%s · %s" % [game.rules.scene_title(), "★".repeat(game.rules.rating()) + "☆".repeat(3 - game.rules.rating())], 18, Color("9b7138")))
-		col.add_child(ArcadeUI.wrapped("找到 %d 处 · 点错 %d 次 · 提示 %d 次" % [game.rules.found.size(), game.rules.misses, game.rules.hints_used], 13))
-		col.add_child(ArcadeUI.wrapped("三星：不用提示，点错不超过 2 次。\n每轮保留最高星级，用时不影响评价。", 13))
-	col.add_child(ArcadeUI.wrapped("四处画境 · 十轮观察\n已收藏 %d / 30 颗星" % game.journal.total(), 13))
+		col.add_child(ArcadeUI.wrapped(LocaleText.text("找到 %d 处 · 点错 %d 次 · 提示 %d 次") % [game.rules.found.size(), game.rules.misses, game.rules.hints_used], 13))
+		col.add_child(ArcadeUI.wrapped(LocaleText.text("三星：不用提示，点错不超过 2 次。\n每轮保留最高星级，用时不影响评价。"), 13))
+	col.add_child(ArcadeUI.wrapped(LocaleText.text("四处画境 · 十轮观察\n已收藏 %d / 30 颗星") % game.journal.total(), 13))
 	if game.journal.last_error != OK:
-		col.add_child(ArcadeUI.wrapped("保存失败，请检查存储空间。", 13, Color("ae513a")))
+		col.add_child(ArcadeUI.wrapped(LocaleText.text("保存失败，请检查存储空间。"), 13, Color("ae513a")))
 	if result:
-		primary = ArcadeUI.button("下一轮 →" if game.level < ClassicSpotRules.CHAPTERS.size() else "重游第一轮", func():
+		primary = ArcadeUI.button(LocaleText.text("下一轮 →") if game.level < ClassicSpotRules.CHAPTERS.size() else LocaleText.text("重游第一轮"), func():
 			close()
 			game.level = game.level % ClassicSpotRules.CHAPTERS.size() + 1
 			game.new_round()
@@ -60,7 +60,7 @@ func present(owner_game: SpotArcadeGame, result: bool) -> void:
 		col.add_child(grid)
 		for index in range(ClassicSpotRules.CHAPTERS.size()):
 			var rank: int = game.journal.stars[index]
-			var button := ArcadeUI.button("%d · %s  %s" % [index + 1, ClassicSpotRules.SCENE_SHORT[ClassicSpotRules.SCENE_ORDER[index]], "★".repeat(rank) if rank > 0 else "待探索"], func():
+			var button := ArcadeUI.button("%d · %s  %s" % [index + 1, LocaleText.text(ClassicSpotRules.SCENE_SHORT[ClassicSpotRules.SCENE_ORDER[index]]), "★".repeat(rank) if rank > 0 else LocaleText.text("待探索")], func():
 				close()
 				game.level = index + 1
 				game.new_round()
@@ -68,8 +68,8 @@ func present(owner_game: SpotArcadeGame, result: bool) -> void:
 			button.add_theme_font_size_override("font_size", 13)
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(button)
-	col.add_child(ArcadeUI.button("欣赏双图" if result else "继续当前画页", close))
-	col.add_child(ArcadeUI.button("返回游戏列表", func():
+	col.add_child(ArcadeUI.button(LocaleText.text("欣赏双图") if result else LocaleText.text("继续当前画页"), close))
+	col.add_child(ArcadeUI.button(LocaleText.text("返回游戏列表"), func():
 		close()
 		game.back_requested.emit()
 	))

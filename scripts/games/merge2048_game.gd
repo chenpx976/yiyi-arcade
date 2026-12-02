@@ -10,8 +10,8 @@ var end_button: Button
 func _ready() -> void:
 	game_id = "2048"
 	game_title = "2048"
-	tagline = "SMALL MOVES, BIG NUMBERS / 一步一步，合到 2048"
-	instructions = "滑动棋盘或按方向键，让所有数字向同一方向移动。相同数字碰撞后合并，每个方块一回合只能合并一次。有效移动后随机出现 2 或 4。\n合出 2048 后可继续挑战；没有空位且不能合并时结束。可以撤销上一步，旋转设备不会重开。"
+	tagline = LocaleText.text("SMALL MOVES, BIG NUMBERS / 一步一步，合到 2048")
+	instructions = LocaleText.text("滑动棋盘或按方向键，让所有数字向同一方向移动。相同数字碰撞后合并，每个方块一回合只能合并一次。有效移动后随机出现 2 或 4。\n合出 2048 后可继续挑战；没有空位且不能合并时结束。可以撤销上一步，旋转设备不会重开。")
 	super._ready()
 
 func make_board() -> BoardCanvas:
@@ -21,8 +21,8 @@ func make_board() -> BoardCanvas:
 	return result
 
 func configure_controls() -> void:
-	undo_button = add_action("撤销一步", _undo)
-	end_button = add_action("结算本局", _settle)
+	undo_button = add_action(LocaleText.text("撤销一步"), _undo)
+	end_button = add_action(LocaleText.text("结算本局"), _settle)
 
 func new_round() -> void:
 	super.new_round()
@@ -41,14 +41,14 @@ func _move(direction: Vector2i) -> void:
 		return
 	var old_score := rules.score
 	if not rules.move(direction):
-		status_label.text = "这个方向移不动，试试另一个方向。"
+		status_label.text = LocaleText.text("这个方向移不动，试试另一个方向。")
 		return
 	board.progress = 0
 	sound("match" if rules.score > old_score else "flip")
 	_refresh()
 	if rules.reached_goal and not goal_announced:
 		goal_announced = true
-		status_label.text = "2048 达成！继续向 4096 挑战吧。"
+		status_label.text = LocaleText.text("2048 达成！继续向 4096 挑战吧。")
 		sound("win")
 	if rules.ended:
 		pending_moves.clear()
@@ -59,7 +59,7 @@ func _process(_delta: float) -> void:
 
 func _settle() -> void:
 	if rules.ended:
-		finish("棋盘装满啦", "得分 %d · 最大方块 %d" % [rules.score, rules.cells.max()], rules.score, rules.reached_goal)
+		finish(LocaleText.text("棋盘装满啦"), LocaleText.text("得分 %d · 最大方块 %d") % [rules.score, rules.cells.max()], rules.score, rules.reached_goal)
 
 func _undo() -> void:
 	if round_over or board.progress < 1:
@@ -70,12 +70,12 @@ func _undo() -> void:
 		_refresh()
 
 func _refresh() -> void:
-	score_label.text = "得分 %d · 最大 %d" % [rules.score, rules.cells.max()]
-	status_label.text = "滑动棋盘合并数字，试着把大数字留在角落。"
+	score_label.text = LocaleText.text("得分 %d · 最大 %d") % [rules.score, rules.cells.max()]
+	status_label.text = LocaleText.text("滑动棋盘合并数字，试着把大数字留在角落。")
 	if rules.ended:
-		status_label.text = "无路可走：撤销一步补救，或结算本局。"
+		status_label.text = LocaleText.text("无路可走：撤销一步补救，或结算本局。")
 	elif rules.cells.count(0) <= 2:
-		status_label.text = "空间紧张，先观察哪一行还能合并。"
+		status_label.text = LocaleText.text("空间紧张，先观察哪一行还能合并。")
 	end_button.disabled = not rules.ended
 	end_button.visible = rules.ended
 	_layout.call_deferred()

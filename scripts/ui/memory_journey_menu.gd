@@ -26,7 +26,7 @@ func build() -> void:
 	add_child(background)
 	body = ArcadeUI.game_page(self, true)
 	body.get_parent().get_parent().offset_top = 64
-	var nav := ArcadeUI.navigation_bar("森林旅程", close, close, "close")
+	var nav := ArcadeUI.navigation_bar(LocaleText.text("森林旅程"), close, close, "close")
 	var leading := nav.get_child(0)
 	nav.remove_child(leading)
 	leading.queue_free()
@@ -34,14 +34,14 @@ func build() -> void:
 	balance.custom_minimum_size.x = 44
 	nav.add_child(balance)
 	nav.move_child(balance, 0)
-	nav.get_node("MoreActions").accessibility_name = "关闭章节地图"
+	nav.get_node("MoreActions").accessibility_name = LocaleText.text("关闭章节地图")
 	add_child(nav)
 	nav.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	nav.offset_left = 16
 	nav.offset_right = -16
 	nav.offset_top = 8
 	nav.offset_bottom = 52
-	body.add_child(ArcadeUI.wrapped("已收集 %d / 300 颗星 · 100 关森林旅程" % game.journey.total_stars(), 14))
+	body.add_child(ArcadeUI.wrapped(LocaleText.text("已收集 %d / 300 颗星 · 100 关森林旅程") % game.journey.total_stars(), 14))
 	var tabs := GridContainer.new()
 	tabs.columns = 5
 	tabs.add_theme_constant_override("h_separation", 6)
@@ -54,7 +54,7 @@ func build() -> void:
 		, index == chapter)
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		button.clip_text = true
-		button.tooltip_text = "已解锁" if game.journey.chapter_unlocked(index) else "通关上一章后解锁"
+		button.tooltip_text = LocaleText.text("已解锁") if game.journey.chapter_unlocked(index) else LocaleText.text("通关上一章后解锁")
 		button.modulate.a = 1.0 if game.journey.chapter_unlocked(index) else 0.55
 		button.add_theme_font_size_override("font_size", 14)
 		tabs.add_child(button)
@@ -63,11 +63,11 @@ func build() -> void:
 	var hero_content := ArcadeUI.column(6)
 	hero.add_child(hero_content)
 	hero_content.add_child(ArcadeUI.label("CHAPTER %02d    /    ★ %d · 30" % [chapter + 1, game.journey.chapter_stars(chapter)], 12, Color("e6cc96")))
-	hero_content.add_child(ArcadeUI.label(MemoryLevels.CHAPTER_NAMES[chapter], 26, Color("fff5df")))
-	hero_content.add_child(ArcadeUI.wrapped(MemoryLevels.CHAPTER_DESCRIPTIONS[chapter] + "  ·  %d 种 / %d 张" % [MemoryLevels.level(chapter * 10 + 1).pairs, MemoryLevels.level(chapter * 10 + 1).pairs * 2], 14, Color("e6e5d2")))
+	hero_content.add_child(ArcadeUI.label(LocaleText.text(MemoryLevels.CHAPTER_NAMES[chapter]), 26, Color("fff5df")))
+	hero_content.add_child(ArcadeUI.wrapped(LocaleText.text(MemoryLevels.CHAPTER_DESCRIPTIONS[chapter]) + LocaleText.text("  ·  %d 种 / %d 张") % [MemoryLevels.level(chapter * 10 + 1).pairs, MemoryLevels.level(chapter * 10 + 1).pairs * 2], 14, Color("e6e5d2")))
 	body.add_child(hero)
 	if not game.journey.chapter_unlocked(chapter):
-		body.add_child(ArcadeUI.wrapped("完成第 %d 关即可解锁本章。" % (chapter * 10), 16))
+		body.add_child(ArcadeUI.wrapped(LocaleText.text("完成第 %d 关即可解锁本章。") % (chapter * 10), 16))
 	level_grid = GridContainer.new()
 	level_grid.columns = 5 if size.x >= 700 else 2
 	level_grid.add_theme_constant_override("h_separation", 10)
@@ -101,7 +101,7 @@ func build() -> void:
 		var spacer := Control.new()
 		spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		details.add_child(spacer)
-		details.add_child(ArcadeUI.label("★".repeat(stars) + "☆".repeat(3 - stars) if unlocked else "尚未解锁", 17 if unlocked else 12, Color("e7bf73") if active else Color("9b773b")))
+		details.add_child(ArcadeUI.label("★".repeat(stars) + "☆".repeat(3 - stars) if unlocked else LocaleText.text("尚未解锁"), 17 if unlocked else 12, Color("e7bf73") if active else Color("9b773b")))
 		for child in details.get_children(): child.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if not unlocked: button.modulate.a = 0.52
 		level_grid.add_child(button)
@@ -112,15 +112,15 @@ func adapt() -> void:
 
 func show_level(id: int) -> void:
 	var spec := MemoryLevels.level(id)
-	var detail := GameMenu.open(self, "第 %03d 关" % id, spec.name + "\n" + MemoryLevels.description(spec), func():
+	var detail := GameMenu.open(self, LocaleText.text("第 %03d 关") % id, spec.name + "\n" + MemoryLevels.description(spec), func():
 		close()
 		game.start_level(id)
 	, func(): close(); game.back_requested.emit())
 	# This child borrows the map's pause; closing details must keep the map paused.
 	detail.owns_pause = false
 	var col := detail.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.get_child(2).text = "返回章节"
-	col.get_child(3).text = "开始挑战"
+	col.get_child(2).text = LocaleText.text("返回章节")
+	col.get_child(3).text = LocaleText.text("开始挑战")
 	col.get_child(4).hide()
 
 func close() -> void:

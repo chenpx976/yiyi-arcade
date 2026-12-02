@@ -94,12 +94,12 @@ func chord(index: int) -> bool:
 
 # Uses only visible numbers and player flags; never inspects hidden cells.
 func explain_number(index: int) -> String:
-	if index not in opened: return "先翻开一格，观察周围数字"
+	if index not in opened: return LocaleText.text("先翻开一格，观察周围数字")
 	var marked := 0
 	for n in neighbors(index):
 		if n in flags: marked += 1
 	var number := count(index)
-	if number == 0: return "空白格周围没有雷，已自动展开"
+	if number == 0: return LocaleText.text("空白格周围没有雷，已自动展开")
 	if marked != number:
-		return "数字 %d：周围需 %d 面旗，现有 %d 面；位置仍需你判断" % [number, number, marked]
-	return "旗数匹配，连开周围未标旗格；旗错仍会触雷"
+		return LocaleText.text("数字 %d：周围需 %d 面旗，现有 %d 面；位置仍需你判断") % [number, number, marked]
+	return LocaleText.text("旗数匹配，连开周围未标旗格；旗错仍会触雷")

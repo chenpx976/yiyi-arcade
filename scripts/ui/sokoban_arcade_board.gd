@@ -45,7 +45,7 @@ func _draw() -> void:
 	for x in range(16, int(size.x), 24):
 		for y in range(18, int(size.y), 24): draw_circle(Vector2(x, y), 0.7, Color("2a444a"))
 	text_at("WAREHOUSE  /  %02d" % game.level, Vector2(size.x / 2, 26), 14, GOLD)
-	var chapter := "入门 · 站位与顺序" if game.level <= 4 else ("进阶 · 留出通道" if game.level <= 8 else "挑战 · 多箱调度")
+	var chapter := LocaleText.text("入门 · 站位与顺序") if game.level <= 4 else (LocaleText.text("进阶 · 留出通道") if game.level <= 8 else LocaleText.text("挑战 · 多箱调度"))
 	if size.y >= 380: text_at(chapter, Vector2(size.x / 2, 49), 14, Color("9eb4b4"))
 	slab(Rect2(rect.position + Vector2(-5, -5 + 9 * scale), rect.size + Vector2(10, 10)), Color("0c2028"), 10)
 	for cell in range(r.width * r.height):
@@ -89,9 +89,9 @@ func _draw() -> void:
 		var normal := Vector2(-d.y, d.x)
 		draw_polyline(PackedVector2Array([target - d * 9 * scale + normal * 6 * scale, target, target - d * 9 * scale - normal * 6 * scale]), GOLD, 3 * scale, true)
 	if r.won:
-		text_at("✓  配送完成 · 下一站？", Vector2(size.x / 2, size.y - 23), 18, TEAL)
+		text_at(LocaleText.text("✓  配送完成 · 下一站？"), Vector2(size.x / 2, size.y - 23), 18, TEAL)
 	else:
-		text_at("滑动移动  ·  点相邻格也可以", Vector2(size.x / 2, size.y - 22), 13, Color("a7bfbe"))
+		text_at(LocaleText.text("滑动移动  ·  点相邻格也可以"), Vector2(size.x / 2, size.y - 22), 13, Color("a7bfbe"))
 
 func crate(c: Vector2, tile: float, docked: bool, dead: bool) -> void:
 	var s := tile / 50.0

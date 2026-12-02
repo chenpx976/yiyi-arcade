@@ -76,10 +76,10 @@ func scene_index() -> int:
 	return SCENE_ORDER[level - 1]
 
 func scene_title() -> String:
-	return SCENE_TITLES[scene_index()]
+	return LocaleText.text(SCENE_TITLES[scene_index()])
 
 func hotspot(index: int) -> Rect2:
 	return [HOTSPOTS, NIGHT_HOTSPOTS, GREEN_HOTSPOTS, SNOW_HOTSPOTS][scene_index()][index]
 
 func detail_name(index: int) -> String:
-	return [NAMES, NIGHT_NAMES, GREEN_NAMES, SNOW_NAMES][scene_index()][index]
+	return LocaleText.text([NAMES, NIGHT_NAMES, GREEN_NAMES, SNOW_NAMES][scene_index()][index])

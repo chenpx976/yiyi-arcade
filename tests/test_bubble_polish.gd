@@ -28,7 +28,7 @@ func test_resume_preserves_next_shot_and_random_sequence() -> void:
 		assert_array(restored.cells).is_equal(r.cells)
 		assert_int(restored.upcoming).is_equal(r.upcoming)
 
-func test_in_flight_save_keeps_previous_stable_turn() -> void:
+func test_in_flight_save_continues_the_same_shot() -> void:
 	var r := Rules.new()
 	r.start(1)
 	var store := Store.new(PATH)
@@ -37,8 +37,13 @@ func test_in_flight_save_keeps_previous_stable_turn() -> void:
 	store.snapshot(r)
 	var restored := Rules.new()
 	Store.new(PATH).restore(restored)
-	assert_int(restored.shots_used).is_equal(0)
-	assert_bool(restored.flying).is_false()
+	assert_int(restored.shots_used).is_equal(1)
+	assert_bool(restored.flying).is_true()
+	r.step(10)
+	restored.step(10)
+	assert_array(restored.cells).is_equal(r.cells)
+	assert_int(restored.shots_left).is_equal(r.shots_left)
+	assert_int(restored.score).is_equal(r.score)
 
 func test_corruption_recovers_backup_and_records_never_regress() -> void:
 	var r := Rules.new()

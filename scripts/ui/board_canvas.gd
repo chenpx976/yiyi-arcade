@@ -84,6 +84,7 @@ func finish_gesture(point: Vector2) -> void:
 		tapped.emit(point / size)
 
 func text_at(text: String, center: Vector2, font_size: int, color: Color) -> void:
+	text = LocaleText.text(text)
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x
 	draw_string(font, center + Vector2(-width / 2, font_size * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size, color)
 

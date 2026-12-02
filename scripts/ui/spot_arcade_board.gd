@@ -137,7 +137,7 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	for side in range(slots.size()):
-		draw_string(font, slots[side].position + Vector2(3, -7), ("B · 同步比较" if side else "A · 拖动画面") if zoomed else ("B · 寻找变化" if side else "A · " + game.rules.scene_title()), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("537a72"))
+		draw_string(font, slots[side].position + Vector2(3, -7), (LocaleText.text("B · 同步比较") if side else LocaleText.text("A · 拖动画面")) if zoomed else (LocaleText.text("B · 寻找变化") if side else "A · " + game.rules.scene_title()), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("537a72"))
 	for layer in marks: layer.queue_redraw()
 	if miss_clock > 0:
 		draw_arc(miss_point, 12 + (0.55 - miss_clock) * 14, 0, TAU, 32, Color(0.78, 0.37, 0.25, miss_clock / 0.55), 2, true)

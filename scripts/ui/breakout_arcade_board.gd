@@ -22,7 +22,7 @@ func _draw() -> void:
 	for x in range(20, 400, 24):
 		for y in range(36, 460, 24): draw_circle(p(Vector2(x, y)), 0.8, Color("25344b"))
 	draw_line(p(Vector2(0, 30)), p(Vector2(400, 30)), Color("33435a"), 1)
-	text_at("余 %02d 砖" % r.remaining(), p(Vector2(67, 16)), 12, Color("8192ae"))
+	text_at(LocaleText.text("余 %02d 砖") % r.remaining(), p(Vector2(67, 16)), 12, Color("8192ae"))
 	text_at("● ".repeat(r.lives), p(Vector2(337, 16)), 13, Color("58dacb"))
 	for i in range(r.bricks.size()):
 		var rect: Rect2 = r.bricks[i]
@@ -48,7 +48,7 @@ func _draw() -> void:
 	if r.shield: draw_line(p(Vector2(12, 453)), p(Vector2(388, 453)), Color("75a7ff"), 3)
 	for drop in r.drops:
 		box(Rect2(drop.pos - Vector2(14, 10), Vector2(28, 20)), PALETTE[drop.kind].darkened(0.3), 8, PALETTE[drop.kind])
-		text_at(["宽", "慢", "盾"][drop.kind], p(drop.pos), 12, Color.WHITE)
+		text_at([LocaleText.text("宽"), LocaleText.text("慢"), LocaleText.text("盾")][drop.kind], p(drop.pos), 12, Color.WHITE)
 	var paddle_rect := Rect2(r.paddle - r.half_width(), 430, r.half_width() * 2, 12)
 	box(Rect2(paddle_rect.position + Vector2(0, 5), paddle_rect.size), Color("080f20"), 8)
 	box(paddle_rect, Color("a7ede5"), 8, Color("e6fffa"))
@@ -72,12 +72,12 @@ func _draw() -> void:
 		else:
 			draw_arc(origin, 8 + t * 24, 0, TAU, 32, color, 2, true)
 	if game.banner_time > 0 or not r.flying or game.resume_wait:
-		text_at("进度已保存 · 点继续" if game.resume_wait else (game.banner if game.banner_time > 0 else "拖动球拍 · 点发球"), p(Vector2(200, 355)), 14 if size.x < 350 else 16, Color("a4b5cd"))
+		text_at(LocaleText.text("进度已保存 · 点继续") if game.resume_wait else (game.banner if game.banner_time > 0 else LocaleText.text("拖动球拍 · 点发球")), p(Vector2(200, 355)), 14 if size.x < 350 else 16, Color("a4b5cd"))
 	elif r.combo >= 2:
-		text_at("%d 连击" % r.combo, p(Vector2(200, 315)), 18, Color("f4bd70"))
-	var power := "加宽 %ds" % ceili(r.wide_time) if r.wide_time > 0 else ""
-	if r.slow_time > 0: power += "  慢球 %ds" % ceili(r.slow_time)
+		text_at(LocaleText.text("%d 连击") % r.combo, p(Vector2(200, 315)), 18, Color("f4bd70"))
+	var power := LocaleText.text("加宽 %ds") % ceili(r.wide_time) if r.wide_time > 0 else ""
+	if r.slow_time > 0: power += LocaleText.text("  慢球 %ds") % ceili(r.slow_time)
 	box(Rect2(10, 455, 380, 23), Color("1d3047"), 8)
-	text_at(power if power != "" else "在这里左右拖动 · 手指不挡球", p(Vector2(200, 467)), 11, Color("a4b5cd"))
+	text_at(power if power != "" else LocaleText.text("在这里左右拖动 · 手指不挡球"), p(Vector2(200, 467)), 11, Color("a4b5cd"))
 	if not r.flying and game.banner_time <= 0:
-		text_at(ClassicBreakoutRules.LESSONS[game.level - 1], p(Vector2(200, 290)), 12, Color("8192ae"))
+		text_at(LocaleText.text(ClassicBreakoutRules.LESSONS[game.level - 1]), p(Vector2(200, 290)), 12, Color("8192ae"))

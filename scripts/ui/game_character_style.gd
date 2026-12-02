@@ -17,7 +17,7 @@ static func save_choice(game: ArcadeGame, section: String, key: String, value: i
 	config.load(settings_path())
 	config.set_value(section, key, value)
 	if config.save(settings_path()) != OK:
-		game.status_label.text = "外观已切换，但未能保存偏好"
+		game.status_label.text = LocaleText.text("外观已切换，但未能保存偏好")
 
 static func install(game: ArcadeGame, key: String, label: String, fallback: int, apply: Callable, classic_name: String) -> void:
 	var section := game.game_id
@@ -36,12 +36,12 @@ static func install(game: ArcadeGame, key: String, label: String, fallback: int,
 static func install_theme(game: ArcadeGame, apply: Callable) -> void:
 	var section := game.game_id
 	apply.call(read_choice(section, "theme", 1) != -1)
-	game.add_menu_action("角色主题", func():
-		var menu := GameMenu.open(game, "角色主题", "更换外观不重开对局，玩法与操作保持不变。", Callable(), Callable())
+	game.add_menu_action(LocaleText.text("角色主题"), func():
+		var menu := GameMenu.open(game, LocaleText.text("角色主题"), LocaleText.text("更换外观不重开对局，玩法与操作保持不变。"), Callable(), Callable())
 		var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 		for index in range(col.get_child_count() - 1, 2, -1): col.get_child(index).free()
 		for enabled in [true, false]:
-			col.add_child(ArcadeUI.button("森林伙伴" if enabled else "经典图案", func():
+			col.add_child(ArcadeUI.button(LocaleText.text("森林伙伴") if enabled else LocaleText.text("经典图案"), func():
 				apply.call(enabled)
 				game.board.cancel_gesture()
 				game.board.queue_redraw()

@@ -1,4 +1,7 @@
 (() => {
+  const t = source => window.YiyiLocale?.t(source) ?? source;
+  let noticeSource = '';
+  window.addEventListener('yiyi-locale-changed', () => { notice.textContent = t(noticeSource); });
   const notice = document.getElementById('pwa-notice');
   let timer, registration, observedWorker, applying = false;
   const state = {status: 'idle', message: '联网后可检查新版本。', currentVersion: '__RELEASE_TIME__', availableVersion: '', bytesLoaded: 0, totalBytes: 0, progress: 0, totalPackages: 0, remainingPackages: 0, bytesPerSecond: 0, phase: 'preparing'};
@@ -20,7 +23,7 @@
   }
   function set(status, message) { Object.assign(state, {status, message}); }
   function inform(text) {
-    notice.textContent = text; notice.hidden = false;
+    noticeSource = text; notice.textContent = t(text); notice.hidden = false;
     clearTimeout(timer); timer = setTimeout(() => { notice.hidden = true; }, 9000);
   }
   function ready() {
@@ -32,7 +35,7 @@
     inform('新版已准备好，可在首页右上角设置中更新。');
   }
   window.YiyiUpdate = {
-    state: () => JSON.stringify({...state, bytesPerSecond: state.status === 'downloading' && Date.now() - lastByteAt <= 2000 ? state.bytesPerSecond : 0}),
+    state: () => JSON.stringify({...state, message: t(state.message), bytesPerSecond: state.status === 'downloading' && Date.now() - lastByteAt <= 2000 ? state.bytesPerSecond : 0}),
     async check() {
       if (['checking', 'downloading', 'applying'].includes(state.status)) return;
       set('checking', '正在检查更新…');

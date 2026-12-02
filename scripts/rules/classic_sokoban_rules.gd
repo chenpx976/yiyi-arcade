@@ -36,8 +36,8 @@ func teaching_hint(path: String) -> Dictionary:
 		var next := neighbor(cell, direction)
 		if next in boxes:
 			var target := neighbor(next, direction)
-			var reason := "把箱子送入泊位。" if target in goals else "先调整箱子位置，留出后续路线。"
-			return {"box": next, "stand": cell, "text": ("先走到金圈站位，再推亮框箱子。" if steps > 0 else "你已站好，沿箭头推亮框箱子。") + reason}
+			var reason := LocaleText.text("把箱子送入泊位。") if target in goals else LocaleText.text("先调整箱子位置，留出后续路线。")
+			return {"box": next, "stand": cell, "text": (LocaleText.text("先走到金圈站位，再推亮框箱子。") if steps > 0 else LocaleText.text("你已站好，沿箭头推亮框箱子。")) + reason}
 		cell = next
 		steps += 1
 	return {}

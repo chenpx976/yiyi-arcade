@@ -2,7 +2,12 @@ class_name TestMobile
 extends GdUnitTestSuite
 
 func before() -> void:
-	ArcadeProgress.storage_path = "user://test_arcade_progress.cfg"
+	ArcadeProgress.storage_path = "user://test_mobile_progress.cfg"
+
+func before_test() -> void:
+	for file in DirAccess.get_files_at("user://"):
+		if file.begins_with("test_mobile_progress_session_"):
+			DirAccess.remove_absolute("user://" + file)
 
 func after() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))

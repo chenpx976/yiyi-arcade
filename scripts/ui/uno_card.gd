@@ -41,7 +41,7 @@ func _draw() -> void:
 		return
 	var value: String = card.value
 	if show_corner:
-		var corner := "转" if value == "reverse" else ("停" if value == "skip" else ("色" if value == "wild" else value))
+		var corner := LocaleText.text("转") if value == "reverse" else (LocaleText.text("停") if value == "skip" else (LocaleText.text("色") if value == "wild" else value))
 		_text(corner, Vector2(17, 21), 17 if value.length() < 2 else 14, Color("fff8dc"))
 	var center := rect.get_center()
 	var ink := Color("fff8dc")
@@ -63,7 +63,7 @@ func _draw() -> void:
 			draw_circle(center + offset, size.x * 0.10, COLORS[i])
 	else:
 		_text(value, center, int(size.x * (0.43 if value.begins_with("+") else 0.62)), ink)
-	var caption: String = "换色" if value == "wild" else ("反转" if value == "reverse" else ("跳过" if value == "skip" else ("抽 " + value.right(1) + " 张" if value.begins_with("+") else UnoRules.COLOR_NAMES[card.color].left(1))))
+	var caption: String = LocaleText.text("换色") if value == "wild" else (LocaleText.text("反转") if value == "reverse" else (LocaleText.text("跳过") if value == "skip" else (LocaleText.text("抽 ") + value.right(1) + LocaleText.text(" 张") if value.begins_with("+") else LocaleText.text(UnoRules.COLOR_NAMES[card.color]).left(1))))
 	_text(caption, Vector2(center.x, rect.end.y - size.y * 0.20), maxi(11, int(size.x * 0.13)), ink)
 	if playable:
 		draw_circle(Vector2(rect.end.x - 7, rect.position.y + 7), 4, Color("ffdf80"))

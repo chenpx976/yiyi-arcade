@@ -6,6 +6,8 @@ var app: Control
 var viewport: SubViewport
 func before_test() -> void:
 	ArcadeProgress.storage_path = "user://test_game_entry.cfg"
+	ChessGame.settings_path = "user://test_game_entry_chess.cfg"
+	SpotArcadeGame.save_path = "user://test_game_entry_spot.cfg"
 	for file in DirAccess.get_files_at("user://"):
 		if file.begins_with("test_game_entry"): DirAccess.remove_absolute("user://" + file)
 	viewport = SubViewport.new()
@@ -20,14 +22,17 @@ func after_test() -> void:
 	viewport.queue_free()
 	await get_tree().process_frame
 	ArcadeProgress.storage_path = "user://arcade_progress.cfg"
+	ChessGame.settings_path = "user://chess_settings.cfg"
+	SpotArcadeGame.save_path = ""
 func settle() -> void:
 	for i in range(8): await get_tree().process_frame
 func test_new_launch_freezes_game_and_applies_only_confirmed_options() -> void:
 	app.enter_game("snake")
 	await settle()
-	var game: SnakeGame = app.screen
-	var entry: GameMenu = game.get_node("GameEntry")
-	assert_bool(get_tree().paused).is_true()
+	var game: SnakeGame = app.screen.game
+	var entry: GamePreparation = app.screen
+	assert_bool(get_tree().paused).is_false()
+	assert_bool(game.can_process()).is_false()
 	assert_bool(game.running).is_false()
 	for button in entry.content.find_children("*", "Button", true, false):
 		if button.text == "敏捷": button.pressed.emit()
@@ -47,11 +52,11 @@ func test_resume_keeps_restored_tetris_layout() -> void:
 	await settle()
 	app.enter_game("tetris")
 	await settle()
-	game = app.screen
-	var entry: GameMenu = game.get_node("GameEntry")
+	game = app.screen.game
+	var entry: GamePreparation = app.screen
 	var cells: Array = game.rules.cells.duplicate()
 	var score: int = game.rules.score
-	assert_bool(entry.has_node("DismissMenu")).is_true()
+	assert_bool(entry.find_child("PreparationBack", true, false) != null).is_true()
 	entry.find_child("ContinueGame", true, false).pressed.emit()
 	await settle()
 	assert_array(game.rules.cells).is_equal(cells)
@@ -60,7 +65,7 @@ func test_resume_keeps_restored_tetris_layout() -> void:
 func test_launch_cancel_returns_without_starting() -> void:
 	app.enter_game("snake")
 	await settle()
-	app.screen.get_node("GameEntry").close_action.call()
+	app.screen.find_child("PreparationBack", true, false).pressed.emit()
 	await settle()
 	assert_bool(app.screen is ScrollContainer).is_true()
 	assert_bool(get_tree().paused).is_false()
@@ -87,7 +92,7 @@ func test_card_drag_cancel_does_not_launch_and_tap_does() -> void:
 	card._finish(point, false)
 	await settle()
 	assert_str(app.current_game_id).is_equal("memory")
-	assert_bool(app.screen.has_node("GameEntry")).is_true()
+	assert_bool(app.screen is GamePreparation).is_true()
 
 func test_long_menu_touch_drag_scrolls_without_activating_buttons() -> void:
 	app.open_game("ludo")

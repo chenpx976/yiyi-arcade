@@ -46,13 +46,16 @@ jobs:
       - name: Configure engine path
         run: echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Validate project
-        run: bash tools/verify.sh
+        run: |
+          python3 tools/check_localization.py
+          bash tools/verify.sh
       - name: Build Web release
         run: bash tools/build_web.sh
       - name: Verify Web loading flow
         run: |
           python3 tools/test_web_packs.py
           node tools/test_web_loading.cjs
+          node tools/test_web_locale.cjs
           node tools/test_pwa.cjs
           node tools/test_pwa_concurrency.cjs
           node tools/test_share.cjs

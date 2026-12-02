@@ -16,8 +16,8 @@ var reward_recorded := false
 
 func _ready() -> void:
 	game_id = "mole"
-	game_title = "打地鼠 · 果园守卫"
-	instructions = "三轮果园守卫，每轮18秒。完成目标数量后进入下一轮；第三轮达标即获胜。\n\n等伙伴露头再点：普通目标10分，戴金冠的目标30分。连续每5只提升倍率，最高4倍。漏掉目标或点空会断连。第三轮出现头盔目标，需要点两次。\n\n第二轮起，带长耳朵和绿色围巾的是兔子，请放过它！误点扣25分并断连。暂停、转屏和调整窗口不会消耗时间。"
+	game_title = LocaleText.text("打地鼠 · 果园守卫")
+	instructions = LocaleText.text("三轮果园守卫，每轮18秒。完成目标数量后进入下一轮；第三轮达标即获胜。\n\n等伙伴露头再点：普通目标10分，戴金冠的目标30分。连续每5只提升倍率，最高4倍。漏掉目标或点空会断连。第三轮出现头盔目标，需要点两次。\n\n第二轮起，带长耳朵和绿色围巾的是兔子，请放过它！误点扣25分并断连。暂停、转屏和调整窗口不会消耗时间。")
 	super._ready()
 	initialized = true
 	if not store.data.session.is_empty():
@@ -36,13 +36,13 @@ func make_board() -> BoardCanvas:
 
 func configure_controls() -> void:
 	CharacterStyle.install_theme(self, func(enabled: bool): board.character_theme = enabled)
-	add_menu_action("守卫手册与个人纪录", _records)
+	add_menu_action(LocaleText.text("守卫手册与个人纪录"), _records)
 	controls.columns = 1
-	start_button = add_action("开始守卫", _start, true)
+	start_button = add_action(LocaleText.text("开始守卫"), _start, true)
 	difficulty_choices = ArcadeUI.row(6)
 	side.add_child(difficulty_choices)
 	for index in range(Rules.DIFFICULTIES.size()):
-		var button := ArcadeUI.button(Rules.DIFFICULTIES[index].name, _choose_difficulty.bind(index))
+		var button := ArcadeUI.button(LocaleText.text(Rules.DIFFICULTIES[index].name), _choose_difficulty.bind(index))
 		button.toggle_mode = true
 		button.custom_minimum_size.y = 44
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -106,7 +106,7 @@ func _process(delta: float) -> void:
 	board.tick(delta)
 	_refresh()
 	if rules.ended and not round_over:
-		finish("果园守住了！" if rules.won else "再练一轮？", "得分 %d · 最长连击 %d\n第 %d 轮命中 %d / %d · %d 星\n逐轮最佳 %d / %d / %d 星" % [rules.score, rules.best_combo, rules.wave, rules.wave_hits, rules.quota, rules.wave_stars(), store.data.stars[0], store.data.stars[1], store.data.stars[2]], rules.score, rules.won)
+		finish(LocaleText.text("果园守住了！") if rules.won else LocaleText.text("再练一轮？"), LocaleText.text("得分 %d · 最长连击 %d\n第 %d 轮命中 %d / %d · %d 星\n逐轮最佳 %d / %d / %d 星") % [rules.score, rules.best_combo, rules.wave, rules.wave_hits, rules.quota, rules.wave_stars(), store.data.stars[0], store.data.stars[1], store.data.stars[2]], rules.score, rules.won)
 
 func _tap(point: Vector2) -> void:
 	if not rules.running or round_over: return
@@ -124,12 +124,13 @@ func _refresh() -> void:
 	difficulty_choices.visible = not rules.running and not rules.ended and not resumed and rules.wave == 1 and rules.hits == 0
 	for index in range(difficulty_buttons.size()):
 		difficulty_buttons[index].set_pressed_no_signal(index == rules.difficulty)
-	score_label.text = Rules.DIFFICULTIES[rules.difficulty].name + " · " + "%04d 分   ·   连击 %d   ·   第 %d / 3 轮" % [rules.score, rules.combo, rules.wave]
+	score_label.text = LocaleText.text(Rules.DIFFICULTIES[rules.difficulty].name) + " · " + LocaleText.text("%04d 分   ·   连击 %d   ·   第 %d / 3 轮") % [rules.score, rules.combo, rules.wave]
 	if has_meta("scene_palette"): start_button.visible = not rules.running and not rules.ended
-	start_button.text = "下一轮 · %s" % ("小心兔子" if rules.wave == 1 else "头盔需点两次") if rules.intermission else ("暂停" if rules.running else ("继续守卫 · 已恢复" if resumed else "开始守卫"))
+	start_button.text = LocaleText.text("下一轮 · %s") % (LocaleText.text("小心兔子") if rules.wave == 1 else LocaleText.text("头盔需点两次")) if rules.intermission else (LocaleText.text("暂停") if rules.running else (LocaleText.text("继续守卫 · 已恢复") if resumed else LocaleText.text("开始守卫")))
 	board.queue_redraw()
 
 func _save_session() -> void:
+	if get_meta("session_entry_pending", false): return
 	if not initialized: return
 	store.data.session = {} if rules.ended else rules.snapshot()
 	store.save()
@@ -142,7 +143,7 @@ func pause_game() -> void:
 	super.pause_game()
 
 func _records() -> void:
-	GameMenu.open(self, "守卫成长记录", "第一轮：认准金冠，练习连击\n第二轮：保护绿围巾兔子\n第三轮：敲掉头盔，再点一次\n\n每轮达标得一星；不误击兔子再得一星；\n无误击且超额命中3只获得三星。\n\n逐轮最佳：%d / %d / %d 星\n最长连击：%d" % [store.data.stars[0], store.data.stars[1], store.data.stars[2], store.data.best_combo], Callable(), Callable())
+	GameMenu.open(self, LocaleText.text("守卫成长记录"), LocaleText.text("第一轮：认准金冠，练习连击\n第二轮：保护绿围巾兔子\n第三轮：敲掉头盔，再点一次\n\n每轮达标得一星；不误击兔子再得一星；\n无误击且超额命中3只获得三星。\n\n逐轮最佳：%d / %d / %d 星\n最长连击：%d") % [store.data.stars[0], store.data.stars[1], store.data.stars[2], store.data.best_combo], Callable(), Callable())
 
 func install_scene_actions() -> void:
 	difficulty_choices.reparent(board)

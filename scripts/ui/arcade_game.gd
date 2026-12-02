@@ -98,7 +98,7 @@ func add_menu_action(title: String, action: Callable) -> Button:
 func new_round() -> void:
 	round_serial += 1
 	round_over = false
-	best_label.text = "最佳 %d · 已完成 %d 局" % [profile.value(game_id, "best_score"), profile.value(game_id, "played")]
+	best_label.text = LocaleText.text("最佳 %d · 已完成 %d 局") % [profile.value(game_id, "best_score"), profile.value(game_id, "played")]
 
 func _layout() -> void:
 	if not is_instance_valid(board):
@@ -157,7 +157,7 @@ func pause_game() -> void:
 			)
 			proxy.disabled = source.disabled
 			col.add_child(proxy)
-	var toggle := ArcadeUI.button("音效：" + ("关" if muted else "开"), func():
+	var toggle := ArcadeUI.button(LocaleText.text("音效：") + (LocaleText.text("关") if muted else LocaleText.text("开")), func():
 		muted = not muted
 		menu.close()
 	)
@@ -175,7 +175,7 @@ func finish(title: String, detail: String, score: int, won: bool) -> void:
 func show_finish(title: String, detail: String, serial: int) -> void:
 	if not is_inside_tree() or serial != round_serial or not round_over:
 		return
-	GameMenu.result(self, title, detail + "\n最佳成绩 %d · 共完成 %d 局" % [profile.value(game_id, "best_score"), profile.value(game_id, "played")], new_round, back_requested.emit)
+	GameMenu.result(self, title, detail + LocaleText.text("\n最佳成绩 %d · 共完成 %d 局") % [profile.value(game_id, "best_score"), profile.value(game_id, "played")], new_round, back_requested.emit)
 
 func _layout_scene_table() -> void:
 	body.vertical = true

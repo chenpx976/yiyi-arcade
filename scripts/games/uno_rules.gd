@@ -16,7 +16,7 @@ var direction := 1
 var current_color := 0
 var winner := -1
 var drawn_index := -1
-var status := "轮到你了，选择同色或同数字的牌。"
+var status := LocaleText.text("轮到你了，选择同色或同数字的牌。")
 var empty_draws := 0
 var manual_uno := false
 var uno_pending := -1
@@ -50,7 +50,7 @@ func start() -> void:
 			discard.append(deck.pop_at(i))
 			break
 	current_color = discard.back().color
-	status = "轮到你了，选择同色或同数字的牌。"
+	status = LocaleText.text("轮到你了，选择同色或同数字的牌。")
 
 func can_play(index: int) -> bool:
 	if winner != -1 or index < 0 or index >= hands[turn].size():
@@ -76,9 +76,9 @@ func play(index: int, chosen_color: int = -1) -> bool:
 	discard.append(card)
 	current_color = chosen_color if card.color == -1 else int(card.color)
 	empty_draws = 0
-	status = "%s 打出 %s" % [PLAYER_NAMES[player], card_name(card)]
+	status = LocaleText.text("%s 打出 %s") % [LocaleText.text(PLAYER_NAMES[player]), card_name(card)]
 	if card.color == -1:
-		status += "，选择" + COLOR_NAMES[current_color]
+		status += LocaleText.text("，选择") + LocaleText.text(COLOR_NAMES[current_color])
 	var steps := 1
 	match card.value:
 		"reverse": direction *= -1
@@ -88,15 +88,15 @@ func play(index: int, chosen_color: int = -1) -> bool:
 			var count := 2 if card.value == "+2" else 4
 			for _i in range(count):
 				_draw_one(target)
-			status += "，%s 罚抽 %d 张并跳过" % [PLAYER_NAMES[target], count]
+			status += LocaleText.text("，%s 罚抽 %d 张并跳过") % [LocaleText.text(PLAYER_NAMES[target]), count]
 			steps = 2
 	if hands[player].is_empty():
 		winner = player
-		status = "你赢啦！手牌全部出完了。" if player == 0 else "%s 先出完了手牌，再来一局吧！" % PLAYER_NAMES[player]
+		status = LocaleText.text("你赢啦！手牌全部出完了。") if player == 0 else LocaleText.text("%s 先出完了手牌，再来一局吧！") % LocaleText.text(PLAYER_NAMES[player])
 	elif hands[player].size() == 1:
 		if manual_uno and player == 0 and not uno_declared:
 			uno_pending = player
-			status += " · 快喊 UNO！"
+			status += LocaleText.text(" · 快喊 UNO！")
 		else:
 			status += " · UNO！"
 	uno_declared = false
@@ -111,21 +111,21 @@ func draw_turn() -> void:
 		empty_draws = 0
 		drawn_index = hands[player].size() - 1
 		if can_play(drawn_index):
-			status = "%s 抽到了可出的牌，可以打出或跳过。" % PLAYER_NAMES[player]
+			status = LocaleText.text("%s 抽到了可出的牌，可以打出或跳过。") % LocaleText.text(PLAYER_NAMES[player])
 			return
-		status = "%s 抽了一张牌，本轮跳过。" % PLAYER_NAMES[player]
+		status = LocaleText.text("%s 抽了一张牌，本轮跳过。") % LocaleText.text(PLAYER_NAMES[player])
 	else:
 		empty_draws += 1
-		status = "牌堆暂时为空，本轮跳过。"
+		status = LocaleText.text("牌堆暂时为空，本轮跳过。")
 		if empty_draws >= PLAYER_COUNT:
 			winner = -2
-			status = "没有可用的牌了，本局平局。"
+			status = LocaleText.text("没有可用的牌了，本局平局。")
 	_advance()
 
 func pass_drawn() -> void:
 	if drawn_index < 0 or winner != -1:
 		return
-	status = "%s 保留了抽到的牌。" % PLAYER_NAMES[turn]
+	status = LocaleText.text("%s 保留了抽到的牌。") % LocaleText.text(PLAYER_NAMES[turn])
 	_advance()
 
 func _advance(steps: int = 1) -> void:
@@ -194,25 +194,25 @@ static func symbol(card: Dictionary) -> String:
 	match card.value:
 		"skip": return "⊘"
 		"reverse": return "↺"
-		"wild": return "四色"
+		"wild": return LocaleText.text("四色")
 	return str(card.value)
 
 static func card_name(card: Dictionary) -> String:
-	var prefix: String = COLOR_NAMES[card.color] + " " if card.color >= 0 else ""
+	var prefix: String = LocaleText.text(COLOR_NAMES[card.color]) + " " if card.color >= 0 else ""
 	match card.value:
-		"skip": return prefix + "跳过"
-		"reverse": return prefix + "反转"
-		"wild": return "万能换色"
+		"skip": return prefix + LocaleText.text("跳过")
+		"reverse": return prefix + LocaleText.text("反转")
+		"wild": return LocaleText.text("万能换色")
 	return prefix + str(card.value)
 
 func declare_uno() -> bool:
 	if uno_pending == 0:
 		uno_pending = -1
-		status = "你喊出了 UNO！"
+		status = LocaleText.text("你喊出了 UNO！")
 		return true
 	if turn == 0 and hands[0].size() == 2 and winner == -1:
 		uno_declared = true
-		status = "UNO 已准备，打出倒数第二张牌吧。"
+		status = LocaleText.text("UNO 已准备，打出倒数第二张牌吧。")
 		return true
 	return false
 
@@ -223,7 +223,7 @@ func catch_uno() -> void:
 	uno_pending = -1
 	_draw_one(player)
 	_draw_one(player)
-	status = "%s 忘记喊 UNO，被抓到！罚抽两张。" % PLAYER_NAMES[player]
+	status = LocaleText.text("%s 忘记喊 UNO，被抓到！罚抽两张。") % LocaleText.text(PLAYER_NAMES[player])
 
 static func card_points(card: Dictionary) -> int:
 	if str(card.value).is_valid_int():

@@ -8,7 +8,7 @@ function setup(url, nav = {}) {
       showModal(){this.open=true},close(){this.open=false;this.listeners.close?.()}});
     return elements.get(id);
   };
-  const context = {window:{},location,navigator:nav,URL,URLSearchParams,document:{getElementById:el},history:{
+  const context = {window:{addEventListener(){}},location,navigator:nav,URL,URLSearchParams,document:{getElementById:el},history:{
     pushState(a,b,url){history.push(url);location.href=url},replaceState(a,b,url){location.href=url}
   }};
   vm.runInNewContext(code,context);

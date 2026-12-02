@@ -37,4 +37,4 @@ func _draw() -> void:
 	if not running and not rules.ended:
 		var hint := Rect2(size * Vector2(0.15, 0.64), size * Vector2(0.7, 0.16))
 		draw_style_box(ArcadeUI.style(Color("fff9e9"), 16), hint)
-		text_at("准备好，再出发", hint.get_center(), int(size.x * 0.045), ArcadeUI.GREEN)
+		text_at(LocaleText.text("准备好，再出发"), hint.get_center(), int(size.x * 0.045), ArcadeUI.GREEN)

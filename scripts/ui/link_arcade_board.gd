@@ -28,7 +28,7 @@ func _draw() -> void:
 	var step := minf(cell_size.x, cell_size.y)
 	if not game.has_meta("scene_palette"):
 		draw_style_box(ArcadeUI.style(Color("193e40"), 22, Color("426363")), Rect2(Vector2.ZERO, size))
-	text_at("第 %d 庭 · %s · %d/%d 对" % [game.level, game.LAYOUTS[game.rules.layout_id], game.rules.moves, game.pairs_total], Vector2(size.x / 2, 19), 12, Color("c7d8cf"))
+	text_at(LocaleText.text("第 %d 庭 · %s · %d/%d 对") % [game.level, game.LAYOUTS[game.rules.layout_id], game.rules.moves, game.pairs_total], Vector2(size.x / 2, 19), 12, Color("c7d8cf"))
 	for i in range(36):
 		var center_point := point_at(i) * size
 		if game.fall_clock > 0 and game.fall_origins.has(i):

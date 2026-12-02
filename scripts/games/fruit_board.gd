@@ -13,6 +13,7 @@ const HEIGHT := 510.0
 const LIMIT := 88.0
 var world: Node2D
 var fruits: Array[FruitBody] = []
+var pending_merges: Array[Array] = []
 var score := 0
 var current := 0
 var next := 0
@@ -37,6 +38,7 @@ func reset() -> void:
 	generation += 1
 	ArcadeUI.clear(self)
 	fruits.clear()
+	pending_merges.clear()
 	world = Node2D.new()
 	add_child(world)
 	_wall(Vector2(-10, HEIGHT / 2), Vector2(20, HEIGHT * 2))
@@ -141,9 +143,11 @@ func _merge(a: FruitBody, b: FruitBody) -> void:
 		return
 	a.merging = true
 	b.merging = true
+	pending_merges.append([a, b, generation])
 	_finish_merge.call_deferred(a, b, generation)
 
 func _finish_merge(a: FruitBody, b: FruitBody, round_id: int) -> void:
+	pending_merges.erase([a, b, round_id])
 	if ended or round_id != generation or not is_instance_valid(a) or not is_instance_valid(b):
 		return
 	var level := a.level + 1

@@ -93,7 +93,7 @@ function get(path, mode = 'same-origin') {
 (async () => {
   const notice = {hidden: true};
   vm.runInNewContext(fs.readFileSync('web/pwa.js', 'utf8'), {
-    window: {}, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
+    window: {addEventListener() {}}, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
     navigator: {serviceWorker: {
       addEventListener() {}, register: async () => {throw new Error('offline');},
       getRegistration: async () => ({active: {}})
@@ -127,7 +127,7 @@ assert.equal(manifest.orientation, 'portrait');
     active: {}, waiting: null, installing: null, addEventListener() {},
     async update() { if (failure) throw new Error('offline'); }
   };
-  const window = {location: {reload() {reloads++;}}};
+  const window = {addEventListener() {}, location: {reload() {reloads++;}}};
   vm.runInNewContext(fs.readFileSync('web/pwa.js', 'utf8'), {
     Date: {now: () => now}, window, document: {getElementById: () => notice}, setTimeout: () => 1, clearTimeout() {},
     navigator: {serviceWorker: {

@@ -52,7 +52,9 @@ func run() -> void:
 		check(preload("res://scripts/ui/game_atmosphere.gd").supports(id), id + " missing scene coverage")
 		check(game.has_meta("immersive_scene"), id + " scene was not installed")
 		if id in ["memory", "mole"]:
-			var entry := preload("res://scripts/ui/game_entry.gd").open(game, id, app.GAMES[id].title, app.GAMES[id].desc)
+			app.enter_game(id)
+			var entry: GamePreparation = app.screen
+			game = entry.game
 			await settle()
 			var easy: Button
 			for button in entry.find_children("*", "Button", true, false):

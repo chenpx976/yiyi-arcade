@@ -5,12 +5,12 @@ const PAGE_SIZE := 9
 const RECOMMENDED := [17, 16, 86, 0, 8, 9, 43, 47, 98]
 
 static func choose(game: Control, title: String, selected: int, apply: Callable, classic_name: String = "经典棋子") -> GameMenu:
-	var menu := GameMenu.open(game, title, "选择即应用 · 不重开当前对局", Callable(), Callable())
+	var menu := GameMenu.open(game, title, LocaleText.text("选择即应用 · 不重开当前对局"), Callable(), Callable())
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for index in range(col.get_child_count() - 1, 1, -1):
 		col.get_child(index).free()
 	col.add_theme_constant_override("separation", 8)
-	var classic := ArcadeUI.button(classic_name + (" · 当前" if selected == -1 else ""), func():
+	var classic := ArcadeUI.button(LocaleText.text(classic_name) + (LocaleText.text(" · 当前") if selected == -1 else ""), func():
 		menu.close()
 		apply.call(-1)
 	)
@@ -22,11 +22,11 @@ static func choose(game: Control, title: String, selected: int, apply: Callable,
 	col.add_child(grid)
 	var nav := HBoxContainer.new()
 	col.add_child(nav)
-	var previous := ArcadeUI.button("上一页", func(): pass)
+	var previous := ArcadeUI.button(LocaleText.text("上一页"), func(): pass)
 	var label := ArcadeUI.label("", 14)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var next := ArcadeUI.button("下一页", func(): pass)
+	var next := ArcadeUI.button(LocaleText.text("下一页"), func(): pass)
 	previous.custom_minimum_size.x = 80
 	next.custom_minimum_size.x = 80
 	nav.add_child(previous)
@@ -49,7 +49,7 @@ static func choose(game: Control, title: String, selected: int, apply: Callable,
 				apply.call(id)
 			, id == selected)
 			button.name = "Character%d" % id
-			button.tooltip_text = MonsterCatalog.NAMES[id]
+			button.tooltip_text = LocaleText.text(MonsterCatalog.NAMES[id])
 			button.custom_minimum_size = Vector2(64, 86)
 			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(button)
@@ -69,7 +69,7 @@ static func choose(game: Control, title: String, selected: int, apply: Callable,
 			portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 			portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
 			body.add_child(portrait)
-			var caption := ArcadeUI.label(MonsterCatalog.NAMES[id], 12)
+			var caption := ArcadeUI.label(LocaleText.text(MonsterCatalog.NAMES[id]), 12)
 			caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 			caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			caption.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -78,5 +78,5 @@ static func choose(game: Control, title: String, selected: int, apply: Callable,
 	previous.pressed.connect(func(): update.call(int(grid.get_meta("page")) - 1))
 	next.pressed.connect(func(): update.call(int(grid.get_meta("page")) + 1))
 	update.call(maxi(0, order.find(selected)) / PAGE_SIZE)
-	col.add_child(ArcadeUI.button("返回游戏", menu.close))
+	col.add_child(ArcadeUI.button(LocaleText.text("返回游戏"), menu.close))
 	return menu

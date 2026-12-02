@@ -12,14 +12,14 @@ var loading := true
 
 var effects: Array[Dictionary] = []
 var trail: Array[Vector2] = []
-var banner := "拖动球拍 · 点发球"
+var banner := LocaleText.text("拖动球拍 · 点发球")
 var banner_time := 2.0
 var held_direction := 0.0
 var end_clock := 0.0
 
 func _ready() -> void:
 	game_id = "breakout"
-	game_title = "打砖块"
+	game_title = LocaleText.text("打砖块")
 	journey = preload("res://scripts/core/breakout_campaign_store.gd").new()
 	var saved: Dictionary = journey.saved_round().duplicate(true)
 	super._ready()
@@ -27,11 +27,11 @@ func _ready() -> void:
 	if not saved.is_empty() and rules.restore(saved):
 		level = rules.level
 		resume_wait = true
-		banner = "已恢复进度 · 点继续后球才会动"
+		banner = LocaleText.text("已恢复进度 · 点继续后球才会动")
 		banner_time = 4
 	_refresh()
 	_save_round()
-	instructions = "左右拖动球场控制球拍；击球靠近两端时反弹更斜，中心更直。点发球或轻点球场发球。方向键或长按左右也可控制。\n\n装甲砖需击中两次；带星芒的爆破砖会伤及相邻砖；钢墙不可消除，也不计入过关。连续击砖提高分数，回到球拍后连击重置。\n\n每破坏七块砖掉落一个道具：加宽14秒、慢球12秒、护盾挡一次失球。共八个独立布局，每局三球。失球后慢球5秒；剩余不超过三砖且8秒未击中时，可免费收球瞄准一次。通关保留三球/两球/一球分别获得三星/二星/一星。自动保存进度，续玩需点继续。右上角可暂停、重开或选关。"
+	instructions = LocaleText.text("左右拖动球场控制球拍；击球靠近两端时反弹更斜，中心更直。点发球或轻点球场发球。方向键或长按左右也可控制。\n\n装甲砖需击中两次；带星芒的爆破砖会伤及相邻砖；钢墙不可消除，也不计入过关。连续击砖提高分数，回到球拍后连击重置。\n\n每破坏七块砖掉落一个道具：加宽14秒、慢球12秒、护盾挡一次失球。共八个独立布局，每局三球。失球后慢球5秒；剩余不超过三砖且8秒未击中时，可免费收球瞄准一次。通关保留三球/两球/一球分别获得三星/二星/一星。自动保存进度，续玩需点继续。右上角可暂停、重开或选关。")
 	center.draw.connect(func():
 		if has_meta("scene_palette"): return
 		center.draw_style_box(ArcadeUI.style(Color("101c31"), 18), Rect2(Vector2.ZERO, center.size)))
@@ -51,18 +51,18 @@ func configure_controls() -> void:
 		button.button_down.connect(func(): held_direction = direction)
 		button.button_up.connect(func(): held_direction = 0)
 		button.mouse_exited.connect(func(): held_direction = 0)
-	start_button = add_action("发球", _start, true)
+	start_button = add_action(LocaleText.text("发球"), _start, true)
 	controls.move_child(start_button, 1)
-	recall_button = add_action("收球瞄准", _recall)
+	recall_button = add_action(LocaleText.text("收球瞄准"), _recall)
 	recall_button.hide()
 	recall_button.reparent(side)
-	add_menu_action("选择航道 · 8 关", _level_menu)
+	add_menu_action(LocaleText.text("选择航道 · 8 关"), _level_menu)
 
 func new_round() -> void:
 	resume_wait = false; save_clock = 0
 	if is_instance_valid(board): board.cancel_gesture()
 	effects.clear(); trail.clear(); held_direction = 0; end_clock = 0
-	banner = ClassicBreakoutRules.LESSONS[level - 1]; banner_time = 5
+	banner = LocaleText.text(ClassicBreakoutRules.LESSONS[level - 1]); banner_time = 5
 	super.new_round()
 	rules.start(level)
 	_refresh()
@@ -134,19 +134,19 @@ func _collect_events() -> void:
 			"break": sound("match", minf(1.5, 1 + rules.combo * 0.03))
 			"paddle", "launch": sound("flip", 1.15)
 			"lost":
-				banner = "还有 %d 球 · 慢球护航5秒" % rules.lives
+				banner = LocaleText.text("还有 %d 球 · 慢球护航5秒") % rules.lives
 				banner_time = 2.5
 				sound("miss")
 			"power":
-				banner = ["加宽球拍 · 14 秒", "慢球 · 12 秒", "护盾就绪 · 抵挡一次"][event.kind]
+				banner = [LocaleText.text("加宽球拍 · 14 秒"), LocaleText.text("慢球 · 12 秒"), LocaleText.text("护盾就绪 · 抵挡一次")][event.kind]
 				banner_time = 2
 	rules.events.clear()
 
 func _refresh(_redraw: bool = true) -> void:
 	if not is_instance_valid(score_label): return
-	score_label.text = "%02d  %s    %d 分" % [level, ClassicBreakoutRules.NAMES[level - 1], rules.score]
+	score_label.text = LocaleText.text("%02d  %s    %d 分") % [level, LocaleText.text(ClassicBreakoutRules.NAMES[level - 1]), rules.score]
 	score_label.add_theme_font_size_override("font_size", 16)
-	start_button.text = "继续" if resume_wait else ("暂停" if rules.flying else "发球")
+	start_button.text = LocaleText.text("继续") if resume_wait else (LocaleText.text("暂停") if rules.flying else LocaleText.text("发球"))
 	var can_recall: bool = rules.can_recall() and not resume_wait
 	if recall_button.visible != can_recall:
 		recall_button.visible = can_recall
@@ -157,9 +157,9 @@ func _refresh(_redraw: bool = true) -> void:
 func _check_end() -> void:
 	if not rules.ended or round_over: return
 	journey.record(level, rules.lives if rules.won else 0, rules.score)
-	var rating := "★".repeat(rules.lives) + "☆".repeat(3 - rules.lives) if rules.won else "再试一次"
-	var detail := "%s\n击碎 %d 块 · %d 分\n本关最佳 %d 分\n%s" % [rating, rules.destroyed, rules.score, journey.best(level), "三球通关，完美航行！" if rules.won and rules.lives == 3 else "保留三球通关得三星 · 两球得二星"]
-	finish("航道清空" if rules.won else "本次航行结束", detail, rules.score, rules.won)
+	var rating := "★".repeat(rules.lives) + "☆".repeat(3 - rules.lives) if rules.won else LocaleText.text("再试一次")
+	var detail := LocaleText.text("%s\n击碎 %d 块 · %d 分\n本关最佳 %d 分\n%s") % [rating, rules.destroyed, rules.score, journey.best(level), LocaleText.text("三球通关，完美航行！") if rules.won and rules.lives == 3 else LocaleText.text("保留三球通关得三星 · 两球得二星")]
+	finish(LocaleText.text("航道清空") if rules.won else LocaleText.text("本次航行结束"), detail, rules.score, rules.won)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is not InputEventKey: return
@@ -190,10 +190,10 @@ func _fit_board() -> void:
 	board.custom_minimum_size = Vector2(minf(width, available * 0.95), maxf(220, available))
 
 func _level_menu() -> void:
-	var menu := GameMenu.open(self, "选择航道", "通关得星 · 保留三球得三星 · 进度自动保存", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("选择航道"), LocaleText.text("通关得星 · 保留三球得三星 · 进度自动保存"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for chosen in range(1, 9):
-		col.add_child(ArcadeUI.button("%02d · %s  %s" % [chosen, ClassicBreakoutRules.NAMES[chosen - 1], "★".repeat(journey.stars(chosen))], func():
+		col.add_child(ArcadeUI.button("%02d · %s  %s" % [chosen, LocaleText.text(ClassicBreakoutRules.NAMES[chosen - 1]), "★".repeat(journey.stars(chosen))], func():
 			level = chosen
 			menu.close()
 			new_round()
@@ -207,17 +207,17 @@ func show_finish(title: String, detail: String, serial: int) -> void:
 		new_round()
 	, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.get_child(3).text = "下一航道" if next else "重新挑战"
-	col.get_child(4).text = "返回列表 · 成绩已保存" if journey.last_error == OK else "返回列表 · 本次保存失败"
-	var rating := ArcadeUI.label("★".repeat(rules.lives) + "☆".repeat(3 - rules.lives) if rules.won else "再接一球，再进一步", 34 if rules.won else 20, Color("ba873b"))
+	col.get_child(3).text = LocaleText.text("下一航道") if next else LocaleText.text("重新挑战")
+	col.get_child(4).text = LocaleText.text("返回列表 · 成绩已保存") if journey.last_error == OK else LocaleText.text("返回列表 · 本次保存失败")
+	var rating := ArcadeUI.label("★".repeat(rules.lives) + "☆".repeat(3 - rules.lives) if rules.won else LocaleText.text("再接一球，再进一步"), 34 if rules.won else 20, Color("ba873b"))
 	rating.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(rating)
 	col.move_child(rating, 1)
 	var summary: Label = col.get_child(2)
-	summary.text = "%d 分   ·   击碎 %d 块\n本关最佳 %d 分   ·   已获 %d 星\n%s" % [rules.score, rules.destroyed, journey.best(level), journey.stars(level), "三球通关，完美航行！" if rules.won and rules.lives == 3 else "下次目标：保留三球通关，点亮三星"]
+	summary.text = LocaleText.text("%d 分   ·   击碎 %d 块\n本关最佳 %d 分   ·   已获 %d 星\n%s") % [rules.score, rules.destroyed, journey.best(level), journey.stars(level), LocaleText.text("三球通关，完美航行！") if rules.won and rules.lives == 3 else LocaleText.text("下次目标：保留三球通关，点亮三星")]
 	summary.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	if next:
-		col.add_child(ArcadeUI.button("再练本关", func():
+		col.add_child(ArcadeUI.button(LocaleText.text("再练本关"), func():
 			menu.close()
 			new_round()
 		))
@@ -225,12 +225,13 @@ func show_finish(title: String, detail: String, serial: int) -> void:
 func _recall() -> void:
 	if not rules.recall(): return
 	trail.clear()
-	banner = "移动球拍调整虚线 · 点发球"
+	banner = LocaleText.text("移动球拍调整虚线 · 点发球")
 	banner_time = 5
 	_save_round()
 	_refresh()
 
 func _save_round() -> void:
+	if get_meta("session_entry_pending", false): return
 	if journey == null or loading: return
 	journey.save_round({} if rules.ended or round_over else rules.snapshot())
 

@@ -91,7 +91,7 @@ func animate_move(player: int, piece: int, before: int, path: Array[int]) -> voi
 	arrival = 0
 	return_progress = 0 if not captured.is_empty() else 1
 	var target: int = path.back()
-	move_text = "冒险完成！" if target == 57 else ("冒险出发！" if before < 0 else (("伙伴冲刺！" if character_textures[player] != null else ["蘑菇头槌！", "小猪冲撞！", "黏液弹击！", "蓝菇旋击！"][player]) if not captured.is_empty() else ("专属航线 · 飞跃！" if path.size() > 1 and abs(path[-1] - path[-2]) > 4 else ("同色跳跃！" if path.size() > 1 and abs(path[-1] - path[-2]) > 1 else "航点抵达"))))
+	move_text = LocaleText.text("冒险完成！") if target == 57 else (LocaleText.text("冒险出发！") if before < 0 else ((LocaleText.text("伙伴冲刺！") if character_textures[player] != null else [LocaleText.text("蘑菇头槌！"), LocaleText.text("小猪冲撞！"), LocaleText.text("黏液弹击！"), LocaleText.text("蓝菇旋击！")][player]) if not captured.is_empty() else (LocaleText.text("专属航线 · 飞跃！") if path.size() > 1 and abs(path[-1] - path[-2]) > 4 else (LocaleText.text("同色跳跃！") if path.size() > 1 and abs(path[-1] - path[-2]) > 1 else LocaleText.text("航点抵达")))))
 
 func _process(delta: float) -> void:
 	age += delta

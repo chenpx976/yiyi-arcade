@@ -113,35 +113,35 @@ func _draw() -> void:
 	if not game.running and not game.round_over:
 		var banner := Rect2(area.position.x + 12, area.get_center().y - 66, area.size.x - 24, 132)
 		panel(banner, Color("152b40f5"), 10, Color("42617e"))
-		text_at("继续这一局" if game.resumed else "填满一行就消除", banner.get_center() - Vector2(0, 38), 22, INK)
-		text_at("盘面已保留 · 点继续" if game.resumed else "左右移动 · 旋转调整", banner.get_center() - Vector2(0, 8), 19, MUTED)
-		text_at("虚线是落点 · 落下放置", banner.get_center() + Vector2(0, 19), 19, MUTED)
-		text_at("目标：40 行" if game.mode == 1 else ("目标：120 秒争高分" if game.mode == 2 else "每 10 行提升速度"), banner.get_center() + Vector2(0, 46), 19, Color("59d7c1"))
+		text_at(LocaleText.text("继续这一局") if game.resumed else LocaleText.text("填满一行就消除"), banner.get_center() - Vector2(0, 38), 22, INK)
+		text_at(LocaleText.text("盘面已保留 · 点继续") if game.resumed else LocaleText.text("左右移动 · 旋转调整"), banner.get_center() - Vector2(0, 8), 19, MUTED)
+		text_at(LocaleText.text("虚线是落点 · 落下放置"), banner.get_center() + Vector2(0, 19), 19, MUTED)
+		text_at(LocaleText.text("目标：40 行") if game.mode == 1 else (LocaleText.text("目标：120 秒争高分") if game.mode == 2 else LocaleText.text("每 10 行提升速度")), banner.get_center() + Vector2(0, 46), 19, Color("59d7c1"))
 
 func _draw_sidebar(rect: Rect2) -> void:
 	var r: ClassicTetrisRules = game.rules
 	var cx := rect.get_center().x
 	var compact := rect.size.y < 460
-	_sidebar_text("接下来", Vector2(cx, rect.position.y + 12), 16, MUTED)
+	_sidebar_text(LocaleText.text("接下来"), Vector2(cx, rect.position.y + 12), 16, MUTED)
 	for i in range(3):
 		var tile := Rect2(rect.position.x, rect.position.y + 32 + i * (44 if compact else 54), rect.size.x, 38 if compact else 46)
 		panel(tile, Color("17273b"), 7)
 		preview(r.upcoming[i], tile.grow(-7))
 	var hold_top := rect.position.y + (170 if compact else 210)
-	_sidebar_text("暂存", Vector2(cx, hold_top), 14, MUTED)
+	_sidebar_text(LocaleText.text("暂存"), Vector2(cx, hold_top), 14, MUTED)
 	var hold_rect := Rect2(rect.position.x, hold_top + 17, rect.size.x, 55)
 	panel(hold_rect, Color("17273b"), 7)
 	preview(r.held, hold_rect.grow(-8), r.hold_used)
 	var top := hold_top + 99
-	_sidebar_text("速度", Vector2(cx, top), 14, MUTED)
+	_sidebar_text(LocaleText.text("速度"), Vector2(cx, top), 14, MUTED)
 	_sidebar_text("%02d" % game.speed_level(), Vector2(cx, top + 32), 32, INK)
 	var progress_rect := Rect2(rect.position.x + 6, top + 56, rect.size.x - 12, 4)
 	draw_rect(progress_rect, Color("2b4058"))
 	progress_rect.size.x *= (r.lines % 10) / 10.0
 	draw_rect(progress_rect, Color("59d7c1"))
-	_sidebar_text("%d / 10 行" % (r.lines % 10), Vector2(cx, top + 78), 14, MUTED)
+	_sidebar_text(LocaleText.text("%d / 10 行") % (r.lines % 10), Vector2(cx, top + 78), 14, MUTED)
 	var clock_y := maxf(top + 113, rect.end.y - 60)
-	_sidebar_text("剩余时间" if game.mode == 2 else "用时", Vector2(cx, clock_y), 14, MUTED)
+	_sidebar_text(LocaleText.text("剩余时间") if game.mode == 2 else LocaleText.text("用时"), Vector2(cx, clock_y), 14, MUTED)
 	_sidebar_text(TetrisArcadeGame.time_text(maxf(0, 120 - game.elapsed) if game.mode == 2 else game.elapsed), Vector2(cx, clock_y + 28), 22, INK)
 	if game.mode == 1: _sidebar_text("%d / 40" % r.lines, Vector2(cx, rect.end.y - 4), 15, Color("59d7c1"))
 

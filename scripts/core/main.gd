@@ -46,16 +46,28 @@ func _ready() -> void:
 	resized.connect(_update_safe_area)
 	_update_safe_area()
 	store.load_data()
+	get_node("/root/Language").changed.connect(_language_changed)
 	if OS.has_feature("web"):
-		var titles := {}
-		for id in GAMES: titles[id] = GAMES[id].title
-		JavaScriptBridge.eval("window.YiyiShare.configure(" + JSON.stringify(titles) + ")")
+		_language_changed("")
 		apply_game_route(str(JavaScriptBridge.eval("window.YiyiShare.getGame()")))
 	else:
 		show_home()
 
+func _language_changed(_locale: String) -> void:
+	if not OS.has_feature("web"): return
+	var titles := {}
+	for id in GAMES: titles[id] = LocaleText.text(GAMES[id].title)
+	JavaScriptBridge.eval("window.YiyiShare.configure(" + JSON.stringify(titles) + ")")
+
+var session_elapsed := 0.0
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_APPLICATION_FOCUS_OUT, NOTIFICATION_APPLICATION_PAUSED, NOTIFICATION_WM_CLOSE_REQUEST] and is_instance_valid(screen):
+		GameSessions.save(screen)
+
 func _replace_screen(next: Control) -> void:
 	if is_instance_valid(screen):
+		GameSessions.save(screen)
 		safe_frame.remove_child(screen)
 		screen.queue_free()
 	screen = next
@@ -78,6 +90,10 @@ func _adapt_canvas() -> void:
 	_update_safe_area.call_deferred()
 
 func _process(delta: float) -> void:
+	session_elapsed += delta
+	if session_elapsed >= 2.0:
+		session_elapsed = 0.0
+		if is_instance_valid(screen): GameSessions.save(screen)
 	if not OS.has_feature("web"):
 		return
 	web_layout_elapsed += delta
@@ -136,15 +152,15 @@ func show_home() -> void:
 	margins.add_child(page)
 	var nav := ArcadeUI.row(12)
 	var heading := ArcadeUI.column(4)
-	heading.add_child(ArcadeUI.label("一一游廊", 32))
-	heading.add_child(ArcadeUI.label("挑一款，开心一会儿。", 14, ArcadeUI.MUTED))
+	heading.add_child(ArcadeUI.label(LocaleText.text("一一游廊"), 32))
+	heading.add_child(ArcadeUI.label(LocaleText.text("挑一款，开心一会儿。"), 14, ArcadeUI.MUTED))
 	nav.add_child(ArcadeUI.expand(heading))
-	var surprise := ArcadeUI.button("随心玩", func(): enter_game(LibraryStore.IDS.pick_random()))
+	var surprise := ArcadeUI.button(LocaleText.text("随心玩"), func(): enter_game(LibraryStore.IDS.pick_random()))
 	surprise.custom_minimum_size.y = 44
 	surprise.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	surprise.add_theme_font_size_override("font_size", 15)
 	ArcadeUI.paint_button(surprise, Color("e6eee6"), ArcadeUI.GREEN)
-	var settings := ArcadeUI.navigation_button("settings", "设置", show_settings)
+	var settings := ArcadeUI.navigation_button("settings", LocaleText.text("设置"), show_settings)
 	settings.name = "OpenSettings"
 	settings.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	nav.add_child(settings)
@@ -160,7 +176,7 @@ func show_home() -> void:
 	var section := ArcadeUI.row(4)
 	segment.add_child(section)
 	for only_saved in [false, true]:
-		var text := "我的收藏 · %d" % store.favorites.size() if only_saved else "全部游戏 · %d" % GAMES.size()
+		var text := LocaleText.text("我的收藏 · %d") % store.favorites.size() if only_saved else LocaleText.text("全部游戏 · %d") % GAMES.size()
 		var tab := ArcadeUI.button(text, func():
 			favorites_only = only_saved
 			home_scroll_position = 0
@@ -182,15 +198,15 @@ func show_home() -> void:
 		if not favorites_only or id in store.favorites:
 			home_grid.add_child(_game_card(id))
 	if favorites_only and store.favorites.is_empty():
-		page.add_child(ArcadeUI.wrapped("还没有收藏。点击「全部游戏」，用卡片上的爱心留下喜欢的游戏。", 15))
+		page.add_child(ArcadeUI.wrapped(LocaleText.text("还没有收藏。点击「全部游戏」，用卡片上的爱心留下喜欢的游戏。"), 15))
 	var footer := ArcadeUI.row()
-	var footer_note := ArcadeUI.label("慢慢玩，开心就好。", 13, ArcadeUI.MUTED)
+	var footer_note := ArcadeUI.label(LocaleText.text("慢慢玩，开心就好。"), 13, ArcadeUI.MUTED)
 	footer.add_child(footer_note)
 	footer.add_child(ArcadeUI.spacer())
-	footer.add_child(ArcadeUI.label("%d 款小游戏  ·  无需登录  ·  离线畅玩" % GAMES.size(), 12, ArcadeUI.MUTED))
+	footer.add_child(ArcadeUI.label(LocaleText.text("%d 款小游戏  ·  无需登录  ·  离线畅玩") % GAMES.size(), 12, ArcadeUI.MUTED))
 	page.add_child(footer)
 	if store.last_error != OK:
-		page.add_child(ArcadeUI.wrapped("收藏暂时无法保存到本机，本次打开期间仍然有效。", 13, Color("b7634e")))
+		page.add_child(ArcadeUI.wrapped(LocaleText.text("收藏暂时无法保存到本机，本次打开期间仍然有效。"), 13, Color("b7634e")))
 	var grid := home_grid
 	var layout := func():
 		var compact := scroll.size.x < 700
@@ -251,23 +267,24 @@ func _game_card(id: String) -> Control:
 	col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	col.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	body.add_child(col)
-	var title := ArcadeUI.label(data.title, 22)
+	var title := ArcadeUI.label(LocaleText.text(data.title), 22)
+	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	col.add_child(title)
-	var category := ArcadeUI.label(data.tag + " · " + data.time, 12, ArcadeUI.MUTED)
+	var category := ArcadeUI.label(LocaleText.text(data.tag) + " · " + LocaleText.text(data.time), 12, ArcadeUI.MUTED)
 	category.clip_text = true
 	col.add_child(category)
-	var desc := ArcadeUI.wrapped(data.desc, 13)
+	var desc := ArcadeUI.wrapped(LocaleText.text(data.desc), 13)
 	col.add_child(desc)
 	var actions := ArcadeUI.row(8)
 	card.activated.connect(enter_game.bind(id))
-	var play := ArcadeUI.button("开始", enter_game.bind(id))
+	var play := ArcadeUI.button(LocaleText.text("开始"), enter_game.bind(id))
 	play.name = "Play_" + id
 	play.custom_minimum_size.y = 44
 	play.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	play.add_theme_font_size_override("font_size", 15)
 	ArcadeUI.paint_button(play, Color("e7f0e9"), ArcadeUI.GREEN)
 	actions.add_child(play)
-	var heart := ArcadeUI.navigation_button("heart", "取消收藏" if id in store.favorites else "收藏游戏", func():
+	var heart := ArcadeUI.navigation_button("heart", LocaleText.text("取消收藏") if id in store.favorites else LocaleText.text("收藏游戏"), func():
 		home_scroll_position = (screen as ScrollContainer).scroll_vertical
 		last_opened_id = ""
 		store.toggle(id)
@@ -290,16 +307,47 @@ func _adapt_home_card(card: Control, compact: bool) -> void:
 	parts[3].visible = not compact
 
 func enter_game(id: String) -> void:
-	open_game(id)
-	if current_game_id != id: return
-	preload("res://scripts/ui/game_entry.gd").open(screen, id, GAMES[id].title, GAMES[id].desc)
+	if not GAMES.has(id): return
+	_remember_library_position(id)
+	var preparation := GamePreparation.new()
+	preparation.game = _create_game(id, true)
+	preparation.game_id = id
+	preparation.details = GAMES[id]
+	preparation.back_requested.connect(show_home)
+	preparation.play_requested.connect(_begin_prepared_game.bind(id))
+	_replace_screen(preparation)
+	current_game_id = id
+	_sync_web_route()
 
-func open_game(id: String) -> void:
-	if not GAMES.has(id):
-		return
+func _remember_library_position(id: String) -> void:
 	if screen is ScrollContainer:
 		home_scroll_position = screen.scroll_vertical
 		last_opened_id = id
+
+func _begin_prepared_game(game: Control, new_round: bool, options: Dictionary, id: String) -> void:
+	game.back_requested.connect(show_home)
+	_replace_screen(game)
+	game.show()
+	preload("res://scripts/ui/game_atmosphere.gd").install(game, id)
+	if new_round: GamePreparation.start_new_game(game, options)
+	GamePreparation.resume_game(game, id)
+
+func open_game(id: String, launch: bool = false) -> void:
+	if launch:
+		enter_game(id)
+		return
+	if not GAMES.has(id): return
+	_remember_library_position(id)
+	var game := _create_game(id, false)
+	game.back_requested.connect(show_home)
+	_replace_screen(game)
+	GameSessions.restore(game, id)
+	GameSessions.started(game)
+	preload("res://scripts/ui/game_atmosphere.gd").install(game, id)
+	current_game_id = id
+	_sync_web_route()
+
+func _create_game(id: String, pending: bool) -> Control:
 	var game: Control
 	match id:
 		"memory":
@@ -324,12 +372,9 @@ func open_game(id: String) -> void:
 		"link": game = preload("res://scripts/games/link_arcade_game.gd").new()
 		"spot": game = preload("res://scripts/games/spot_arcade_game.gd").new()
 		"mines": game = preload("res://scripts/games/mines_arcade_game.gd").new()
-		_: return
-	game.back_requested.connect(show_home)
-	_replace_screen(game)
-	preload("res://scripts/ui/game_atmosphere.gd").install(game, id)
-	current_game_id = id
-	_sync_web_route()
+		_: return null
+	game.set_meta("session_entry_pending", pending)
+	return game
 
 func _sync_web_route() -> void:
 	if OS.has_feature("web"):

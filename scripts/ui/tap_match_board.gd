@@ -60,7 +60,7 @@ func _draw() -> void:
 		draw_style_box(ArcadeUI.style(Color("fff7dd"), 9), rect)
 		_draw_monster(flying, rect.grow(-3))
 	if flash > 0:
-		text_at("+100  三消！", Vector2(size.x * 0.5, size.y * (0.79 - (1 - flash) * 0.05)), int(size.x * 0.055), Color(0.2, 0.5, 0.3, flash))
+		text_at(LocaleText.text("+100  三消！"), Vector2(size.x * 0.5, size.y * (0.79 - (1 - flash) * 0.05)), int(size.x * 0.055), Color(0.2, 0.5, 0.3, flash))
 
 func fly(kind: int, origin: Vector2, slot: int) -> void:
 	flying = kind

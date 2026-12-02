@@ -23,6 +23,7 @@ func snapshot(game: TetrisArcadeGame) -> Dictionary:
 	return data.duplicate(true)
 
 func checkpoint(game: TetrisArcadeGame) -> void:
+	if game.get_meta("session_entry_pending", false): return
 	config.set_value("session", "round", snapshot(game))
 	save()
 
@@ -88,8 +89,8 @@ func best_time() -> float:
 	return float(value) if (value is float or value is int) and is_finite(float(value)) and value > 0 else 0.0
 
 func record_text(mode: int) -> String:
-	if mode == 1: return "最快 " + TetrisArcadeGame.time_text(best_time()) if best_time() > 0 else "完成 40 行，留下首个竞速纪录"
-	return "本模式最佳 %d 分" % best_score(mode)
+	if mode == 1: return LocaleText.text("最快 ") + TetrisArcadeGame.time_text(best_time()) if best_time() > 0 else LocaleText.text("完成 40 行，留下首个竞速纪录")
+	return LocaleText.text("本模式最佳 %d 分") % best_score(mode)
 
 func valid_config(source: ConfigFile) -> bool:
 	var data: Variant = source.get_value("session", "round", {})

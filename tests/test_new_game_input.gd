@@ -13,6 +13,11 @@ func after() -> void:
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(ArcadeProgress.storage_path))
 	ArcadeProgress.storage_path = "user://arcade_progress.cfg"
 
+func before_test() -> void:
+	for file in DirAccess.get_files_at("user://"):
+		if file.begins_with("test_new_input_session_"):
+			DirAccess.remove_absolute("user://" + file)
+
 func make_app(dimensions: Vector2i = Vector2i(390, 844)) -> Control:
 	var viewport := auto_free(SubViewport.new()) as SubViewport
 	viewport.size = dimensions

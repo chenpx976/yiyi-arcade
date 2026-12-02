@@ -81,10 +81,10 @@ func _draw() -> void:
 	draw_line(launch + d * 19, launch + d * 35, Color("bed9d5"), 10, true)
 	bubble(r.ball if r.flying else launch, game.impact_color if r.flying else r.current, 19, false)
 	bubble(Vector2(310, 438 + dock_y), r.upcoming, 14, false)
-	text_at("⇄ 交换", Vector2(310, 468 + dock_y), 12, Color("b3d9ce"))
+	text_at(LocaleText.text("⇄ 交换"), Vector2(310, 468 + dock_y), 12, Color("b3d9ce"))
 	text_at("%02d" % r.shots_left, Vector2(87, 435 + dock_y), 25, Color("f3deaf"))
-	text_at("剩余发射", Vector2(87, 462 + dock_y), 12, Color("9cbcc7"))
-	text_at(game.last_message if game.aim_point.y <= launch.y - 33 else "松手取消", Vector2(200, 389 + dock_y), 13, Color("a9ccd0"))
+	text_at(LocaleText.text("剩余发射"), Vector2(87, 462 + dock_y), 12, Color("9cbcc7"))
+	text_at(game.last_message if game.aim_point.y <= launch.y - 33 else LocaleText.text("松手取消"), Vector2(200, 389 + dock_y), 13, Color("a9ccd0"))
 	draw_set_transform(Vector2.ZERO)
 
 func bubble(p: Vector2, color_id: int, radius: float, target: bool, alpha: float = 1.0) -> void:

@@ -1,6 +1,20 @@
 class_name TestDice
 extends GdUnitTestSuite
 
+var original_progress_path := ""
+
+func before() -> void:
+	original_progress_path = ArcadeProgress.storage_path
+	ArcadeProgress.storage_path = "user://test_dice_progress.cfg"
+
+func before_test() -> void:
+	for file in DirAccess.get_files_at("user://"):
+		if file.begins_with("test_dice_progress"):
+			DirAccess.remove_absolute("user://" + file)
+
+func after() -> void:
+	ArcadeProgress.storage_path = original_progress_path
+
 func arm(detector: ShakeDetector) -> void:
 	for _i in range(100):
 		detector.sample(Vector3(0, 9.81, 0), Vector3.ZERO, 0.01)
@@ -43,6 +57,7 @@ func make_game() -> DiceGame:
 	viewport.size = Vector2i(390, 844)
 	add_child(viewport)
 	var app: Control = preload("res://scenes/main.tscn").instantiate()
+	app.store.file_path = "user://test_dice_library.cfg"
 	viewport.add_child(app)
 	app.open_game("dice")
 	await get_tree().process_frame

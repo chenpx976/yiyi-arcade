@@ -1,0 +1,3639 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "第 %03d 关  /  %s"
+msgstr "Level %03d / %s"
+
+msgid "伙伴集结！"
+msgstr "Friends reunited!"
+
+msgid "再试一次，就差一点！"
+msgstr "So close! Try again."
+
+msgid "完美配对！"
+msgstr "Perfect pairs!"
+
+msgid "百关全通！"
+msgstr "All 100 levels complete!"
+
+msgid "章节完成！"
+msgstr "Chapter complete!"
+
+msgid "所有伙伴都找到彼此啦"
+msgstr "Every friend has found a partner"
+
+msgid "记住伙伴的位置，下次一定行"
+msgstr "Remember their places and try again"
+
+msgid "100 关的记忆冒险，全部完成！"
+msgstr "All 100 levels of the memory adventure are complete!"
+
+msgid "新的森林篇章已解锁"
+msgstr "A new forest chapter is unlocked"
+
+msgid "0 分"
+msgstr "0 points"
+
+msgid "尝试次数"
+msgstr "Attempts"
+
+msgid "%d 秒"
+msgstr "%d sec"
+
+msgid "通关用时"
+msgstr "Completion time"
+
+msgid "本局用时"
+msgstr "Time played"
+
+msgid "最高连击"
+msgstr "Best streak"
+
+msgid "三星达成 · 这份记忆闪闪发光"
+msgstr "Three stars · Brilliant memory!"
+
+msgid "保存失败，请检查存储空间。"
+msgstr "Could not save. Check your storage space."
+
+msgid "下一关  →"
+msgstr "Next level →"
+
+msgid "再玩一次"
+msgstr "Play again"
+
+msgid "再挑战一次"
+msgstr "Try again"
+
+msgid "再挑战"
+msgstr "Try again"
+
+msgid "章节地图"
+msgstr "Chapter map"
+
+msgid "返回游戏列表"
+msgstr "Back to games"
+
+msgid "%d 分"
+msgstr "%d points"
+
+msgid "轻触骰盘，掷出好运"
+msgstr "Tap the tray to roll"
+
+msgid "骰子滚动中"
+msgstr "Dice are rolling"
+
+msgid "选择 1–3 颗 · 点数落定后揭晓"
+msgstr "Choose 1–3 dice · Results appear when they settle"
+
+msgid "真实碰撞，等待完全停稳"
+msgstr "Real collisions · Waiting for the dice to settle"
+
+msgid "停稳后显示真实点数"
+msgstr "Results appear when the dice settle"
+
+msgid "本次点数"
+msgstr "This roll"
+
+msgid "合计  %d"
+msgstr "Total %d"
+
+msgid "樱桃"
+msgstr "Cherry"
+
+msgid "草莓"
+msgstr "Strawberry"
+
+msgid "葡萄"
+msgstr "Grape"
+
+msgid "橘子"
+msgstr "Orange"
+
+msgid "柿子"
+msgstr "Persimmon"
+
+msgid "苹果"
+msgstr "Apple"
+
+msgid "梨"
+msgstr "Pear"
+
+msgid "桃子"
+msgstr "Peach"
+
+msgid "蜜瓜"
+msgstr "Honeydew"
+
+msgid "甜瓜"
+msgstr "Melon"
+
+msgid "大西瓜"
+msgstr "Watermelon"
+
+msgid "第 %d 庭 · %s · %d/%d 对"
+msgstr "Garden %d · %s · %d/%d pairs"
+
+msgid "下一块"
+msgstr "Next piece"
+
+msgid "填满一行"
+msgstr "Fill a row"
+
+msgid "就能消除"
+msgstr "to clear it"
+
+msgid "点开始"
+msgstr "Tap Start"
+
+msgid "下一颗"
+msgstr "Next"
+
+msgid "准备好，再开始"
+msgstr "Ready when you are"
+
+msgid "左右移动 · 点发球"
+msgstr "Move left or right · Tap to launch"
+
+msgid "最佳 %d · 已完成 %d 局"
+msgstr "Best %d · %d games completed"
+
+msgid "音效："
+msgstr "Sound: "
+
+msgid "关"
+msgstr "Off"
+
+msgid "开"
+msgstr "On"
+
+msgid "\n最佳成绩 %d · 共完成 %d 局"
+msgstr "\nBest %d · %d games played"
+
+msgid "继续这一局"
+msgstr "Continue this game"
+
+msgid "填满一行就消除"
+msgstr "Fill a row to clear it"
+
+msgid "盘面已保留 · 点继续"
+msgstr "Board saved · Tap Continue"
+
+msgid "左右移动 · 旋转调整"
+msgstr "Move left or right · Rotate to fit"
+
+msgid "虚线是落点 · 落下放置"
+msgstr "The outline shows where the piece will land"
+
+msgid "目标：40 行"
+msgstr "Goal: 40 lines"
+
+msgid "目标：120 秒争高分"
+msgstr "Goal: score as much as possible in 120 seconds"
+
+msgid "每 10 行提升速度"
+msgstr "Speed increases every 10 lines"
+
+msgid "接下来"
+msgstr "Next"
+
+msgid "暂存"
+msgstr "Hold"
+
+msgid "速度"
+msgstr "Speed"
+
+msgid "%d / 10 行"
+msgstr "%d / 10 lines"
+
+msgid "剩余时间"
+msgstr "Time left"
+
+msgid "用时"
+msgstr "Time"
+
+msgid "转"
+msgstr "R"
+
+msgid "停"
+msgstr "S"
+
+msgid "色"
+msgstr "W"
+
+msgid "换色"
+msgstr "Wild"
+
+msgid "反转"
+msgstr "Reverse"
+
+msgid "跳过"
+msgstr "Skip"
+
+msgid "抽 "
+msgstr "Draw "
+
+msgid " 张"
+msgstr " cards"
+
+msgid "玩法说明  +"
+msgstr "How to play +"
+
+msgid "收起说明  −"
+msgstr "Hide instructions −"
+
+msgid " · 已暂停"
+msgstr " · Paused"
+
+msgid " · 更多"
+msgstr " · More"
+
+msgid "继续游戏"
+msgstr "Resume game"
+
+msgid "重新开局"
+msgstr "Restart"
+
+msgid "分享这个游戏"
+msgstr "Share this game"
+
+msgid "返回游戏  ×"
+msgstr "Back to game ×"
+
+msgid "再来一局"
+msgstr "Play again"
+
+msgid "珊瑚机场"
+msgstr "Coral airport"
+
+msgid "暖阳机场"
+msgstr "Sunshine airport"
+
+msgid "薄荷机场"
+msgstr "Mint airport"
+
+msgid "晴空机场"
+msgstr "Sky airport"
+
+msgid "冒险完成！"
+msgstr "Adventure complete!"
+
+msgid "冒险出发！"
+msgstr "Adventure begins!"
+
+msgid "伙伴冲刺！"
+msgstr "Friends, dash!"
+
+msgid "蘑菇头槌！"
+msgstr "Mushroom bash!"
+
+msgid "小猪冲撞！"
+msgstr "Piggy charge!"
+
+msgid "黏液弹击！"
+msgstr "Slime strike!"
+
+msgid "蓝菇旋击！"
+msgstr "Blue mushroom spin!"
+
+msgid "专属航线 · 飞跃！"
+msgstr "Express route · Fly ahead!"
+
+msgid "同色跳跃！"
+msgstr "Color jump!"
+
+msgid "航点抵达"
+msgstr "Waypoint reached"
+
+msgid "目标  %d / %d"
+msgstr "Target %d / %d"
+
+msgid "%02d 秒"
+msgstr "%02d sec"
+
+msgid "再点一次"
+msgstr "Hit once more"
+
+msgid "兔子 −25"
+msgstr "Rabbit −25"
+
+msgid "点空了"
+msgstr "Miss!"
+
+msgid "金色加分 · 连续命中提升倍率"
+msgstr "Gold = bonus · Streaks multiply"
+
+msgid "长耳绿围巾是兔子 · 请放过它"
+msgstr "Long ears and a green scarf? Spare the rabbit!"
+
+msgid "头盔点两次 · 小心兔子"
+msgstr "Helmets take two hits · Watch for rabbits"
+
+msgid "本轮 %d 星！"
+msgstr "%d stars this wave!"
+
+msgid "进度已恢复"
+msgstr "Progress restored"
+
+msgid "守住丰收的果园"
+msgstr "Protect the orchard"
+
+msgid "点下方按钮进入下一轮"
+msgstr "Tap below for the next wave"
+
+msgid "点继续，计时才会开始"
+msgstr "Tap Continue to start the clock"
+
+msgid "露头再点 · 三轮逐步挑战"
+msgstr "Wait for them to pop up · Three waves"
+
+msgid "⇄ 交换"
+msgstr "⇄ Swap"
+
+msgid "剩余发射"
+msgstr "Shots left"
+
+msgid "松手取消"
+msgstr "Release to cancel"
+
+msgid "拼回这幅风景"
+msgstr "Put this scene together"
+
+msgid "点左图放大参考"
+msgstr "Tap the preview to enlarge it"
+
+msgid "原图参考 · 再点按钮回到拼图"
+msgstr "Reference image · Tap again to return"
+
+msgid "拖动交换 · 也可以点选两片"
+msgstr "Drag to swap, or tap two pieces"
+
+msgid "风景完整了，真漂亮！"
+msgstr "The scene is complete!"
+
+msgid "拼对了！这片已经锁定"
+msgstr "Correct! This piece is locked in place"
+
+msgid "画页收藏"
+msgstr "Picture collection"
+
+msgid "收下一页风景"
+msgstr "Collect another scene"
+
+msgid "找到 %d 处 · 点错 %d 次 · 提示 %d 次"
+msgstr "%d found · %d mistakes · %d hints"
+
+msgid "三星：不用提示，点错不超过 2 次。\n每轮保留最高星级，用时不影响评价。"
+msgstr "Three stars: no hints and at most 2 mistakes.\nYour best stars are saved. Time does not affect your rating."
+
+msgid "四处画境 · 十轮观察\n已收藏 %d / 30 颗星"
+msgstr "Four scenes · Ten rounds\nCollected %d / 30 stars"
+
+msgid "下一轮 →"
+msgstr "Next round →"
+
+msgid "重游第一轮"
+msgstr "Replay round one"
+
+msgid "待探索"
+msgstr "Not explored"
+
+msgid "欣赏双图"
+msgstr "View both pictures"
+
+msgid "继续当前画页"
+msgstr "Continue this picture"
+
+msgid "森林旅程"
+msgstr "Forest journey"
+
+msgid "关闭章节地图"
+msgstr "Close chapter map"
+
+msgid "已收集 %d / 300 颗星 · 100 关森林旅程"
+msgstr "%d / 300 stars · A 100-level forest journey"
+
+msgid "已解锁"
+msgstr "Unlocked"
+
+msgid "通关上一章后解锁"
+msgstr "Complete the previous chapter to unlock"
+
+msgid "  ·  %d 种 / %d 张"
+msgstr " · %d kinds / %d cards"
+
+msgid "完成第 %d 关即可解锁本章。"
+msgstr "Complete level %d to unlock this chapter."
+
+msgid "尚未解锁"
+msgstr "Locked"
+
+msgid "第 %03d 关"
+msgstr "Level %03d"
+
+msgid "返回章节"
+msgstr "Back to chapter"
+
+msgid "开始挑战"
+msgstr "Start challenge"
+
+msgid "B · 同步比较"
+msgstr "B · Compare together"
+
+msgid "A · 拖动画面"
+msgstr "A · Drag to pan"
+
+msgid "B · 寻找变化"
+msgstr "B · Find the changes"
+
+msgid "余 %02d 砖"
+msgstr "%02d bricks left"
+
+msgid "宽"
+msgstr "Wide"
+
+msgid "慢"
+msgstr "Slow"
+
+msgid "盾"
+msgstr "Shield"
+
+msgid "进度已保存 · 点继续"
+msgstr "Progress saved · Tap Continue"
+
+msgid "拖动球拍 · 点发球"
+msgstr "Drag the paddle · Tap to launch"
+
+msgid "%d 连击"
+msgstr "%d hit streak"
+
+msgid "加宽 %ds"
+msgstr "Wide %ds"
+
+msgid "  慢球 %ds"
+msgstr " Slow %ds"
+
+msgid "在这里左右拖动 · 手指不挡球"
+msgstr "Drag here to move the paddle without covering the ball"
+
+msgid "设置"
+msgstr "Settings"
+
+msgid "应用更新"
+msgstr "App updates"
+
+msgid "获取最新游戏、素材和操作体验。"
+msgstr "Get the latest games, artwork and improvements."
+
+msgid "当前版本：本地开发版"
+msgstr "Current version: local development build"
+
+msgid "检查更新"
+msgstr "Check for updates"
+
+msgid "更新并重启"
+msgstr "Update and restart"
+
+msgid "更新会重新打开游廊，保留此设备上的进度和收藏。下载期间可以继续使用当前版本。"
+msgstr "Updating reopens the arcade and preserves your progress and favorites on this device. You can keep playing while it downloads."
+
+msgid "当前为本地应用。网页和主屏幕安装版可在这里检查更新。"
+msgstr "This is the local app. Check for updates here in the web or home-screen version."
+
+msgid "当前版本：%s\n北京时间 · 发布时间"
+msgstr "Current version: %s\nRelease time · Beijing time"
+
+msgid "未知"
+msgstr "Unknown"
+
+msgid "可更新版本：%s"
+msgstr "Available version: %s"
+
+msgid "更新功能正在准备，请稍后再试。"
+msgstr "Updates are getting ready. Please try again shortly."
+
+msgid "正在检查…"
+msgstr "Checking…"
+
+msgid "\n下载速度："
+msgstr "\nDownload speed: "
+
+msgid "\n资源包：剩余 %d / 共 %d 个"
+msgstr "\nPackages: %d remaining / %d total"
+
+msgid "+100  三消！"
+msgstr "+100 Match three!"
+
+msgid "入门 · 站位与顺序"
+msgstr "Beginner · Position and order"
+
+msgid "进阶 · 留出通道"
+msgstr "Intermediate · Leave a path"
+
+msgid "挑战 · 多箱调度"
+msgstr "Challenge · Coordinate boxes"
+
+msgid "✓  配送完成 · 下一站？"
+msgstr "✓ Delivery complete · Next stop?"
+
+msgid "滑动移动  ·  点相邻格也可以"
+msgstr "Swipe to move · Or tap an adjacent square"
+
+msgid "推箱子 · 配送手册"
+msgstr "Sokoban · Delivery guide"
+
+msgid "外观已切换，但未能保存偏好"
+msgstr "Appearance changed, but the preference could not be saved"
+
+msgid "角色主题"
+msgstr "Character theme"
+
+msgid "更换外观不重开对局，玩法与操作保持不变。"
+msgstr "Change the artwork without restarting. Rules and controls stay the same."
+
+msgid "森林伙伴"
+msgstr "Forest friends"
+
+msgid "经典图案"
+msgstr "Classic symbols"
+
+msgid "经典棋子"
+msgstr "Classic pieces"
+
+msgid "选择即应用 · 不重开当前对局"
+msgstr "Choose to apply · Your current game continues"
+
+msgid " · 当前"
+msgstr " · Selected"
+
+msgid "上一页"
+msgstr "Previous page"
+
+msgid "下一页"
+msgstr "Next page"
+
+msgid "返回游戏"
+msgstr "Back to game"
+
+msgid "‹ 返回"
+msgstr "‹ Back"
+
+msgid "Ⅱ 菜单"
+msgstr "Ⅱ Menu"
+
+msgid "更多操作"
+msgstr "More actions"
+
+msgid "准备好，再出发"
+msgstr "Ready? Let's go!"
+
+msgid "返回列表  ‹"
+msgstr "‹ Back to games"
+
+msgid "继续上次游戏"
+msgstr "Continue saved game"
+
+msgid "配置新一局  +"
+msgstr "Set up a new game +"
+
+msgid "开始新局会替换当前续局，历史成绩保留。"
+msgstr "Starting a new game replaces this saved game. Your records are kept."
+
+msgid "观察难度"
+msgstr "Preview difficulty"
+
+msgid "守卫难度"
+msgstr "Patrol difficulty"
+
+msgid "简单"
+msgstr "Easy"
+
+msgid "普通"
+msgstr "Normal"
+
+msgid "困难"
+msgstr "Hard"
+
+msgid "移动速度"
+msgstr "Movement speed"
+
+msgid "悠闲"
+msgstr "Relaxed"
+
+msgid "标准"
+msgstr "Standard"
+
+msgid "敏捷"
+msgstr "Quick"
+
+msgid "边界"
+msgstr "Boundary"
+
+msgid "经典撞墙"
+msgstr "Solid walls"
+
+msgid "穿墙环绕"
+msgstr "Wrap around"
+
+msgid "对手"
+msgstr "Opponent"
+
+msgid "电脑"
+msgstr "Computer"
+
+msgid "双人同屏"
+msgstr "Two players"
+
+msgid "电脑难度"
+msgstr "Computer difficulty"
+
+msgid "入门"
+msgstr "Beginner"
+
+msgid "挑战"
+msgstr "Challenge"
+
+msgid "单人 + 电脑"
+msgstr "You + computers"
+
+msgid "四人同屏"
+msgstr "Four players"
+
+msgid "航程"
+msgstr "Route"
+
+msgid "经典 · 4 架抵达"
+msgstr "Classic · Finish all 4"
+
+msgid "极速 · 2 架抵达"
+msgstr "Express · Finish 2"
+
+msgid "拼图块数"
+msgstr "Puzzle pieces"
+
+msgid "9 片"
+msgstr "9 pieces"
+
+msgid "16 片"
+msgstr "16 pieces"
+
+msgid "25 片"
+msgstr "25 pieces"
+
+msgid "骰子数量"
+msgstr "Number of dice"
+
+msgid "1 颗"
+msgstr "1 die"
+
+msgid "2 颗"
+msgstr "2 dice"
+
+msgid "3 颗"
+msgstr "3 dice"
+
+msgid "挑战模式"
+msgstr "Game mode"
+
+msgid "花园玩法"
+msgstr "Garden mode"
+
+msgid "勘探区域"
+msgstr "Survey area"
+
+msgid "初级 · 9 × 9"
+msgstr "Beginner · 9 × 9"
+
+msgid "中级 · 16 × 16"
+msgstr "Intermediate · 16 × 16"
+
+msgid "起始关卡"
+msgstr "Starting level"
+
+msgid "开始新一局"
+msgstr "Start a new game"
+
+msgid "开始游戏"
+msgstr "Start game"
+
+msgid "游戏资源清单无效，请重新打开游廊。"
+msgstr "The game resource list is invalid. Please reopen the arcade."
+
+msgid "游戏资源包不完整，请重新打开游廊。"
+msgstr "Some game packages are missing. Please reopen the arcade."
+
+msgid "游戏资源包无法打开："
+msgstr "Could not open game package: "
+
+msgid "记忆大挑战"
+msgstr "Memory Challenge"
+
+msgid "记忆力"
+msgstr "Memory"
+
+msgid "约 2 分钟"
+msgstr "About 2 minutes"
+
+msgid "走进森林记忆屋，寻找成双的小伙伴。"
+msgstr "Step into the forest and find matching friends."
+
+msgid "合成大西瓜"
+msgstr "Watermelon Merge"
+
+msgid "轻松合成"
+msgstr "Relaxed merging"
+
+msgid "约 5 分钟"
+msgstr "About 5 minutes"
+
+msgid "碰一碰，长大一点。下一个是西瓜！"
+msgstr "Bump together and grow. A watermelon awaits!"
+
+msgid "卡牌对战"
+msgstr "Card battle"
+
+msgid "颜色相遇，欢乐出牌，抢先清空手牌。"
+msgstr "Match colors, play your cards and empty your hand first."
+
+msgid "五子棋"
+msgstr "Gomoku"
+
+msgid "策略对弈"
+msgstr "Strategy"
+
+msgid "黑白落子，连成属于你的五子线。"
+msgstr "Place black and white stones. Connect five to win."
+
+msgid "飞行棋"
+msgstr "Ludo"
+
+msgid "四色竞速"
+msgstr "Four-color race"
+
+msgid "约 15 分钟"
+msgstr "About 15 minutes"
+
+msgid "掷骰起飞，让四架飞机平安抵达。"
+msgstr "Roll to take off and bring all four pieces home."
+
+msgid "数字合成"
+msgstr "Number merging"
+
+msgid "滑动、相遇，向更大的数字前进。"
+msgstr "Swipe, merge and work toward bigger numbers."
+
+msgid "翻转棋"
+msgstr "Reversi"
+
+msgid "策略翻转"
+msgstr "Flipping strategy"
+
+msgid "约 8 分钟"
+msgstr "About 8 minutes"
+
+msgid "黑白之间，下一步就能翻转局面。"
+msgstr "One clever move can turn the board around."
+
+msgid "叠层三消"
+msgstr "Layered match-three"
+
+msgid "约 3 分钟"
+msgstr "About 3 minutes"
+
+msgid "三个相同伙伴，刚刚好一起消除。"
+msgstr "Bring three matching friends together to clear them."
+
+msgid "贪吃蛇"
+msgstr "Snake"
+
+msgid "反应挑战"
+msgstr "Reflexes"
+
+msgid "吃一口果子，再长大一点点。"
+msgstr "One more bite, one step longer."
+
+msgid "森林拼图"
+msgstr "Forest Jigsaw"
+
+msgid "图片拼合"
+msgstr "Picture puzzle"
+
+msgid "约 4 分钟"
+msgstr "About 4 minutes"
+
+msgid "一片一片，把森林风景拼回来。"
+msgstr "Put the forest scene together, one piece at a time."
+
+msgid "摇骰子"
+msgstr "Dice"
+
+msgid "轻松互动"
+msgstr "Quick play"
+
+msgid "随手一摇"
+msgstr "Roll anytime"
+
+msgid "点一下，或晃一晃，让骰子决定这一刻。"
+msgstr "Tap or shake and let the dice decide."
+
+msgid "俄罗斯方块"
+msgstr "Falling Blocks"
+
+msgid "街机挑战"
+msgstr "Arcade"
+
+msgid "2 分钟起"
+msgstr "2 minutes or more"
+
+msgid "暂存、连消、四行全消。三种模式，挑战你的最佳表现。"
+msgstr "Hold pieces and clear lines. Three modes to beat your best."
+
+msgid "泡泡龙"
+msgstr "Bubble Shooter"
+
+msgid "瞄准消除"
+msgstr "Aim and match"
+
+msgid "反弹瞄准、拆解桥梁，用有限弹药救出信标。"
+msgstr "Bounce shots, break bridges and rescue beacons with limited ammo."
+
+msgid "打地鼠"
+msgstr "Whack-a-Mole"
+
+msgid "眼明手快"
+msgstr "Quick reactions"
+
+msgid "约 1 分钟"
+msgstr "About 1 minute"
+
+msgid "三轮果园守卫：连击、破盔，记得避开兔子。"
+msgstr "Three orchard patrols: build streaks, break helmets and spare rabbits."
+
+msgid "打砖块"
+msgstr "Brick Breaker"
+
+msgid "弹球挑战"
+msgstr "Paddle challenge"
+
+msgid "八条航道、装甲与爆破，掌控每次落点反弹。"
+msgstr "Eight courses, armored bricks and blasts. Make every rebound count."
+
+msgid "推箱子"
+msgstr "Sokoban"
+
+msgid "经典解谜"
+msgstr "Classic puzzle"
+
+msgid "规划站位与通道，把每个木箱送入泊位。"
+msgstr "Plan your path and deliver every box to its destination."
+
+msgid "连连看"
+msgstr "Connect Pairs"
+
+msgid "图案消除"
+msgstr "Tile matching"
+
+msgid "森林伙伴，两折寻路，挑战下落与限时连消。"
+msgstr "Connect forest friends with at most two turns."
+
+msgid "找不同"
+msgstr "Spot the Difference"
+
+msgid "观察发现"
+msgstr "Observation"
+
+msgid "漫游多幅画境，放大比较，收藏你的观察之星。"
+msgstr "Explore painted scenes and collect observation stars."
+
+msgid "扫雷"
+msgstr "Minesweeper"
+
+msgid "数字推理"
+msgstr "Number logic"
+
+msgid "翻开、插旗、连开，在经典大棋盘中步步推理。"
+msgstr "Reveal, flag and reason your way across the grid."
+
+msgid "一一游廊"
+msgstr "Yiyi Arcade"
+
+msgid "挑一款，开心一会儿。"
+msgstr "Pick a game and enjoy a little break."
+
+msgid "随心玩"
+msgstr "Play your way"
+
+msgid "我的收藏 · %d"
+msgstr "Favorites · %d"
+
+msgid "全部游戏 · %d"
+msgstr "All games · %d"
+
+msgid "还没有收藏。点击「全部游戏」，用卡片上的爱心留下喜欢的游戏。"
+msgstr "No favorites yet. Open All games and tap a card's heart to save it here."
+
+msgid "慢慢玩，开心就好。"
+msgstr "Take your time. Have fun."
+
+msgid "%d 款小游戏  ·  无需登录  ·  离线畅玩"
+msgstr "%d mini-games · No sign-in · Play offline"
+
+msgid "收藏暂时无法保存到本机，本次打开期间仍然有效。"
+msgstr "Favorites could not be saved on this device. They remain available for this visit."
+
+msgid "开始"
+msgstr "Start"
+
+msgid "取消收藏"
+msgstr "Remove favorite"
+
+msgid "收藏游戏"
+msgstr "Add favorite"
+
+msgid "先翻开一格，观察周围数字"
+msgstr "Reveal a cell and check the numbers around it"
+
+msgid "空白格周围没有雷，已自动展开"
+msgstr "No mines surround a blank cell, so nearby cells open automatically"
+
+msgid "数字 %d：周围需 %d 面旗，现有 %d 面；位置仍需你判断"
+msgstr "Number %d: needs %d flags nearby; currently %d. You still need to judge their positions"
+
+msgid "旗数匹配，连开周围未标旗格；旗错仍会触雷"
+msgstr "Flag count matches: reveal nearby unflagged cells. A misplaced flag can still trigger a mine"
+
+msgid "掷出 6 点，让飞机起飞。"
+msgstr "Roll a 6 to take off."
+
+msgid "红方先行，掷出 %s 点起飞。"
+msgstr "Red goes first. Roll %s to take off."
+
+msgid "5 或 6"
+msgstr "5 or 6"
+
+msgid "掷出 %d 点，选择一架飞机。"
+msgstr "Rolled %d. Choose a plane."
+
+msgid "飞机抵达终点！"
+msgstr "Plane reached the finish!"
+
+msgid "撞回 %d 架飞机！"
+msgstr "Sent %d planes home!"
+
+msgid "同色跳跃 / 飞跃！"
+msgstr "Color jump / flyover!"
+
+msgid "飞机前进。"
+msgstr "Plane moved forward."
+
+msgid " 6 点奖励，再掷一次。"
+msgstr " Bonus roll for a 6. Roll again."
+
+msgid "没有可移动的飞机，轮到下一方。"
+msgstr "No planes can move. Next player's turn."
+
+msgid "钟针的方向"
+msgstr "Clock hand direction"
+
+msgid "水壶的提手"
+msgstr "Watering can handle"
+
+msgid "篮中的水果"
+msgstr "Fruit in the basket"
+
+msgid "花朵的品种"
+msgstr "Flower variety"
+
+msgid "手套与园艺铲"
+msgstr "Gloves and garden trowel"
+
+msgid "育苗格的幼苗"
+msgstr "Seedlings in the tray"
+
+msgid "灯笼里的火光"
+msgstr "Flame in the lantern"
+
+msgid "鸟屋的入口"
+msgstr "Birdhouse entrance"
+
+msgid "风向袋的条纹"
+msgstr "Windsock stripes"
+
+msgid "旅行箱的提手"
+msgstr "Suitcase handle"
+
+msgid "雪橇篮的礼物"
+msgstr "Gifts in the sled basket"
+
+msgid "雪人的帽子"
+msgstr "Snowman's hat"
+
+msgid "海风茶屋"
+msgstr "Seaside Teahouse"
+
+msgid "星夜书房"
+msgstr "Starlit Study"
+
+msgid "雨后花房"
+msgstr "Greenhouse After Rain"
+
+msgid "雪山邮站"
+msgstr "Mountain Post Office"
+
+msgid "茶屋"
+msgstr "Teahouse"
+
+msgid "星夜"
+msgstr "Starry Night"
+
+msgid "花房"
+msgstr "Greenhouse"
+
+msgid "邮站"
+msgstr "Post Office"
+
+msgid "星图里的行星"
+msgstr "Planet on the star chart"
+
+msgid "柜门月亮"
+msgstr "Moon on the cupboard"
+
+msgid "星星挂旗"
+msgstr "Star bunting"
+
+msgid "花盆纹样"
+msgstr "Flowerpot pattern"
+
+msgid "船帆星星"
+msgstr "Star on the sail"
+
+msgid "星形饼干"
+msgstr "Star cookie"
+
+msgid "茶壶招牌"
+msgstr "Teapot sign"
+
+msgid "窗上的心"
+msgstr "Heart on the window"
+
+msgid "风中旗帜"
+msgstr "Flag in the wind"
+
+msgid "帆上的条纹"
+msgstr "Stripes on the sail"
+
+msgid "盘中柠檬"
+msgstr "Lemon on the plate"
+
+msgid "初光航道"
+msgstr "First Light Passage"
+
+msgid "双翼"
+msgstr "Twin Wings"
+
+msgid "钻石核心"
+msgstr "Diamond Core"
+
+msgid "回廊"
+msgstr "Gallery"
+
+msgid "爆破花园"
+msgstr "Blast Garden"
+
+msgid "城门"
+msgstr "Castle Gate"
+
+msgid "星环"
+msgstr "Star Ring"
+
+msgid "终点阵列"
+msgstr "Final Formation"
+
+msgid "清空普通砖 · 球拍两端改变方向"
+msgstr "Clear regular bricks · Paddle edges change the ball's direction"
+
+msgid "装甲有两格 · 击中两次才会碎"
+msgstr "Armored bricks have two layers · Hit twice to break them"
+
+msgid "瞄准橙色爆破砖 · 一击带走邻砖"
+msgstr "Aim at orange blast bricks · One hit clears nearby bricks"
+
+msgid "钢墙不可消除 · 从两侧绕过去"
+msgstr "Steel walls cannot break · Go around the sides"
+
+msgid "串起爆破 · 用球拍接住道具"
+msgstr "Chain explosions · Catch power-ups with the paddle"
+
+msgid "利用两翼空隙 · 打进城门内部"
+msgstr "Use the side gaps · Get inside the castle gate"
+
+msgid "变换击球位置 · 打破循环路线"
+msgstr "Vary where the ball hits the paddle · Break out of loops"
+
+msgid "组合全部技巧 · 清空终点阵列"
+msgstr "Use all your skills · Clear the final formation"
+
+msgid "第一份订单"
+msgstr "First Delivery"
+
+msgid "转身的空间"
+msgstr "Room to Turn"
+
+msgid "先后顺序"
+msgstr "In the Right Order"
+
+msgid "绕到背后"
+msgstr "Go Around Behind"
+
+msgid "向外再向内"
+msgstr "Out, Then In"
+
+msgid "留出通道"
+msgstr "Keep a Path Open"
+
+msgid "三箱协作"
+msgstr "Three Crates Together"
+
+msgid "紧凑仓库"
+msgstr "Cozy Warehouse"
+
+msgid "绕柱而行"
+msgstr "Around the Pillar"
+
+msgid "共享通道"
+msgstr "Shared Passage"
+
+msgid "四角配送"
+msgstr "Four-Corner Delivery"
+
+msgid "中央调度"
+msgstr "Central Dispatch"
+
+msgid "推入金色泊位，让木箱亮起绿灯。"
+msgstr "Push crates onto golden bays to turn their lights green."
+
+msgid "站到箱子背后，再决定推的方向。"
+msgstr "Get behind a crate before choosing where to push."
+
+msgid "不要让一个箱子挡住另一个。"
+msgstr "Don't let one crate block another."
+
+msgid "绕路也是解题的一部分。"
+msgstr "Taking the long way is part of the puzzle."
+
+msgid "贴墙前，先想好下一步。"
+msgstr "Plan your next move before pushing against a wall."
+
+msgid "完成一个目标前，看看是否挡路。"
+msgstr "Check for blocked paths before filling a bay."
+
+msgid "三个箱子，共用一片转身空间。"
+msgstr "Three crates share the same turning space."
+
+msgid "目标之间也需要搬运通道。"
+msgstr "Leave room to move crates between bays."
+
+msgid "柱子把路线分开，先规划站位。"
+msgstr "Pillars split the routes. Plan where to stand first."
+
+msgid "留住绕柱的路线。"
+msgstr "Keep the path around the pillar open."
+
+msgid "四个角落，需要四条配送路线。"
+msgstr "Four corners need four delivery routes."
+
+msgid "先处理里面，再安排外面的箱子。"
+msgstr "Handle the inner crates before arranging the outer ones."
+
+msgid "站位学徒"
+msgstr "Positioning Apprentice"
+
+msgid "通道能手"
+msgstr "Pathway Pro"
+
+msgid "调度大师"
+msgstr "Dispatch Master"
+
+msgid "把箱子送入泊位。"
+msgstr "Deliver the crates to their bays."
+
+msgid "先调整箱子位置，留出后续路线。"
+msgstr "Reposition crates first to keep later routes open."
+
+msgid "先走到金圈站位，再推亮框箱子。"
+msgstr "Stand on the gold ring, then push the outlined crate."
+
+msgid "你已站好，沿箭头推亮框箱子。"
+msgstr "You're in position. Push the outlined crate along the arrow."
+
+msgid "初潮 · 同色桥"
+msgstr "First Tide · Color Bridge"
+
+msgid "清空泡泡，试着切断同色桥梁"
+msgstr "Clear the bubbles and try cutting a same-color bridge"
+
+msgid "珊瑚 · 双翼"
+msgstr "Coral · Twin Wings"
+
+msgid "清空双翼，优先消除上方连接"
+msgstr "Clear both wings; remove their upper connections first"
+
+msgid "信标 · 救援"
+msgstr "Beacon · Rescue"
+
+msgid "让两颗金环信标消除或掉落"
+msgstr "Clear or drop both gold-ringed beacons"
+
+msgid "回声 · 侧廊"
+msgstr "Echo · Side Passage"
+
+msgid "利用侧墙，从两侧拆开拱门"
+msgstr "Bounce off the side walls to dismantle the arch"
+
+msgid "海峡 · 三座桥"
+msgstr "Strait · Three Bridges"
+
+msgid "救出三颗信标，留意下一颗颜色"
+msgstr "Rescue three beacons; watch the next bubble's color"
+
+msgid "深蓝 · 错层"
+msgstr "Deep Blue · Staggered Steps"
+
+msgid "清空阶梯，保留侧面的反弹通道"
+msgstr "Clear the steps and keep side bounce paths open"
+
+msgid "潮汐 · 悬岛"
+msgstr "Tide · Floating Islands"
+
+msgid "找出连接点，救出四颗信标"
+msgstr "Find the connecting bubbles to rescue four beacons"
+
+msgid "极光 · 核心"
+msgstr "Aurora · Core"
+
+msgid "解开层叠拱桥，救出核心信标"
+msgstr "Unravel the layered arches to rescue the core beacon"
+
+msgid "晨光林口"
+msgstr "Dawn at the Forest Edge"
+
+msgid "蘑菇小径"
+msgstr "Mushroom Trail"
+
+msgid "露珠花园"
+msgstr "Dewdrop Garden"
+
+msgid "金叶阶梯"
+msgstr "Golden Leaf Steps"
+
+msgid "伙伴邮局"
+msgstr "Friends' Post Office"
+
+msgid "古树封印"
+msgstr "Ancient Tree Seal"
+
+msgid "星光回廊"
+msgstr "Starlight Gallery"
+
+msgid "月下溪谷"
+msgstr "Moonlit Valley"
+
+msgid "四季试炼"
+msgstr "Four Seasons Trial"
+
+msgid "森林毕业季"
+msgstr "Forest Graduation"
+
+msgid "认识伙伴，学会观察。"
+msgstr "Meet your friends and learn to look closely."
+
+msgid "先看一眼，再记住位置。"
+msgstr "Take a peek, then remember their places."
+
+msgid "记住全部伙伴，稳稳地找齐。"
+msgstr "Remember every friend and find them all at your pace."
+
+msgid "每次翻牌都值得认真选择。"
+msgstr "Choose each card flip with care."
+
+msgid "按名单寻找，练习有序记忆。"
+msgstr "Follow the list and practice remembering in order."
+
+msgid "先找到伙伴，再解开封印。"
+msgstr "Find friends first, then unlock the seals."
+
+msgid "试着连续配对，让星光相连。"
+msgstr "Make consecutive matches to link the stars."
+
+msgid "少量限时关，穿插轻松休息。"
+msgstr "A few timed levels, with relaxed breaks in between."
+
+msgid "复习学过的本领，迎接组合挑战。"
+msgstr "Use what you've learned for combined challenges."
+
+msgid "从容完成最终考验，留下你的记忆之星。"
+msgstr "Complete the final test at your pace and earn your memory star."
+
+msgid "晨光预览"
+msgstr "Dawn Preview"
+
+msgid "伙伴名单"
+msgstr "Friends List"
+
+msgid "金叶封印"
+msgstr "Golden Leaf Seal"
+
+msgid "步步珍惜"
+msgstr "Every Try Counts"
+
+msgid "月光计时"
+msgstr "Moonlight Timer"
+
+msgid "星光连击"
+msgstr "Starlight Streak"
+
+msgid "花圃小憩"
+msgstr "Garden Break"
+
+msgid "伙伴集结"
+msgstr "Friends Assemble"
+
+msgid "章节小结"
+msgstr "Chapter Review"
+
+msgid "森林毕业考"
+msgstr "Forest Final Exam"
+
+msgid "★ 找齐全部伙伴"
+msgstr "★ Find every pair"
+
+msgid "%d 次尝试内"
+msgstr "Within %d attempts"
+
+msgid "%d 秒内"
+msgstr "Within %d seconds"
+
+msgid "最高 %d 连击"
+msgstr "Best streak of %d"
+
+msgid "从 %d 种伙伴中选出 %d 种 · %d 张牌，每种角色恰好两张。重开会更换伙伴和位置，续玩保留原局。"
+msgstr "From %d friend types, choose %d · %d cards, exactly two of each character. Restarting changes the friends and positions; continuing keeps your board."
+
+msgid "开局卡片逐张转一圈，留意伙伴的位置。预览不计时；尚未翻牌时重新进场会重播，开始翻牌后续玩不重复展示。"
+msgstr "Cards turn over one by one at the start. Remember where your friends are. The preview is untimed. Returning before your first flip replays it; continuing after you start does not."
+
+msgid "按提示名单依次配对；顺序不符也计一次尝试。"
+msgstr "Match pairs in the listed order. A match out of order still counts as an attempt."
+
+msgid "先找到 %d 对伙伴，金叶封印卡才会解锁。"
+msgstr "Find %d pairs to unlock the golden leaf cards."
+
+msgid "最多 %d 次尝试，失败可重新挑战。"
+msgstr "You have up to %d attempts. You can retry if you don't finish."
+
+msgid "第一次翻牌起计时，限时 %d 秒。"
+msgstr "The timer starts with your first flip. Time limit: %d seconds."
+
+msgid "蘑菇仔"
+msgstr "Mushroom Sprout"
+
+msgid "芽芽冻"
+msgstr "Sprout Jelly"
+
+msgid "小夜翼"
+msgstr "Little Nightwing"
+
+msgid "花花猪"
+msgstr "Flower Piglet"
+
+msgid "慢慢螺"
+msgstr "Slow Snail"
+
+msgid "咕咕博士"
+msgstr "Professor Hoot"
+
+msgid "雪球怪"
+msgstr "Snowball Sprite"
+
+msgid "橡果精"
+msgstr "Acorn Sprite"
+
+msgid "枫叶狐"
+msgstr "Maple Fox"
+
+msgid "莓莓兔"
+msgstr "Berry Bunny"
+
+msgid "苹果刺"
+msgstr "Apple Hedgehog"
+
+msgid "荷叶蛙"
+msgstr "Lily Pad Frog"
+
+msgid "蜜糖蜂"
+msgstr "Honey Bee"
+
+msgid "枝角鹿"
+msgstr "Branch-Antler Deer"
+
+msgid "青壳龟"
+msgstr "Green-Shell Turtle"
+
+msgid "星袋狸"
+msgstr "Star-Pouch Raccoon"
+
+msgid "绿水灵"
+msgstr "Green Slime"
+
+msgid "花蘑菇"
+msgstr "Spotted Mushroom"
+
+msgid "漂漂猪"
+msgstr "Ribbon Pig"
+
+msgid "木妖"
+msgstr "Tree Stump"
+
+msgid "章鱼怪"
+msgstr "Octopus Monster"
+
+msgid "蓝水灵"
+msgstr "Blue Slime"
+
+msgid "石头人"
+msgstr "Stone Golem"
+
+msgid "火野猪"
+msgstr "Fire Boar"
+
+msgid "蜗牛"
+msgstr "Snail"
+
+msgid "蓝蜗牛"
+msgstr "Blue Snail"
+
+msgid "红蜗牛"
+msgstr "Red Snail"
+
+msgid "绿蘑菇"
+msgstr "Green Mushroom"
+
+msgid "蓝蘑菇"
+msgstr "Blue Mushroom"
+
+msgid "刺蘑菇"
+msgstr "Spiky Mushroom"
+
+msgid "小蘑菇孢子"
+msgstr "Mushroom Spore"
+
+msgid "蝙蝠"
+msgstr "Bat"
+
+msgid "斧木妖"
+msgstr "Axe Stump"
+
+msgid "树叶木妖"
+msgstr "Leafy Stump"
+
+msgid "黑斧木妖"
+msgstr "Dark Axe Stump"
+
+msgid "野猪"
+msgstr "Wild Boar"
+
+msgid "钢甲猪"
+msgstr "Armored Boar"
+
+msgid "青蛇"
+msgstr "Green Snake"
+
+msgid "鳄鱼"
+msgstr "Crocodile"
+
+msgid "黑鳄鱼"
+msgstr "Dark Crocodile"
+
+msgid "泡泡鱼"
+msgstr "Bubble Fish"
+
+msgid "花花鱼"
+msgstr "Spotted Fish"
+
+msgid "海马"
+msgstr "Seahorse"
+
+msgid "小虾"
+msgstr "Little Shrimp"
+
+msgid "小螃蟹"
+msgstr "Little Crab"
+
+msgid "刺鲀"
+msgstr "Porcupinefish"
+
+msgid "潜水企鹅"
+msgstr "Diving Penguin"
+
+msgid "冰海豹"
+msgstr "Ice Seal"
+
+msgid "褐兔"
+msgstr "Brown Rabbit"
+
+msgid "白兔"
+msgstr "White Rabbit"
+
+msgid "小仙人掌"
+msgstr "Baby Cactus"
+
+msgid "仙人掌"
+msgstr "Cactus"
+
+msgid "仙人掌爸爸"
+msgstr "Papa Cactus"
+
+msgid "沙漠狐獴"
+msgstr "Desert Meerkat"
+
+msgid "沙鼠"
+msgstr "Gerbil"
+
+msgid "小蝎子"
+msgstr "Little Scorpion"
+
+msgid "玩具白鼠"
+msgstr "White Toy Mouse"
+
+msgid "玩具黑鼠"
+msgstr "Black Toy Mouse"
+
+msgid "玩具蜘蛛"
+msgstr "Toy Spider"
+
+msgid "绿玩具蜘蛛"
+msgstr "Green Toy Spider"
+
+msgid "积木石人"
+msgstr "Block Golem"
+
+msgid "积木石人王"
+msgstr "Block Golem King"
+
+msgid "玩具机器人"
+msgstr "Toy Robot"
+
+msgid "机器人队长"
+msgstr "Robot Captain"
+
+msgid "星光精灵"
+msgstr "Star Sprite"
+
+msgid "月光精灵"
+msgstr "Moon Sprite"
+
+msgid "日光精灵"
+msgstr "Sun Sprite"
+
+msgid "小石球"
+msgstr "Little Stone Orb"
+
+msgid "石球"
+msgstr "Stone Orb"
+
+msgid "火石球"
+msgstr "Fire Stone Orb"
+
+msgid "冰石球"
+msgstr "Ice Stone Orb"
+
+msgid "食人花"
+msgstr "Carnivorous Plant"
+
+msgid "黑食人花"
+msgstr "Dark Carnivorous Plant"
+
+msgid "小火狮"
+msgstr "Fire Lion Cub"
+
+msgid "小黄狮"
+msgstr "Yellow Lion Cub"
+
+msgid "小蓝狮"
+msgstr "Blue Lion Cub"
+
+msgid "火狮"
+msgstr "Fire Lion"
+
+msgid "黄狮"
+msgstr "Yellow Lion"
+
+msgid "蓝狮"
+msgstr "Blue Lion"
+
+msgid "黑暗独角兽"
+msgstr "Dark Unicorn"
+
+msgid "小雪人"
+msgstr "Little Yeti"
+
+msgid "黑小雪人"
+msgstr "Dark Little Yeti"
+
+msgid "幼雪人"
+msgstr "Young Yeti"
+
+msgid "黑幼雪人"
+msgstr "Dark Young Yeti"
+
+msgid "雪人"
+msgstr "Yeti"
+
+msgid "黑雪人"
+msgstr "Dark Yeti"
+
+msgid "企鹅"
+msgstr "Penguin"
+
+msgid "黑企鹅"
+msgstr "Dark Penguin"
+
+msgid "灰狼"
+msgstr "Gray Wolf"
+
+msgid "白狼"
+msgstr "White Wolf"
+
+msgid "雪人企鹅"
+msgstr "Yeti and Penguin"
+
+msgid "黑雪人企鹅"
+msgstr "Dark Yeti and Penguin"
+
+msgid "火狸"
+msgstr "Fire Raccoon"
+
+msgid "云狐"
+msgstr "Cloud Fox"
+
+msgid "三尾狐"
+msgstr "Three-Tailed Fox"
+
+msgid "月兔"
+msgstr "Moon Rabbit"
+
+msgid "褐色玩具熊"
+msgstr "Brown Teddy Bear"
+
+msgid "粉色玩具熊"
+msgstr "Pink Teddy Bear"
+
+msgid "玩具熊猫"
+msgstr "Toy Panda"
+
+msgid "玩具木马"
+msgstr "Rocking Horse"
+
+msgid "时间幽灵"
+msgstr "Time Ghost"
+
+msgid "时间幽灵队长"
+msgstr "Time Ghost Captain"
+
+msgid "时间幽灵王"
+msgstr "Time Ghost King"
+
+msgid "积木机器人"
+msgstr "Block Robot"
+
+msgid "蘑菇"
+msgstr "Mushroom"
+
+msgid "水灵"
+msgstr "Slime"
+
+msgid "猪"
+msgstr "Pig"
+
+msgid "猫头鹰"
+msgstr "Owl"
+
+msgid "橡果"
+msgstr "Acorn"
+
+msgid "狐狸"
+msgstr "Fox"
+
+msgid "兔子"
+msgstr "Rabbit"
+
+msgid "刺猬"
+msgstr "Hedgehog"
+
+msgid "青蛙"
+msgstr "Frog"
+
+msgid "蜜蜂"
+msgstr "Bee"
+
+msgid "鹿"
+msgstr "Deer"
+
+msgid "乌龟"
+msgstr "Turtle"
+
+msgid "狸"
+msgstr "Raccoon"
+
+msgid "章鱼"
+msgstr "Octopus"
+
+msgid "石人"
+msgstr "Golem"
+
+msgid "蛇"
+msgstr "Snake"
+
+msgid "鱼"
+msgstr "Fish"
+
+msgid "虾"
+msgstr "Shrimp"
+
+msgid "螃蟹"
+msgstr "Crab"
+
+msgid "河豚"
+msgstr "Pufferfish"
+
+msgid "海豹"
+msgstr "Seal"
+
+msgid "狐獴"
+msgstr "Meerkat"
+
+msgid "老鼠"
+msgstr "Mouse"
+
+msgid "蝎子"
+msgstr "Scorpion"
+
+msgid "蜘蛛"
+msgstr "Spider"
+
+msgid "机器人"
+msgstr "Robot"
+
+msgid "精灵"
+msgstr "Sprite"
+
+msgid "狮子"
+msgstr "Lion"
+
+msgid "独角兽"
+msgstr "Unicorn"
+
+msgid "狼"
+msgstr "Wolf"
+
+msgid "熊"
+msgstr "Bear"
+
+msgid "熊猫"
+msgstr "Panda"
+
+msgid "马"
+msgstr "Horse"
+
+msgid "打地鼠 · 果园守卫"
+msgstr "Whack-a-Mole · Orchard Guard"
+
+msgid "三轮果园守卫，每轮18秒。完成目标数量后进入下一轮；第三轮达标即获胜。\n\n等伙伴露头再点：普通目标10分，戴金冠的目标30分。连续每5只提升倍率，最高4倍。漏掉目标或点空会断连。第三轮出现头盔目标，需要点两次。\n\n第二轮起，带长耳朵和绿色围巾的是兔子，请放过它！误点扣25分并断连。暂停、转屏和调整窗口不会消耗时间。"
+msgstr "Guard the orchard for three 18-second rounds. Hit the target count to advance; meet the goal in round three to win.\n\nWait for friends to pop up: regular targets earn 10 points, gold-crowned targets earn 30. Every 5 consecutive hits raises your multiplier, up to 4×. Missing a target or tapping an empty hole breaks the streak. Helmet targets appear in round three and need two taps.\n\nFrom round two, spare the rabbits with long ears and green scarves! Hitting one costs 25 points and breaks your streak. Pausing, rotating, or resizing the window does not use time."
+
+msgid "守卫手册与个人纪录"
+msgstr "Guard guide and personal records"
+
+msgid "开始守卫"
+msgstr "Start guarding"
+
+msgid "果园守住了！"
+msgstr "Orchard protected!"
+
+msgid "再练一轮？"
+msgstr "Try another round?"
+
+msgid "得分 %d · 最长连击 %d\n第 %d 轮命中 %d / %d · %d 星\n逐轮最佳 %d / %d / %d 星"
+msgstr "Score %d · Best streak %d\nRound %d hits: %d / %d · %d stars\nBest by round: %d / %d / %d stars"
+
+msgid "%04d 分   ·   连击 %d   ·   第 %d / 3 轮"
+msgstr "%04d pts · Streak %d · Round %d/3"
+
+msgid "下一轮 · %s"
+msgstr "Next round · %s"
+
+msgid "小心兔子"
+msgstr "Watch out for rabbits"
+
+msgid "头盔需点两次"
+msgstr "Helmets need two taps"
+
+msgid "暂停"
+msgstr "Paused"
+
+msgid "继续守卫 · 已恢复"
+msgstr "Guarding resumed · Restored"
+
+msgid "守卫成长记录"
+msgstr "Guard progress"
+
+msgid "第一轮：认准金冠，练习连击\n第二轮：保护绿围巾兔子\n第三轮：敲掉头盔，再点一次\n\n每轮达标得一星；不误击兔子再得一星；\n无误击且超额命中3只获得三星。\n\n逐轮最佳：%d / %d / %d 星\n最长连击：%d"
+msgstr "Round 1: spot gold crowns and build streaks\nRound 2: protect the green-scarf rabbits\nRound 3: knock off helmets, then tap again\n\nMeet the round's goal for one star; spare all rabbits for another.\nMake no mistakes and hit 3 extra targets for three stars.\n\nBest by round: %d / %d / %d stars\nBest streak: %d"
+
+msgid "最快 "
+msgstr "Fastest "
+
+msgid "完成 40 行，留下首个竞速纪录"
+msgstr "Clear 40 lines to set your first sprint record"
+
+msgid "本模式最佳 %d 分"
+msgstr "Best in this mode: %d points"
+
+msgid "让快乐，越变越大。"
+msgstr "Let the fun grow bigger."
+
+msgid "得分  0"
+msgstr "Score  0"
+
+msgid "合成路线\n樱桃 → 草莓 → 葡萄 → 橘子\n→ 柿子 → 苹果 → 梨 → 桃子\n→ 蜜瓜 → 甜瓜 → 大西瓜"
+msgstr "Merge path\nCherry → Strawberry → Grape → Orange\n→ Persimmon → Apple → Pear → Peach\n→ Honeydew → Melon → Watermelon"
+
+msgid "历史最高 %d"
+msgstr "All-time best %d"
+
+msgid "安全 · 松手投放"
+msgstr "Safe · Release to drop"
+
+msgid "按住瞄准，松手投放"
+msgstr "Hold to aim, release to drop"
+
+msgid "得分  %d"
+msgstr "Score  %d"
+
+msgid "下一颗 · "
+msgstr "Next · "
+
+msgid "危险！%.1f 秒后满溢"
+msgstr "Danger! Overflow in %.1f seconds"
+
+msgid "%s 诞生！+%d 分%s"
+msgstr "%s created! +%d points%s"
+
+msgid " · %d 连锁"
+msgstr " · %d chain"
+
+msgid "大西瓜诞生啦！你可以继续合成，挑战更高分。"
+msgstr "You made a watermelon! Keep merging to beat your score."
+
+msgid "合成路线\n樱桃 · 草莓 · 葡萄 · 橘子 · 柿子 · 苹果\n梨 · 桃子 · 蜜瓜 · 甜瓜 · 大西瓜"
+msgstr "Merge path\nCherry · Strawberry · Grape · Orange · Persimmon · Apple\nPear · Peach · Honeydew · Melon · Watermelon"
+
+msgid "历史最高 %d 分\n"
+msgstr "All-time best %d points\n"
+
+msgid "按住拖动，松手投放。空心圆表示当前水果的预计落点，实际会受滚动和碰撞影响。\n相同水果碰撞后升级，连续合成会显示连锁。新水果有落下宽限时间；越过虚线持续 1.6 秒才会结束，及时合成可以解除危险。\n大西瓜诞生后仍可继续挑战高分。"
+msgstr "Hold and drag to aim; release to drop. The hollow circle shows the fruit's estimated landing point, which can change as fruit rolls and collides.\nMatching fruits merge into the next size. Consecutive merges form chains. New fruit has a landing grace period; the game ends only after fruit stays above the dashed line for 1.6 seconds. A timely merge can clear the danger.\nKeep playing for a higher score after making a watermelon."
+
+msgid "果篮装满啦"
+msgstr "The basket is full"
+
+msgid "本局得分 %d\n历史最高 %d\n保持果篮平整，为大水果留出空间。"
+msgstr "Score %d\nAll-time best %d\nKeep the fruit level and leave space for larger fruit."
+
+msgid "在任意一幅图中点出不同"
+msgstr "Tap a difference in either picture"
+
+msgid "找不同 · 画中漫游"
+msgstr "Spot the Difference · Picture Journey"
+
+msgid "比较 A 与 B，点击任意一幅中的变化。四处画境共十轮，从 3 处递进到 6 处，变化都属于场景物件。\n\n三星需要不使用提示且点错不超过 2 次；用时不影响星级。每轮最佳星级保存在画页收藏中。提示只圈出范围，不替你完成；重复点击已找到物件不会处罚。\n\n小屏可点「放大」同步查看双图，上下左右拖动比较同一区域。拖动、取消和多指不会误点。没有倒计时，随时暂停。"
+msgstr "Compare A and B and tap a changed object in either picture. Explore four scenes over ten rounds, progressing from 3 to 6 differences. All differences are part of the scenery.\n\nEarn three stars with no hints and no more than 2 wrong taps. Time does not affect stars. Your best stars for each round are saved in the album. Hints circle an area without solving it. Tapping an already found object has no penalty.\n\nOn small screens, tap Zoom to enlarge both pictures together. Drag in any direction to compare the same area. Dragging, canceling, and multiple fingers won't register false taps. There is no countdown; pause anytime."
+
+msgid "观察完成 · "
+msgstr "Observation complete · "
+
+msgid "提示"
+msgstr "Hint"
+
+msgid "放大"
+msgstr "Zoom"
+
+msgid "画册"
+msgstr "Album"
+
+msgid "返回第 1 轮"
+msgstr "Back to round 1"
+
+msgid "这里已经找到啦"
+msgstr "You already found this one"
+
+msgid "发现了 · "
+msgstr "Found · "
+
+msgid "这一处相同，慢慢观察就好"
+msgstr "This part is the same. Take your time"
+
+msgid "看看金色圆圈里的细节"
+msgstr "Look closely inside the gold circle"
+
+msgid "%s  %02d / 10     已找到 %d / %d"
+msgstr "%s  %02d / 10     Found %d / %d"
+
+msgid "请转回竖屏 · 对局已暂停"
+msgstr "Rotate back to portrait · Game paused"
+
+msgid "双图"
+msgstr "Both pictures"
+
+msgid "查看奖励"
+msgstr "View rewards"
+
+msgid "保存失败，请检查存储空间"
+msgstr "Could not save. Check your storage space"
+
+msgid "已恢复进度 · 点继续后球才会动"
+msgstr "Progress restored · Tap Continue to move the ball"
+
+msgid "左右拖动球场控制球拍；击球靠近两端时反弹更斜，中心更直。点发球或轻点球场发球。方向键或长按左右也可控制。\n\n装甲砖需击中两次；带星芒的爆破砖会伤及相邻砖；钢墙不可消除，也不计入过关。连续击砖提高分数，回到球拍后连击重置。\n\n每破坏七块砖掉落一个道具：加宽14秒、慢球12秒、护盾挡一次失球。共八个独立布局，每局三球。失球后慢球5秒；剩余不超过三砖且8秒未击中时，可免费收球瞄准一次。通关保留三球/两球/一球分别获得三星/二星/一星。自动保存进度，续玩需点继续。右上角可暂停、重开或选关。"
+msgstr "Drag across the court to move the paddle. Hits near its ends bounce at a sharper angle; center hits go straighter. Tap Serve or tap the court to launch. Arrow keys or holding the left/right controls also work.\n\nArmored bricks need two hits. Starburst bricks damage nearby bricks. Steel walls cannot break and are not needed to clear a level. Consecutive brick hits increase your score; touching the paddle resets the streak.\n\nEvery seven bricks drop a power-up: a wider paddle for 14 seconds, a slow ball for 12 seconds, or a shield that saves one lost ball. There are eight unique layouts, with three balls per game. After losing a ball, the next ball slows for 5 seconds. With three or fewer bricks left and no hit for 8 seconds, you get one free recall to aim again. Finish with three, two, or one ball for three, two, or one star. Progress saves automatically; tap Continue to resume. Use the top-right menu to pause, restart, or choose a level."
+
+msgid "发球"
+msgstr "Serve"
+
+msgid "收球瞄准"
+msgstr "Recall and aim"
+
+msgid "选择航道 · 8 关"
+msgstr "Choose a passage · 8 levels"
+
+msgid "还有 %d 球 · 慢球护航5秒"
+msgstr "%d balls left · Slow ball for 5 seconds"
+
+msgid "加宽球拍 · 14 秒"
+msgstr "Wider paddle · 14 seconds"
+
+msgid "慢球 · 12 秒"
+msgstr "Slow ball · 12 seconds"
+
+msgid "护盾就绪 · 抵挡一次"
+msgstr "Shield ready · Saves one ball"
+
+msgid "%02d  %s    %d 分"
+msgstr "%02d  %s    %d points"
+
+msgid "继续"
+msgstr "Continue"
+
+msgid "再试一次"
+msgstr "Try again"
+
+msgid "%s\n击碎 %d 块 · %d 分\n本关最佳 %d 分\n%s"
+msgstr "%s\n%d bricks broken · %d points\nLevel best %d points\n%s"
+
+msgid "三球通关，完美航行！"
+msgstr "Finished with three balls. A perfect voyage!"
+
+msgid "保留三球通关得三星 · 两球得二星"
+msgstr "Finish with three balls for three stars · Two balls for two stars"
+
+msgid "航道清空"
+msgstr "Passage cleared"
+
+msgid "本次航行结束"
+msgstr "Voyage ended"
+
+msgid "选择航道"
+msgstr "Choose a passage"
+
+msgid "通关得星 · 保留三球得三星 · 进度自动保存"
+msgstr "Clear levels to earn stars · Keep three balls for three stars · Progress saves automatically"
+
+msgid "下一航道"
+msgstr "Next passage"
+
+msgid "重新挑战"
+msgstr "Retry"
+
+msgid "返回列表 · 成绩已保存"
+msgstr "Back to games · Score saved"
+
+msgid "返回列表 · 本次保存失败"
+msgstr "Back to games · Save failed"
+
+msgid "再接一球，再进一步"
+msgstr "Catch another ball, go a little further"
+
+msgid "%d 分   ·   击碎 %d 块\n本关最佳 %d 分   ·   已获 %d 星\n%s"
+msgstr "%d points   ·   %d bricks broken\nLevel best %d points   ·   %d stars earned\n%s"
+
+msgid "下次目标：保留三球通关，点亮三星"
+msgstr "Next goal: finish with three balls to earn three stars"
+
+msgid "再练本关"
+msgstr "Practice this level"
+
+msgid "移动球拍调整虚线 · 点发球"
+msgstr "Move the paddle to aim the dashed line · Tap Serve"
+
+msgid "点任意格开始 · 首击周围九格安全"
+msgstr "Tap any cell to start · The first cell and its eight neighbors are safe"
+
+msgid "扫雷 · 海岸勘探"
+msgstr "Minesweeper · Coastal Survey"
+
+msgid "数字表示周围八格的雷数。点按翻开，长按 0.45 秒或右键插旗；也可使用底部插旗模式。\n\n点已翻开的数字：旗数匹配时连开，错误旗帜可能触雷。首击及周围八格安全。拖动平移棋盘，＋／− 调整格子大小。\n\n辅助直接揭示一个安全格，明确标记辅助局，不计最佳成绩。"
+msgstr "Each number counts mines in its eight neighboring cells. Tap to reveal; hold for 0.45 seconds or right-click to flag. You can also use flag mode at the bottom.\n\nTap a revealed number to open its neighbors when the flag count matches. Wrong flags can trigger mines. Your first tap and its eight neighbors are safe. Drag to pan the board; use +/− to resize cells.\n\nAssistance reveals a safe cell. Assisted games are clearly marked and do not count toward best times."
+
+msgid "原局已恢复 · 点继续开始计时"
+msgstr "Board restored · Tap Continue to start the timer"
+
+msgid "翻开"
+msgstr "Reveal"
+
+msgid "插旗"
+msgstr "Flag"
+
+msgid "初级 · 9×9 / 10 雷"
+msgstr "Beginner · 9×9 / 10 mines"
+
+msgid "中级 · 16×16 / 40 雷"
+msgstr "Intermediate · 16×16 / 40 mines"
+
+msgid "揭示安全格（辅助）"
+msgstr "Reveal a safe cell (assisted)"
+
+msgid "数字与旗帜练习"
+msgstr "Numbers and flags practice"
+
+msgid "分难度记录"
+msgstr "Records by difficulty"
+
+msgid "已插旗：现在点旁边数字 1，观察连开"
+msgstr "Flag placed: now tap the adjacent 1 to reveal its neighbors"
+
+msgid "旗帜是你的判断，不代表已验证有雷"
+msgstr "A flag marks your guess; it does not confirm a mine"
+
+msgid "数字 = 周围八格雷数 · 长按标旗"
+msgstr "Number = mines in eight neighboring cells · Hold to flag"
+
+msgid "旗数相等不等于位置正确：错误旗帜使连开触雷。"
+msgstr "Matching flag counts don't guarantee correct positions. Wrong flags can trigger a mine when revealing neighbors."
+
+msgid "这格藏着雷。数字只说明周围雷数，不能保证未翻格安全。"
+msgstr "This cell has a mine. Numbers only tell you how many mines are nearby; they don't guarantee a hidden cell is safe."
+
+msgid "勘探完成"
+msgstr "Survey complete"
+
+msgid "触雷了"
+msgstr "You hit a mine"
+
+msgid "%s · 用时 %02d:%02d%s"
+msgstr "%s · Time %02d:%02d%s"
+
+msgid "初级"
+msgstr "Beginner"
+
+msgid "中级"
+msgstr "Intermediate"
+
+msgid "\n辅助局 · 不计最佳成绩"
+msgstr "\nAssisted game · Not eligible for best time"
+
+msgid "%d 雷待标记  ·  %02d:%02d"
+msgstr "%d mines to flag  ·  %02d:%02d"
+
+msgid " · 辅助局"
+msgstr " · Assisted game"
+
+msgid "\n安全格 %d / %d"
+msgstr "\nSafe cells %d / %d"
+
+msgid "\n复盘：红框为触雷格，叉号为错误旗帜。"
+msgstr "\nReview: red outlines mark triggered mines; crosses mark wrong flags."
+
+msgid "查看原局复盘"
+msgstr "Review this board"
+
+msgid "纯净经典局最快用时（辅助与练习不计入）"
+msgstr "Fastest classic times (excluding assistance and practice)"
+
+msgid "暂无"
+msgstr "None yet"
+
+msgid "%.1f 秒"
+msgstr "%.1f seconds"
+
+msgid "勘探记录"
+msgstr "Survey records"
+
+msgid "练习：左上角有雷。长按左上格插旗，再点数字 1 连开"
+msgstr "Practice: a mine is in the top-left cell. Hold it to flag, then tap 1 to reveal neighbors"
+
+msgid "轻触骰盘或“掷出好运”即可投掷，可选择 1–3 颗骰子。骰子在骰盘内真实滚动、碰撞和弹跳，稳定后按朝上的那一面计点。\n手机、iPad 可通过来回晃动触发；摇动结束后先保持静止，再进行下一次。普通转屏不算摇骰子，动画中重复点按或摇晃不会重复投掷。\n设备不提供传感器时仍可点按。最近五次结果仅保留在本次游玩中。"
+msgstr "Tap the tray or Roll for luck to roll 1–3 dice. Dice roll, collide, and bounce with real physics; results use the upward face once they settle.\nOn phones and iPads, shake back and forth to roll. After shaking, hold still before trying again. Simply rotating the device does not roll. Repeated taps or shakes during a roll do not start another.\nYou can always tap if sensors are unavailable. The last five results are kept only for this play session."
+
+msgid "%d 颗"
+msgstr "%d dice"
+
+msgid "掷出好运"
+msgstr "Roll for luck"
+
+msgid "最近五次结果"
+msgstr "Last five rolls"
+
+msgid "摇晃触发：开"
+msgstr "Shake to roll: On"
+
+msgid "骰子：%d 颗"
+msgstr "Dice: %d"
+
+msgid " 颗"
+msgstr " dice"
+
+msgid "正在投掷…"
+msgstr "Rolling…"
+
+msgid "再掷一次"
+msgstr "Roll again"
+
+msgid "摇晃触发："
+msgstr "Shake to roll: "
+
+msgid "掌心骰局"
+msgstr "Dice in Your Palm"
+
+msgid "轻触骰盘即可投掷 · 也可以来回摇晃"
+msgstr "Tap the tray to roll · Or shake back and forth"
+
+msgid "轻触骰盘，让好运落定"
+msgstr "Tap the tray and let luck land"
+
+msgid "已落定 · "
+msgstr "Settled · "
+
+msgid "最近记录\n"
+msgstr "Recent rolls\n"
+
+msgid "真实物理投掷 · 朝上一面计点"
+msgstr "Real physics · The upward face counts"
+
+msgid "等待骰子落定"
+msgstr "Waiting for dice to settle"
+
+msgid "还没有投掷记录"
+msgstr "No rolls yet"
+
+msgid "最近一次在最上方\n\n"
+msgstr "Latest roll at the top\n\n"
+
+msgid "停稳后可调整数量；下次投掷使用新的数量。"
+msgstr "Change the number once the dice settle. Your next roll will use the new number."
+
+msgid "THREE LITTLE FRIENDS / 三个伙伴，刚刚好"
+msgstr "THREE LITTLE FRIENDS / Three is just right"
+
+msgid "每局从 104 种伙伴中挑选不同造型的角色。点击未被上层覆盖的伙伴，放入底部 7 格槽。三个相同伙伴会自动消除；槽满则失败，清空棋盘即过关。\n每局有 3 次撤销、2 次洗牌。洗牌保留槽中伙伴和剩余数量，优先补齐槽内已有的一对；若 6 格全不相同，必须先撤销。共四关：30 张入门、54 张进阶、限量道具挑战、90 张大师关。槽满时若还有撤销次数，可以补救。"
+msgstr "Each game picks distinct characters from 104 friend types. Tap an uncovered friend to place it in the 7-slot tray. Three identical friends clear automatically. Fill the tray and you lose; clear the board to win.\nEach game gives you 3 undos and 2 shuffles. Shuffling keeps tray contents and remaining counts, favoring a third match for a pair already in the tray. If all 6 occupied slots differ, undo first. Four levels: a 30-card introduction, 54-card practice, a limited-tool challenge, and a 90-card master level. If the tray fills and you have an undo left, you can recover."
+
+msgid "撤销 ×3"
+msgstr "Undo ×3"
+
+msgid "洗牌 ×2"
+msgstr "Shuffle ×2"
+
+msgid "切换关卡"
+msgstr "Change level"
+
+msgid "提示一张"
+msgstr "Hint a card"
+
+msgid "先移走覆盖在上面的伙伴。"
+msgstr "Remove the friends covering this one first."
+
+msgid "第 %d 关 · 剩 %d 张 · %d 分"
+msgstr "Level %d · %d cards left · %d points"
+
+msgid "槽位 %d / 7 · %s"
+msgstr "Tray %d / 7 · %s"
+
+msgid "只剩一个空位，仔细选择！"
+msgstr "Only one slot left. Choose carefully!"
+
+msgid "三个相同就消除。"
+msgstr "Three matching friends clear."
+
+msgid "撤销 ×%d"
+msgstr "Undo ×%d"
+
+msgid "洗牌 ×%d"
+msgstr "Shuffle ×%d"
+
+msgid "6 格图案都不同，先撤销一步，再洗牌。"
+msgstr "All 6 cards differ. Undo one move before shuffling."
+
+msgid "本局洗牌次数已用完。"
+msgstr "No shuffles left this game."
+
+msgid "当前没有安全的一步，请先撤销或洗牌。"
+msgstr "No safe move available. Undo or shuffle first."
+
+msgid "优先选择金框伙伴，试着凑成三个。"
+msgstr "Try a gold-outlined friend to make a match of three."
+
+msgid "选择关卡"
+msgstr "Choose a level"
+
+msgid "切换会重新开局。第 1–2 关学习配对；第 3 关减少道具；第 4 关挑战 90 张叠层。"
+msgstr "Changing levels starts a new game. Levels 1–2 teach matching; level 3 limits tools; level 4 has 90 layered cards."
+
+msgid "第 %d 关"
+msgstr "Level %d"
+
+msgid "伙伴全部集结！"
+msgstr "All friends reunited!"
+
+msgid "槽位装满啦"
+msgstr "The tray is full"
+
+msgid "第 %d 关 · %d 分"
+msgstr "Level %d · %d points"
+
+msgid "还有一次转机"
+msgstr "One more chance"
+
+msgid "槽位已满，可以消耗一次撤销回到上一步。"
+msgstr "The tray is full. Use an undo to go back one move."
+
+msgid "结束并结算"
+msgstr "Finish and view results"
+
+msgid "撤销补救 ×%d"
+msgstr "Undo to recover ×%d"
+
+msgid "挑战第 %d 关"
+msgstr "Play level %d"
+
+msgid "PIECE BY PIECE / 交换碎片，拼回风景"
+msgstr "PIECE BY PIECE / Swap pieces, restore the scene"
+
+msgid "拖一片到另一片上，松手交换位置；也可以先点一片，再点另一片。拼对的碎片会亮起绿勾并锁定。\n原图随时可看，不限时间、不扣分。「帮我一片」会把选中的碎片归位；没选碎片时自动选择一片。\n提供 9、16、25 片难度，切换难度会重新开始。"
+msgstr "Drag a piece onto another and release to swap, or tap one piece and then another. Correct pieces show a green check and lock in place.\nView the original anytime, with no time limit or score penalty. Help with a piece puts your selected piece in place, or picks one if none is selected.\nChoose 9, 16, or 25 pieces. Changing difficulty restarts the puzzle."
+
+msgid "看看原图"
+msgstr "View original"
+
+msgid "帮我一片"
+msgstr "Help with a piece"
+
+msgid "选择难度"
+msgstr "Choose difficulty"
+
+msgid "森林小屋 · %d/%d 片归位 · %d 步"
+msgstr "Forest Cottage · %d/%d pieces placed · %d moves"
+
+msgid "选中一片，再点另一片交换位置"
+msgstr "Select one piece, then tap another to swap"
+
+msgid "慢慢观察，拼回完整的森林风景。"
+msgstr "Take your time and restore the forest scene."
+
+msgid "留意屋顶、树干和小路的位置。"
+msgstr "Look at the roof, tree trunks, and path."
+
+msgid "回到拼图"
+msgstr "Back to puzzle"
+
+msgid "选一个节奏"
+msgstr "Choose your pace"
+
+msgid "切换后重新开始。先从 9 片找找感觉吧。"
+msgstr "Changing difficulty restarts the puzzle. Try 9 pieces first."
+
+msgid "9 片 · 轻松入门"
+msgstr "9 pieces · Easy start"
+
+msgid "16 片 · 仔细观察"
+msgstr "16 pieces · Look closely"
+
+msgid "25 片 · 慢慢挑战"
+msgstr "25 pieces · Take your time"
+
+msgid "森林风景，拼好了！"
+msgstr "Forest scene complete!"
+
+msgid "%d 片 · %d 次交换 · 用时 %d 秒\n再试一个难度，发现更多细节吧。"
+msgstr "%d pieces · %d swaps · %d seconds\nTry another difficulty to discover more details."
+
+msgid " · 关卡"
+msgstr " · Level"
+
+msgid "尝试 00"
+msgstr "Attempts 00"
+
+msgid "用时 00:00"
+msgstr "Time 00:00"
+
+msgid "伙伴 0 / %d"
+msgstr "Friends 0 / %d"
+
+msgid "翻开第 %d 张伙伴卡"
+msgstr "Reveal friend card %d"
+
+msgid "森林伙伴集结令"
+msgstr "Forest Friends Assemble"
+
+msgid "找到 %d 对伙伴，点亮记忆之星。连续配对可以获得额外积分！"
+msgstr "Find %d pairs and light up your memory stars. Consecutive matches earn bonus points!"
+
+msgid "积分  0"
+msgstr "Score  0"
+
+msgid "等待连击"
+msgstr "Awaiting a streak"
+
+msgid "正在发牌…小伙伴们准备出发！"
+msgstr "Dealing cards… Your friends are ready to go!"
+
+msgid "剩余"
+msgstr "Remaining"
+
+msgid "尝试 %02d"
+msgstr "Attempts %02d"
+
+msgid "%d 连击！"
+msgstr "%d-match streak!"
+
+msgid "配对成功！"
+msgstr "It's a match!"
+
+msgid "伙伴 %d / %d"
+msgstr "Friends %d / %d"
+
+msgid "积分  %d"
+msgstr "Score  %d"
+
+msgid "连击重置"
+msgstr "Streak reset"
+
+msgid "记住位置，继续找下一对"
+msgstr "Remember their places and find the next pair"
+
+msgid "全部找到啦！森林伙伴集结成功！"
+msgstr "You found them all! Forest friends reunited!"
+
+msgid "配对成功 +%d"
+msgstr "Match +%d"
+
+msgid "%d 连击！ +%d"
+msgstr "%d-match streak! +%d"
+
+msgid "帮伙伴找到另一半。"
+msgstr "Help each friend find their match."
+
+msgid "时间到啦"
+msgstr "Time's up"
+
+msgid "%d 次尝试 · %d 秒 · 最高 %d 连击"
+msgstr "%d attempts · %d seconds · Best streak %d"
+
+msgid "本模式最高 %d 分 · 最少 %d 次"
+msgstr "Mode best %d points · Fewest attempts %d"
+
+msgid "再闯一次  ↗"
+msgstr "Try again  ↗"
+
+msgid "限时挑战"
+msgstr "Timed Challenge"
+
+msgid "轻松入门"
+msgstr "Easy Start"
+
+msgid "经典森林"
+msgstr "Classic Forest"
+
+msgid "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前："
+msgstr "Flip two identical friends to match them. Consecutive matches earn more points; a miss breaks the streak.\nCurrent: "
+
+msgid "\n暂停期间计时与翻牌动画都会停止。"
+msgstr "\nThe timer and card animations stop while paused."
+
+msgid "观察难度 · 当前选择从下一局或重新开局生效"
+msgstr "Look at the difficulty · Your choice applies to the next game or restart"
+
+msgid "选择冒险"
+msgstr "Choose an adventure"
+
+msgid "切换模式会开始新一局。经典模式不计时；挑战模式从第一次翻牌开始倒计时。"
+msgstr "Changing modes starts a new game. Classic has no time limit; Challenge counts down from your first flip."
+
+msgid "轻松入门 · 6 对"
+msgstr "Easy Start · 6 pairs"
+
+msgid "经典森林 · 8 对"
+msgstr "Classic Forest · 8 pairs"
+
+msgid "限时挑战 · 8 对 / 60 秒"
+msgstr "Timed Challenge · 8 pairs / 60 seconds"
+
+msgid "记住伙伴的位置"
+msgstr "Remember your friends' places"
+
+msgid "开始配对！ · "
+msgstr "Start matching! · "
+
+msgid "开始配对！帮伙伴找到另一半。"
+msgstr "Start matching! Help each friend find their match."
+
+msgid "三星 ≤ %d 次"
+msgstr "Three stars ≤ %d attempts"
+
+msgid "下一对："
+msgstr "Next pair: "
+
+msgid "再找 %d 对解封"
+msgstr "Find %d more pairs to unlock"
+
+msgid " · %d 连击"
+msgstr " · %d-match streak"
+
+msgid " · 剩余 %d 次"
+msgstr " · %d attempts left"
+
+msgid "进度保存失败，请检查设备存储空间。"
+msgstr "Could not save progress. Check your device's storage space."
+
+msgid "静谧花园"
+msgstr "Quiet Garden"
+
+msgid "潮汐下落"
+msgstr "Falling Tide"
+
+msgid "90 秒连消"
+msgstr "90-Second Streak"
+
+msgid "满庭"
+msgstr "Full Garden"
+
+msgid "双岛"
+msgstr "Twin Islands"
+
+msgid "寻找相同的森林伙伴"
+msgstr "Find matching forest friends"
+
+msgid "连连看 · 森林伙伴"
+msgstr "Link Pairs · Forest Friends"
+
+msgid "点选两个相同角色，用最多两次转弯的空路径连接。路径可以绕到棋盘外侧。\n\n静谧花园没有时限；潮汐模式每次消除后角色向下滑落；90 秒挑战清空后自动续盘。满庭、回廊、双岛三种布局轮换，后期增加图案种类。\n\n4 秒内连续消除可累积连消，最高 8 层；基础 100 分，每层连消再加 25 分，每次转弯加 20 分。提示与手动洗牌会中断连消，无解自动洗牌不扣分。"
+msgstr "Select two identical characters connected by an empty path with at most two turns. Paths may go around the outside of the board.\n\nQuiet Garden has no time limit. In Falling Tide, characters drop after each match. In the 90-second challenge, clearing a board starts the next automatically. Full Garden, Gallery, and Twin Islands layouts rotate; later boards add more character types.\n\nMatch again within 4 seconds to build a streak, up to 8 levels. Each match earns 100 points, plus 25 per streak level and 20 per turn in the path. Hints and manual shuffles break the streak. Automatic shuffles when no moves remain cost no points."
+
+msgid "上次花园已恢复"
+msgstr "Your last garden is restored"
+
+msgid "计时与连消已停住\n准备好后继续，或直接返回列表"
+msgstr "Timer and streak paused\nContinue when ready, or return to the games"
+
+msgid "寻路提示"
+msgstr "Show a path"
+
+msgid "重新排列"
+msgstr "Shuffle"
+
+msgid "玩法与布局"
+msgstr "Modes and layouts"
+
+msgid "同角色相连 · 路径最多转两次弯"
+msgstr "Link matching characters · Paths can turn at most twice"
+
+msgid "消除后向下落 · 每次重新观察"
+msgstr "Characters fall after each match · Look again each time"
+
+msgid "首次点牌开始计时 · 90秒冲3000分"
+msgstr "Timer starts on your first tap · Aim for 3,000 points in 90 seconds"
+
+msgid "%d 连消  +%d"
+msgstr "%d-match streak  +%d"
+
+msgid "要找相同的伙伴，再试一对"
+msgstr "Find identical friends. Try another pair"
+
+msgid "路径被挡住了，试试绕外侧"
+msgstr "The path is blocked. Try going around the outside"
+
+msgid "金色描边的两个角色可以相连"
+msgstr "The two gold-outlined characters can connect"
+
+msgid "重新排列完成 · 数量保持不变"
+msgstr "Shuffled · All character counts kept"
+
+msgid "发现死局，已自动重新排列"
+msgstr "No moves remained, so the board was shuffled automatically"
+
+msgid "%s · %d 分%s"
+msgstr "%s · %d points%s"
+
+msgid "下一庭"
+msgstr "Next garden"
+
+msgid "花园徽章 · "
+msgstr "Garden badge · "
+
+msgid "90 秒 · 连消奖章"
+msgstr "90 seconds · Streak medal"
+
+msgid "选择玩法从第一庭开始；布局依次轮换。"
+msgstr "Choose a mode to start at garden one. Layouts rotate in order."
+
+msgid " · 从容清空"
+msgstr " · Clear at your pace"
+
+msgid " · 观察下落"
+msgstr " · Watch them fall"
+
+msgid " · 限时冲分"
+msgstr " · Race for points"
+
+msgid "布局 · "
+msgstr "Layout · "
+
+msgid "林口寻路"
+msgstr "Forest Pathfinding"
+
+msgid "回廊探索"
+msgstr "Gallery Exploration"
+
+msgid "繁花挑战"
+msgstr "Flower Garden Challenge"
+
+msgid "目标 3000 分 · 清空自动续庭"
+msgstr "Goal: 3,000 points · Clearing starts the next garden"
+
+msgid "清空全部 · 二星≤3次帮助 · 三星零帮助"
+msgstr "Clear all · Two stars with ≤3 assists · Three stars with none"
+
+msgid "%s · 第 %d 庭\n%s\n%d 分 · %d 秒 · 最高 %d 连消\n帮助 %d 次 · 自动救援 %d 次"
+msgstr "%s · Garden %d\n%s\n%d points · %d seconds · Best streak %d\n%d assists · %d automatic rescues"
+
+msgid "已清空 %d 庭 · 二星1500 / 三星3000分"
+msgstr "%d gardens cleared · Two stars: 1,500 / Three stars: 3,000 points"
+
+msgid "一星：清空 · 二星：帮助≤3次\n三星：零帮助清空（不限时）"
+msgstr "One star: clear · Two stars: ≤3 assists\nThree stars: clear with no assists (untimed)"
+
+msgid "\n本模式本庭最佳 %d 星"
+msgstr "\nBest for this mode and garden: %d stars"
+
+msgid "\n下一庭：%s · %d种伙伴"
+msgstr "\nNext garden: %s · %d friend types"
+
+msgid "连消挑战完成"
+msgstr "Streak challenge complete"
+
+msgid "花园已点亮"
+msgstr "Garden lit up"
+
+msgid "进度未保存，请检查存储空间"
+msgstr "Progress not saved. Check your storage space"
+
+msgid "已续接上次花园 · 角色与位置保持不变"
+msgstr "Last garden restored · Characters and positions unchanged"
+
+msgid "保存并返回列表"
+msgstr "Save and return to games"
+
+msgid "你"
+msgstr "You"
+
+msgid "小橘"
+msgstr "Orange"
+
+msgid "小绿"
+msgstr "Green"
+
+msgid "小蓝"
+msgstr "Blue"
+
+msgid "中等"
+msgstr "Medium"
+
+msgid "红色"
+msgstr "Red"
+
+msgid "黄色"
+msgstr "Yellow"
+
+msgid "绿色"
+msgstr "Green"
+
+msgid "蓝色"
+msgstr "Blue"
+
+msgid "轮到你了，选择同色或同数字的牌。"
+msgstr "Your turn. Play a card with the same color or number."
+
+msgid "%s 打出 %s"
+msgstr "%s played %s"
+
+msgid "，选择"
+msgstr ", chose "
+
+msgid "，%s 罚抽 %d 张并跳过"
+msgstr ", %s draws %d penalty cards and skips a turn"
+
+msgid "你赢啦！手牌全部出完了。"
+msgstr "You won! You played all your cards."
+
+msgid "%s 先出完了手牌，再来一局吧！"
+msgstr "%s played all their cards first. Try again!"
+
+msgid " · 快喊 UNO！"
+msgstr " · Call UNO now!"
+
+msgid "%s 抽到了可出的牌，可以打出或跳过。"
+msgstr "%s drew a playable card and can play it or skip."
+
+msgid "%s 抽了一张牌，本轮跳过。"
+msgstr "%s drew a card and skipped this turn."
+
+msgid "牌堆暂时为空，本轮跳过。"
+msgstr "The draw pile is empty. This turn is skipped."
+
+msgid "没有可用的牌了，本局平局。"
+msgstr "No playable cards remain. The game is a draw."
+
+msgid "%s 保留了抽到的牌。"
+msgstr "%s kept the card they drew."
+
+msgid "四色"
+msgstr "Four colors"
+
+msgid "万能换色"
+msgstr "Wild color change"
+
+msgid "你喊出了 UNO！"
+msgstr "You called UNO!"
+
+msgid "UNO 已准备，打出倒数第二张牌吧。"
+msgstr "UNO is ready. Play your second-to-last card."
+
+msgid "%s 忘记喊 UNO，被抓到！罚抽两张。"
+msgstr "%s forgot to call UNO and was caught! Draw two penalty cards."
+
+msgid "拖动瞄准 · 松手发射"
+msgstr "Drag to aim · Release to shoot"
+
+msgid "已恢复 · 继续这次航行"
+msgstr "Restored · Continue this voyage"
+
+msgid "拖动瞄准，松手发射；点按也可发射。虚线显示真实反弹路线，空心圈标记吸附位置。\n\n同色泡泡对应同一种伙伴，三个及以上同色相连消除，失去顶部连接的泡泡会掉落。金环是救援信标，消除或掉落都能救出。每关弹药有限；交换当前与下一颗不消耗弹药。\n\n前两关清空泡泡，之后交替挑战清空与救援。所有关卡可在更多菜单中选择。拖到发射器下方松手可取消。"
+msgstr "Drag to aim and release to shoot, or tap to shoot. The dashed line shows the actual bounce path; the hollow circle marks where the bubble will attach.\n\nEach color has its own friend. Connect three or more bubbles of one color to clear them. Bubbles disconnected from the ceiling fall. Gold rings mark rescue beacons; clear or drop them to rescue them. Shots are limited in each level. Swapping the current and next bubble costs no shots.\n\nClear all bubbles in the first two levels, then alternate clearing and rescue goals. Choose any level in the More menu. To cancel a shot, drag below the launcher before releasing."
+
+msgid "航线"
+msgstr "Route"
+
+msgid "交换弹药"
+msgstr "Swap bubbles"
+
+msgid "潮汐航线 · 选择关卡"
+msgstr "Tidal Route · Choose a level"
+
+msgid "观察一个同色连接点"
+msgstr "Look for a same-color connection"
+
+msgid "交换当前与下一颗泡泡"
+msgstr "Swap the current and next bubble"
+
+msgid "连锁掉落 %d 颗！"
+msgstr "%d bubbles dropped in a chain!"
+
+msgid "漂亮！继续寻找连接点"
+msgstr "Nice! Keep looking for connections"
+
+msgid "试试交换颜色或借墙反弹"
+msgstr "Try swapping colors or bouncing off a wall"
+
+msgid "清空 %d 颗"
+msgstr "Clear %d bubbles"
+
+msgid "信标 %d / %d"
+msgstr "Beacons %d / %d"
+
+msgid " · 三颗相连就消除"
+msgstr " · Connect three to clear"
+
+msgid "航线  ★ %d/24"
+msgstr "Route  ★ %d/24"
+
+msgid "航线完成"
+msgstr "Route complete"
+
+msgid "再调整一次航向"
+msgstr "Adjust your course and try again"
+
+msgid "弹药用尽"
+msgstr "Out of shots"
+
+msgid "触及警戒线"
+msgstr "Warning line reached"
+
+msgid "发射通道已堵住"
+msgstr "Launch path blocked"
+
+msgid "用了 %d 发 · 最少 %d 发\n收集 %d / 24 颗航线星\n"
+msgstr "%d shots used · Best %d shots\n%d / 24 route stars collected\n"
+
+msgid "保留 4 发获三星，保留 2 发获二星。"
+msgstr "Keep 4 shots for three stars, or 2 for two stars."
+
+msgid "还差 %d 颗信标。"
+msgstr "%d beacons left."
+
+msgid "还剩 %d 颗泡泡。"
+msgstr "%d bubbles left."
+
+msgid "\n先交换到连接点的颜色，再沿虚线瞄准。消除上方支点，可让整串掉落。"
+msgstr "\nSwap to the color of a connecting bubble, then aim along the dashed line. Remove an upper support to drop the whole cluster."
+
+msgid "再试本关 · 挑战更少发"
+msgstr "Replay this level · Try fewer shots"
+
+msgid "重试本关"
+msgstr "Retry level"
+
+msgid "返回游廊"
+msgstr "Back to arcade"
+
+msgid "下一站 →"
+msgstr "Next stop →"
+
+msgid "终站完成 · 查看记录"
+msgstr "Final stop complete · View records"
+
+msgid "潮汐航线 · ★ %d/24"
+msgstr "Tidal Route · ★ %d/24"
+
+msgid "同色连接 → 切断支点 → 信标救援 → 侧墙反弹。\n每关保留 4 发获三星，2 发获二星；重试不会降低记录。切换关卡会替换当前续局。"
+msgstr "Connect colors → Cut supports → Rescue beacons → Bounce off walls.\nKeep 4 shots for three stars or 2 for two stars. Retrying never lowers your record. Changing levels replaces your saved game."
+
+msgid "返回结果"
+msgstr "Back to results"
+
+msgid " · %d发"
+msgstr " · %d shots"
+
+msgid "沿虚线试一发 · 同色连接会掉落"
+msgstr "Try a shot along the dashed line · Matching connections will drop"
+
+msgid "试试交换弹药，再找连接点"
+msgstr "Try swapping bubbles, then look for a connection"
+
+msgid "TURN THE TIDE / 黑白之间，步步有趣"
+msgstr "TURN THE TIDE / Every move turns the game"
+
+msgid "FIVE IN A ROW / 落子有声，连成一线"
+msgstr "FIVE IN A ROW / Place a stone, build a line"
+
+msgid "黑棋先行。落子必须在任意方向夹住对方棋子，夹住的全部翻转。无合法位置会自动让行；双方都无法落子时，棋子多的一方获胜。圆点标出可落子处。"
+msgstr "Black moves first. Every move must trap opposing stones in at least one direction; all trapped stones flip. A player with no legal move passes automatically. When neither player can move, the player with more stones wins. Dots show legal moves."
+
+msgid "15 × 15 自由五子棋，黑棋先行。横、竖或斜向连续至少五子即胜；不设禁手。"
+msgstr "Freestyle Gomoku on a 15 × 15 board. Black moves first. Connect at least five stones horizontally, vertically, or diagonally to win. There are no forbidden moves."
+
+msgid "\n点击落子：轻点即下；确认落子：先预览，再点同一位置或按确认落子。拖动只定位，不落子。可在菜单切换落子方式。"
+msgstr "\nTap to place: a tap places a stone immediately. Confirm to place: preview, then tap the same spot again or press Confirm move. Dragging only previews a position. Change placement mode in the menu."
+
+msgid "\n可切换电脑对战或双人同屏。悔棋会回到你上一次落子之前；已结算的棋局不能悔棋。"
+msgstr "\nSwitch between computer play and two players on one device. Undo returns to just before your last move. Finished games cannot be undone."
+
+msgid "确认落子"
+msgstr "Confirm move"
+
+msgid "悔棋"
+msgstr "Undo move"
+
+msgid "电脑对战"
+msgstr "Play computer"
+
+msgid "提示一步"
+msgstr "Hint a move"
+
+msgid "落子方式"
+msgstr "Placement mode"
+
+msgid "自选角色棋子"
+msgstr "Choose character pieces"
+
+msgid "这里无法夹住对方棋子，请选择圆点位置。"
+msgstr "You cannot trap any opposing stones here. Choose a dotted spot."
+
+msgid "双方平局"
+msgstr "It's a draw"
+
+msgid "黑棋获胜"
+msgstr "Black wins"
+
+msgid "白棋获胜"
+msgstr "White wins"
+
+msgid "黑棋 %d · 白棋 %d"
+msgstr "Black %d · White %d"
+
+msgid "共落下 %d 子，五子连线完成！"
+msgstr "%d stones placed. Five in a row!"
+
+msgid "黑 %d  /  白 %d"
+msgstr "Black %d  /  White %d"
+
+msgid "第 %d 手"
+msgstr "Move %d"
+
+msgid "白棋正在思考…"
+msgstr "White is thinking…"
+
+msgid "黑棋回合"
+msgstr "Black's turn"
+
+msgid "白棋回合"
+msgstr "White's turn"
+
+msgid " · 对方无棋可下，自动让行"
+msgstr " · Opponent has no legal move and passes automatically"
+
+msgid "%s · 再点此处或按确认落子"
+msgstr "%s · Tap here again or press Confirm move"
+
+msgid "%s · 将翻转 %d 子 · 再点确认"
+msgstr "%s · Will flip %d stones · Tap again to confirm"
+
+msgid "点选预览，再点同一位置落子"
+msgstr "Tap to preview, then tap the same spot to place"
+
+msgid "轻点落子 · 拖动只预览"
+msgstr "Tap to place · Drag to preview only"
+
+msgid "可落 %d 处 · "
+msgstr "%d legal moves · "
+
+msgid "落子方式："
+msgstr "Placement: "
+
+msgid "点击落子"
+msgstr "Tap to place"
+
+msgid "建议位置已预览 · 点棋子或按确认落子"
+msgstr "Suggested move previewed · Tap the piece or press Confirm move"
+
+msgid "切换对战"
+msgstr "Change opponent"
+
+msgid "切换会重新开局。电脑执白，双人模式双方轮流在同一台设备落子。"
+msgstr "Switching starts a new game. The computer plays White; in two-player mode, take turns on the same device."
+
+msgid "切换到"
+msgstr "Switch to "
+
+msgid "入门便于练习；标准兼顾攻防；挑战会进一步推演。选择后重新开局。"
+msgstr "Beginner is for practice; Standard balances attack and defense; Challenge looks further ahead. Choosing restarts the game."
+
+msgid "落子方式已切换，但未能保存偏好"
+msgstr "Placement mode changed, but the preference could not be saved"
+
+msgid "切换不重开棋局，分别记住五子棋和翻转棋的选择。"
+msgstr "Switching keeps your game. Gomoku and Reversi remember their placement settings separately."
+
+msgid "确认落子 · 预览后再点确认"
+msgstr "Confirm to place · Preview, then confirm"
+
+msgid "点击落子 · 轻点直接下"
+msgstr "Tap to place · Place immediately"
+
+msgid "当前 · "
+msgstr "Current · "
+
+msgid "棋子已更换，但未能保存偏好"
+msgstr "Pieces changed, but the preference could not be saved"
+
+msgid "双方各选一位伙伴，黑白底座区分阵营。换棋子不重开对局。"
+msgstr "Choose one friend for each side. Black and white bases identify the teams. Changing pieces keeps your game."
+
+msgid "黑棋 · "
+msgstr "Black · "
+
+msgid "白棋 · "
+msgstr "White · "
+
+msgid "黑棋伙伴"
+msgstr "Black's friend"
+
+msgid "白棋伙伴"
+msgstr "White's friend"
+
+msgid "上一组"
+msgstr "Previous set"
+
+msgid "下一组"
+msgstr "Next set"
+
+msgid "抽一张牌"
+msgstr "Draw a card"
+
+msgid "保留并跳过"
+msgstr "Keep and skip"
+
+msgid "抽牌"
+msgstr "Draw"
+
+msgid "抽牌 · %d"
+msgstr "Draw · %d"
+
+msgid "当前牌"
+msgstr "Discard"
+
+msgid "顺时针 →"
+msgstr "Clockwise →"
+
+msgid "← 逆时针"
+msgstr "← Counterclockwise"
+
+msgid "本局结束"
+msgstr "Game over"
+
+msgid "选择你想要的颜色"
+msgstr "Choose your color"
+
+msgid "你的回合  ·  %d 张手牌"
+msgstr "Your turn  ·  %d cards"
+
+msgid "%s 正在思考…"
+msgstr "%s is thinking…"
+
+msgid "你的手牌 · %d 张可出 · 点牌出牌"
+msgstr "Your hand · %d playable cards · Tap to play"
+
+msgid "暂无可出牌 · 点下方抽一张"
+msgstr "No playable cards · Draw one below"
+
+msgid " · 点击出牌"
+msgstr " · Tap to play"
+
+msgid " · 当前不可出"
+msgstr " · Cannot play now"
+
+msgid "%d/%d 组 · 共 %d 张"
+msgstr "Set %d/%d · %d cards total"
+
+msgid "取消换色"
+msgstr "Cancel color change"
+
+msgid "匹配当前颜色、数字或功能出牌。反转改变方向；跳过、+2、+4 会跳过下一位。罚抽不叠加，+4 仅无同色手牌时可出，本版本不设质疑。\n抽到可出的牌可以出，也可以保留。剩一张时，在下一位行动前喊 UNO，否则罚抽两张。\n结算：数字按牌面，功能牌 20 分，万能牌 50 分。"
+msgstr "Match the current color, number, or action. Reverse changes direction; Skip, +2, and +4 skip the next player. Draw penalties do not stack. +4 is legal only when you have no card of the current color; this version has no challenges.\nYou may play a playable card you draw or keep it. With one card left, call UNO before the next player acts or draw two penalty cards.\nScoring: number cards count their face value, action cards 20 points, and wild cards 50 points."
+
+msgid "你赢啦！"
+msgstr "You won!"
+
+msgid "本局平局"
+msgstr "Draw"
+
+msgid "获胜"
+msgstr "Wins"
+
+msgid "本局赢家获得 %d 分\n来自其他玩家剩余手牌的点数。\n你的战绩：%d 胜 / %d 局 · 最高 %d 分"
+msgstr "The winner earns %d points\nfrom the other players' remaining cards.\nYour record: %d wins / %d games · Best %d points"
+
+msgid "%s · %d 张%s"
+msgstr "%s · %d cards%s"
+
+msgid " · 出牌中"
+msgstr " · Playing"
+
+msgid "%d 张"
+msgstr "%d cards"
+
+msgid "出牌中"
+msgstr "Playing"
+
+msgid "等待"
+msgstr "Waiting"
+
+msgid "UNO · 四人牌局"
+msgstr "UNO · Four Players"
+
+msgid "你 + 3 位电脑玩家，每人 7 张牌。"
+msgstr "You + 3 computer players, 7 cards each."
+
+msgid "选择对手难度"
+msgstr "Choose opponent difficulty"
+
+msgid "开始四人对局"
+msgstr "Start four-player game"
+
+msgid " · 默认"
+msgstr " · Default"
+
+msgid "轻松练习：电脑随机选择可出的牌。"
+msgstr "Easy practice: computers choose playable cards at random."
+
+msgid "均衡挑战：电脑整理颜色，合理保留万能牌。"
+msgstr "Balanced challenge: computers manage colors and save wild cards wisely."
+
+msgid "策略挑战：电脑观察剩余牌数，用功能牌拦截对手。"
+msgstr "Strategic challenge: computers watch hand sizes and use action cards to block opponents."
+
+msgid "左右移动，旋转方块；填满一行就会消除。"
+msgstr "Move left or right and rotate blocks. Fill a row to clear it."
+
+msgid "用左右按钮移动，点旋转调整形状，点落下立即放置。虚线轮廓是落点，下一个方块显示在右侧。填满横行即可消除，堆到顶端结束。先点开始，暂停和旋转设备都不会丢失对局。"
+msgstr "Use left/right buttons to move, Rotate to turn, and Drop to place instantly. The dashed outline shows the landing point; the next block is on the right. Fill a row to clear it. Reaching the top ends the game. Tap Start first. Pausing and rotating the device keep your game."
+
+msgid "瞄准同色泡泡，三个相连就消除。"
+msgstr "Aim at matching bubbles. Connect three to clear them."
+
+msgid "点击棋盘向该方向发射；也可拖动瞄准，松手发射。三个及以上同色相连消除，失去顶部连接的泡泡也会掉落。可以借两侧墙反弹。连续五次没有消除会增加两排，碰到警戒线结束。右下角可交换下一颗。"
+msgstr "Tap the board to shoot in that direction, or drag to aim and release to shoot. Connect three or more of one color to clear them. Bubbles disconnected from the ceiling also fall. Bounce off the side walls. Five consecutive shots without clearing add two rows. Reaching the warning line ends the game. Swap the next bubble at the bottom right."
+
+msgid "等地鼠冒头再点它，30 秒抓住 15 只！"
+msgstr "Wait for moles to pop up. Catch 15 in 30 seconds!"
+
+msgid "先点开始，再点冒出洞口的地鼠。每只基础 10 分，连续命中有奖励。漏掉或点空会重置连击，但不会扣分。30 秒为一局，抓住 15 只即可过关。暂停时计时也暂停。"
+msgstr "Tap Start, then tap moles as they pop out. Each earns 10 base points, with bonuses for consecutive hits. Missing a mole or tapping an empty hole resets your streak without losing points. Each game lasts 30 seconds; catch 15 moles to win. Pausing also stops the timer."
+
+msgid "左右拖动挡板，接住球，把砖块打光。"
+msgstr "Drag the paddle, catch the ball, and clear every brick."
+
+msgid "点发球开始；在棋盘任意位置左右拖动控制底部挡板，也可使用左右按钮。球碰到砖块会消除，挡板不同位置会改变反弹方向。每局三颗球，漏接后需要重新发球。清空所有砖块过关。"
+msgstr "Tap Serve to start. Drag left or right anywhere on the court to move the bottom paddle, or use the arrow buttons. The ball breaks bricks on contact. Different paddle hit positions change its bounce direction. You have three balls and must serve again after a miss. Clear all bricks to win."
+
+msgid "把所有木箱推到圆形标记上。"
+msgstr "Push every crate onto a round target."
+
+msgid "滑动、方向键或方向按钮移动小兔。木箱只能推，不能拉，也不能同时推两个箱子。把每个箱子推到圆形目标上过关。可以无限撤销；提示会指出下一步。如果箱子被推到死角，请先撤销。八个精选关卡由浅入深。"
+msgstr "Move the rabbit with swipes, arrow keys, or direction buttons. Crates can only be pushed, not pulled, and you cannot push two at once. Push every crate onto a round target to win. Undo is unlimited; hints show the next move. Undo if a crate gets stuck in a corner. Eight selected levels grow in difficulty."
+
+msgid "点两个相同图案，连线最多拐两次弯。"
+msgstr "Tap two matching tiles. Their path can turn at most twice."
+
+msgid "依次点击两个相同图案。如果能用不穿过其他图案、最多转两次弯的线连接，就会消除。连线可以经过棋盘外围。消完过关；没有可消组合时自动洗牌，也可随时使用提示或洗牌。没有时间限制。"
+msgstr "Tap two matching tiles in turn. They clear if an empty path connects them with at most two turns. Paths may run around the outside of the board. Clear all tiles to win. With no matches left, the board shuffles automatically. You can also use hints or shuffle anytime. There is no time limit."
+
+msgid "比较上下两幅图，点出不一样的地方。"
+msgstr "Compare the two pictures and tap the differences."
+
+msgid "上下两幅果园图有几处不同。点任意一幅图中的不同物体即可圈出，两幅图会同时标记。已找到的不会重复计数，点错不扣分。找齐全部不同就过关，可以使用提示。"
+msgstr "The upper and lower orchard pictures have several differences. Tap a changed object in either picture to circle it in both. Already found differences do not count twice; wrong taps cost no points. Find them all to finish. Hints are available."
+
+msgid "数字表示周围八格里藏了几颗雷。"
+msgstr "Numbers count the mines in the eight neighboring cells."
+
+msgid "点击翻开格子；数字表示周围八格的雷数。第一次点击及周围格子一定安全，空白区域会自动展开。切换标记模式，再点格子插旗或取消旗帜。翻开所有安全格即获胜，踩雷结束。提示会直接指出一个安全格；旗帜不是通关条件。"
+msgstr "Tap to reveal a cell. Numbers count mines in the eight neighboring cells. Your first tap and its neighbors are safe; blank areas open automatically. Switch to flag mode, then tap to place or remove flags. Reveal every safe cell to win; hitting a mine ends the game. Hints reveal a safe cell. Flags are not required to win."
+
+msgid "旋转"
+msgstr "Rotate"
+
+msgid "慢落"
+msgstr "Soft drop"
+
+msgid "落下"
+msgstr "Drop"
+
+msgid "撤销"
+msgstr "Undo"
+
+msgid "开始 · 30 秒"
+msgstr "Start · 30 seconds"
+
+msgid "交换泡泡"
+msgstr "Swap bubbles"
+
+msgid "洗牌"
+msgstr "Shuffle"
+
+msgid "模式：翻开"
+msgstr "Mode: Reveal"
+
+msgid "安全提示"
+msgstr "Safe cell hint"
+
+msgid "选择关卡 / 难度"
+msgstr "Choose level / difficulty"
+
+msgid "箱子进了角落，点「撤销」再试试。"
+msgstr "The crate is stuck in a corner. Tap Undo and try again."
+
+msgid "没有可连接的组合，已自动洗牌。"
+msgstr "No matching paths remained. The board was shuffled automatically."
+
+msgid "仔细比较上下两幅图，不着急。"
+msgstr "Compare the upper and lower pictures carefully. Take your time."
+
+msgid "已重新排列，图案数量不变。"
+msgstr "Shuffled. Tile counts are unchanged."
+
+msgid "模式：插旗"
+msgstr "Mode: Flag"
+
+msgid "金色圈中的格子是安全的。"
+msgstr "The cell in the gold circle is safe."
+
+msgid "朝金色圈移动一步。"
+msgstr "Move one step toward the gold circle."
+
+msgid "这个位置暂时无解，请撤销或重新开始。"
+msgstr "This position has no solution. Undo or restart."
+
+msgid "%d 分 · 消除 %d 行"
+msgstr "%d points · %d lines cleared"
+
+msgid "%d 分 · 再 %d 次未消除加行"
+msgstr "%d points · Rows added after %d more shots without clearing"
+
+msgid "%d 秒 · %d / 15 只 · 连击 %d"
+msgstr "%d seconds · %d / 15 moles · Streak %d"
+
+msgid "%d 分 · 余球 %d · 剩余 %d 块"
+msgstr "%d points · %d balls left · %d bricks left"
+
+msgid "飞行中"
+msgstr "In flight"
+
+msgid "%d 步 · %d 个箱子"
+msgstr "%d moves · %d crates"
+
+msgid "剩余 %d 对"
+msgstr "%d pairs left"
+
+msgid "已找到 %d / %d 处"
+msgstr "Found %d / %d differences"
+
+msgid "旗帜 %d / %d · 安全格 %d / %d"
+msgstr "Flags %d / %d · Safe cells %d / %d"
+
+msgid "第 %d 关 · %s"
+msgstr "Level %d · %s"
+
+msgid "插旗模式：点格子标记；再点一次取消。"
+msgstr "Flag mode: tap a cell to flag it; tap again to remove."
+
+msgid "完成啦！"
+msgstr "Complete!"
+
+msgid "再试一次吧"
+msgstr "Try again"
+
+msgid "每次尝试，都会更熟练一点。"
+msgstr "Every attempt brings a little more practice."
+
+msgid "下一关"
+msgstr "Next level"
+
+msgid "重玩这一关"
+msgstr "Replay this level"
+
+msgid "选择后重新开局。先从第一关慢慢熟悉。"
+msgstr "Choosing starts a new game. Start with level one to learn at your pace."
+
+msgid "第 %d 关%s"
+msgstr "Level %d%s"
+
+msgid " · 已找到"
+msgstr " · Found"
+
+msgid "骰子飞出了骰盘，请重新投掷。"
+msgstr "A die flew out of the tray. Please roll again."
+
+msgid "骰子斜卡着，点数不明确，请重新投掷。"
+msgstr "A die is tilted and its result is unclear. Please roll again."
+
+msgid "骰子尚未稳定，这次不计点数，请重新投掷。"
+msgstr "The dice have not settled, so this roll does not count. Please roll again."
+
+msgid "ONE MORE BITE / 吃一口，再长大一点"
+msgstr "ONE MORE BITE / Take a bite, grow a little"
+
+msgid "滑动棋盘、轻点方向按钮或使用方向键控制小蛇。吃到果子得 10 分并长一节；撞墙或碰到自己即结束。不能直接掉头，可提前排队两次转向。\n按开始后才会移动，暂停会冻结小蛇。越吃越快；切换速度会重新开局。"
+msgstr "Swipe the board, tap direction buttons, or use arrow keys to steer the snake. Each fruit earns 10 points and adds a segment. Hitting a wall or yourself ends the game. You cannot reverse direction; you can queue two turns ahead.\nThe snake moves only after you press Start and freezes when paused. It gets faster as it eats. Changing speed starts a new game."
+
+msgid "选择速度"
+msgstr "Choose speed"
+
+msgid "切换边界规则"
+msgstr "Change boundary rules"
+
+msgid "轻扫转向，吃果子，别碰到自己。"
+msgstr "Swipe to turn, eat fruit, and avoid yourself."
+
+msgid "整片果园都是你的！"
+msgstr "The whole orchard is yours!"
+
+msgid "小蛇休息一下"
+msgstr "Time for a snake break"
+
+msgid "得分 %d · 长度 %d\n提前转弯，给自己留出回旋空间。"
+msgstr "Score %d · Length %d\nTurn early and leave yourself room to move."
+
+msgid "%s · %d 分 · 长度 %d"
+msgstr "%s · %d points · Length %d"
+
+msgid "穿墙"
+msgstr "Wraparound"
+
+msgid "经典"
+msgstr "Classic"
+
+msgid "滑动即可出发；提前连续转向可以排队。"
+msgstr "Swipe to start. Queue turns ahead with consecutive swipes."
+
+msgid "%.1f 格 / 秒 · 已排队 %d 次转向"
+msgstr "%.1f cells / second · %d turns queued"
+
+msgid "选择后重新开始。每吃到一颗果子，小蛇会稍微加快。"
+msgstr "Choosing restarts the game. Each fruit makes the snake a little faster."
+
+msgid "边界规则"
+msgstr "Boundary rules"
+
+msgid "经典模式撞墙结束；穿墙模式从另一侧出现，仍要避开身体。两种模式分别记录成绩，切换后重新开局。"
+msgstr "Classic ends when you hit a wall. Wraparound brings you out on the opposite side, but you must still avoid your body. Each mode keeps separate records. Switching starts a new game."
+
+msgid "经典模式"
+msgstr "Classic mode"
+
+msgid "穿墙模式"
+msgstr "Wraparound mode"
+
+msgid "马拉松"
+msgstr "Marathon"
+
+msgid "40 行竞速"
+msgstr "40-Line Sprint"
+
+msgid "两分钟挑战"
+msgstr "Two-Minute Challenge"
+
+msgid "填满横行即可消除。长按左右连续移动；旋转允许贴墙与贴地修正。落地后有 0.45 秒调整时间，每块最多重置 15 次。\n\n暂存每块可用一次，右侧预览接下来三块。慢落每格 1 分，落下每格 2 分；一次消除 1 / 2 / 3 / 4 行得 100 / 300 / 500 / 800 分，随速度等级倍增，连续消行和连续四行另有加分。\n\n屏幕按钮支持长按；键盘方向键移动、上键旋转、空格落下、C 暂存。手势：左右滑动移动，上滑旋转，下滑落下。"
+msgstr "Fill a row to clear it. Hold left/right to move continuously. Rotation can adjust near walls and the floor. After landing, you have 0.45 seconds to adjust, with up to 15 timer resets per block.\n\nHold can be used once per block. The next three blocks appear on the right. Soft drop earns 1 point per cell; hard drop earns 2. Clear 1 / 2 / 3 / 4 lines at once for 100 / 300 / 500 / 800 points, multiplied by the speed level. Consecutive clears and back-to-back four-line clears earn bonuses.\n\nHold screen buttons for repeated input. Keyboard: arrows to move, Up to rotate, Space to drop, C to hold. Gestures: swipe sideways to move, up to rotate, down to drop."
+
+msgid "旋转 ↻"
+msgstr "Rotate ↻"
+
+msgid "落下 ↓"
+msgstr "Drop ↓"
+
+msgid "单行消除"
+msgstr "Single line"
+
+msgid "双行消除"
+msgstr "Double line"
+
+msgid "三行消除"
+msgstr "Triple line"
+
+msgid "四行全消"
+msgstr "Four-line clear"
+
+msgid " · 连消 %d"
+msgstr " · Streak %d"
+
+msgid "%s · %d 分 · %d 行"
+msgstr "%s · %d points · %d lines"
+
+msgid "挑战完成"
+msgstr "Challenge complete"
+
+msgid "%s · 用时 %s\n%d 行 · 速度等级 %d"
+msgstr "%s · Time %s\n%d lines · Speed level %d"
+
+msgid "\n得分 %d\n%s"
+msgstr "\nScore %d\n%s"
+
+msgid "选择模式"
+msgstr "Choose mode"
+
+msgid "切换模式会开始新的一局。"
+msgstr "Changing modes starts a new game."
+
+msgid "每 10 行提速，挑战最高分"
+msgstr "Speed up every 10 lines and chase your best score"
+
+msgid "用最短时间消除 40 行"
+msgstr "Clear 40 lines as fast as you can"
+
+msgid "120 秒内争取更多分数"
+msgstr "Score as much as possible in 120 seconds"
+
+msgid "暂存方块"
+msgstr "Hold block"
+
+msgid "SMALL MOVES, BIG NUMBERS / 一步一步，合到 2048"
+msgstr "SMALL MOVES, BIG NUMBERS / Merge your way to 2048"
+
+msgid "滑动棋盘或按方向键，让所有数字向同一方向移动。相同数字碰撞后合并，每个方块一回合只能合并一次。有效移动后随机出现 2 或 4。\n合出 2048 后可继续挑战；没有空位且不能合并时结束。可以撤销上一步，旋转设备不会重开。"
+msgstr "Swipe the board or use arrow keys to move all tiles in one direction. Equal numbers merge on contact; each tile can merge only once per turn. A valid move spawns a random 2 or 4.\nKeep playing after reaching 2048. The game ends when no empty cells or merges remain. You can undo your last move. Rotating the device keeps your game."
+
+msgid "撤销一步"
+msgstr "Undo last move"
+
+msgid "结算本局"
+msgstr "Finish game"
+
+msgid "这个方向移不动，试试另一个方向。"
+msgstr "Can't move that way. Try another direction."
+
+msgid "2048 达成！继续向 4096 挑战吧。"
+msgstr "2048 reached! Keep going for 4096."
+
+msgid "棋盘装满啦"
+msgstr "The board is full"
+
+msgid "得分 %d · 最大方块 %d"
+msgstr "Score %d · Largest tile %d"
+
+msgid "得分 %d · 最大 %d"
+msgstr "Score %d · Largest %d"
+
+msgid "滑动棋盘合并数字，试着把大数字留在角落。"
+msgstr "Swipe to merge numbers. Try keeping large tiles in a corner."
+
+msgid "无路可走：撤销一步补救，或结算本局。"
+msgstr "No moves left: undo to recover, or finish the game."
+
+msgid "空间紧张，先观察哪一行还能合并。"
+msgstr "Space is tight. Look for a row that can still merge."
+
+msgid "把每个木箱推入金色泊位，所有箱子亮起绿灯即可完成。箱子只能推、不能拉，一次只能推一个。\n\n滑动棋盘、点相邻格、方向按钮或方向键移动。撤销不限次数；提示只标出下一步，不代替你操作。红色角标表示已确认的死锁，撤销即可挽回。\n\n12 个固定关卡由浅入深。后四关加入绕柱路线和四箱调度。每关记录最少推箱次数；同次数时比较步数。Z 撤销，H 提示。"
+msgstr "Push every crate onto a golden bay. All crates must show green lights to finish. Crates can only be pushed, not pulled, one at a time.\n\nMove by swiping, tapping an adjacent cell, or using direction buttons or arrow keys. Undo is unlimited. Hints mark the next step without making it for you. A red corner mark indicates a confirmed deadlock; undo to recover.\n\nTwelve fixed levels grow in difficulty. The last four add routes around pillars and four-crate planning. Each level records your fewest pushes, breaking ties by move count. Z to undo, H for a hint."
+
+msgid "搬运伙伴"
+msgstr "Delivery friend"
+
+msgid "原版搬运工"
+msgstr "Original mover"
+
+msgid "重玩"
+msgstr "Replay"
+
+msgid "关卡"
+msgstr "Levels"
+
+msgid "配送手册 · 选择关卡"
+msgstr "Delivery guide · Choose a level"
+
+msgid "此处箱子无法送达，请撤销。"
+msgstr "This crate cannot reach a bay from here. Please undo."
+
+msgid "已撤销一步。"
+msgstr "Undid one move."
+
+msgid "正在规划路线…"
+msgstr "Planning a route…"
+
+msgid "沿金色箭头走一步。"
+msgstr "Move one step along the gold arrow."
+
+msgid "当前局面无解，撤销后再试。"
+msgstr "This position has no solution. Undo and try again."
+
+msgid "搜索尚未完成；可先撤销最近的推箱。"
+msgstr "Search is not finished. Try undoing your last push first."
+
+msgid "%d 步 · %d 推   %s"
+msgstr "%d moves · %d pushes   %s"
+
+msgid "全部送达！"
+msgstr "All delivered!"
+
+msgid " · 保存失败，请检查存储空间"
+msgstr " · Could not save. Check your storage space"
+
+msgid "第一份订单，送达！"
+msgstr "First delivery complete!"
+
+msgid "配送完成！"
+msgstr "Delivery complete!"
+
+msgid " · 阶段挑战完成"
+msgstr " · Stage challenge complete"
+
+msgid "\n%d 推 · %d 步  |  %s"
+msgstr "\n%d pushes · %d moves  |  %s"
+
+msgid "刷新个人最佳"
+msgstr "New personal best"
+
+msgid "稳稳送达"
+msgstr "Safely delivered"
+
+msgid "\n三星 %d 推 · 二星 %d 推内\n撤销与提示不扣星。"
+msgstr "\nThree stars: %d pushes · Two stars: within %d pushes\nUndo and hints do not cost stars."
+
+msgid "下一站 · "
+msgstr "Next stop · "
+
+msgid "最后一站送达！去手册收集更多配送之星。"
+msgstr "Final delivery complete! Collect more delivery stars in the guide."
+
+msgid "下一关 →"
+msgstr "Next level →"
+
+msgid "查看配送手册"
+msgstr "View delivery guide"
+
+msgid "撤销最后一步"
+msgstr "Undo last move"
+
+msgid "配送手册"
+msgstr "Delivery guide"
+
+msgid "配送手册 · %d / 12 完成"
+msgstr "Delivery guide · %d / 12 complete"
+
+msgid "★ 送达全部箱子  ·  ★★★ 最少推数\n撤销、提示不扣星；随时自由选关。"
+msgstr "★ Deliver all crates  ·  ★★★ Fewest pushes\nUndo and hints cost no stars. Choose any level anytime."
+
+msgid "回到当前棋盘"
+msgstr "Back to current board"
+
+msgid "未完成"
+msgstr "Not completed"
+
+msgid " · %d 推"
+msgstr " · %d pushes"
+
+msgid "%02d %s · %s\n目标 %d 推%s"
+msgstr "%02d %s · %s\nTarget %d pushes%s"
+
+msgid "红方"
+msgstr "Red"
+
+msgid "黄方"
+msgstr "Yellow"
+
+msgid "绿方"
+msgstr "Green"
+
+msgid "蓝方"
+msgstr "Blue"
+
+msgid "枫林冒险飞行棋"
+msgstr "Maple Forest Flight Adventure"
+
+msgid "READY FOR TAKEOFF / 四色航线，一起出发"
+msgstr "READY FOR TAKEOFF / Four colorful routes, one adventure"
+
+msgid "四方各 4 只小怪物，掷 6 出发并奖励再掷一次。点击中央骰子或掷骰按钮开始。点击棋盘上的小怪物预览落点，再次点击确认；也可直接按编号移动。抵达同色航点可跳 4 格，专属飞跃点可跨越 12 格。落到对方小怪物的位置会把它送回基地，己方可叠放。\n绕外圈一周后进入同色终点航道，超出终点则反弹；4 只全部抵达即获胜。无棋可走自动换人。菜单提供极速航班：5 或 6 点可出发，先抵达 2 只即胜；经典航程为 6 点出发、4 只抵达。两种模式分开记录成绩。采用本合集休闲规则：没有连续三次 6 惩罚，飞跃只检查落点。"
+msgstr "Four teams have 4 little monsters each. Roll a 6 to leave base and earn another roll. Tap the central die or Roll dice to begin. Tap a monster on the board to preview its landing, then tap again to confirm; or use its numbered button to move directly. Landing on a matching-color space lets you jump 4 spaces; a special flyover crosses 12 spaces. Landing on an opponent sends it back to base. Your own monsters may stack.\nAfter a full lap, enter your matching-color home lane. Overshooting the finish makes you bounce back. Bring all 4 home to win. With no legal moves, the turn passes automatically. The menu offers Express Flight: leave on a 5 or 6 and bring 2 home to win. Classic Flight requires a 6 to leave and all 4 home. Modes keep separate records. These casual rules have no penalty for three consecutive sixes; flyovers check only the landing space."
+
+msgid "掷骰子"
+msgstr "Roll dice"
+
+msgid "航程模式"
+msgstr "Flight mode"
+
+msgid "角色"
+msgstr "Character"
+
+msgid "原版小怪物"
+msgstr "Original monsters"
+
+msgid "小怪物 %d"
+msgstr "Monster %d"
+
+msgid "掷骰中…"
+msgstr "Rolling…"
+
+msgid "航程完成！"
+msgstr "Flight complete!"
+
+msgid "%d 只小怪物平安到达，航程圆满完成。"
+msgstr "%d little monsters arrived safely. A successful voyage!"
+
+msgid "%s · 抵达 %d / %d"
+msgstr "%s · Home %d / %d"
+
+msgid "架飞机"
+msgstr " planes"
+
+msgid "只小怪物"
+msgstr " little monsters"
+
+msgid "起飞"
+msgstr "Take off"
+
+msgid "出发"
+msgstr "Set off"
+
+msgid "骰子 · %d"
+msgstr "Die · %d"
+
+msgid "%s行动中"
+msgstr "%s is moving"
+
+msgid "%d 点 · 选择下方编号前进"
+msgstr "Rolled %d · Choose a number below to move"
+
+msgid "%d 号 · %s"
+msgstr "No. %d · %s"
+
+msgid "基地"
+msgstr "Base"
+
+msgid "抵达"
+msgstr "Home"
+
+msgid "前进"
+msgstr "Move"
+
+msgid "选择对战"
+msgstr "Choose opponents"
+
+msgid "切换会重开。单人模式由你执红，其他三方为电脑；四人同屏依次轮流操作。"
+msgstr "Switching restarts the game. In solo mode, you play Red against three computers. In four-player mode, take turns on the same device."
+
+msgid "单人对战"
+msgstr "Solo play"
+
+msgid "直达终点"
+msgstr "Straight to the finish"
+
+msgid "进入安全航道"
+msgstr "Enter the safe home lane"
+
+msgid "金圈为预计落点"
+msgstr "Gold ring marks the expected landing"
+
+msgid "可撞回 %d 只小怪物"
+msgstr "Can send %d little monsters back to base"
+
+msgid "%d 号：%s · 再点一次小怪物确认"
+msgstr "No. %d: %s · Tap the monster again to confirm"
+
+msgid "选择航程"
+msgstr "Choose a flight"
+
+msgid "经典：6 点出发，4 只抵达获胜。极速：5 或 6 点出发，先抵达 2 只获胜。两种模式均只有 6 点奖励再掷；选择后重新开局。"
+msgstr "Classic: leave on a 6 and bring 4 home to win. Express: leave on a 5 or 6 and bring 2 home to win. Both modes award an extra roll only for a 6. Choosing starts a new game."
+
+msgid "极速航班 · 2 只抵达"
+msgstr "Express Flight · Bring 2 home"
+
+msgid "经典航程 · 4 只抵达"
+msgstr "Classic Flight · Bring 4 home"
+
+msgid "语言"
+msgstr "Language"
+
+msgid "选择语言后立即生效，并保存在此设备上。"
+msgstr "Your language applies immediately and is saved on this device."
+
+msgid "%s角色"
+msgstr "%s character"
+
+msgid "%s航程完成！"
+msgstr "%s has completed the journey!"
+
+msgid "%s获胜"
+msgstr "%s wins"
+
+
+msgid "已恢复对局"
+msgstr "Game resumed"
+
+msgid "上次的游戏"
+msgstr "Your saved game"
+
+msgid "取消新局设置"
+msgstr "Cancel new game setup"
+
+msgid "第 %d 关 · %d 步 · %d 分"
+msgstr "Level %d · %d moves · %d points"
+
+msgid "%s难度 · 手牌 %d 张"
+msgstr "%s difficulty · %d cards in hand"
+
+msgid "%d 颗骰子 · 最近 %d 次记录"
+msgstr "%d dice · %d recent rolls"
+
+msgid "翻开卡片，找出相同的小伙伴。观察后记住位置，配齐所有卡片即可过关。"
+msgstr "Turn over cards and find matching friends. Remember their positions and match every pair to finish the level."
+
+msgid "按住拖动瞄准，松手投放。相同水果碰撞后合成更大的水果，留意顶部的危险线。"
+msgstr "Hold and drag to aim, then release to drop. Matching fruit merges into larger fruit. Watch the danger line at the top."
+
+msgid "打出相同颜色或数字的牌，功能牌可以改变回合。剩一张牌时记得喊 UNO，先出完手牌获胜。"
+msgstr "Match the color or number to play a card. Action cards can change the turn. Call UNO with one card left, and empty your hand to win."
+
+msgid "得分 %d"
+msgstr "Score %d"

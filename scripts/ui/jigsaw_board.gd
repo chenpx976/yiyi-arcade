@@ -68,8 +68,8 @@ func _draw() -> void:
 	for piece in range(rules.order.size()):
 		var unit := reference.size.x / rules.dimension
 		draw_piece(piece, Rect2(reference.position + Vector2(piece % rules.dimension, piece / rules.dimension) * unit, Vector2.ONE * unit))
-	text_at("拼回这幅风景", Vector2(size.x * 0.60, size.x * 0.09), maxi(16, int(size.x * 0.047)), ArcadeUI.INK)
-	text_at("点左图放大参考", Vector2(size.x * 0.60, size.x * 0.17), maxi(12, int(size.x * 0.033)), ArcadeUI.MUTED)
+	text_at(LocaleText.text("拼回这幅风景"), Vector2(size.x * 0.60, size.x * 0.09), maxi(16, int(size.x * 0.047)), ArcadeUI.INK)
+	text_at(LocaleText.text("点左图放大参考"), Vector2(size.x * 0.60, size.x * 0.17), maxi(12, int(size.x * 0.033)), ArcadeUI.MUTED)
 	draw_style_box(ArcadeUI.style(Color("d5c5a4"), 20), target.grow(9))
 	draw_style_box(ArcadeUI.style(Color("325447"), 12), target.grow(3))
 	for slot in range(rules.order.size()):
@@ -99,9 +99,9 @@ func _draw() -> void:
 		draw_piece(selected, rect.grow(-2), Color(1, 1, 1, 0.95))
 		draw_rect(rect.grow(-2), Color("efbd65"), false, 3)
 	var bottom := target.end.y + size.x * 0.075
-	var caption := "原图参考 · 再点按钮回到拼图" if preview else "拖动交换 · 也可以点选两片"
-	if rules.complete(): caption = "风景完整了，真漂亮！"
-	elif flash > 0: caption = "拼对了！这片已经锁定"
+	var caption := LocaleText.text("原图参考 · 再点按钮回到拼图") if preview else LocaleText.text("拖动交换 · 也可以点选两片")
+	if rules.complete(): caption = LocaleText.text("风景完整了，真漂亮！")
+	elif flash > 0: caption = LocaleText.text("拼对了！这片已经锁定")
 	text_at(caption, Vector2(size.x / 2, bottom), maxi(12, int(size.x * 0.036)), ArcadeUI.GREEN)
 	var progress := Rect2(Vector2(target.position.x, bottom + size.x * 0.055), Vector2(target.size.x, 5))
 	draw_style_box(ArcadeUI.style(Color("dbe4d5"), 3), progress)

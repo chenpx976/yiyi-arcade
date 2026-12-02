@@ -27,4 +27,4 @@ func _draw() -> void:
 	draw_texture_rect(cover_portrait, Rect2(Vector2(-48, 48) - fitted * 0.5, fitted), false)
 	draw_set_transform(Vector2.ZERO)
 	text_at("WAREHOUSE", Vector2(size.x / 2, size.y * 0.12), maxi(12, int(18 * unit)), GOLD)
-	text_at("推箱子 · 配送手册", Vector2(size.x / 2, size.y * 0.88), maxi(12, int(17 * unit)), Color("e1eee5"))
+	text_at(LocaleText.text("推箱子 · 配送手册"), Vector2(size.x / 2, size.y * 0.88), maxi(12, int(17 * unit)), Color("e1eee5"))

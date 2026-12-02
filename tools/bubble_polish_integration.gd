@@ -32,6 +32,9 @@ func run() -> void:
 		var scroll_before: int = main.screen.scroll_vertical
 		main.apply_game_route(id)
 		await settle()
+		var preparation: GamePreparation = main.screen
+		tap(vp, preparation.primary)
+		await settle()
 		var game: ArcadeGame = main.screen
 		if game.get_script().resource_path != "res://scripts/games/"+id+"_arcade_game.gd": failures.append("old route " + id)
 		for dimensions in [Vector2i(440,956),Vector2i(440,780),Vector2i(320,568),Vector2i(834,1194),Vector2i(507,1024)]:
@@ -62,6 +65,9 @@ func run() -> void:
 		for child in game.get_children():
 			if child is GameMenu: child.close()
 		await settle()
+		if not is_instance_valid(game):
+			failures.append("unexpected game exit")
+			break
 		tap(vp,game.get_node("NavigationSurface/NavigationBar/NavigateBack"))
 		await settle()
 		if not main.screen is ScrollContainer: failures.append("back tap " + id)

@@ -26,8 +26,8 @@ var start_button: Button
 var special_button: Button
 
 func _ready() -> void:
-	game_title = CATALOG[game_id][0]
-	instructions = CATALOG[game_id][2]
+	game_title = LocaleText.text(CATALOG[game_id][0])
+	instructions = LocaleText.text(CATALOG[game_id][2])
 	match game_id:
 		"tetris": rules = ClassicTetrisRules.new()
 		"bubble": rules = ClassicBubbleRules.new()
@@ -55,34 +55,34 @@ func configure_controls() -> void:
 		"tetris":
 			controls.columns = 3
 			add_action("←", _direction.bind(Vector2i.LEFT))
-			add_action("旋转", _rotate)
+			add_action(LocaleText.text("旋转"), _rotate)
 			add_action("→", _direction.bind(Vector2i.RIGHT))
-			start_button = add_action("开始", _start, true)
-			add_action("慢落", _direction.bind(Vector2i.DOWN))
-			add_action("落下", _drop)
+			start_button = add_action(LocaleText.text("开始"), _start, true)
+			add_action(LocaleText.text("慢落"), _direction.bind(Vector2i.DOWN))
+			add_action(LocaleText.text("落下"), _drop)
 		"sokoban":
 			controls.columns = 3
-			add_action("撤销", _undo)
+			add_action(LocaleText.text("撤销"), _undo)
 			add_action("↑", _direction.bind(Vector2i.UP))
-			add_action("提示", _hint)
+			add_action(LocaleText.text("提示"), _hint)
 			add_action("←", _direction.bind(Vector2i.LEFT))
 			add_action("↓", _direction.bind(Vector2i.DOWN))
 			add_action("→", _direction.bind(Vector2i.RIGHT))
 		"breakout":
 			controls.columns = 3
 			add_action("←", _direction.bind(Vector2i.LEFT))
-			start_button = add_action("发球", _start, true)
+			start_button = add_action(LocaleText.text("发球"), _start, true)
 			add_action("→", _direction.bind(Vector2i.RIGHT))
-		"mole": start_button = add_action("开始 · 30 秒", _start, true)
-		"bubble": add_action("交换泡泡", _swap)
+		"mole": start_button = add_action(LocaleText.text("开始 · 30 秒"), _start, true)
+		"bubble": add_action(LocaleText.text("交换泡泡"), _swap)
 		"link":
-			add_action("提示", _hint)
-			add_action("洗牌", _shuffle)
-		"spot": add_action("提示", _hint)
+			add_action(LocaleText.text("提示"), _hint)
+			add_action(LocaleText.text("洗牌"), _shuffle)
+		"spot": add_action(LocaleText.text("提示"), _hint)
 		"mines":
-			special_button = add_action("模式：翻开", _toggle_flag, true)
-			add_action("安全提示", _hint)
-	add_menu_action("选择关卡 / 难度", _level_menu)
+			special_button = add_action(LocaleText.text("模式：翻开"), _toggle_flag, true)
+			add_action(LocaleText.text("安全提示"), _hint)
+	add_menu_action(LocaleText.text("选择关卡 / 难度"), _level_menu)
 
 func new_round() -> void:
 	super.new_round()
@@ -98,8 +98,8 @@ func new_round() -> void:
 	aim_point = Vector2(200, 150)
 	if is_instance_valid(start_button):
 		start_button.disabled = false
-		start_button.text = "发球" if game_id == "breakout" else "开始"
-	if is_instance_valid(special_button): special_button.text = "模式：翻开"
+		start_button.text = LocaleText.text("发球") if game_id == "breakout" else LocaleText.text("开始")
+	if is_instance_valid(special_button): special_button.text = LocaleText.text("模式：翻开")
 	_refresh()
 
 func _layout() -> void:
@@ -148,7 +148,7 @@ func _start() -> void:
 				pause_game()
 				return
 			running = true
-			start_button.text = "暂停"
+			start_button.text = LocaleText.text("暂停")
 		"mole":
 			rules.running = true
 			running = true
@@ -166,7 +166,7 @@ func _direction(direction: Vector2i) -> void:
 			if rules.move(direction):
 				hints.clear()
 				sound("flip")
-				if rules.deadlocked(): _notice("箱子进了角落，点「撤销」再试试。")
+				if rules.deadlocked(): _notice(LocaleText.text("箱子进了角落，点「撤销」再试试。"))
 		"breakout": rules.aim(rules.paddle + direction.x * 32)
 	_refresh()
 	_check_end()
@@ -214,12 +214,12 @@ func _tap(point: Vector2) -> void:
 				hint_time = 0.45
 				if not rules.won and rules.hint().is_empty():
 					rules.shuffle_remaining()
-					_notice("没有可连接的组合，已自动洗牌。")
+					_notice(LocaleText.text("没有可连接的组合，已自动洗牌。"))
 		"spot":
 			if rules.select(index):
 				sound("match")
 				hints.clear()
-			else: _notice("仔细比较上下两幅图，不着急。")
+			else: _notice(LocaleText.text("仔细比较上下两幅图，不着急。"))
 		"mines":
 			if flag_mode: rules.flag(index)
 			else: rules.reveal(index)
@@ -258,13 +258,13 @@ func _shuffle() -> void:
 	if round_over: return
 	rules.shuffle_remaining()
 	hints.clear()
-	_notice("已重新排列，图案数量不变。")
+	_notice(LocaleText.text("已重新排列，图案数量不变。"))
 	_refresh()
 
 func _toggle_flag() -> void:
 	if round_over: return
 	flag_mode = not flag_mode
-	special_button.text = "模式：插旗" if flag_mode else "模式：翻开"
+	special_button.text = LocaleText.text("模式：插旗") if flag_mode else LocaleText.text("模式：翻开")
 	_refresh()
 
 func _hint() -> void:
@@ -277,14 +277,14 @@ func _hint() -> void:
 			if index >= 0: hints.append(index)
 			if game_id == "mines":
 				flag_mode = false
-				special_button.text = "模式：翻开"
-				_notice("金色圈中的格子是安全的。")
+				special_button.text = LocaleText.text("模式：翻开")
+				_notice(LocaleText.text("金色圈中的格子是安全的。"))
 		"sokoban":
 			var direction: Vector2i = rules.hint()
 			if direction != Vector2i.ZERO:
 				hints.append(rules.neighbor(rules.player, direction))
-				_notice("朝金色圈移动一步。")
-			else: _notice("这个位置暂时无解，请撤销或重新开始。")
+				_notice(LocaleText.text("朝金色圈移动一步。"))
+			else: _notice(LocaleText.text("这个位置暂时无解，请撤销或重新开始。"))
 	hint_time = 3
 	_refresh()
 
@@ -327,20 +327,20 @@ func _process(delta: float) -> void:
 func _refresh(redraw: bool = true) -> void:
 	var detail := ""
 	match game_id:
-		"tetris": detail = "%d 分 · 消除 %d 行" % [rules.score, rules.lines]
-		"bubble": detail = "%d 分 · 再 %d 次未消除加行" % [rules.score, 5 - rules.misses]
-		"mole": detail = "%d 秒 · %d / 15 只 · 连击 %d" % [ceili(rules.remaining), rules.hits, rules.combo]
+		"tetris": detail = LocaleText.text("%d 分 · 消除 %d 行") % [rules.score, rules.lines]
+		"bubble": detail = LocaleText.text("%d 分 · 再 %d 次未消除加行") % [rules.score, 5 - rules.misses]
+		"mole": detail = LocaleText.text("%d 秒 · %d / 15 只 · 连击 %d") % [ceili(rules.remaining), rules.hits, rules.combo]
 		"breakout":
-			detail = "%d 分 · 余球 %d · 剩余 %d 块" % [rules.score, rules.lives, rules.bricks.size()]
-			start_button.text = "飞行中" if rules.flying else "发球"
+			detail = LocaleText.text("%d 分 · 余球 %d · 剩余 %d 块") % [rules.score, rules.lives, rules.bricks.size()]
+			start_button.text = LocaleText.text("飞行中") if rules.flying else LocaleText.text("发球")
 			start_button.disabled = rules.flying
-		"sokoban": detail = "%d 步 · %d 个箱子" % [rules.moves, rules.boxes.size()]
-		"link": detail = "剩余 %d 对" % ((rules.cells.size() - rules.cells.count(0)) / 2)
-		"spot": detail = "已找到 %d / %d 处" % [rules.found.size(), rules.differences.size()]
-		"mines": detail = "旗帜 %d / %d · 安全格 %d / %d" % [rules.flags.size(), rules.mine_count, rules.opened.size(), rules.width * rules.height - rules.mine_count]
-	score_label.text = "第 %d 关 · %s" % [level, detail]
-	status_label.text = feedback if feedback_time > 0 else CATALOG[game_id][1]
-	if game_id == "mines" and flag_mode and feedback_time <= 0: status_label.text = "插旗模式：点格子标记；再点一次取消。"
+		"sokoban": detail = LocaleText.text("%d 步 · %d 个箱子") % [rules.moves, rules.boxes.size()]
+		"link": detail = LocaleText.text("剩余 %d 对") % ((rules.cells.size() - rules.cells.count(0)) / 2)
+		"spot": detail = LocaleText.text("已找到 %d / %d 处") % [rules.found.size(), rules.differences.size()]
+		"mines": detail = LocaleText.text("旗帜 %d / %d · 安全格 %d / %d") % [rules.flags.size(), rules.mine_count, rules.opened.size(), rules.width * rules.height - rules.mine_count]
+	score_label.text = LocaleText.text("第 %d 关 · %s") % [level, detail]
+	status_label.text = feedback if feedback_time > 0 else LocaleText.text(CATALOG[game_id][1])
+	if game_id == "mines" and flag_mode and feedback_time <= 0: status_label.text = LocaleText.text("插旗模式：点格子标记；再点一次取消。")
 	if redraw: board.queue_redraw()
 
 func _check_end() -> void:
@@ -352,7 +352,7 @@ func _check_end() -> void:
 	if game_id in ["tetris", "bubble", "mole", "breakout"]: score = rules.score
 	elif game_id == "sokoban": score = maxi(10, 500 - rules.moves * 5)
 	else: score = 100 * level if rules.won else 0
-	finish("完成啦！" if rules.won else "再试一次吧", "每次尝试，都会更熟练一点。", score, rules.won)
+	finish(LocaleText.text("完成啦！") if rules.won else LocaleText.text("再试一次吧"), LocaleText.text("每次尝试，都会更熟练一点。"), score, rules.won)
 
 func show_finish(title: String, detail: String, serial: int) -> void:
 	if not is_inside_tree() or serial != round_serial or not round_over: return
@@ -362,17 +362,17 @@ func show_finish(title: String, detail: String, serial: int) -> void:
 		new_round()
 	, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.get_child(3).text = "下一关" if next else "再来一局"
-	if next: col.add_child(ArcadeUI.button("重玩这一关", func():
+	col.get_child(3).text = LocaleText.text("下一关") if next else LocaleText.text("再来一局")
+	if next: col.add_child(ArcadeUI.button(LocaleText.text("重玩这一关"), func():
 		menu.close()
 		new_round()
 	))
 
 func _level_menu() -> void:
-	var menu := GameMenu.open(self, "选择关卡", "选择后重新开局。先从第一关慢慢熟悉。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("选择关卡"), LocaleText.text("选择后重新开局。先从第一关慢慢熟悉。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for chosen in range(1, 9):
-		col.add_child(ArcadeUI.button("第 %d 关%s" % [chosen, " · 当前" if chosen == level else ""], func():
+		col.add_child(ArcadeUI.button(LocaleText.text("第 %d 关%s") % [chosen, LocaleText.text(" · 当前") if chosen == level else ""], func():
 			level = chosen
 			menu.close()
 			new_round()

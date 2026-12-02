@@ -40,14 +40,14 @@ static func level(id: int) -> Dictionary:
 	var limit := (pairs * 3 + (2 if ordered else 0)) if limited else 0
 	var seconds := float(pairs * 9 + 8) if sprint else 0.0
 	var names: Array[String] = []
-	if preview > 0: names.append("晨光预览")
-	if ordered: names.append("伙伴名单")
-	if sealed: names.append("金叶封印")
-	if limited: names.append("步步珍惜")
-	if sprint: names.append("月光计时")
-	if combo > 0: names.append("星光连击")
-	if mechanic == "x": names.append("花圃小憩")
-	if names.is_empty(): names.append("伙伴集结" if mechanic != "r" else "章节小结")
+	if preview > 0: names.append(LocaleText.text("晨光预览"))
+	if ordered: names.append(LocaleText.text("伙伴名单"))
+	if sealed: names.append(LocaleText.text("金叶封印"))
+	if limited: names.append(LocaleText.text("步步珍惜"))
+	if sprint: names.append(LocaleText.text("月光计时"))
+	if combo > 0: names.append(LocaleText.text("星光连击"))
+	if mechanic == "x": names.append(LocaleText.text("花圃小憩"))
+	if names.is_empty(): names.append(LocaleText.text("伙伴集结") if mechanic != "r" else LocaleText.text("章节小结"))
 	# Opening lessons allow a careful first exploration; later chapters tighten
 	# gradually, with extra room when a larger cast is introduced.
 	var three_moves := ceili(pairs * (1.8 - stage * 0.06))
@@ -57,7 +57,7 @@ static func level(id: int) -> Dictionary:
 		three_moves = pairs * 2
 	return {
 		"id": id, "chapter": chapter, "position": position, "pairs": pairs, "stage": stage, "introduction": introduction,
-		"name": "森林毕业考" if finale else " · ".join(names),
+		"name": LocaleText.text("森林毕业考") if finale else " · ".join(names),
 		"columns": 2 if pairs <= 4 else (3 if pairs <= 6 else 4),
 		"preview": preview, "ordered": ordered, "seal_after": mini(3, pairs - 1) if sealed else 0,
 		"move_limit": limit, "time_limit": seconds,
@@ -106,13 +106,13 @@ static func stars(spec: Dictionary, moves: int, seconds: float, combo: int, won:
 
 static func star_target(spec: Dictionary, rank: int) -> String:
 	if rank == 1:
-		return "★ 找齐全部伙伴"
+		return LocaleText.text("★ 找齐全部伙伴")
 	var prefix := "three" if rank == 3 else "two"
-	var parts: Array[String] = ["%d 次尝试内" % spec[prefix + "_moves"]]
+	var parts: Array[String] = [LocaleText.text("%d 次尝试内") % spec[prefix + "_moves"]]
 	if spec[prefix + "_seconds"] > 0:
-		parts.append("%d 秒内" % spec[prefix + "_seconds"])
+		parts.append(LocaleText.text("%d 秒内") % spec[prefix + "_seconds"])
 	if spec[prefix + "_combo"] > 0:
-		parts.append("最高 %d 连击" % spec[prefix + "_combo"])
+		parts.append(LocaleText.text("最高 %d 连击") % spec[prefix + "_combo"])
 	return "★".repeat(rank) + " " + "、".join(parts)
 
 static func preview_spacing(spec: Dictionary) -> float:
@@ -121,12 +121,12 @@ static func preview_spacing(spec: Dictionary) -> float:
 	return maxf(0.16, (float(spec.preview) - MemoryCard.PREVIEW_SPIN_SECONDS) / (int(spec.pairs) * 2 - 1))
 
 static func description(spec: Dictionary) -> String:
-	var parts: Array[String] = ["从 %d 种伙伴中选出 %d 种 · %d 张牌，每种角色恰好两张。重开会更换伙伴和位置，续玩保留原局。" % [MonsterCatalog.NAMES.size(), spec.pairs, spec.pairs * 2]]
-	parts.append("开局卡片逐张转一圈，留意伙伴的位置。预览不计时；尚未翻牌时重新进场会重播，开始翻牌后续玩不重复展示。")
-	if spec.ordered: parts.append("按提示名单依次配对；顺序不符也计一次尝试。")
-	if spec.seal_after > 0: parts.append("先找到 %d 对伙伴，金叶封印卡才会解锁。" % spec.seal_after)
-	if spec.move_limit > 0: parts.append("最多 %d 次尝试，失败可重新挑战。" % spec.move_limit)
-	if spec.time_limit > 0: parts.append("第一次翻牌起计时，限时 %d 秒。" % spec.time_limit)
+	var parts: Array[String] = [LocaleText.text("从 %d 种伙伴中选出 %d 种 · %d 张牌，每种角色恰好两张。重开会更换伙伴和位置，续玩保留原局。") % [MonsterCatalog.NAMES.size(), spec.pairs, spec.pairs * 2]]
+	parts.append(LocaleText.text("开局卡片逐张转一圈，留意伙伴的位置。预览不计时；尚未翻牌时重新进场会重播，开始翻牌后续玩不重复展示。"))
+	if spec.ordered: parts.append(LocaleText.text("按提示名单依次配对；顺序不符也计一次尝试。"))
+	if spec.seal_after > 0: parts.append(LocaleText.text("先找到 %d 对伙伴，金叶封印卡才会解锁。") % spec.seal_after)
+	if spec.move_limit > 0: parts.append(LocaleText.text("最多 %d 次尝试，失败可重新挑战。") % spec.move_limit)
+	if spec.time_limit > 0: parts.append(LocaleText.text("第一次翻牌起计时，限时 %d 秒。") % spec.time_limit)
 	parts.append(star_target(spec, 3))
 	parts.append(star_target(spec, 2))
 	parts.append(star_target(spec, 1))

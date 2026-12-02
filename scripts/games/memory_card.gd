@@ -121,7 +121,7 @@ func celebrate() -> void:
 	reacting = true
 	found = true
 	face_up = true
-	tooltip_text = NAMES[creature] + " · 已找到"
+	tooltip_text = LocaleText.text(NAMES[creature]) + LocaleText.text(" · 已找到")
 	if is_instance_valid(effect_tween):
 		effect_tween.kill()
 	effect_tween = create_tween()
@@ -189,13 +189,13 @@ func _draw() -> void:
 			var font := get_theme_font("font")
 			var text_space := inner.size.x - image_size.x if wide else inner.size.x
 			var fs := clampi(int(text_space / 4.5), 10, 18)
-			var text_width := font.get_string_size(NAMES[creature], HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+			var text_width := font.get_string_size(LocaleText.text(NAMES[creature]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 			var text_center := inner.position.x + image_size.x + text_space * 0.5 if wide else 0.0
 			var baseline := 3.0 if wide else rect.end.y - 11
 			if not wide:
 				var ribbon := Rect2(Vector2(inner.position.x + 2, baseline - fs - 3), Vector2(inner.size.x - 4, fs + 10))
 				draw_style_box(ArcadeUI.style(Color("dce8cf") if found else Color("eee4c9"), 6), ribbon)
-			draw_string(font, Vector2(text_center - text_width * 0.5, baseline), NAMES[creature], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("3f6045"))
+			draw_string(font, Vector2(text_center - text_width * 0.5, baseline), LocaleText.text(NAMES[creature]), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("3f6045"))
 		if found:
 			draw_circle(rect.position + Vector2(12, 12), 7, Color("719653"))
 			draw_line(rect.position + Vector2(9, 12), rect.position + Vector2(11, 14), Color.WHITE, 1.5, true)

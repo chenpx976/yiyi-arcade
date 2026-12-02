@@ -94,7 +94,7 @@ func _sync_resolution() -> void:
 			scene_view.size = desired
 
 func _resize_scene() -> void:
-	if is_instance_valid(scene_view):
+	if is_instance_valid(scene_view) and is_instance_valid(camera) and camera.is_inside_tree():
 		_sync_resolution()
 		# Keep the tabletop angle fixed. Resize changes camera distance, not perspective.
 		var target := Vector3(0, 0.2, 0)

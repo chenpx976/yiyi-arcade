@@ -35,15 +35,15 @@ func test_browser_navigation_clears_old_menu_pause_ownership() -> void:
 	var app: Control = preload("res://scenes/main.tscn").instantiate()
 	viewport.add_child(app)
 	app.apply_game_route("uno")
-	app.screen.restart()
+	app.screen.primary.pressed.emit()
 	app.screen.pause_game()
 	assert_bool(get_tree().paused).is_true()
 	app.apply_game_route("dice")
-	# The new launch panel owns its own pause, independent of the old game.
-	assert_bool(get_tree().paused).is_true()
+	# Preparation is a normal page; only the hidden candidate is frozen.
+	assert_bool(get_tree().paused).is_false()
 	await get_tree().process_frame
-	assert_bool(get_tree().paused).is_true()
-	app.screen.get_node("GameEntry").find_child("StartGame", true, false).pressed.emit()
+	assert_bool(app.screen.game.can_process()).is_false()
+	app.screen.primary.pressed.emit()
 	assert_bool(get_tree().paused).is_false()
 	app.screen.pause_game()
 	await get_tree().process_frame

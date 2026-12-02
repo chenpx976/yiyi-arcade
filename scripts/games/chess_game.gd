@@ -21,11 +21,11 @@ var character_ids: Array[int] = [-1, -1]
 
 func _ready() -> void:
 	game_id = "reversi" if reversi else "gomoku"
-	game_title = "翻转棋" if reversi else "五子棋"
-	tagline = "TURN THE TIDE / 黑白之间，步步有趣" if reversi else "FIVE IN A ROW / 落子有声，连成一线"
-	instructions = "黑棋先行。落子必须在任意方向夹住对方棋子，夹住的全部翻转。无合法位置会自动让行；双方都无法落子时，棋子多的一方获胜。圆点标出可落子处。" if reversi else "15 × 15 自由五子棋，黑棋先行。横、竖或斜向连续至少五子即胜；不设禁手。"
-	instructions += "\n点击落子：轻点即下；确认落子：先预览，再点同一位置或按确认落子。拖动只定位，不落子。可在菜单切换落子方式。"
-	instructions += "\n可切换电脑对战或双人同屏。悔棋会回到你上一次落子之前；已结算的棋局不能悔棋。"
+	game_title = LocaleText.text("翻转棋") if reversi else LocaleText.text("五子棋")
+	tagline = LocaleText.text("TURN THE TIDE / 黑白之间，步步有趣") if reversi else LocaleText.text("FIVE IN A ROW / 落子有声，连成一线")
+	instructions = LocaleText.text("黑棋先行。落子必须在任意方向夹住对方棋子，夹住的全部翻转。无合法位置会自动让行；双方都无法落子时，棋子多的一方获胜。圆点标出可落子处。") if reversi else LocaleText.text("15 × 15 自由五子棋，黑棋先行。横、竖或斜向连续至少五子即胜；不设禁手。")
+	instructions += LocaleText.text("\n点击落子：轻点即下；确认落子：先预览，再点同一位置或按确认落子。拖动只定位，不落子。可在菜单切换落子方式。")
+	instructions += LocaleText.text("\n可切换电脑对战或双人同屏。悔棋会回到你上一次落子之前；已结算的棋局不能悔棋。")
 	_load_placement_mode()
 	rules = ReversiRules.new() if reversi else GomokuRules.new()
 	super._ready()
@@ -41,13 +41,13 @@ func make_board() -> BoardCanvas:
 	return result
 
 func configure_controls() -> void:
-	confirm_button = add_action("确认落子", _confirm, true)
-	undo_button = add_action("悔棋", _undo)
-	mode_button = add_menu_action("电脑对战", _choose_mode)
-	add_action("提示一步", _hint)
-	add_menu_action("电脑难度", _difficulty_menu)
-	placement_button = add_menu_action("落子方式", _placement_menu)
-	add_menu_action("自选角色棋子", _character_menu)
+	confirm_button = add_action(LocaleText.text("确认落子"), _confirm, true)
+	undo_button = add_action(LocaleText.text("悔棋"), _undo)
+	mode_button = add_menu_action(LocaleText.text("电脑对战"), _choose_mode)
+	add_action(LocaleText.text("提示一步"), _hint)
+	add_menu_action(LocaleText.text("电脑难度"), _difficulty_menu)
+	placement_button = add_menu_action(LocaleText.text("落子方式"), _placement_menu)
+	add_menu_action(LocaleText.text("自选角色棋子"), _character_menu)
 
 func new_round() -> void:
 	super.new_round()
@@ -64,7 +64,7 @@ func _tap(point: Vector2) -> void:
 	if index < 0 or rules.cells[index] != 0:
 		return
 	if reversi and rules.captures(index, rules.turn).is_empty():
-		status_label.text = "这里无法夹住对方棋子，请选择圆点位置。"
+		status_label.text = LocaleText.text("这里无法夹住对方棋子，请选择圆点位置。")
 		return
 	if not confirm_moves or index == selected:
 		_play(index)
@@ -78,7 +78,7 @@ func _select(point: Vector2) -> void:
 	if index < 0 or rules.cells[index] != 0:
 		return
 	if reversi and rules.captures(index, rules.turn).is_empty():
-		status_label.text = "这里无法夹住对方棋子，请选择圆点位置。"
+		status_label.text = LocaleText.text("这里无法夹住对方棋子，请选择圆点位置。")
 		return
 	if selected == index:
 		return
@@ -108,8 +108,8 @@ func _play(index: int) -> void:
 		await get_tree().create_timer(0.55, false).timeout
 		if is_inside_tree() and serial == round_serial:
 			var won: bool = rules.winner == 1 or (not ai_enabled and rules.winner != 0)
-			var title := "双方平局" if rules.winner == 0 else ("黑棋获胜" if rules.winner == 1 else "白棋获胜")
-			var detail := "黑棋 %d · 白棋 %d" % [rules.count(1), rules.count(2)] if reversi else "共落下 %d 子，五子连线完成！" % rules.history.size()
+			var title := LocaleText.text("双方平局") if rules.winner == 0 else (LocaleText.text("黑棋获胜") if rules.winner == 1 else LocaleText.text("白棋获胜"))
+			var detail := LocaleText.text("黑棋 %d · 白棋 %d") % [rules.count(1), rules.count(2)] if reversi else LocaleText.text("共落下 %d 子，五子连线完成！") % rules.history.size()
 			finish(title, detail, rules.count(1) if reversi else (1000 - rules.history.size() if won else 0), won)
 
 func _process(delta: float) -> void:
@@ -130,25 +130,25 @@ func _refresh() -> void:
 	board.legal.assign(rules.legal_moves(rules.turn) if reversi else [])
 	board.winning.assign([] if reversi else rules.winning_line)
 	board.queue_redraw()
-	score_label.text = "黑 %d  /  白 %d" % [rules.count(1), rules.count(2)] if reversi else "第 %d 手" % (rules.history.size() + 1)
-	status_label.text = "白棋正在思考…" if ai_enabled and rules.turn == 2 else ("黑棋回合" if rules.turn == 1 else "白棋回合")
+	score_label.text = LocaleText.text("黑 %d  /  白 %d") % [rules.count(1), rules.count(2)] if reversi else LocaleText.text("第 %d 手") % (rules.history.size() + 1)
+	status_label.text = LocaleText.text("白棋正在思考…") if ai_enabled and rules.turn == 2 else (LocaleText.text("黑棋回合") if rules.turn == 1 else LocaleText.text("白棋回合"))
 	if reversi and rules.passed != 0:
-		status_label.text += " · 对方无棋可下，自动让行"
+		status_label.text += LocaleText.text(" · 对方无棋可下，自动让行")
 	if selected >= 0:
 		var n := 8 if reversi else 15
 		var coordinate := "%s%d" % [String.chr(65 + selected % n), selected / n + 1]
-		status_label.text = "%s · 再点此处或按确认落子" % coordinate
+		status_label.text = LocaleText.text("%s · 再点此处或按确认落子") % coordinate
 		if reversi:
-			status_label.text = "%s · 将翻转 %d 子 · 再点确认" % [coordinate, board.preview_flips.size()]
+			status_label.text = LocaleText.text("%s · 将翻转 %d 子 · 再点确认") % [coordinate, board.preview_flips.size()]
 	elif not locked and not round_over and (not ai_enabled or rules.turn == 1):
-		status_label.text = "点选预览，再点同一位置落子" if confirm_moves else "轻点落子 · 拖动只预览"
+		status_label.text = LocaleText.text("点选预览，再点同一位置落子") if confirm_moves else LocaleText.text("轻点落子 · 拖动只预览")
 		if reversi:
-			status_label.text = "可落 %d 处 · " % board.legal.size() + status_label.text
-	confirm_button.text = "确认落子"
+			status_label.text = LocaleText.text("可落 %d 处 · ") % board.legal.size() + status_label.text
+	confirm_button.text = LocaleText.text("确认落子")
 	confirm_button.disabled = selected < 0 or locked or round_over or (ai_enabled and rules.turn == 2)
-	placement_button.text = "落子方式：" + ("确认落子" if confirm_moves else "点击落子")
+	placement_button.text = LocaleText.text("落子方式：") + (LocaleText.text("确认落子") if confirm_moves else LocaleText.text("点击落子"))
 	undo_button.disabled = rules.history.is_empty() or round_over or locked
-	mode_button.text = "电脑对战" if ai_enabled else "双人同屏"
+	mode_button.text = LocaleText.text("电脑对战") if ai_enabled else LocaleText.text("双人同屏")
 
 func _undo() -> void:
 	if round_over or locked or rules.history.is_empty():
@@ -165,12 +165,12 @@ func _hint() -> void:
 		return
 	selected = rules.best_move()
 	_refresh()
-	status_label.text = "建议位置已预览 · 点棋子或按确认落子"
+	status_label.text = LocaleText.text("建议位置已预览 · 点棋子或按确认落子")
 
 func _choose_mode() -> void:
-	var menu := GameMenu.open(self, "切换对战", "切换会重新开局。电脑执白，双人模式双方轮流在同一台设备落子。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("切换对战"), LocaleText.text("切换会重新开局。电脑执白，双人模式双方轮流在同一台设备落子。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.add_child(ArcadeUI.button("切换到" + ("双人同屏" if ai_enabled else "电脑对战"), func():
+	col.add_child(ArcadeUI.button(LocaleText.text("切换到") + (LocaleText.text("双人同屏") if ai_enabled else LocaleText.text("电脑对战")), func():
 		ai_enabled = not ai_enabled
 		menu.close()
 		new_round()
@@ -180,10 +180,10 @@ func _computer_move() -> int:
 	return rules.best_move(difficulty)
 
 func _difficulty_menu() -> void:
-	var menu := GameMenu.open(self, "电脑难度", "入门便于练习；标准兼顾攻防；挑战会进一步推演。选择后重新开局。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("电脑难度"), LocaleText.text("入门便于练习；标准兼顾攻防；挑战会进一步推演。选择后重新开局。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for n in range(1, 4):
-		col.add_child(ArcadeUI.button(["入门", "标准", "挑战"][n - 1], func():
+		col.add_child(ArcadeUI.button([LocaleText.text("入门"), LocaleText.text("标准"), LocaleText.text("挑战")][n - 1], func():
 			difficulty = n
 			ai_enabled = true
 			menu.close()
@@ -212,15 +212,15 @@ func _set_placement_mode(require_confirmation: bool) -> void:
 	var error := config.save(settings_path)
 	_refresh()
 	if error != OK:
-		status_label.text = "落子方式已切换，但未能保存偏好"
+		status_label.text = LocaleText.text("落子方式已切换，但未能保存偏好")
 
 func _placement_menu() -> void:
-	var menu := GameMenu.open(self, "落子方式", "切换不重开棋局，分别记住五子棋和翻转棋的选择。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("落子方式"), LocaleText.text("切换不重开棋局，分别记住五子棋和翻转棋的选择。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for require_confirmation in [false, true]:
-		var title := "确认落子 · 预览后再点确认" if require_confirmation else "点击落子 · 轻点直接下"
+		var title := LocaleText.text("确认落子 · 预览后再点确认") if require_confirmation else LocaleText.text("点击落子 · 轻点直接下")
 		if confirm_moves == require_confirmation:
-			title = "当前 · " + title
+			title = LocaleText.text("当前 · ") + title
 		col.add_child(ArcadeUI.button(title, func():
 			_set_placement_mode(require_confirmation)
 			menu.close()
@@ -236,19 +236,19 @@ func _set_character(side: int, id: int) -> void:
 	config.load(settings_path)
 	config.set_value(game_id, "character_%d" % side, id)
 	if config.save(settings_path) != OK:
-		status_label.text = "棋子已更换，但未能保存偏好"
+		status_label.text = LocaleText.text("棋子已更换，但未能保存偏好")
 
 func _character_menu() -> void:
-	var menu := GameMenu.open(self, "自选角色棋子", "双方各选一位伙伴，黑白底座区分阵营。换棋子不重开对局。", new_round, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("自选角色棋子"), LocaleText.text("双方各选一位伙伴，黑白底座区分阵营。换棋子不重开对局。"), new_round, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 	for index in range(col.get_child_count() - 1, 2, -1):
 		col.get_child(index).free()
 	for side in range(2):
 		var id := character_ids[side]
-		var label: String = ("黑棋 · " if side == 0 else "白棋 · ") + (MonsterCatalog.NAMES[id] if id >= 0 else "经典棋子")
+		var label: String = (LocaleText.text("黑棋 · ") if side == 0 else LocaleText.text("白棋 · ")) + (LocaleText.text(MonsterCatalog.NAMES[id]) if id >= 0 else LocaleText.text("经典棋子"))
 		var button := ArcadeUI.button(label, func():
 			menu.close()
-			CharacterPicker.choose(self, "黑棋伙伴" if side == 0 else "白棋伙伴", character_ids[side], func(chosen: int): _set_character(side, chosen))
+			CharacterPicker.choose(self, LocaleText.text("黑棋伙伴") if side == 0 else LocaleText.text("白棋伙伴"), character_ids[side], func(chosen: int): _set_character(side, chosen))
 		)
 		if id >= 0:
 			button.icon = MonsterCatalog.portrait(id)

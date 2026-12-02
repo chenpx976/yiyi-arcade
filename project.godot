@@ -20,6 +20,7 @@ config/features=PackedStringArray("4.7", "GL Compatibility")
 [autoload]
 
 WebPacks="*res://scripts/core/web_packs.gd"
+Language="*res://scripts/core/language.gd"
 
 [display]
 
@@ -41,6 +42,10 @@ sensors/enable_gyroscope=true
 
 pointing/emulate_mouse_from_touch=true
 pointing/emulate_touch_from_mouse=false
+
+[internationalization]
+
+locale/fallback="zh"
 
 [rendering]
 

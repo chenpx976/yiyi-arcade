@@ -73,8 +73,8 @@ func _draw() -> void:
 		var p := Vector2(fmod(i * 79.7 + 19,size.x-20)+10,110+fmod(i*51.3,maxf(1,size.y-130)))
 		draw_line(p,p+Vector2(3,-2),Color("426052"),1.2,true)
 	text_at("O R C H A R D   P A T R O L",Vector2(size.x/2,24),12,GOLD)
-	text_at("目标  %d / %d" % [r.wave_hits,r.quota],Vector2(size.x*0.30,53),20,INK)
-	text_at("%02d 秒" % ceili(r.remaining),Vector2(size.x*0.78,53),20,GOLD)
+	text_at(LocaleText.text("目标  %d / %d") % [r.wave_hits,r.quota],Vector2(size.x*0.30,53),20,INK)
+	text_at(LocaleText.text("%02d 秒") % ceili(r.remaining),Vector2(size.x*0.78,53),20,GOLD)
 	draw_style_box(ArcadeUI.style(Color("0c2926"),4),Rect2(20,78,size.x-40,6))
 	draw_style_box(ArcadeUI.style(GOLD,4),Rect2(20,78,(size.x-40)*minf(1,float(r.wave_hits)/r.quota),6))
 	var scale_factor := minf(size.x / 400.0,(size.y-135)/330.0)
@@ -110,20 +110,20 @@ func _draw() -> void:
 		for k in range(6):
 			var v := Vector2.from_angle(k*TAU/6)
 			draw_line(p+v*(25+t*20)*scale_factor,p+v*(31+t*28)*scale_factor,color,2,true)
-		var caption: String = "+%d" % e.points if e.result == "hit" else ("再点一次" if e.result == "armor" else ("兔子 −25" if e.result == "rabbit" else "点空了"))
+		var caption: String = "+%d" % e.points if e.result == "hit" else (LocaleText.text("再点一次") if e.result == "armor" else (LocaleText.text("兔子 −25") if e.result == "rabbit" else LocaleText.text("点空了")))
 		text_at(caption,p-Vector2(0,28+t*23),18,color)
 	if not effects.is_empty():
 		var strike: Dictionary = effects.back()
 		draw_hammer(strike.index, 1.0 - strike.time / 0.48, maxf(0.65, scale_factor))
-	var hint := "金色加分 · 连续命中提升倍率"
-	if r.wave == 2: hint = "长耳绿围巾是兔子 · 请放过它"
-	if r.wave == 3: hint = "头盔点两次 · 小心兔子"
+	var hint := LocaleText.text("金色加分 · 连续命中提升倍率")
+	if r.wave == 2: hint = LocaleText.text("长耳绿围巾是兔子 · 请放过它")
+	if r.wave == 3: hint = LocaleText.text("头盔点两次 · 小心兔子")
 	text_at(hint,Vector2(size.x/2,size.y-22),13,Color("c2ccb0"))
 	if not r.running and not r.ended:
 		var box := Rect2(20,size.y*0.43,size.x-40,164)
 		draw_style_box(ArcadeUI.style(Color("f2e7ca"),16),box)
-		text_at(("本轮 %d 星！" % r.wave_stars()) if r.intermission else ("进度已恢复" if game.resumed else "守住丰收的果园"),Vector2(box.get_center().x, box.position.y + 25),23,Color("23483c"))
-		if not game.has_meta("scene_palette"): text_at("点下方按钮进入下一轮" if r.intermission else ("点继续，计时才会开始" if game.resumed else "露头再点 · 三轮逐步挑战"),box.get_center()+Vector2(0,18),15,Color("64715c"))
+		text_at((LocaleText.text("本轮 %d 星！") % r.wave_stars()) if r.intermission else (LocaleText.text("进度已恢复") if game.resumed else LocaleText.text("守住丰收的果园")),Vector2(box.get_center().x, box.position.y + 25),23,Color("23483c"))
+		if not game.has_meta("scene_palette"): text_at(LocaleText.text("点下方按钮进入下一轮") if r.intermission else (LocaleText.text("点继续，计时才会开始") if game.resumed else LocaleText.text("露头再点 · 三轮逐步挑战")),box.get_center()+Vector2(0,18),15,Color("64715c"))
 
 func character(base: Vector2, s: float, kind: int, rise: float, armor: int) -> void:
 	if not character_theme:
@@ -134,11 +134,11 @@ func character(base: Vector2, s: float, kind: int, rise: float, armor: int) -> v
 	fitted.y *= maxf(0.08, rise)
 	var top := base - Vector2(0, fitted.y - 3 * s)
 	draw_texture_rect(portrait, Rect2(top - Vector2(fitted.x * 0.5, 0), fitted), false)
-	if kind == 1:
+	if kind == 1 and 16 * s * rise >= 1.0:
 		var crown := PackedVector2Array()
 		for v in [Vector2(-12, 0), Vector2(-14, -12), Vector2(-5, -7), Vector2(0, -16), Vector2(5, -7), Vector2(14, -12), Vector2(12, 0)]: crown.append(top + v * s * rise)
 		draw_colored_polygon(crown, GOLD)
-	if kind == 2 and armor > 1:
+	if kind == 2 and armor > 1 and 24 * s * rise >= 1.0:
 		ellipse(top + Vector2(0, 9 * s * rise), Vector2(25, 12 * rise) * s, Color("738d8e"))
 		draw_line(top + Vector2(-26, 14 * rise) * s, top + Vector2(26, 14 * rise) * s, Color("e0e9df"), 4 * s, true)
 	if kind == 3:

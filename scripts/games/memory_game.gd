@@ -127,7 +127,7 @@ func restart() -> void:
 			preview_done = has_flipped
 			resume_data = {}
 		# Persist the new layout before dealing/preview, including immediate exits.
-		journey.save_round(_round_snapshot())
+		if not get_meta("session_entry_pending", false): journey.save_round(_round_snapshot())
 	displayed_score = score
 	_build_ui()
 	for i in range(cards.size()):
@@ -177,11 +177,11 @@ func _build_ui() -> void:
 	var page := ArcadeUI.play_page(self)
 	play_column = page
 	page.add_theme_constant_override("separation", 8)
-	var nav := ArcadeUI.play_heading(page, "记忆大挑战", pause_game)
+	var nav := ArcadeUI.play_heading(page, LocaleText.text("记忆大挑战"), pause_game)
 	var caption := nav.get_node("NavigationTitle")
 	nav.remove_child(caption)
 	caption.queue_free()
-	var mode := ArcadeUI.button(mode_name() + " · 关卡", choose_mode)
+	var mode := ArcadeUI.button(mode_name() + LocaleText.text(" · 关卡"), choose_mode)
 	mode.name = "ChapterNavigation"
 	mode.add_theme_font_size_override("font_size", 15)
 	mode.custom_minimum_size.y = 44
@@ -190,9 +190,9 @@ func _build_ui() -> void:
 	nav.add_child(ArcadeUI.expand(mode))
 	nav.move_child(mode, 1)
 	stats = ArcadeUI.row(8)
-	moves_label = ArcadeUI.label("尝试 00", 14, BROWN)
-	timer_label = ArcadeUI.label("用时 00:00", 14, BROWN)
-	progress_label = ArcadeUI.label("伙伴 0 / %d" % pair_count, 14, BROWN)
+	moves_label = ArcadeUI.label(LocaleText.text("尝试 00"), 14, BROWN)
+	timer_label = ArcadeUI.label(LocaleText.text("用时 00:00"), 14, BROWN)
+	progress_label = ArcadeUI.label(LocaleText.text("伙伴 0 / %d") % pair_count, 14, BROWN)
 	for label in [moves_label, timer_label, progress_label]:
 		var tile := _paper(Color("234a40"), 14)
 		label.add_theme_color_override("font_color", Color("fff3d7"))
@@ -230,7 +230,7 @@ func _build_ui() -> void:
 		var card := MemoryCard.new()
 		card.creature = deck[i]
 		card.name = "Card_%d" % i
-		card.tooltip_text = "翻开第 %d 张伙伴卡" % (i + 1)
+		card.tooltip_text = LocaleText.text("翻开第 %d 张伙伴卡") % (i + 1)
 		card.pressed.connect(flip.bind(i))
 		card.disabled = true
 		cards.append(card)
@@ -247,14 +247,14 @@ func _build_ui() -> void:
 	content.add_child(sidebar)
 	var notes := ArcadeUI.column(5)
 	sidebar.add_child(notes)
-	quest_title = ArcadeUI.wrapped("森林伙伴集结令", 24, BROWN)
-	quest_subtitle = ArcadeUI.wrapped("找到 %d 对伙伴，点亮记忆之星。连续配对可以获得额外积分！" % pair_count, 15, BROWN)
+	quest_title = ArcadeUI.wrapped(LocaleText.text("森林伙伴集结令"), 24, BROWN)
+	quest_subtitle = ArcadeUI.wrapped(LocaleText.text("找到 %d 对伙伴，点亮记忆之星。连续配对可以获得额外积分！") % pair_count, 15, BROWN)
 	notes.add_child(quest_title)
 	notes.add_child(quest_subtitle)
 	rewards = ArcadeUI.row(8)
-	score_label = ArcadeUI.label("积分  0", 17, BROWN)
+	score_label = ArcadeUI.label(LocaleText.text("积分  0"), 17, BROWN)
 	rewards.add_child(ArcadeUI.expand(score_label))
-	combo_label = ArcadeUI.label("等待连击", 14, GOLD)
+	combo_label = ArcadeUI.label(LocaleText.text("等待连击"), 14, GOLD)
 	rewards.add_child(combo_label)
 	notes.add_child(rewards)
 	progress = ProgressBar.new()
@@ -271,7 +271,7 @@ func _build_ui() -> void:
 		box.content_margin_left = 0
 		box.content_margin_right = 0
 	notes.add_child(progress)
-	message = ArcadeUI.wrapped("正在发牌…小伙伴们准备出发！", 13, BROWN)
+	message = ArcadeUI.wrapped(LocaleText.text("正在发牌…小伙伴们准备出发！"), 13, BROWN)
 	message.custom_minimum_size.y = 20
 	var objective_row := ArcadeUI.row(6)
 	target_portrait = TextureRect.new()
@@ -360,7 +360,7 @@ func _process(delta: float) -> void:
 			save_clock = 0
 			_save_round()
 		var shown := maxi(0, ceili(time_limit - elapsed)) if time_limit > 0 else int(elapsed)
-		timer_label.text = ("剩余" if time_limit > 0 else "用时") + " %02d:%02d" % [shown / 60, shown % 60]
+		timer_label.text = (LocaleText.text("剩余") if time_limit > 0 else LocaleText.text("用时")) + " %02d:%02d" % [shown / 60, shown % 60]
 		if time_limit > 0 and elapsed >= time_limit:
 			locked = true
 			generation += 1
@@ -392,7 +392,7 @@ func flip(index: int) -> void:
 	opened.clear()
 	resolving.append_array([a, b])
 	moves += 1
-	moves_label.text = "尝试 %02d" % moves
+	moves_label.text = LocaleText.text("尝试 %02d") % moves
 	# Commit in tap order, before animation: combos, ordered targets and saves
 	# must never depend on which pair's tween finishes first.
 	var success: bool = deck[a] == deck[b] and (not campaign_enabled or not spec.ordered or deck[a] == MemoryLevels.order_for(spec)[matched.size() / 2])
@@ -403,13 +403,13 @@ func flip(index: int) -> void:
 		var points := 100 + (combo - 1) * 50
 		var previous_score := displayed_score
 		score += points
-		combo_label.text = "%d 连击！" % combo if combo > 1 else "配对成功！"
-		progress_label.text = "伙伴 %d / %d" % [matched.size() / 2, pair_count]
+		combo_label.text = LocaleText.text("%d 连击！") % combo if combo > 1 else LocaleText.text("配对成功！")
+		progress_label.text = LocaleText.text("伙伴 %d / %d") % [matched.size() / 2, pair_count]
 		if is_instance_valid(score_tween): score_tween.kill()
 		score_tween = create_tween()
 		score_tween.tween_method(func(value: int):
 			displayed_score = value
-			score_label.text = "积分  %d" % value
+			score_label.text = LocaleText.text("积分  %d") % value
 		, previous_score, score, 0.22)
 		if is_instance_valid(progress_tween): progress_tween.kill()
 		progress_tween = create_tween()
@@ -417,17 +417,17 @@ func flip(index: int) -> void:
 		_match_feedback(points)
 	else:
 		combo = 0
-		combo_label.text = "连击重置"
+		combo_label.text = LocaleText.text("连击重置")
 		if is_instance_valid(feedback_tween): feedback_tween.kill()
 		message.modulate = Color.WHITE
-		message.text = _objective() if campaign_enabled and spec.ordered else "记住位置，继续找下一对"
+		message.text = _objective() if campaign_enabled and spec.ordered else LocaleText.text("记住位置，继续找下一对")
 	_animate_pair(a, b, success, combo, generation)
 	var won := matched.size() == deck.size()
 	var exhausted: bool = campaign_enabled and spec.move_limit > 0 and moves >= spec.move_limit
 	if won or exhausted:
 		locked = true
 		if campaign_enabled: _record_campaign_result(won)
-		if won: message.text = "全部找到啦！森林伙伴集结成功！"
+		if won: message.text = LocaleText.text("全部找到啦！森林伙伴集结成功！")
 		_finish_round(won, generation)
 	_refresh_cards()
 	_save_round()
@@ -467,7 +467,7 @@ func _match_feedback(points: int) -> void:
 	if round_over: return
 	if is_instance_valid(feedback_tween): feedback_tween.kill()
 	# Ordered rounds always keep the next target visible; feedback stays off the board.
-	message.text = _objective() if campaign_enabled and spec.ordered else ("配对成功 +%d" % points if combo == 1 else "%d 连击！ +%d" % [combo, points])
+	message.text = _objective() if campaign_enabled and spec.ordered else (LocaleText.text("配对成功 +%d") % points if combo == 1 else LocaleText.text("%d 连击！ +%d") % [combo, points])
 	message.modulate = Color("d4edb5")
 	feedback_tween = create_tween()
 	feedback_tween.tween_property(message, "modulate", Color.WHITE, 0.24)
@@ -475,7 +475,7 @@ func _match_feedback(points: int) -> void:
 	var round_id := generation
 	feedback_tween.tween_callback(func():
 		if _current(round_id) and not round_over and not locked:
-			message.text = _objective() if campaign_enabled else "帮伙伴找到另一半。"
+			message.text = _objective() if campaign_enabled else LocaleText.text("帮伙伴找到另一半。")
 	)
 
 func _current(round_id: int) -> bool:
@@ -521,18 +521,18 @@ func _show_result(won: bool = true) -> void:
 	var stars_label := ArcadeUI.label("★".repeat(stars) + "☆".repeat(3 - stars), 42, GOLD)
 	stars_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(stars_label)
-	var headline := ArcadeUI.label("伙伴集结！" if won else "时间到啦", 30, BROWN)
+	var headline := ArcadeUI.label(LocaleText.text("伙伴集结！") if won else LocaleText.text("时间到啦"), 30, BROWN)
 	headline.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(headline)
-	var detail := ArcadeUI.wrapped("%d 次尝试 · %d 秒 · 最高 %d 连击" % [moves, int(elapsed), best_combo], 15, BROWN)
+	var detail := ArcadeUI.wrapped(LocaleText.text("%d 次尝试 · %d 秒 · 最高 %d 连击") % [moves, int(elapsed), best_combo], 15, BROWN)
 	detail.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(detail)
-	col.add_child(ArcadeUI.wrapped("本模式最高 %d 分 · 最少 %d 次" % [profile.value("memory_" + mode_name(), "best_score"), profile.value("memory_" + mode_name(), "best_moves")], 13, BROWN))
+	col.add_child(ArcadeUI.wrapped(LocaleText.text("本模式最高 %d 分 · 最少 %d 次") % [profile.value("memory_" + mode_name(), "best_score"), profile.value("memory_" + mode_name(), "best_moves")], 13, BROWN))
 	var result_score := ArcadeUI.label("0", 42, Color("658346"))
 	result_score.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	col.add_child(result_score)
-	col.add_child(ArcadeUI.button("再闯一次  ↗", restart, true))
-	col.add_child(ArcadeUI.button("返回游戏列表", back_requested.emit))
+	col.add_child(ArcadeUI.button(LocaleText.text("再闯一次  ↗"), restart, true))
+	col.add_child(ArcadeUI.button(LocaleText.text("返回游戏列表"), back_requested.emit))
 	_animate_result.call_deferred(panel, result_score, stars_label)
 
 func _animate_result(panel: Control, result_score: Label, stars_label: Label) -> void:
@@ -544,37 +544,37 @@ func _animate_result(panel: Control, result_score: Label, stars_label: Label) ->
 	var tween := panel.create_tween()
 	tween.tween_property(panel, "scale", Vector2.ONE, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.parallel().tween_property(panel, "modulate:a", 1.0, 0.2)
-	tween.tween_method(func(value: int): result_score.text = "%d 分" % value, 0, score, 0.7)
+	tween.tween_method(func(value: int): result_score.text = LocaleText.text("%d 分") % value, 0, score, 0.7)
 	stars_label.modulate.a = 0
 	tween.parallel().tween_property(stars_label, "modulate:a", 1.0, 0.5)
 
 func mode_name() -> String:
-	if campaign_enabled: return "%03d · %s" % [level_id, MemoryLevels.CHAPTER_NAMES[spec.chapter]]
-	return "限时挑战" if time_limit > 0 else ("轻松入门" if pair_count == 6 else "经典森林")
+	if campaign_enabled: return "%03d · %s" % [level_id, LocaleText.text(MemoryLevels.CHAPTER_NAMES[spec.chapter])]
+	return LocaleText.text("限时挑战") if time_limit > 0 else (LocaleText.text("轻松入门") if pair_count == 6 else LocaleText.text("经典森林"))
 
 func pause_game() -> void:
 	if campaign_enabled:
 		_save_round()
-		var menu := GameMenu.open(self, "第 %03d 关" % level_id, MemoryLevels.description(spec), restart, back_requested.emit)
+		var menu := GameMenu.open(self, LocaleText.text("第 %03d 关") % level_id, MemoryLevels.description(spec), restart, back_requested.emit)
 		var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
 		_add_sound_option(menu)
-		col.add_child(ArcadeUI.button("章节地图", func():
+		col.add_child(ArcadeUI.button(LocaleText.text("章节地图"), func():
 			menu.close()
 			choose_mode()
 		))
 		return
-	_add_sound_option(GameMenu.open(self, "记忆大挑战", "翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：" + mode_name() + "\n暂停期间计时与翻牌动画都会停止。", restart, back_requested.emit))
+	_add_sound_option(GameMenu.open(self, LocaleText.text("记忆大挑战"), LocaleText.text("翻开两张相同伙伴即可配对。连续成功可增加积分，失误会中断连击。\n当前：") + mode_name() + LocaleText.text("\n暂停期间计时与翻牌动画都会停止。"), restart, back_requested.emit))
 
 func _add_sound_option(menu: GameMenu) -> void:
 	menu.organize(str(menu.content.get_child(1).text))
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	col.add_child(ArcadeUI.wrapped("观察难度 · 当前选择从下一局或重新开局生效", 13))
+	col.add_child(ArcadeUI.wrapped(LocaleText.text("观察难度 · 当前选择从下一局或重新开局生效"), 13))
 	var choices := HBoxContainer.new()
 	choices.add_theme_constant_override("separation", 8)
 	col.add_child(choices)
 	var group := ButtonGroup.new()
 	for index in range(DIFFICULTIES.size()):
-		var choice := ArcadeUI.button(DIFFICULTIES[index], func():
+		var choice := ArcadeUI.button(LocaleText.text(DIFFICULTIES[index]), func():
 			difficulty = index
 			journey.set_preview_difficulty(index)
 		)
@@ -585,7 +585,7 @@ func _add_sound_option(menu: GameMenu) -> void:
 		choice.add_theme_color_override("font_pressed_color", Color.WHITE)
 		choice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		choices.add_child(choice)
-	col.add_child(ArcadeUI.button("音效：" + ("关" if muted else "开"), func():
+	col.add_child(ArcadeUI.button(LocaleText.text("音效：") + (LocaleText.text("关") if muted else LocaleText.text("开")), func():
 		muted = not muted
 		if muted:
 			audio.stop()
@@ -598,9 +598,9 @@ func choose_mode() -> void:
 		_save_round()
 		MemoryJourneyMenu.open_map(self)
 		return
-	var menu := GameMenu.open(self, "选择冒险", "切换模式会开始新一局。经典模式不计时；挑战模式从第一次翻牌开始倒计时。", restart, back_requested.emit)
+	var menu := GameMenu.open(self, LocaleText.text("选择冒险"), LocaleText.text("切换模式会开始新一局。经典模式不计时；挑战模式从第一次翻牌开始倒计时。"), restart, back_requested.emit)
 	var col := menu.get_child(1).get_child(0).get_child(0).get_child(0)
-	for setting in [["轻松入门 · 6 对", 6, 0.0], ["经典森林 · 8 对", 8, 0.0], ["限时挑战 · 8 对 / 60 秒", 8, 60.0]]:
+	for setting in [[LocaleText.text("轻松入门 · 6 对"), 6, 0.0], [LocaleText.text("经典森林 · 8 对"), 8, 0.0], [LocaleText.text("限时挑战 · 8 对 / 60 秒"), 8, 60.0]]:
 		var option := ArcadeUI.button(setting[0], func():
 			pair_count = setting[1]
 			time_limit = setting[2]
@@ -627,19 +627,19 @@ func opening_preview_seconds() -> float:
 
 func _begin_round(round_id: int) -> void:
 	if not _current(round_id): return
-	moves_label.text = "尝试 %02d" % moves
-	score_label.text = "积分  %d" % score
-	progress_label.text = "伙伴 %d / %d" % [matched.size() / 2, pair_count]
+	moves_label.text = LocaleText.text("尝试 %02d") % moves
+	score_label.text = LocaleText.text("积分  %d") % score
+	progress_label.text = LocaleText.text("伙伴 %d / %d") % [matched.size() / 2, pair_count]
 	progress.value = matched.size() / 2.0
-	combo_label.text = "%d 连击！" % combo if combo > 0 else "等待连击"
+	combo_label.text = LocaleText.text("%d 连击！") % combo if combo > 0 else LocaleText.text("等待连击")
 	if not preview_done:
-		message.text = "记住伙伴的位置"
+		message.text = LocaleText.text("记住伙伴的位置")
 		if not await _preview_wave(round_id): return
 	preview_done = true
 	# Resumed rounds only resume their clock once dealing has finished.
 	started = has_flipped
 	_unlock()
-	message.text = "开始配对！ · " + _objective() if campaign_enabled else "开始配对！帮伙伴找到另一半。"
+	message.text = LocaleText.text("开始配对！ · ") + _objective() if campaign_enabled else LocaleText.text("开始配对！帮伙伴找到另一半。")
 
 func _preview_wave(round_id: int) -> bool:
 	# Each card completes its own back → front → back revolution.
@@ -665,36 +665,42 @@ func _sealed(index: int) -> bool:
 	return campaign_enabled and index >= 0 and index < deck.size() and spec.seal_after > matched.size() / 2 and deck[index] == MemoryLevels.order_for(spec).back()
 
 func _objective() -> String:
-	var target := "三星 ≤ %d 次" % spec.three_moves
+	var target := LocaleText.text("三星 ≤ %d 次") % spec.three_moves
 	if spec.ordered and matched.size() < deck.size():
 		var kind: int = MemoryLevels.order_for(spec)[matched.size() / 2]
-		target = "下一对：" + MemoryCard.NAMES[kind]
+		target = LocaleText.text("下一对：") + LocaleText.text(MemoryCard.NAMES[kind])
 		var portrait := AtlasTexture.new()
 		portrait.atlas = MemoryCard.ATLASES[kind / 8]
 		portrait.region = MemoryCard.portrait_regions[kind]
 		target_portrait.texture = portrait
 	elif spec.seal_after > matched.size() / 2:
-		target = "再找 %d 对解封" % (spec.seal_after - matched.size() / 2)
+		target = LocaleText.text("再找 %d 对解封") % (spec.seal_after - matched.size() / 2)
 	elif spec.three_combo > 0:
-		target += " · %d 连击" % spec.three_combo
-	if spec.move_limit > 0: target += " · 剩余 %d 次" % maxi(0, spec.move_limit - moves)
+		target += LocaleText.text(" · %d 连击") % spec.three_combo
+	if spec.move_limit > 0: target += LocaleText.text(" · 剩余 %d 次") % maxi(0, spec.move_limit - moves)
 	return target
 
 func _round_snapshot() -> Dictionary:
 	return {"level": level_id, "deck": deck.duplicate(), "matched": matched.duplicate(), "moves": moves, "elapsed": elapsed, "score": score, "combo": combo, "best_combo": best_combo, "preview_done": preview_done, "has_flipped": has_flipped}
 
 func _save_round() -> void:
+	if get_meta("session_entry_pending", false): return
 	if not campaign_enabled or journey == null or round_over or locked or matched.size() == deck.size(): return
 	journey.save_round(_round_snapshot())
-	if journey.last_error != OK and is_instance_valid(message): message.text = "进度保存失败，请检查设备存储空间。"
+	if journey.last_error != OK and is_instance_valid(message): message.text = LocaleText.text("进度保存失败，请检查设备存储空间。")
 
 func _exit_tree() -> void:
 	_save_round()
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_PAUSED and campaign_enabled and is_inside_tree():
+	if what == NOTIFICATION_APPLICATION_PAUSED and campaign_enabled and is_inside_tree() and not get_meta("session_entry_pending", false):
 		_save_round()
-		if not get_tree().paused and not round_over: pause_game()
+		_pause_after_background.call_deferred(generation)
+
+func _pause_after_background(round_id: int) -> void:
+	if not is_inside_tree() or is_queued_for_deletion() or round_id != generation: return
+	if get_meta("session_entry_pending", false) or round_over or get_tree().paused: return
+	pause_game()
 
 func _record_campaign_result(won: bool) -> void:
 	if result_recorded: return

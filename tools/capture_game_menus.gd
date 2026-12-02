@@ -53,21 +53,15 @@ func run() -> void:
 	for id in app.GAMES:
 		app.enter_game(id)
 		await settle()
-		var game: Control = app.screen
-		if game is UnoGame:
-			await tap(game.find_child("StartUno", true, false))
-		else:
-			var entry: GameMenu = game.get_node("GameEntry")
-			for dimensions in [Vector2i(440,956),Vector2i(320,568),Vector2i(440,780),Vector2i(834,1194),Vector2i(507,768)]:
-				vp.size = dimensions
-				app.apply_safe_area(Rect2i(Vector2i(0,24),dimensions-Vector2i(0,58)),dimensions)
-				await check(entry, id + " entry " + str(dimensions))
-				if dimensions.x == 320: await capture(id + "-entry-small")
-			var scroll: ScrollContainer = entry.get_child(1)
-			scroll.scroll_vertical = 9999
+		var entry: GamePreparation = app.screen
+		for dimensions in [Vector2i(440,956),Vector2i(320,568),Vector2i(440,780),Vector2i(834,1194),Vector2i(507,768)]:
+			vp.size = dimensions
+			app.apply_safe_area(Rect2i(Vector2i(0,24),dimensions-Vector2i(0,58)),dimensions)
 			await settle()
-			await tap(entry.find_child("StartGame", true, false))
-			if game.has_node("GameEntry"): failures.append(id + " entry start tap failed")
+			if dimensions.x == 320: await capture(id + "-preparation-small")
+		await tap(entry.primary)
+		var game: Control = app.screen
+		if game is GamePreparation: failures.append(id + " preparation start tap failed")
 		vp.size = Vector2i(440,956)
 		await settle()
 		await tap(game.get_node("NavigationSurface/NavigationBar/MoreActions"))

@@ -39,13 +39,10 @@ func test_production_routes_resize_safe_areas_pause_and_return() -> void:
 		var scroll: int = main.screen.scroll_vertical
 		main.apply_game_route(id)
 		await settle()
+		assert_bool(main.screen is GamePreparation).is_true()
+		main.screen.primary.pressed.emit()
+		await settle()
 		var game: ArcadeGame = main.screen
-		if game.has_node("GameEntry"):
-			var entry: GameMenu = game.get_node("GameEntry")
-			var resume := entry.find_child("ContinueGame", true, false) as Button
-			if resume: resume.pressed.emit()
-			else: entry.find_child("StartGame", true, false).pressed.emit()
-			await settle()
 		assert_str(game.get_script().resource_path).is_equal("res://scripts/games/" + id + "_arcade_game.gd")
 		var serial := game.round_serial
 		var rules_id: int = game.rules.get_instance_id()
